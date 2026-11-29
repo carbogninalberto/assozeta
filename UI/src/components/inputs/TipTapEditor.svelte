@@ -505,6 +505,7 @@
             data-tiptap-bubble-menu
             style="display: {isTableMenuVisible ? 'flex' : 'none'}; gap: 0.5rem;">
             <button type="button"
+                aria-label="Elimina tabella"
                 class="btn btn-white btn-sm font-weight-boldest btn-light p-1 mb-0"
                 on:click={() => {
                     editor.chain().focus().deleteTable().run();
@@ -538,12 +539,9 @@
                 <UniteSquare size={14} weight="bold" class="mr-1" /> Unisci celle
             </button>
             <div class="border-controls d-flex gap-2">
-                <button type="button" aria-label="Inserisci tabella"
+                <button type="button"
                     class="btn btn-white btn-sm font-weight-boldest btn-light p-1 mb-0 d-flex align-items-center gap-2"
                     on:click={() => {
-                        // get the table
-                        const table = editor.chain().focus();
-                        console.log(table);
                         // run go to NextCell for upate
                         editor
                             .chain()
@@ -592,6 +590,7 @@
                                     <small class="text-dark font-weight-boldest min-w-2 mb-1">Superiore</small>
                                     <div class="btn-group">
                                         <button type="button"
+                                            aria-label="Bordo superiore continuo"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderTop', 'solid').run()}>
@@ -600,6 +599,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-top: 3px solid var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Bordo superiore tratteggiato"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderTop', 'dashed').run()}>
@@ -608,6 +608,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-top: 3px dashed var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Bordo superiore punteggiato"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderTop', 'dotted').run()}>
@@ -616,6 +617,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-top: 3px dotted var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Rimuovi bordo superiore"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderTop', null).run()}>
@@ -627,6 +629,7 @@
                                     <small class="text-dark font-weight-boldest min-w-2 mb-1">Inferiore</small>
                                     <div class="btn-group">
                                         <button type="button"
+                                            aria-label="Bordo inferiore continuo"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderBottom', 'solid').run()}>
@@ -635,6 +638,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-bottom: 3px solid var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Bordo inferiore tratteggiato"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor
@@ -647,6 +651,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-bottom: 3px dashed var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Bordo inferiore punteggiato"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor
@@ -659,6 +664,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-bottom: 3px dotted var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Rimuovi bordo inferiore"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderBottom', null).run()}>
@@ -670,6 +676,7 @@
                                     <small class="text-dark font-weight-boldest min-w-2 mb-1">Sinistra</small>
                                     <div class="btn-group">
                                         <button type="button"
+                                            aria-label="Bordo sinistro continuo"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderLeft', 'solid').run()}>
@@ -678,6 +685,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-left: 3px solid var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Bordo sinistro tratteggiato"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderLeft', 'dashed').run()}>
@@ -686,6 +694,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-left: 3px dashed var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Bordo sinistro punteggiato"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderLeft', 'dotted').run()}>
@@ -694,6 +703,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-left: 3px dotted var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Rimuovi bordo sinistro"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderLeft', null).run()}>
@@ -705,6 +715,7 @@
                                     <small class="text-dark font-weight-boldest min-w-2 mb-1">Destra</small>
                                     <div class="btn-group">
                                         <button type="button"
+                                            aria-label="Bordo destro continuo"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderRight', 'solid').run()}>
@@ -713,6 +724,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-right: 3px solid var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Bordo destro tratteggiato"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderRight', 'dashed').run()}>
@@ -721,6 +733,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-right: 3px dashed var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Bordo destro punteggiato"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderRight', 'dotted').run()}>
@@ -729,6 +742,7 @@
                                                 style="width: 15px; height: 15px; background: var(--bg-surface-secondary);border-right: 3px dotted var(--text-primary);" />
                                         </button>
                                         <button type="button"
+                                            aria-label="Rimuovi bordo destro"
                                             class="mb-0 btn btn-icon btn-sm btn-ghost p-0"
                                             on:click={() =>
                                                 editor.chain().focus().setCellAttribute('borderRight', null).run()}>
@@ -814,7 +828,13 @@
             border-radius: 0 !important;
             box-shadow: var(--shadow);
             display: flex;
+            flex-wrap: wrap;
+            max-width: 100%;
             padding: 0.2rem;
+        }
+
+        .bubble-menu .border-controls {
+            flex-wrap: wrap;
         }
 
         .bubble-menu button {

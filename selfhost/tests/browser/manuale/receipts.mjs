@@ -110,7 +110,7 @@ await scenario({id: 'receipts-approve-download', actions: async ({page, api, ope
     const parsedDownload = new URL(downloadUrl, input.origin);
     expect(parsedDownload.pathname).toBe('/api/document/retrieve/' + receipt.document_pdf);
     expect(parsedDownload.searchParams.get('download')).toBe('true');
-    await share.locator('a[data-clipboard="true"]').click();
+    await share.locator('[data-clipboard="true"]').click();
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(downloadUrl);
     await capture(page, 'copy-download-link-with-token-redacted', share.locator('.modal-content'),
         {mask: [linkInput], redactionReason: 'receipt capability link'});

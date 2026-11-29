@@ -43,7 +43,7 @@
             Causali aggiuntive
 
             <div class="text-muted font-size-xs font-weight-bold">
-                Aggiungi più causali per ragrupparle in un'unico pagamento.
+                Aggiungi più causali per raggrupparle in un unico pagamento.
             </div>
         </div>
         {#each data.meta_payment_categories as meta_payment_category, idx}

@@ -17,7 +17,7 @@
         CheckCircle,
         Placeholder,
     } from 'phosphor-svelte';
-    import ContentLoader from 'svelte-content-loader';
+    import FluidContentLoader from 'components/loading/FluidContentLoader.svelte';
     import {canPerformAction} from 'utils/Permissions';
     import {toast} from 'svelte-sonner';
 	import { UiApp } from 'shim/ui.js';
@@ -130,14 +130,14 @@
                             </span>
                         </div>
                         <span class="text-muted font-weight-bold font-size-lg ml-4"
-                            >Aggiungi un evento a calendario per inserire una evento nel registro.</span>
+                            >Aggiungi un evento al calendario per iniziare a registrare le presenze.</span>
                     </div>
                 {:else if loadRegistry}
                     <div class="d-flex flex-column align-items-center py-10 w-full">
                         <div class="w-full">
-                            <ContentLoader height="50" width="100%">
+                            <FluidContentLoader height={50}>
                                 <rect x="0" y="0" rx="3" ry="3" width="100%" height="50" />
-                            </ContentLoader>
+                            </FluidContentLoader>
                         </div>
                         <span class="text-muted font-weight-bold font-size-lg mt-10">Caricamento in corso...</span>
                     </div>

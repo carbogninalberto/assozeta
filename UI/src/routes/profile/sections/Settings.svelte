@@ -9,6 +9,7 @@
     import {sessionToken, subPage, userData} from 'store/stores.js';
     import {Warning, WarningCircle} from 'phosphor-svelte';
     import {canPerformAction} from 'utils/Permissions';
+    import {MONTHS, periodSummary} from './seasonPeriod.js';
     import {toast} from 'svelte-sonner';
     import BottomBarFixedSave from 'components/inputs/BottomBarFixedSave.svelte';
     import {SmartSelect} from 'components/formBuilder/preview-blocks';
@@ -147,20 +148,16 @@ toast.success('Impostazioni generali aggiornate.');
         }
     }
 
-    const months = [
-        {label: 'Gennaio', name: 1, days: 31},
-        {label: 'Febbraio', name: 2, days: 28},
-        {label: 'Marzo', name: 3, days: 31},
-        {label: 'Aprile', name: 4, days: 30},
-        {label: 'Maggio', name: 5, days: 31},
-        {label: 'Giugno', name: 6, days: 30},
-        {label: 'Luglio', name: 7, days: 31},
-        {label: 'Agosto', name: 8, days: 31},
-        {label: 'Settembre', name: 9, days: 30},
-        {label: 'Ottobre', name: 10, days: 31},
-        {label: 'Novembre', name: 11, days: 30},
-        {label: 'Dicembre', name: 12, days: 31},
-    ];
+    const months = MONTHS;
+
+    $: fiscalPeriod = periodSummary(settings.balance_sheet_start_day, settings.balance_sheet_start_month);
+    $: seasonPeriod = periodSummary(
+        settings.subscription_start_day,
+        settings.subscription_start_month,
+        settings.custom_end_date
+            ? {day: settings.subscription_end_day, month: settings.subscription_end_month}
+            : null
+    );
 
     function updateDays(type) {
         const targetMonth =
@@ -284,34 +281,10 @@ toast.success('Impostazioni generali aggiornate.');
                                 <div
                                     class="bg-light-info p-3 rounded-lg text-info font-size-lg px-4 d-flex align-items-center flex-wrap">
                                     Il tuo anno fiscale inizierà il
-                                    <span class="font-weight-boldest mx-1"
-                                        >{settings.balance_sheet_start_day}{' '}
-                                        {months.find(m => m.name === settings.balance_sheet_start_month)?.label}</span>
+                                    <span class="font-weight-boldest mx-1">{fiscalPeriod.start}</span>
                                     e terminerà il
-                                    <!-- end date -->
-                                    <span class="font-weight-boldest mx-1">
-                                        <!-- end day -->
-                                        {settings.balance_sheet_start_day == '1'
-                                            ? months.findIndex(m => m.name === settings.balance_sheet_start_month) > 0
-                                                ? months[
-                                                      months.findIndex(
-                                                          m => m.name === settings.balance_sheet_start_month
-                                                      ) - 1
-                                                  ].days
-                                                : months[11].days
-                                            : settings.balance_sheet_start_day - 1}
-                                        {' '}
-                                        <!-- end month -->
-                                        {settings.balance_sheet_start_day == '1'
-                                            ? months.findIndex(m => m.name === settings.balance_sheet_start_month) > 0
-                                                ? months[
-                                                      months.findIndex(
-                                                          m => m.name === settings.balance_sheet_start_month
-                                                      ) - 1
-                                                  ].label
-                                                : months[11].label
-                                            : months.find(m => m.name === settings.balance_sheet_start_month)
-                                                  ?.label}</span> (dell'anno successivo)
+                                    <span class="font-weight-boldest mx-1">{fiscalPeriod.end}</span>
+                                    {#if fiscalPeriod.nextYear}(dell'anno successivo){/if}
                                 </div>
                             </div>
 
@@ -363,6 +336,7 @@ toast.success('Impostazioni generali aggiornate.');
                                     <span class="switch switch-icon switch-sm mt-0">
                                         <label>
                                             <input
+                                                aria-label="Dura meno di un anno"
                                                 disabled={!canPerformAction('other.settings.update')}
                                                 type="checkbox"
                                                 name="custom_end_date"
@@ -408,41 +382,10 @@ toast.success('Impostazioni generali aggiornate.');
                                 <div
                                     class="bg-light-info p-3 rounded-lg text-info font-size-lg px-4 d-flex align-items-center flex-wrap">
                                     La tua stagione sportiva inizierà il
-                                    <span class="font-weight-boldest mx-1"
-                                        >{settings.subscription_start_day}{' '}
-                                        {months.find(m => m.name === settings.subscription_start_month)?.label}</span>
+                                    <span class="font-weight-boldest mx-1">{seasonPeriod.start}</span>
                                     e terminerà il
-                                    <span class="font-weight-boldest mx-1">
-                                        {#if settings.custom_end_date}
-                                            {settings.subscription_end_day}{' '}
-                                            {months.find(m => m.name === settings.subscription_end_month)?.label}
-                                        {:else}
-                                            {settings.subscription_start_day == '1'
-                                                ? months.findIndex(m => m.name === settings.subscription_start_month) >
-                                                  0
-                                                    ? months[
-                                                          months.findIndex(
-                                                              m => m.name === settings.subscription_start_month
-                                                          ) - 1
-                                                      ].days
-                                                    : months[11].days
-                                                : settings.subscription_start_day - 1}
-                                            {' '}
-                                            {settings.subscription_start_day == '1'
-                                                ? months.findIndex(m => m.name === settings.subscription_start_month) >
-                                                  0
-                                                    ? months[
-                                                          months.findIndex(
-                                                              m => m.name === settings.subscription_start_month
-                                                          ) - 1
-                                                      ].label
-                                                    : months[11].label
-                                                : months.find(m => m.name === settings.subscription_start_month)?.label}
-                                        {/if}
-                                    </span>
-                                    {#if !settings.custom_end_date}
-                                        (dell'anno successivo)
-                                    {/if}
+                                    <span class="font-weight-boldest mx-1">{seasonPeriod.end}</span>
+                                    {#if seasonPeriod.nextYear}(dell'anno successivo){/if}
                                 </div>
                             </div>
                         </div>
@@ -594,6 +537,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Modulo di iscrizione anonimo"
                                             disabled={!canPerformAction('other.settings.update') ||
                                                 settings.force_account_creation}
                                             type="checkbox"
@@ -629,6 +573,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Account obbligatorio"
                                             disabled={!canPerformAction('other.settings.update') ||
                                                 settings.disable_account_creation}
                                             type="checkbox"
@@ -670,6 +615,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Numera Ricevute"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -716,6 +662,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Data uguale per ricevute e pagamenti"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -739,6 +686,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Nascondi nome causale"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -762,6 +710,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Ricevute temporanee eliminabili"
                                             type="checkbox"
                                             name=""
                                             bind:checked={settings.temporary_invoice_deletion} />
@@ -788,6 +737,7 @@ toast.success('Impostazioni generali aggiornate.');
                             <span class="switch switch-icon">
                                 <label>
                                     <input
+                                        aria-label="Rendi disponibile la tessera solo su approvazione"
                                         disabled={!canPerformAction('other.settings.update')}
                                         type="checkbox"
                                         name=""
@@ -804,6 +754,7 @@ toast.success('Impostazioni generali aggiornate.');
                             <span class="switch switch-icon">
                                 <label>
                                     <input
+                                        aria-label="Mostra QR code nella tessera"
                                         disabled={!canPerformAction('other.settings.update')}
                                         type="checkbox"
                                         name=""
@@ -880,6 +831,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Invia notifiche certificati medici"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -905,6 +857,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Pagamenti Online"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -931,6 +884,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Assegna piano rate completo di default"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -957,6 +911,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Archivia Iscrizioni Automaticamente"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -983,6 +938,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Segna Presenze Automaticamente"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -1008,6 +964,7 @@ toast.success('Impostazioni generali aggiornate.');
                                 <span class="switch switch-icon">
                                     <label>
                                         <input
+                                            aria-label="Segna come &quot;pagati&quot; i pagamenti aggiunti manualmente"
                                             disabled={!canPerformAction('other.settings.update')}
                                             type="checkbox"
                                             name=""
@@ -1035,6 +992,7 @@ toast.success('Impostazioni generali aggiornate.');
                             <span class="switch switch-icon">
                                 <label>
                                     <input
+                                        aria-label="Pagamenti di importo zero"
                                         disabled={!canPerformAction('other.settings.update')}
                                         type="checkbox"
                                         name=""
@@ -1066,6 +1024,7 @@ toast.success('Impostazioni generali aggiornate.');
                             <span class="switch switch-icon">
                                 <label>
                                     <input
+                                        aria-label="Modalità scura (beta)"
                                         disabled={!canPerformAction('other.settings.update')}
                                         type="checkbox"
                                         name=""

@@ -2205,3 +2205,21 @@ html.android-native .header-mobile-fixed .wrapper {
     outline: none !important;
     box-shadow: none !important;
 }
+
+/* Native <button> that keeps the look of the element it wraps (icon toggles, avatar). */
+.btn-unstyled {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn-unstyled:focus-visible {
+    outline: 2px solid var(--primary, #3699ff);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+}
