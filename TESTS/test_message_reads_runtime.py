@@ -1726,7 +1726,8 @@ class SplitPostgresControls(unittest.TestCase):
             helper.event("SELECT to_regclass('public.assozeta_outbox_effects') IS NOT NULL", line=1, **session),
             helper.event("SELECT outcome FROM public.assozeta_outbox_claim('go',$1,'whatsapp')", ("go-outbox-1",),
                          line=2, **session),
-            helper.event("SELECT runtime,operation_id FROM public.assozeta_handoff_heartbeat($1,'go',$2)",
+            helper.event("SELECT runtime,operation_id FROM public.assozeta_handoff_heartbeat($1,'go',$2),"
+                         " set_config('synchronous_commit','off',true)",
                          ("go-outbox-1", "whatsapp"), line=3, **session),
         ]
         begin = helper.event("BEGIN", line=4, **session)

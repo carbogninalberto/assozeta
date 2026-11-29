@@ -518,7 +518,8 @@ OUTBOX_SETTINGS_SQL = (
 OUTBOX_GATE_SQL = {
     "SELECT to_regclass('public.assozeta_outbox_effects') IS NOT NULL": None,
     "SELECT outcome FROM public.assozeta_outbox_claim('go',$1,'whatsapp')": 1,
-    "SELECT runtime,operation_id FROM public.assozeta_handoff_heartbeat($1,'go',$2)": 2,
+    "SELECT runtime,operation_id FROM public.assozeta_handoff_heartbeat($1,'go',$2),"
+    " set_config('synchronous_commit','off',true)": 2,
     "UPDATE public.assozeta_handoff_consumers SET heartbeat_at=clock_timestamp(),heartbeat_seq=heartbeat_seq+1"
     " WHERE consumer_id=$1": 1,
     "SELECT public.assozeta_handoff_acknowledge_freeze($1,$2)": 2,
