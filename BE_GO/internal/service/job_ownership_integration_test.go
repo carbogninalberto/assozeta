@@ -15,6 +15,7 @@ import (
 
 	ownedpgx "github.com/carbogninalberto/assozeta/BE_GO/internal/database"
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/domain"
+	heartbeatsql "github.com/carbogninalberto/assozeta/BE_GO/internal/handoff"
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/repository"
 	"github.com/carbogninalberto/assozeta/BE_GO/migrations"
 	"github.com/google/uuid"
@@ -446,6 +447,43 @@ func TestJobOwnershipPostgres(t *testing.T) {
 			if operation == "claim" && e != nil || operation != "claim" && !errors.Is(e, domain.ErrJobLeaseLost) {
 				t.Fatal(operation, "did not reject ownership loss", e)
 			}
+		}
+	})
+	t.Run("handoff heartbeat commits asynchronously only for itself", func(t *testing.T) {
+		const consumer = "async-heartbeat"
+		defer exec(`DELETE FROM public.assozeta_handoff_consumers WHERE consumer_id=$1`, consumer)
+		tx, e := db.BeginTxx(ctx, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		var operation *uuid.UUID
+		var setting string
+		if e = tx.GetContext(ctx, &operation, heartbeatsql.HeartbeatSQL("operation_id", "'durable'"), consumer); e != nil {
+			t.Fatal(e)
+		}
+		if e = tx.GetContext(ctx, &setting, `SHOW synchronous_commit`); e != nil || setting != "off" {
+			t.Fatalf("heartbeat transaction synchronous_commit=%q: %v", setting, e)
+		}
+		if e = tx.Rollback(); e != nil {
+			t.Fatal(e)
+		}
+		conn, e := db.Connx(ctx)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer conn.Close()
+		if e = conn.GetContext(ctx, &operation, heartbeatsql.HeartbeatSQL("operation_id", "'durable'"), consumer); e != nil {
+			t.Fatal(e)
+		}
+		if e = conn.GetContext(ctx, &setting, `SHOW synchronous_commit`); e != nil || setting != "on" {
+			t.Fatalf("setting leaked past the heartbeat: %q %v", setting, e)
+		}
+		if _, e = queue.HandoffHeartbeat(ctx, consumer); e != nil {
+			t.Fatal(e)
+		}
+		var seq int64
+		if e = db.GetContext(ctx, &seq, `SELECT heartbeat_seq FROM public.assozeta_handoff_consumers WHERE consumer_id=$1`, consumer); e != nil || seq < 1 {
+			t.Fatalf("heartbeat not recorded: seq=%d %v", seq, e)
 		}
 	})
 	t.Run("missing owner row denies claims without losing queued work", func(t *testing.T) {
