@@ -80,3 +80,14 @@ func TestPaymentReadsFullNameStatement(t *testing.T) {
 		t.Fatal("full_name without a text search must be refused")
 	}
 }
+
+// TestPaymentReadsListedKeys keeps Render's related-row lookups driven by the
+// payments' primary key: an IN semi-join let the planner scan the payment
+// table's whole foreign-key index for a page of ids.
+func TestPaymentReadsListedKeys(t *testing.T) {
+	got := paymentReadsListedKeys("invoice_id")
+	want := "= ANY(ARRAY(SELECT invoice_id FROM application_payment WHERE payment_id = ANY(string_to_array($1, ',')::uuid[])))"
+	if got != want {
+		t.Fatalf("paymentReadsListedKeys = %q, want %q", got, want)
+	}
+}

@@ -460,6 +460,15 @@ func (r *PaymentReads) Link(ctx context.Context, payment string, group, scope *s
 	return domain.PaymentReadsLink{Found: true, Carnet: true, CourseID: holdings[0].Carnet, Title: holdings[0].Title}, nil
 }
 
+// paymentReadsListedKeys matches a related table's key against a column of the
+// payments listed in $1 (comma-separated ids). ANY(ARRAY(...)) looks the
+// payments up once by primary key and then the related rows by theirs; the IN
+// semi-join it replaces let the planner walk the payment table's whole foreign
+// key index. NULL columns match nothing, as with IN.
+func paymentReadsListedKeys(column string) string {
+	return "= ANY(ARRAY(SELECT " + column + " FROM application_payment WHERE payment_id = ANY(string_to_array($1, ',')::uuid[])))"
+}
+
 // Render loads what PaymentOptimizedSerializer reads for each distinct id.
 func (r *PaymentReads) Render(ctx context.Context, ids []string, group *string) (map[string]domain.PaymentReadsRender, error) {
 	result := map[string]domain.PaymentReadsRender{}
@@ -477,7 +486,7 @@ func (r *PaymentReads) Render(ctx context.Context, ids []string, group *string) 
 	associates := map[string]domain.PaymentReadsAssociate{}
 	rows := []domain.PaymentReadsAssociate{}
 	if err := r.db.SelectContext(ctx, &rows, `SELECT a.associate_id, a.first_name, a.last_name, a.is_minor FROM application_associate a
- WHERE a.associate_id IN (SELECT associate_id FROM application_payment WHERE payment_id = ANY(string_to_array($1, ',')::uuid[]))`, list); err != nil {
+ WHERE a.associate_id `+paymentReadsListedKeys("associate_id"), list); err != nil {
 		return nil, err
 	}
 	associateIDs := []string{}
@@ -507,8 +516,7 @@ func (r *PaymentReads) Render(ctx context.Context, ids []string, group *string) 
 	}
 	instructors := map[string]domain.InstructorRow{}
 	instructorRows := []domain.InstructorRow{}
-	if err := r.db.SelectContext(ctx, &instructorRows, instructorColumns+` WHERE i.instructor_id IN (SELECT instructor_id FROM application_payment
- WHERE payment_id = ANY(string_to_array($1, ',')::uuid[]))`, list); err != nil {
+	if err := r.db.SelectContext(ctx, &instructorRows, instructorColumns+` WHERE i.instructor_id `+paymentReadsListedKeys("instructor_id"), list); err != nil {
 		return nil, err
 	}
 	for _, row := range instructorRows {
@@ -516,8 +524,7 @@ func (r *PaymentReads) Render(ctx context.Context, ids []string, group *string) 
 	}
 	suppliers := map[string]domain.Supplier{}
 	supplierRows := []domain.Supplier{}
-	if err := r.db.SelectContext(ctx, &supplierRows, `SELECT `+supplierColumns+` FROM application_supplierandcustomers WHERE supplier_id IN
- (SELECT supplier_id FROM application_payment WHERE payment_id = ANY(string_to_array($1, ',')::uuid[]))`, list); err != nil {
+	if err := r.db.SelectContext(ctx, &supplierRows, `SELECT `+supplierColumns+` FROM application_supplierandcustomers WHERE supplier_id `+paymentReadsListedKeys("supplier_id"), list); err != nil {
 		return nil, err
 	}
 	for _, row := range supplierRows {
@@ -532,7 +539,7 @@ func (r *PaymentReads) Render(ctx context.Context, ids []string, group *string) 
  COALESCE((SELECT json_agg(l.document_id ORDER BY l.id) FROM application_invoice_attached_documents l WHERE l.invoice_id=v.invoice_id),
   '[]'::json)::text AS attached_documents
  FROM application_invoice v LEFT JOIN docmanager_document d ON d.document_id=v.document_pdf_id
- WHERE v.invoice_id IN (SELECT invoice_id FROM application_payment WHERE payment_id = ANY(string_to_array($1, ',')::uuid[]))`, list); err != nil {
+ WHERE v.invoice_id `+paymentReadsListedKeys("invoice_id"), list); err != nil {
 		return nil, err
 	}
 	for _, row := range invoiceRows {
