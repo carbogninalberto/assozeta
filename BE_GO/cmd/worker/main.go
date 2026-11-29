@@ -199,7 +199,8 @@ func run(arguments []string) error {
 		if errors.Is(err, domain.ErrJobDrainTimeout) {
 			return errors.New("worker drain deadline exceeded")
 		}
-		return errors.New("worker execution failed")
+		// The reason is a fixed vocabulary, never raw error text.
+		return errors.New("worker execution failed: " + service.JobErrorReason(err))
 	}
 	logger.Info("worker stopped")
 	return nil
