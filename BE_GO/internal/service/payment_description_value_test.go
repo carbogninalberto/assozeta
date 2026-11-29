@@ -181,6 +181,10 @@ func (f *paymentPaidFlowDescriptionFake) PaidFlowOwner(ctx context.Context, asso
 	return "owner", domain.InvoiceGenerateOwner{StartDay: 1, StartMonth: 1}, nil
 }
 
+func (f *paymentPaidFlowDescriptionFake) LockInvoiceNumbering(ctx context.Context, association string) error {
+	return nil
+}
+
 func (f *paymentPaidFlowDescriptionFake) MaxInvoiceNumberCreated(ctx context.Context, association string, group *string, from, to time.Time) (*int64, error) {
 	return nil, nil
 }
