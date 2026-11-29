@@ -77,7 +77,6 @@ func TestJobExecutorRunSurvivesTransientStoreFailures(t *testing.T) {
 			fmt.Errorf("claim: %w", context.DeadlineExceeded),
 			&pgconn.PgError{Code: "08006"},
 			&pgconn.PgError{Code: "57014"},
-			domain.ErrJobLeaseLost,
 		},
 		job: domain.Job{ID: uuid.New(), Kind: "contract.execute", Version: 1, State: "running", Attempts: 1, LeaseToken: uuid.New()},
 	}
@@ -130,5 +129,9 @@ func TestJobErrorReasonIsFixedVocabulary(t *testing.T) {
 	}
 	if RecoverableJobError(errors.New("unexpected text")) || RecoverableJobError(&pgconn.PgError{Code: "23505"}) {
 		t.Fatal("unknown or constraint failures must stay fatal")
+	}
+	// Ownership moving away from Go surfaces as lease loss and must stop intake.
+	if RecoverableJobError(errors.Join(domain.ErrJobLeaseLost, context.DeadlineExceeded)) {
+		t.Fatal("lease or ownership loss must stay fatal")
 	}
 }

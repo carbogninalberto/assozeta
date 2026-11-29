@@ -305,15 +305,15 @@ func (s *JobExecutor) Run(ctx context.Context) error {
 }
 
 // RecoverableJobError reports queue and admission failures that a worker
-// restart would not resolve differently: store timeouts, lost connections,
-// retryable PostgreSQL states and a fenced attempt. Invalid input and unknown
-// failures stay fatal.
+// restart would not resolve differently: store timeouts, lost connections and
+// retryable PostgreSQL states. Invalid input, lease or ownership loss (a
+// handoff away from Go must stop intake) and unknown failures stay fatal.
 func RecoverableJobError(err error) bool {
-	if err == nil || errors.Is(err, domain.ErrJobInvalid) {
+	if err == nil || errors.Is(err, domain.ErrJobInvalid) || errors.Is(err, domain.ErrJobLeaseLost) {
 		return false
 	}
 	reason := JobErrorReason(err)
-	return reason == "timeout" || reason == "connection" || reason == "lease_lost" || retryableSQLState(reason)
+	return reason == "timeout" || reason == "connection" || retryableSQLState(reason)
 }
 
 // JobErrorReason is a fixed diagnostic for logs; it never includes error text.
