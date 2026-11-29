@@ -1430,8 +1430,9 @@
    "headers": {},
    "status": 400,
    "response": {
-    "status": "error",
-    "msg": "'born_date'"
+    "born_date": [
+     "This field is required."
+    ]
    },
    "effect": null,
    "body": {
@@ -1467,8 +1468,9 @@
    "headers": {},
    "status": 400,
    "response": {
-    "status": "error",
-    "msg": "String does not contain a date: "
+    "born_date": [
+     "This field is required."
+    ]
    },
    "effect": null,
    "body": {
@@ -1505,8 +1507,9 @@
    "headers": {},
    "status": 400,
    "response": {
-    "status": "error",
-    "msg": "Unknown string format: None"
+    "born_date": [
+     "This field is required."
+    ]
    },
    "effect": null,
    "body": {

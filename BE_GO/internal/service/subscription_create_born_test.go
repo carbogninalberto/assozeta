@@ -13,44 +13,111 @@ import (
 )
 
 // TestSubscriptionCreateBornDateAnyJSON drives create_subscription's first
-// step, person_date(str(associate_data['born_date'])), for the JSON types the
-// port used to refuse. A failed dateutil reading is the 500 page
-// (SubscriptionCreateFailure); a text dateutil reads reaches the next key read.
+// step, _associate_born_date, for every JSON type: a missing, null or blank
+// birth date is the 'required' field error, a text dateutil does not read is
+// the DD/MM/YYYY format error (both 400, never the 500 page), and a text
+// dateutil reads reaches the next key read.
 func TestSubscriptionCreateBornDateAnyJSON(t *testing.T) {
 	creates := &SubscriptionCreates{now: func() time.Time { return time.Date(2026, 11, 12, 0, 0, 0, 0, time.UTC) }}
 	nextKey := dto.PythonStringRepr("new_user_account")
+	required, format := dto.PaymentCategoryValidationRequired, dto.SubscriptionCreateDateFormat
 	cases := []struct {
 		name  string
 		value any
-		// parsed: dateutil reads the text and create_subscription continues.
-		parsed bool
+		// code: the born_date field error; empty: dateutil reads the text and create_subscription continues.
+		code    string
+		missing bool
 	}{
-		{name: "float", value: json.Number("25.5"), parsed: true},
-		{name: "float with a zero fraction", value: json.Number("2000.0")},
-		{name: "list", value: []any{"01/01/2000"}},
-		{name: "dict", value: domain.RequestObject{{Name: "d", Value: "01/01/2000"}}},
-		{name: "true", value: true},
-		{name: "none", value: nil},
-		{name: "integer", value: json.Number("19900315"), parsed: true},
+		{name: "float", value: json.Number("25.5")},
+		{name: "float with a zero fraction", value: json.Number("2000.0"), code: format},
+		{name: "list", value: []any{"01/01/2000"}, code: format},
+		{name: "dict", value: domain.RequestObject{{Name: "d", Value: "01/01/2000"}}, code: format},
+		{name: "true", value: true, code: format},
+		{name: "text", value: "non una data", code: format},
+		{name: "none", value: nil, code: required},
+		{name: "empty", value: "", code: required},
+		{name: "blank", value: " \t", code: required},
+		{name: "missing", missing: true, code: required},
+		{name: "integer", value: json.Number("19900315")},
+	}
+	for _, test := range cases {
+		t.Run(test.name, func(t *testing.T) {
+			associate := domain.RequestObject{{Name: "born_date", Value: test.value}}
+			if test.missing {
+				associate = domain.RequestObject{{Name: "first_name", Value: "Rita"}}
+			}
+			data := domain.RequestObject{{Name: "associate_data", Value: associate}}
+			_, err := creates.createSubscription(context.Background(), nil, domain.ResolvedIdentity{}, data, SubscriptionCreateRequest{})
+			if test.code == "" {
+				var failure *domain.SubscriptionCreateFailure
+				if !errors.As(err, &failure) || failure.Text != nextKey {
+					t.Fatalf("error %v, want the next key error %q", err, nextKey)
+				}
+				return
+			}
+			var invalid *domain.SubscriptionCreateInvalid
+			if !errors.As(err, &invalid) {
+				t.Fatalf("error %v is not the 400 field error", err)
+			}
+			if codes := invalid.Fields["born_date"]; len(codes) != 1 || codes[0] != test.code {
+				t.Fatalf("born_date codes %v, want [%s]", invalid.Fields, test.code)
+			}
+		})
+	}
+}
+
+// TestSubscriptionCreateMinorWithoutTutor covers _require_minor_tutor: only the
+// single subscription of subscription/add asks for it, and is_minor follows
+// DRF's true values.
+func TestSubscriptionCreateMinorWithoutTutor(t *testing.T) {
+	creates := &SubscriptionCreates{now: func() time.Time { return time.Date(2026, 11, 12, 0, 0, 0, 0, time.UTC) }}
+	nextKey := dto.PythonStringRepr("new_user_account")
+	named := domain.RequestObject{{Name: "first_name", Value: "Mario"}, {Name: "last_name", Value: "Rossi"}}
+	cases := []struct {
+		name    string
+		minor   any
+		tutor   any
+		require bool
+		refused bool
+	}{
+		{name: "minor without tutor", minor: true, require: true, refused: true},
+		{name: "minor as text", minor: "true", require: true, refused: true},
+		{name: "minor as one", minor: json.Number("1"), require: true, refused: true},
+		{name: "blank tutor name", minor: true, require: true, refused: true,
+			tutor: domain.RequestObject{{Name: "first_name", Value: " "}, {Name: "last_name", Value: "Rossi"}}},
+		{name: "tutor without last name", minor: true, require: true, refused: true,
+			tutor: domain.RequestObject{{Name: "first_name", Value: "Mario"}}},
+		{name: "named tutor", minor: true, tutor: named, require: true},
+		{name: "adult", minor: false, require: true},
+		{name: "minor flag text false", minor: "false", require: true},
+		{name: "not asked", minor: true},
 	}
 	for _, test := range cases {
 		t.Run(test.name, func(t *testing.T) {
 			data := domain.RequestObject{
-				{Name: "associate_data", Value: domain.RequestObject{{Name: "born_date", Value: test.value}}},
+				{Name: "associate_data", Value: domain.RequestObject{{Name: "born_date", Value: "01/01/2015"}, {Name: "is_minor", Value: test.minor}}},
 			}
-			_, err := creates.createSubscription(context.Background(), nil, domain.ResolvedIdentity{}, data, SubscriptionCreateRequest{})
-			var failure *domain.SubscriptionCreateFailure
-			if !errors.As(err, &failure) {
-				t.Fatalf("error %v is not the 500 page failure", err)
+			if test.tutor != nil {
+				data = append(data, domain.RequestField{Name: "associate_tutor_data", Value: test.tutor})
 			}
-			if test.parsed {
-				if failure.Text != nextKey {
-					t.Fatalf("failure text %q, want the next key error %q", failure.Text, nextKey)
+			_, err := creates.createSubscription(context.Background(), nil, domain.ResolvedIdentity{}, data,
+				SubscriptionCreateRequest{RequireMinorTutor: test.require})
+			var invalid *domain.SubscriptionCreateInvalid
+			if test.refused {
+				if !errors.As(err, &invalid) || len(invalid.Fields["associate_tutor_data"]) != 1 ||
+					invalid.Fields["associate_tutor_data"][0] != dto.SubscriptionCreateMinorTutor {
+					t.Fatalf("error %v, want the tutor field error", err)
 				}
 				return
 			}
-			if !errors.Is(err, domain.ErrSubscriptionCreateServer) || failure.Text == nextKey {
-				t.Fatalf("failure text %q, want dateutil's error", failure.Text)
+			if errors.As(err, &invalid) {
+				t.Fatalf("unexpected field error %v", invalid.Fields)
+			}
+			if test.tutor == nil {
+				var failure *domain.SubscriptionCreateFailure
+				if !errors.As(err, &failure) || failure.Text != nextKey {
+					t.Fatalf("error %v, want the next key error %q", err, nextKey)
+				}
 			}
 		})
 	}

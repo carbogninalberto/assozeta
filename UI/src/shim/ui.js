@@ -163,7 +163,7 @@ export class UiWizard {
     });
     if (this.options.clickableSteps !== false) {
       this.el?.querySelectorAll('[data-wizard-type="step"]').forEach((stepEl, i) => {
-        stepEl.addEventListener('click', () => this.goTo(i + 1));
+        stepEl.addEventListener('click', () => this._request(i + 1));
       });
     }
   }
@@ -191,9 +191,21 @@ export class UiWizard {
     return this._pendingStep || this.currentStep;
   }
 
+  // A user action always asks the 'change' handlers again: a step change they
+  // refused (or are still validating) is not approved by a second click.
+  _request(step) {
+    this._pendingStep = null;
+    this.goTo(step);
+  }
+
   goTo(step, skipEvents = false) {
     if (step < 1 || step > this.totalSteps) return;
+    if (!skipEvents && step === this.currentStep) {
+      this._pendingStep = null;
+      return;
+    }
 
+    // goTo(getNewStep()) from a 'change' handler completes the step change it approved.
     if (!skipEvents && step !== this._pendingStep) {
       this._pendingStep = step;
       if (this._fire('change', this) === false) return;
@@ -234,13 +246,13 @@ export class UiWizard {
 
   next() {
     if (this.currentStep < this.totalSteps) {
-      this.goTo(this.currentStep + 1);
+      this._request(this.currentStep + 1);
     }
   }
 
   previous() {
     if (this.currentStep > 1) {
-      this.goTo(this.currentStep - 1);
+      this._request(this.currentStep - 1);
     }
   }
 
