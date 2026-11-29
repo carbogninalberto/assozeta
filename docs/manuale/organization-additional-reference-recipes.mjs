@@ -34,7 +34,7 @@ export const organizationAdditionalReviewedSources = Object.freeze({
     "BE/application/utils/instructors_utils.py": "c5d1a2ca35eee74848b28687b124166ca40de4b0e175c10d1eae7d3f8ff1aa32",
     "UI/src/routes/association/course/instructor/modals/ReportModal.svelte": "d2a2733ef36ab973bd01d3c98e19b62d43ce2544c1da3e3b9800df1d7f1fb42e",
     "UI/src/routes/association/course/add/sections/Section1.svelte": "f3e456ade95d87006f5a490dfef3ce9dd0e1f49ace814205a4cca049bb7622f7",
-    "UI/src/routes/association/course/overview/components/Calendar.svelte": "5cdbdd7e450b7ccbcc87eee2349be0b156e9bdb2b79f79f750da99656fb6224e",
+    "UI/src/routes/association/course/overview/components/Calendar.svelte": "4fdc41529ad44f3acc14e4e5cb45a11aea61b73c754339322a92c24202850fa7",
     "UI/src/routes/association/course/overview/components/modals/AddCalendarEvent.svelte": "8731b27625a0804f17e0eb1960e1daaa609a54befd29c2a9277f056caedf6c57",
     "UI/src/routes/association/course/overview/components/modals/EditCalendarEvent.svelte": "9e524c5317b89a1c86c0d5153ba07b9286c9acbb560cef636324d302905819d3",
     "UI/src/routes/association/course/overview/components/Registry.svelte": "b5349c9f22476506f1b1655263ce5692d74e7dc24f52b259b11ea3887bf06f43",
