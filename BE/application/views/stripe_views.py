@@ -477,9 +477,11 @@ def mark_payment_as_paid(request, payment, response=True):
                 # printing_response = requests.get(CURRENT_HOST + "/document/invoice/" + str(invoice.invoice_id),
                 #                                  headers=headers)
                 # Print only after commit so the worker sees the paid payment and its type.
+                # The payer gets the receipt by email: nobody in the association is
+                # there to tick "send receipt" for an online payment.
                 token = request.headers.get('authorization') if request is not None else settings.DOCUMENT_BYPASS_TOKEN
                 invoice_id = str(invoice.invoice_id)
-                transaction.on_commit(lambda: print_document_invoice.delay(invoice_id, token))
+                transaction.on_commit(lambda: print_document_invoice.delay(invoice_id, token, True))
 
                 description = ""
                 if is_carnet:
