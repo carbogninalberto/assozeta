@@ -1,5 +1,5 @@
 <script>
-    import {createUserContextLoader} from 'utils/userContext.js';
+    import {createUserContextLoader, hasUsableUserContext, readStoredPermissions} from 'utils/userContext.js';
     import {observeIdentityChanges, isChangingIdentity} from 'utils/impersonation.js';
     onMount(observeIdentityChanges);
     import {
@@ -347,7 +347,7 @@
 
         if ($sessionToken) {
             // Valid data exists for current user - skip reload
-            if (parsedUserData?.user_id && $role) {
+            if (hasUsableUserContext({userData: parsedUserData, role: $role, permissions: readStoredPermissions()})) {
                 // Not in switched mode, data is valid
                 if (!isSwitchedUser) return;
                 // In switched mode, check if data matches the switched user
