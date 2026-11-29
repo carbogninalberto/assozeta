@@ -10,6 +10,7 @@
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import {CheckCircle, FirstAidKit} from 'phosphor-svelte';
     import {hideModal} from 'shim/modal.js';
+    import {push} from 'svelte-spa-router';
 
     const dispatch = createEventDispatcher();
 
@@ -23,6 +24,18 @@
     };
     export let courseSubscriptions = [];
     export let dispatchRefreshOnClose = true;
+    // False while the parent is still loading courseSubscriptions, so an empty
+    // list is not mistaken for a course without enrolled athletes.
+    export let subscriptionsLoaded = true;
+
+    $: noEnrolledAthletes = subscriptionsLoaded && Object.values(courseSubscriptions || {}).length === 0;
+
+    function openCourseSubscriptions() {
+        // Also close the calendar's lesson dialog when opened from there.
+        document.querySelectorAll('.modal.show[id]').forEach(modal => hideModal(modal.id));
+        hideModal(`attendance-day-${id}`);
+        push(`/course/overview/${courseId}`);
+    }
 
     let availableSubscriptions = [];
     let updating = false;
@@ -137,7 +150,7 @@
                         type="button"
                         class="close"
                         data-dismiss="modal"
-                        aria-label="Close"
+                        aria-label="Chiudi"
                         on:click={() => {
                             if (dispatchRefreshOnClose) {
                                 dispatch('refresh');
@@ -148,6 +161,17 @@
                     </button>
                 </div>
                 <div class="modal-body">
+                    {#if noEnrolledAthletes}
+                        <div class="text-center py-6" role="status">
+                            <p class="font-weight-bolder font-size-h6 mb-2">Nessun atleta iscritto a questo corso</p>
+                            <p class="text-muted mb-6">
+                                Il registro presenze elenca gli iscritti al corso. Iscrivi gli atleti al corso, poi
+                                torna qui per segnare le presenze.
+                            </p>
+                            <button type="button" class="btn btn-primary font-weight-bolder" on:click={openCourseSubscriptions}
+                                >Vai agli iscritti al corso</button>
+                        </div>
+                    {:else}
                     <div>
                         <p>
                             Seleziona gli atleti presenti all'evento "<span class="font-weight-boldest"
@@ -263,6 +287,7 @@
                             </div>
                         </div>
                     </div>
+                    {/if}
                 </div>
                 <div class="modal-footer">
                     <div class="d-flex align-items-center mr-2 flex-column border rounded-lg p-1">
@@ -275,9 +300,8 @@
                                 >{event?.total_expected_absences || 0} non ci sarò</span
                             ></span>
                     </div>
-                    <!-- svelte-ignore a11y-missing-attribute -->
-                    <!-- svelte-ignore a11y-click-events-have-key-events -->
-                    <a
+                    <button
+                        type="button"
                         class="btn btn-light-primary font-weight-bolder"
                         data-dismiss="modal"
                         on:click={() => {
@@ -285,7 +309,7 @@
                                 dispatch('refresh');
                             }
                             dispatch('close');
-                        }}>Chiudi</a>
+                        }}>Chiudi</button>
                     <!-- svelte-ignore a11y-missing-attribute -->
                     <!-- svelte-ignore a11y-click-events-have-key-events -->
                     <!-- <button
