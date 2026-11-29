@@ -358,15 +358,6 @@ func (r *PaymentReads) Hours(ctx context.Context, ids []string) ([]domain.Paymen
 	return rows, err
 }
 
-// paymentReadsMultiplicity is the number of search join rows a payment
-// contributes to an aggregate over the joins (1 without a search).
-func paymentReadsMultiplicity(filter domain.PaymentReadsFilter, args *personaArgs) string {
-	if filter.Smart == nil || len(filter.Smart.Words) == 0 {
-		return "1"
-	}
-	return "(SELECT COUNT(*)" + paymentReadsSearchJoins + " WHERE " + paymentReadsSmartCondition(filter.Smart, args) + ")"
-}
-
 func (r *PaymentReads) Totals(ctx context.Context, filter domain.PaymentReadsFilter) (domain.PaymentReadsTotals, error) {
 	args := personaArgs{}
 	body := paymentReadsQuery(filter, &args)
@@ -383,15 +374,33 @@ func (r *PaymentReads) Totals(ctx context.Context, filter domain.PaymentReadsFil
 
 func (r *PaymentReads) AccountChanges(ctx context.Context, filter domain.PaymentReadsFilter) ([]domain.PaymentReadsAccountChange, error) {
 	args := personaArgs{}
-	body := paymentReadsQuery(filter, &args)
-	multiplicity := paymentReadsMultiplicity(filter, &args)
 	rows := []domain.PaymentReadsAccountChange{}
-	err := r.db.SelectContext(ctx, &rows, `SELECT x.account_type, SUM(x.change * x.multiplicity)::text AS net_change FROM (
- SELECT ca.account_type, p.creation_date, CASE WHEN p.expense THEN -p.amount WHEN NOT p.expense THEN p.amount ELSE 0 END AS change,
- `+multiplicity+` AS multiplicity
- FROM application_payment p LEFT JOIN application_customaccounts ca ON ca.custom_account_id=p.custom_accounts_id
- WHERE p.paid AND p.payment_id IN (SELECT p.payment_id`+body+`)) x GROUP BY x.account_type, x.creation_date`, args...)
+	err := r.db.SelectContext(ctx, &rows, paymentReadsAccountChangesStatement(filter, &args), args...)
 	return rows, err
+}
+
+// paymentReadsAccountChangesStatement sums each paid payment's change times its
+// search multiplicity. The text search is written once: a lateral count of the
+// matching join rows is both the multiplicity and, above zero, the filter that
+// the EXISTS of paymentReadsQuery would be, so the long condition is planned
+// and evaluated once per payment instead of twice.
+func paymentReadsAccountChangesStatement(filter domain.PaymentReadsFilter, args *personaArgs) string {
+	search := filter.Smart != nil && len(filter.Smart.Words) > 0
+	plain := filter
+	plain.Smart = nil
+	body := paymentReadsQuery(plain, args)
+	multiplicity, lateral, matched := "1", "", ""
+	if search {
+		multiplicity = "m.n"
+		lateral = "\n CROSS JOIN LATERAL (SELECT COUNT(*) AS n" + paymentReadsSearchJoins + " WHERE " +
+			paymentReadsSmartCondition(filter.Smart, args) + ") m"
+		matched = " AND m.n>0"
+	}
+	return `SELECT x.account_type, SUM(x.change * x.multiplicity)::text AS net_change FROM (
+ SELECT ca.account_type, p.creation_date, CASE WHEN p.expense THEN -p.amount WHEN NOT p.expense THEN p.amount ELSE 0 END AS change,
+ ` + multiplicity + ` AS multiplicity
+ FROM application_payment p LEFT JOIN application_customaccounts ca ON ca.custom_account_id=p.custom_accounts_id` + lateral + `
+ WHERE p.paid AND p.payment_id IN (SELECT p.payment_id` + body + `)` + matched + `) x GROUP BY x.account_type, x.creation_date`
 }
 
 func (r *PaymentReads) SubscriptionOf(ctx context.Context, id string, group, scope *string) (*domain.PaymentReadsSubscription, error) {
