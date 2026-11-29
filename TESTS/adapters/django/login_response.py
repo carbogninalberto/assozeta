@@ -133,7 +133,7 @@ def run(work, log, tool_env):
                 expected['tables_settings']=None if json_null else {} if tables is None else tables
                 if avatar_expected is not None:expected['user_data']['avatar_image']=avatar_expected
                 if logo_expected is not None and (regulation in (None,'') or demand in (None,'')):expected['user_data']['sport_association']['logo']=logo_expected
-        queries=0 if outcome=='role' else 1 if admin or role in (0,2) or (role==1 and outcome) or missing_owner else 2 if outcome else 10 if created else 7
+        queries=0 if outcome=='role' else 1 if admin or role in (0,2) or (role==1 and outcome) or missing_owner else 2 if outcome else 10 if created else 6
         cases.append({'name':name,'id':id,'owner':str(owner.pk) if owner else None,'role':role,'admin':admin,'flags':list(flags),
             'association':str(association.pk) if association else None,'created':created,'expected':expected,'outcome':outcome,'queries':queries,'instructors':instructors})
     add('athlete omits association fields',role=2,avatar='opaque-athlete-image',instructors=1)
