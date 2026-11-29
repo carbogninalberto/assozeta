@@ -291,7 +291,7 @@ func TestLoginResponsePostgres(t *testing.T) {
 			}()
 		}
 		wg.Wait()
-		if counter.count.Load() != 352 || db.Stats().InUse != 0 {
+		if counter.count.Load() != 320 || db.Stats().InUse != 0 { // 32 x 10: the existing card is one unlocked read
 			t.Fatalf("query bound/pool release: %d", counter.count.Load())
 		}
 	})
