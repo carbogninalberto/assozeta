@@ -207,7 +207,7 @@ func TestLoginResponsePostgres(t *testing.T) {
 			tc := fixture.Cases[36+i%12]
 			queries := tc.Queries
 			if tc.Created {
-				queries = 7
+				queries = 6 // created by the first pass; now one unlocked card read
 			}
 			want += int64(queries + responseFenceQueries(tc))
 			service := builder(db, tc)

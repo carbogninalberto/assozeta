@@ -80,6 +80,12 @@ decoders and supported-data sizing remain part of the full processor work. Cance
 checked during ASCII validation, Base64 decoding, alpha conversion, coefficient
 calculation and pixel passes; no failure returns a partial buffer.
 
+Each `Processor` keeps a small LRU of successful results keyed by the SHA-256 of
+the input URI and the target size (64 entries, results up to 256 KiB; a kept
+original is stored as a flag). Login re-encodes the same stored avatar on every
+request, which costs tens of milliseconds of codec subprocess work. A cached call
+still takes an admission slot and honours its deadline; errors are never cached.
+
 ## Evidence and remaining work
 
 `TESTS/adapters/django/login_image_pixels.py` runs through the private account
