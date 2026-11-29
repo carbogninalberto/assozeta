@@ -67,8 +67,14 @@ def seed_rows(source, created):
                                     MedicalCertificate, Payment, PaymentCategory, Subscription, Tags)
     from application.models.carnet_models import Carnet, CarnetSubscription
     from docmanager.models import Document
+    from application.models import User
     ids = source['ids']
     group = lambda label: ids[label] if label else None
+    # The harness inserts the extra users as athletes; these are collaborators with limited grants.
+    for row in source.get('extra_users', {}).values():
+        User._base_manager.filter(pk=row['id']).update(role=User.COLLABORATOR, connected_user_id=row['connected_user'],
+                                                       collaborator_role=row['collaborator_role'],
+                                                       collaborator_permissions=row['permissions'])
 
     def insert(model, row):
         model._base_manager.bulk_create([row])
