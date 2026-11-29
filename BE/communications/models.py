@@ -91,9 +91,13 @@ class CommunicationConfiguration(models.Model):
             print(e)
             return False, e
 
-    def send_email(self, subject, body, recipient_list, html_body=None, reply_to=None):
+    def send_email(self, subject, body, recipient_list, html_body=None, reply_to=None, hide_recipients=False):
         # Send an email using the current configuration.
         # If the email is sent successfully, return True, otherwise return False.
+        # hide_recipients: a group send where no recipient may see the others. The fallback
+        # queues one message per recipient; the SMTP delivery keeps every recipient in the
+        # envelope only, with an undisclosed-recipients To header.
+        hidden = hide_recipients and len(recipient_list) > 1
         # check if the daily_email_balance is equal to or greater than the daily_email_limit
         if self.daily_email_balance >= self.daily_email_limit:
             return False, "Daily email limit reached"
@@ -101,35 +105,36 @@ class CommunicationConfiguration(models.Model):
             if not self.has_smtp_configured() or not self.verify_smtp(send_email=False)[0]:
                 # send an email as bakney
                 # set the email_sender_name to sport_association.denomination
-                if html_body:
-                    send_mail_async.apply_async(
-                        kwargs={
-                            "subject": subject,
-                            "message": body,
-                            "from_email": settings.DEFAULT_FROM_EMAIL.replace(settings.WHITELABEL_NAME,
-                                                                           self.sport_association.denomination),
-                            "recipient_list": recipient_list,
-                            "fail_silently": False,
-                            "html_message": html_body,
-                            "sport_association_id": self.sport_association.sport_association_id,
-                            "reply_to": reply_to,
-                            "skip_association_check": True,
-                        }
-                    )
-                else:
-                    send_mail_async.apply_async(
-                        kwargs={
-                            "subject": subject,
-                            "message": body,
-                            "from_email": settings.DEFAULT_FROM_EMAIL.replace(settings.WHITELABEL_NAME,
-                                                                           self.sport_association.denomination),
-                            "recipient_list": recipient_list,
-                            "fail_silently": False,
-                            "sport_association_id": self.sport_association.sport_association_id,
-                            "reply_to": reply_to,
-                            "skip_association_check": True,
-                    }
-                    )
+                for batch in ([[recipient] for recipient in recipient_list] if hidden else [recipient_list]):
+                    if html_body:
+                        send_mail_async.apply_async(
+                            kwargs={
+                                "subject": subject,
+                                "message": body,
+                                "from_email": settings.DEFAULT_FROM_EMAIL.replace(settings.WHITELABEL_NAME,
+                                                                               self.sport_association.denomination),
+                                "recipient_list": batch,
+                                "fail_silently": False,
+                                "html_message": html_body,
+                                "sport_association_id": self.sport_association.sport_association_id,
+                                "reply_to": reply_to,
+                                "skip_association_check": True,
+                            }
+                        )
+                    else:
+                        send_mail_async.apply_async(
+                            kwargs={
+                                "subject": subject,
+                                "message": body,
+                                "from_email": settings.DEFAULT_FROM_EMAIL.replace(settings.WHITELABEL_NAME,
+                                                                               self.sport_association.denomination),
+                                "recipient_list": batch,
+                                "fail_silently": False,
+                                "sport_association_id": self.sport_association.sport_association_id,
+                                "reply_to": reply_to,
+                                "skip_association_check": True,
+                            }
+                        )
                 return True, "Ok"
             # Create a MIMEText object to represent the email
             if html_body:
@@ -143,7 +148,7 @@ class CommunicationConfiguration(models.Model):
             else:
                 msg['From'] = self.email_smtp_user
 
-            msg['To'] = ', '.join(recipient_list)
+            msg['To'] = 'undisclosed-recipients:;' if hidden else ', '.join(recipient_list)
             msg['Subject'] = subject
             if reply_to:
                 if isinstance(reply_to, list):

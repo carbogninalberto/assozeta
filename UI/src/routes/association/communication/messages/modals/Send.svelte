@@ -3,6 +3,7 @@
     import Portal from 'svelte-portal';
     import {getDataFromForm} from 'utils/Functions';
     import {apiFetch} from 'utils/ApiMiddleware';
+    import {EMAIL_LIST_PATTERN, withNormalizedEmailList} from 'utils/emailList.js';
     import {getAthletesEmails} from 'utils/Functions';
     import {toast} from 'svelte-sonner';
     const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -66,7 +67,7 @@
                         message: 'Lista email obbligatoria',
                     },
                     regexp: {
-                        regexp: /^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})(,([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}))*$/,
+                        regexp: EMAIL_LIST_PATTERN,
                         message: 'Inserisci una lista di email valida',
                     },
                 },
@@ -87,7 +88,7 @@
         if (!sendForm) initForm();
         sendForm?.validate().then(function (status) {
             if (status === 'Valid') {
-                create(getDataFromForm(e));
+                create(withNormalizedEmailList(getDataFromForm(e)));
                 hideModal('sendModal' + id);
             }
         });

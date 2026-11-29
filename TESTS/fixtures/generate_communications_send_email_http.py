@@ -21,12 +21,14 @@ collaborators pass, other collaborators get the unmapped-route 403). In order:
    Every create autocommits.
 5. CommunicationConfiguration.objects.filter(sport_association=...).first()
    (None: AttributeError, 500 after the writes), then send_email(subject, body,
-   recipient_list): balance >= limit is (False, 'Daily email limit reached');
+   recipient_list, hide_recipients=True): balance >= limit is (False, 'Daily email limit reached');
    without host/port/user/password, or when verify_smtp(send_email=False)
    fails (connect, STARTTLS for TLS, login; the socket is closed without
    QUIT), send_mail_async.apply_async(kwargs=...) with DEFAULT_FROM_EMAIL's
-   WHITELABEL_NAME replaced by the denomination; otherwise a MIMEMultipart with
-   a base64 text/plain part is sent on a second connection, then
+   WHITELABEL_NAME replaced by the denomination, once per recipient; otherwise a
+   MIMEMultipart with a base64 text/plain part is sent on a second connection
+   (more than one recipient: To is 'undisclosed-recipients:;', the recipients
+   are only in the envelope), then
    daily_email_balance += 1 and save() (audited update, index direct). Any
    exception there returns (False, exception), which DRF cannot render: 500.
 6. 200 {'msg': msg, 'result': result}.
@@ -113,7 +115,9 @@ def mail_kwargs(subject, message, recipients, association='own'):
 
 
 def published(subject, message, recipients, association='own'):
-    return [{'task': 'core.tasks.send_mail_async', 'args': [], 'kwargs': mail_kwargs(subject, message, recipients, association)}]
+    """One send_mail_async per recipient: a group send never lists the other recipients."""
+    return [{'task': 'core.tasks.send_mail_async', 'args': [], 'kwargs': mail_kwargs(subject, message, [recipient], association)}
+            for recipient in recipients]
 
 
 def effect(actor, *, message=None, stored=None, recipients=(), configuration=None, balance_audit=None, celery=(), smtp=None,
@@ -171,7 +175,8 @@ def delivery(mode, sender, recipients, subject, text, *, refused=(), subject_hea
         return units + ['<closed>']
     if len(refused) == len(recipients):
         return units + ['rset\r\n', '<closed>']
-    return units + ['data\r\n', mime(sender, recipients, subject, text, subject_header) + '.\r\n', 'quit\r\n', '<quit>']
+    to_header = ['undisclosed-recipients:;'] if len(recipients) > 1 else recipients
+    return units + ['data\r\n', mime(sender, to_header, subject, text, subject_header) + '.\r\n', 'quit\r\n', '<quit>']
 
 
 def verified(mode, password=SMTP_PASSWORD):
