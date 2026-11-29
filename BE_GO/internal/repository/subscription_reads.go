@@ -539,7 +539,11 @@ func (r *SubscriptionReads) FamilyMembers(ctx context.Context, family, self stri
 // Registries are the attendance registries of the subscription's live course subscriptions' courses.
 func (r *SubscriptionReads) Registries(ctx context.Context, subscription string, scope *string) ([]domain.SubscriptionReadsRegistry, error) {
 	rows := []domain.SubscriptionReadsRegistry{}
-	err := r.db.SelectContext(ctx, &rows, `SELECT ar.events::text AS events, rc.title AS course_title FROM application_attendanceregistry ar
+	err := r.db.SelectContext(ctx, &rows, `SELECT ar.events::text AS events, rc.title AS course_title,
+ (SELECT COALESCE(json_agg(json_build_object('title', l.title, 'address', l.address) ORDER BY l.title, l.course_location_id), '[]')::text
+  FROM application_courselocation l JOIN application_course_locations cl ON cl.courselocation_id=l.course_location_id
+  WHERE cl.course_id=rc.course_id) AS course_locations
+ FROM application_attendanceregistry ar
  JOIN application_course rc ON rc.course_id=ar.course_id
  WHERE ($2::uuid IS NULL OR rc.sport_association_id=$2::uuid) AND ar.course_id IN (
    SELECT cs.course_id FROM application_coursesubscription cs JOIN application_course c ON c.course_id=cs.course_id

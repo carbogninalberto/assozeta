@@ -1984,6 +1984,35 @@ th.datatable-cell, td.datatable-cell, th.datatable-cell-check, .datatable.datata
 		right: 0;
 		z-index: 999;
 	}
+	/* The profile sections are a labelled tab row above the form, not a fixed
+	   icon bar that covers (and steals taps from) the fields below it. */
+	#bkn_profile_aside .card.card-custom.card-settings {
+		position: static;
+		width: auto;
+		margin-bottom: 1rem !important;
+		z-index: auto;
+	}
+	#bkn_profile_aside .navi-settings {
+		align-items: stretch;
+		gap: .25rem;
+	}
+	#bkn_profile_aside .navi-settings .navi-item {
+		flex: 1 1 0;
+		min-width: 0;
+		margin-bottom: 0 !important;
+	}
+	#bkn_profile_aside .navi-settings .navi-link {
+		flex-direction: column;
+		justify-content: center;
+		height: 100%;
+		text-align: center;
+	}
+	#bkn_profile_aside .navi-settings .navi-text {
+		font-size: .75rem !important;
+		line-height: 1.2;
+		margin-top: .25rem;
+		overflow-wrap: anywhere;
+	}
 	.datatable-pager-nav, .datatable-pager-info {
 		width: 100% !important;
 	}
