@@ -71,7 +71,7 @@
                 last_name: '',
                 sex: 'F',
                 tax_code: '',
-                born_date: '01/01/2000',
+                born_date: '',
                 born_city: '',
                 address: '',
                 address_city: '',
