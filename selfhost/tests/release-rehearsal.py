@@ -54,7 +54,7 @@ def rehearse_installation(source, target, revision, source_files, manifest, upda
     installation.mkdir()
     project = f'assozeta-release-quality-{uuid4().hex[:10]}'
     env_file = installation / '.env'
-    environment = {**os.environ, 'ASSOZETA_ENV_FILE': str(env_file), 'ASSOZETA_SELFHOST_DIR': str(installation)}
+    environment = None
     log = directory / 'execution.log'
     log.touch(mode=0o600)
     host, port = docker_host(), free_port()
@@ -82,10 +82,12 @@ def rehearse_installation(source, target, revision, source_files, manifest, upda
             if metadata['Config'].get('Labels', {}).get('org.opencontainers.image.revision') != revision:
                 raise ValueError(f'The published {name} image does not match the expected commit')
             image_ids[name] = metadata['Id']
-        cli = str(installation / 'bin/assozeta')
+        cli = ['env', f'ASSOZETA_INSTALL_ROOT={installation}', f'ASSOZETA_ENV_FILE={env_file}',
+               str(installation / 'bin/assozeta')]
         storage_args = ['--storage', 'garage'] if storage == 'garage' else []
-        command([cli, 'configure', '--domain', origin, '--email', 'quality@example.invalid', '--version', image_version(source), *storage_args])
+        command([*cli, 'configure', '--domain', origin, '--email', 'quality@example.invalid', '--version', image_version(source), *storage_args])
         update_env(env_file, {'COMPOSE_PROJECT_NAME': project, 'HTTPS_PORT': str(free_port()), 'QUALITY_SENTINEL': 'preserve-me'})
+        # Install and cleanup need updater volume names derived from the final project name in .env.
         environment = compose_environment(installation, env_file)
         if environment['ASSOZETA_STORAGE_BACKEND'] != storage:
             raise ValueError(f'The source installation did not select {storage}')
@@ -106,12 +108,12 @@ def rehearse_installation(source, target, revision, source_files, manifest, upda
             original_path = environment['PATH']
             environment['PATH'] = str(adapter) + os.pathsep + original_path
             try:
-                command([cli, 'install'])
+                command([*cli, 'install'])
             finally:
                 environment['PATH'] = original_path
                 environment.pop('ASSOZETA_REHEARSAL_DOCKER', None)
         else:
-            command([cli, 'install'])
+            command([*cli, 'install'])
         seed = '''
 from django.db import connection
 from django.core.files.base import ContentFile
@@ -167,6 +169,8 @@ instance = InstanceConfiguration.objects.get()
 assert instance.name == 'Release Quality Sentinel'
 with default_storage.open(instance.logo_path, 'rb') as logo:
     assert logo.read() == __import__('base64').b64decode('iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGMwVJ0CQQxwFgA0mgV9TDUSVgAAAABJRU5ErkJggg==')
+# Fetching stored HTML directly exercises the renderer's storage-host allowlist
+# independently of the application's document print path.
 render_url = default_storage.url('quality/render.html')
 assert urlsplit(render_url).hostname == os.environ.get('ASSOZETA_STORAGE_BACKEND', 'minio')
 pdf = requests.post('http://renderer:3000/render', json={'type': 'pdf', 'url': render_url}, timeout=65)
@@ -217,7 +221,7 @@ assert pdf.content.startswith(b'%PDF-')
     finally:
         # Never upload raw logs, backups, .env, browser credentials or updater state.
         # Failure diagnostics stay private until this disposable runner is removed.
-        if env_file.exists():
+        if environment is not None and env_file.exists():
             with log.open('a') as output:
                 # Scope cleanup to the original project even if an upgrade damaged its .env.
                 for filename, name in (('compose.updater.yml', f'{project}-updater'), ('compose.yml', project)):

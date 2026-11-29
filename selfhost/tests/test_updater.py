@@ -377,13 +377,23 @@ class DistributionTests(unittest.TestCase):
 
 
 class EngineTests(unittest.TestCase):
-    def test_updater_compose_is_independent_of_application_storage(self):
+    def test_garage_overlay_is_only_used_by_application_compose(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            env = root / '.env'
+            env.write_text('ASSOZETA_STORAGE_BACKEND=garage\n')
+            overlay = str(root / 'config/compose.garage.yml')
+            self.assertIn(overlay, compose_command(root, env, updater=False))
+            self.assertNotIn(overlay, compose_command(root, env, updater=True))
+            env.write_text('')
+            self.assertNotIn(overlay, compose_command(root, env, updater=True))
+
+    def test_compose_environment_exports_the_selected_storage_backend(self):
         for configured, expected in [('', 'minio'), ('garage', 'garage')]:
             with self.subTest(backend=expected), TemporaryDirectory() as directory:
                 root = Path(directory)
                 env = root / '.env'
                 env.write_text(f'ASSOZETA_STORAGE_BACKEND={configured}\n' if configured else '')
-                self.assertNotIn(str(root / 'config/compose.garage.yml'), compose_command(root, env, updater=True))
                 with patch.dict('os.environ', {'ASSOZETA_STORAGE_BACKEND': 'caller-value'}):
                     self.assertEqual(compose_environment(root, env)['ASSOZETA_STORAGE_BACKEND'], expected)
 
