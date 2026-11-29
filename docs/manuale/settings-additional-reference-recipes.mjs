@@ -24,7 +24,7 @@ export const settingsAdditionalReviewedSources = Object.freeze({
   "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
   "UI/src/routes/subscribe/wizard/Step1.svelte": "3b1666dd0e77fa22ca90c468a0fc57f2882f9c4c534ec42bae1149d141dfc8b4",
   "UI/src/routes/subscribe/wizard/Step2.svelte": "871d4ff3b52672efd93b0348c3b587d355aeaa31edd60696d777e1b5db35a128",
-  "UI/src/routes/subscribe/wizard/Step0.svelte": "6219f8340109f6637059137a679d7e73d272b95a61893a0e2aa2f58d071064a9",
+  "UI/src/routes/subscribe/wizard/Step0.svelte": "3cb9c45233ac5871888df664ea6e6d3d060929aa76dcdaf225b0fef1c722c627",
   "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
   "BE/core/celery.py": "df2fc7b696fed1f9939c3d1bd1799ad07ec9e75442c9b7c5f7ee28531a59277d",
   "BE/application/serializers/courses_serializers.py": "6b5ed962bb1aaf588e04ecffba1f6bcedd26f8a5d55c8e9a0d97430c893a1481",
