@@ -97,6 +97,29 @@ class MultiplePayServerSideTests(OwnedFixture):
         as_string, _ = self.post([str(payment.payment_id)])
         self.assertEqual(as_object.json()['payments'], as_string.json()['payments'])
 
+    def test_malformed_requests_answer_400_with_the_reason(self):
+        missing = '00000000-0000-4000-8000-000000000001'
+        cases = [
+            (None, 'no payments provided.'),
+            ([], 'no payments provided.'),
+            ([{'payment_id': None}], 'no payments provided.'),
+            ([None], 'invalid payment id.'),
+            (3, 'payments must be a list of payment ids.'),
+            ('abc', 'payments must be a list of payment ids.'),
+            (['not-a-uuid'], 'invalid payment id.'),
+            ([{'sport_association': 'x'}], 'invalid payment id.'),
+            ([{'payment_id': 1.5}], 'invalid payment id.'),
+            ([missing], 'no payments found.'),
+        ]
+        for payments, reason in cases:
+            response, create = self.post(payments)
+            self.assertEqual(response.status_code, 400, payments)
+            self.assertEqual(response.json(), {'data': {'msg': reason}}, payments)
+            create.assert_not_called()
+        response = APIClient().post('/stripe/multiple-pay', [missing], format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json(), {'data': {'msg': 'the request body must be an object.'}})
+
 
 class ProfileIntegrationsValidationTests(OwnedFixture):
     def test_valid_values_are_saved(self):

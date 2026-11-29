@@ -3913,13 +3913,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-null-server-error",
+   "name": "stripe-routes-multiple-pay-null",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "no payments provided."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -3931,13 +3935,39 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-number-server-error",
+   "name": "stripe-routes-multiple-pay-zero",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "no payments provided."
+    }
+   },
+   "effect": {
+    "payments_changed": {},
+    "supplier_invoices_changed": {},
+    "audit": []
+   },
+   "stripe": [],
+   "body": {
+    "payments": 0
+   }
+  },
+  {
+   "name": "stripe-routes-multiple-pay-number",
+   "actor": "anonymous",
+   "method": "POST",
+   "path": "/stripe/multiple-pay",
+   "headers": {},
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "payments must be a list of payment ids."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -3949,13 +3979,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-string-server-error",
+   "name": "stripe-routes-multiple-pay-string",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "payments must be a list of payment ids."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -3967,13 +4001,41 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-list-body-server-error",
+   "name": "stripe-routes-multiple-pay-object",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "payments must be a list of payment ids."
+    }
+   },
+   "effect": {
+    "payments_changed": {},
+    "supplier_invoices_changed": {},
+    "audit": []
+   },
+   "stripe": [],
+   "body": {
+    "payments": {
+     "payment_id": "a1000000-0000-4000-8000-000001520034"
+    }
+   }
+  },
+  {
+   "name": "stripe-routes-multiple-pay-list-body",
+   "actor": "anonymous",
+   "method": "POST",
+   "path": "/stripe/multiple-pay",
+   "headers": {},
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "the request body must be an object."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -3985,13 +4047,17 @@
    ]
   },
   {
-   "name": "stripe-routes-multiple-pay-form-server-error",
+   "name": "stripe-routes-multiple-pay-form",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "payments must be a list of payment ids."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -4002,13 +4068,17 @@
    "content_type": "application/x-www-form-urlencoded"
   },
   {
-   "name": "stripe-routes-multiple-pay-unknown-ids-server-error",
+   "name": "stripe-routes-multiple-pay-unknown-ids",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "no payments found."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -4022,13 +4092,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-malformed-id-server-error",
+   "name": "stripe-routes-multiple-pay-malformed-id",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "invalid payment id."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -4042,13 +4116,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-object-without-id-server-error",
+   "name": "stripe-routes-multiple-pay-object-without-id",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "invalid payment id."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -4064,13 +4142,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-object-with-unknown-id-server-error",
+   "name": "stripe-routes-multiple-pay-object-with-unknown-id",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "no payments found."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -4087,13 +4169,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-object-with-null-id-server-error",
+   "name": "stripe-routes-multiple-pay-object-with-null-id",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "no payments provided."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -4109,13 +4195,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-object-list-item-server-error",
+   "name": "stripe-routes-multiple-pay-object-list-item",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "invalid payment id."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -4180,15 +4270,19 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-other-group-server-error",
+   "name": "stripe-routes-multiple-pay-other-group-not-found",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {
     "X-Group-Id": "a1000000-0000-4000-8000-000000714002"
    },
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "no payments found."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -5864,13 +5958,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-object-float-id-server-error",
+   "name": "stripe-routes-multiple-pay-object-float-id",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "invalid payment id."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -5886,13 +5984,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-string-then-float-server-error",
+   "name": "stripe-routes-multiple-pay-string-then-float",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "invalid payment id."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -5907,13 +6009,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-string-then-object-server-error",
+   "name": "stripe-routes-multiple-pay-string-then-object",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "invalid payment id."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},
@@ -5930,13 +6036,17 @@
    }
   },
   {
-   "name": "stripe-routes-multiple-pay-object-negative-id-server-error",
+   "name": "stripe-routes-multiple-pay-object-negative-id",
    "actor": "anonymous",
    "method": "POST",
    "path": "/stripe/multiple-pay",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "data": {
+     "msg": "invalid payment id."
+    }
+   },
    "effect": {
     "payments_changed": {},
     "supplier_invoices_changed": {},

@@ -3,7 +3,12 @@
     import {brandPalette, stripeAppearance} from 'utils/BrandTheme.js';
     let stopAppearance;
     let destroyed = false;
-    onDestroy(() => { destroyed = true; stopAppearance?.(); });
+    onDestroy(() => {
+        destroyed = true;
+        stopAppearance?.();
+        // Leaving the page must never leave its loading overlay behind.
+        unblockPage();
+    });
     import {scale} from 'svelte/transition';
     import * as easing from 'svelte/easing';
     import {params} from 'svelte-spa-router';
@@ -18,8 +23,27 @@
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import {oemConfig, stripeConfig} from 'store/instanceStore.js';
     import {get} from 'svelte/store';
+    import {toast} from 'svelte-sonner';
+    import {CHECKOUT_SUMMARY_KEY, intentIdFromSecret, paymentAmount} from 'utils/cartPayments.js';
 
     userData.useLocalStorage();
+
+    /** What the payment is for, as the summary above names it. */
+    function paymentLabel(payment) {
+        const info = payment?.info || {};
+        if (payment?.subject == 2) {
+            return [info.title, info.sport_association?.denomination].filter(Boolean).join(' di ') || 'Corso';
+        }
+        if (payment?.subject == 1) return info.denomination ? `Iscrizione a ${info.denomination}` : 'Iscrizione';
+        return info.event_title || info.payment_category_name || payment?.description || info.denomination || 'Altro pagamento';
+    }
+
+    /** Keeps what is being paid for the confirmation page. */
+    function rememberCheckout(clientSecret) {
+        const amount = paymentAmount(data);
+        const summary = {intent: intentIdFromSecret(clientSecret), items: [{title: paymentLabel(data), amount}], total: amount};
+        sessionStorage.setItem(CHECKOUT_SUMMARY_KEY, JSON.stringify(summary));
+    }
 
     export let inModal = false;
     export let id;
@@ -110,6 +134,9 @@
         if (!res.error && res?.response?.data?.status != 'paid') {
             stripeData.client_secret = res?.response?.data?.client_secret || '';
         } else {
+            unblockPage();
+            if (res?.response?.data?.status == 'paid') toast.info('Questo pagamento è già stato effettuato.');
+            else toast.error('Non è stato possibile avviare il pagamento, riprova.');
             replace('/payment/list');
         }
     }
@@ -128,8 +155,10 @@
         if (destroyed) return;
         if (!stripe) return unblockPage();
 
-        if (client_secret == null)
+        if (client_secret == null) {
+            unblockPage();
             return console.warn('[STRIPE] Cannot load Stripe Component because of missing client_secret');
+        }
 
         const options = {
             clientSecret: client_secret,
@@ -162,6 +191,7 @@
         form.addEventListener('submit', async event => {
             event.preventDefault();
             isPaying = true;
+            rememberCheckout(client_secret);
             const prefix = __bakney.env.DOMAIN || window.location.origin;
             const {error} = await stripe.confirmPayment({
                 //`Elements` instance that was used to create the Payment Element
