@@ -2,7 +2,12 @@ package service
 
 import (
 	"context"
+	"database/sql"
+	"database/sql/driver"
 	"errors"
+	"io"
+	"log/slog"
+	"net"
 	"regexp"
 	"sort"
 	"strings"
@@ -13,6 +18,7 @@ import (
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/handoff"
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/repository"
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5/pgconn"
 )
 
 // Services own successful completion, including CompleteInTx for database-only
@@ -241,6 +247,12 @@ func (s *JobExecutor) Run(ctx context.Context) error {
 				delay := s.options.PollInterval
 				if errors.Is(err, domain.ErrRestoreBusy) || errors.Is(err, domain.ErrRestorePending) || errors.Is(err, domain.ErrRestoreVolumeUnavailable) {
 					delay = s.options.MaintenanceInterval
+				} else if err != nil && intake.Err() == nil && RecoverableJobError(err) {
+					// A slow or briefly unreachable database must not stop the
+					// worker: the attempt keeps its lease until expiry and the
+					// next claim retries it, exactly as after a restart.
+					slog.Warn("job store unavailable, retrying", "reason", JobErrorReason(err))
+					ran, delay = false, s.options.MaintenanceInterval
 				} else if err != nil {
 					if ran || intake.Err() == nil {
 						failures <- err
@@ -290,4 +302,57 @@ func (s *JobExecutor) Run(ctx context.Context) error {
 		result = errors.Join(result, domain.ErrJobDrainTimeout)
 	}
 	return result
+}
+
+// RecoverableJobError reports queue and admission failures that a worker
+// restart would not resolve differently: store timeouts, lost connections,
+// retryable PostgreSQL states and a fenced attempt. Invalid input and unknown
+// failures stay fatal.
+func RecoverableJobError(err error) bool {
+	if err == nil || errors.Is(err, domain.ErrJobInvalid) {
+		return false
+	}
+	reason := JobErrorReason(err)
+	return reason == "timeout" || reason == "connection" || reason == "lease_lost" || retryableSQLState(reason)
+}
+
+// JobErrorReason is a fixed diagnostic for logs; it never includes error text.
+func JobErrorReason(err error) string {
+	var server *pgconn.PgError
+	var connect *pgconn.ConnectError
+	var network net.Error
+	switch {
+	case err == nil:
+		return ""
+	case errors.Is(err, domain.ErrJobInvalid):
+		return "invalid"
+	case errors.Is(err, domain.ErrJobLeaseLost):
+		return "lease_lost"
+	case errors.Is(err, context.DeadlineExceeded) || pgconn.Timeout(err):
+		return "timeout"
+	case errors.As(err, &server):
+		return "sqlstate_" + server.Code
+	case errors.As(err, &connect) || errors.As(err, &network) || errors.Is(err, driver.ErrBadConn) ||
+		errors.Is(err, sql.ErrConnDone) || errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) ||
+		pgconn.SafeToRetry(err):
+		return "connection"
+	default:
+		return "other"
+	}
+}
+
+func retryableSQLState(reason string) bool {
+	code, ok := strings.CutPrefix(reason, "sqlstate_")
+	if !ok {
+		return false
+	}
+	switch {
+	case strings.HasPrefix(code, "08"), strings.HasPrefix(code, "53"): // connection, resources
+		return true
+	}
+	switch code {
+	case "40001", "40P01", "55P03", "57014", "57P01", "57P02", "57P03":
+		return true
+	}
+	return false
 }
