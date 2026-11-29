@@ -84,6 +84,8 @@
                                 style="max-width:11rem; width:fit-content;">
                                 {#if item?.days_left > 0}
                                     {item?.days_left} gg. rimasti
+                                {:else if item?.days_left === 0}
+                                    scade oggi
                                 {:else}
                                     scaduto
                                 {/if}

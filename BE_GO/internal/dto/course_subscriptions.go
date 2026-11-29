@@ -39,6 +39,10 @@ func courseSubscriptionDaysText(days int) string {
 	return strconv.Itoa(days) + " giorni"
 }
 
+// MedicalExpiringDays is MEDICAL_EXPIRING_DAYS: a certificate expiring within this
+// many days is labelled as expiring.
+const MedicalExpiringDays = 30
+
 // CourseSubscriptionMedicalLabel is Subscription.get_medical_label(): the age
 // from date.today() (Django's TIME_ZONE, UTC), the certificate dates against
 // today in Europe/Rome.
@@ -71,8 +75,14 @@ func CourseSubscriptionMedicalLabel(person domain.CourseSubscriptionPerson, now 
 		return `<span class="text-danger font-weight-boldest"><i class="ph-bold ph-first-aid-kit"></i>Scaduto da ` +
 			courseSubscriptionDaysText(courseSubscriptionDays(rome, expiration)) + `</span>` + tag
 	}
-	return `<span class="text-success font-weight-boldest"><i class="ph-bold ph-first-aid-kit"></i>` +
-		courseSubscriptionDaysText(courseSubscriptionDays(expiration, rome)) + ` rimanenti</span>` + tag
+	left := courseSubscriptionDays(expiration, rome)
+	// Valid through the expiration day; within MedicalExpiringDays it is flagged as expiring.
+	color := "text-success"
+	if left <= MedicalExpiringDays {
+		color = "text-warning"
+	}
+	return `<span class="` + color + ` font-weight-boldest"><i class="ph-bold ph-first-aid-kit"></i>` +
+		courseSubscriptionDaysText(left) + ` rimanenti</span>` + tag
 }
 
 func courseSubscriptionTime(value *time.Time) any {

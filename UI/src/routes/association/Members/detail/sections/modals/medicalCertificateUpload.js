@@ -29,3 +29,17 @@ export function expirationFromResponse(value) {
         date.getUTCMonth() + 1 !== Number(month) || date.getUTCDate() !== Number(day)) return '';
     return `${day}/${month}/${year}`;
 }
+
+/**
+ * Checks the expiration date typed in the certificate modal (DD/MM/YYYY).
+ * A date is required; a past date is allowed (expired certificates are recorded too) with a warning.
+ */
+export function checkExpiration(value, today = new Date()) {
+    const date = expirationFromResponse(value);
+    if (!date) return {valid: false, error: 'Inserisci la data di scadenza del certificato.', warning: ''};
+    const [day, month, year] = date.split('/');
+    const expiration = Date.UTC(Number(year), Number(month) - 1, Number(day));
+    const current = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const warning = expiration < current ? 'La data è già passata: il certificato verrà registrato come scaduto.' : '';
+    return {valid: true, error: '', warning};
+}

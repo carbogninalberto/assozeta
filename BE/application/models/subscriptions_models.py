@@ -28,6 +28,8 @@ from django.db.models import Exists, OuterRef, Q
 logger = logging.getLogger(__name__)
 
 ROME_TIMEZONE = ZoneInfo('Europe/Rome')
+# A certificate expiring within this many days is shown as expiring (dashboard widget, labels).
+MEDICAL_EXPIRING_DAYS = 30
 
 
 class MedicalCertificate(models.Model):
@@ -546,8 +548,10 @@ class Subscription(GroupModelMixin):
             return f'<span class="text-warning font-weight-boldest">{self.get_missing_medical_label()}</span>{ag_tag}'
         elif self.medical.expiration_date < today:
             return f"<span class=\"text-danger font-weight-boldest\"><i class=\"ph-bold ph-first-aid-kit\"></i>Scaduto da {self._days_text((today - self.medical.expiration_date).days)}</span>{ag_tag}"
-        else:
-            return f"<span class=\"text-success font-weight-boldest\"><i class=\"ph-bold ph-first-aid-kit\"></i>{self._days_text((self.medical.expiration_date - today).days)} rimanenti</span>{ag_tag}"
+        days_left = (self.medical.expiration_date - today).days
+        # Valid through the expiration day; within MEDICAL_EXPIRING_DAYS it is flagged as expiring.
+        color = 'text-warning' if days_left <= MEDICAL_EXPIRING_DAYS else 'text-success'
+        return f"<span class=\"{color} font-weight-boldest\"><i class=\"ph-bold ph-first-aid-kit\"></i>{self._days_text(days_left)} rimanenti</span>{ag_tag}"
 
     @property
     def get_signature(self):

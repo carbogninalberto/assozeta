@@ -16,6 +16,7 @@
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import AddMedicalCertificate from './modals/AddMedicalCertificate.svelte';
     import { initTooltips } from 'shim/tooltip.js';
+    import {certificateDaysLeft} from 'utils/medicalCertificateStatus.js';
 
     const dispatch = createEventDispatcher();
 
@@ -85,12 +86,7 @@
         });
     }
 
-    function getRemainingDays(row) {
-        const currentDate = new Date();
-        const expirationDate = new Date(row.medical_expiration_date);
-
-        return Math.max(Math.floor((expirationDate - currentDate) / (1000 * 60 * 60 * 24)), 0);
-    }
+    $: medicalDaysLeft = certificateDaysLeft(info?.medical_expiration_date);
 
     async function updateCertificateSettings(e) {
         if (!e) return toast.error("Errore durante l'aggiornamento del certificato, riprova.");
@@ -126,10 +122,17 @@
                         {#if info.medical_expiration_date}
                             <span class="font-size-md font-weight-bold">
                                 Certificato medico <b>{info?.competitive_medical_certificate ? 'AGONISTICO' : ''}</b>
-                                valido fino al
+                                {medicalDaysLeft < 0 ? 'scaduto il' : 'valido fino al'}
                                 <span class="text-dark font-weight-boldest"
                                     >{new Date(info.medical_expiration_date).toLocaleDateString('it-IT')}</span>
-                                ({getRemainingDays(info)} giorni rimanenti).
+                                {#if medicalDaysLeft < 0}
+                                    <span class="text-danger font-weight-boldest"
+                                        >({-medicalDaysLeft} {medicalDaysLeft === -1 ? 'giorno' : 'giorni'} fa).</span>
+                                {:else if medicalDaysLeft === 0}
+                                    <span class="text-warning font-weight-boldest">(scade oggi).</span>
+                                {:else}
+                                    ({medicalDaysLeft} {medicalDaysLeft === 1 ? 'giorno rimanente' : 'giorni rimanenti'}).
+                                {/if}
                             </span>
                             {#if !info.archived && canPerformAction('association.members.update')}
                                 <button type="button" class="btn btn-xs btn-light-primary ml-2"

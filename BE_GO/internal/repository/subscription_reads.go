@@ -206,7 +206,7 @@ func subscriptionReadsQuery(filter domain.SubscriptionReadsFilter, args *persona
 		where = append(where, "s.medical_id IS NULL")
 	}
 	if filter.MedicalExpiredBy != nil {
-		where = append(where, "EXISTS(SELECT 1 FROM application_medicalcertificate mm WHERE mm.medical_id=s.medical_id AND mm.expiration_date<="+
+		where = append(where, "EXISTS(SELECT 1 FROM application_medicalcertificate mm WHERE mm.medical_id=s.medical_id AND mm.expiration_date<"+
 			day(*filter.MedicalExpiredBy)+")")
 	}
 	if filter.PaymentUnpaid {

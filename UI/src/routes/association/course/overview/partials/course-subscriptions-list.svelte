@@ -288,7 +288,12 @@
                             ' ' +
                             row?.subscription?.associate?.last_name?.toUpperCase() +
                             `</span>` +
-                            `<span class="font-size-xs font-weight-bold">anno ${row?.subscription?.current_year}</span></div>`
+                            `<span class="font-size-xs font-weight-bold">anno ${row?.subscription?.current_year}</span>` +
+                            // The backend's certificate label (expired, expiring, missing or exempt).
+                            (row?.medical_label
+                                ? `<span class="font-size-xs course-roster-medical">${row.medical_label}</span>`
+                                : '') +
+                            `</div>`
                         );
                     },
                 },

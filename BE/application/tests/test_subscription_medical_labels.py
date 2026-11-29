@@ -76,3 +76,20 @@ class SubscriptionMedicalLabelTests(BaseTestCase):
         data = SubscriptionInfoSerializer(subscription).data
 
         self.assertEqual(data['plain_medical_label'], 'Mancante da 202 giorni')
+
+    @patch('application.models.subscriptions_models.timezone.now')
+    def test_certificate_label_flags_expiring_and_keeps_expiration_day_valid(self, now_mock):
+        now_mock.return_value = datetime(2026, 11, 29, 10, 0, tzinfo=dt_timezone.utc)
+        medical = create_test_medical_certificate(user=self.sport_association.user, expiration_date=date(2026, 11, 29))
+        subscription = create_test_subscription(
+            sport_association=self.sport_association, associate=self.associate, medical=medical)
+
+        self.assertEqual(subscription.get_plain_medical_label(), '0 giorni rimanenti')
+        self.assertTrue(subscription.get_medical_label().startswith('<span class="text-warning'))
+
+        medical.expiration_date = date(2026, 12, 30)
+        self.assertTrue(subscription.get_medical_label().startswith('<span class="text-success'))
+        self.assertIn('31 giorni rimanenti', subscription.get_medical_label())
+
+        medical.expiration_date = date(2026, 11, 28)
+        self.assertTrue(subscription.get_medical_label().startswith('<span class="text-danger'))
