@@ -47,9 +47,9 @@ rows; the subscription export goes through pandas) and are not part of this fami
   plus `Saldo progressivo` for the petty cash book; the rows zip the payments with the users, activities and (petty cash
   book) progressive balances, so the shortest list sets the row count and the shorter lists shift onto later payments.
   Row values: user, `Pagato`/`In Attesa`, type (`-` for default), creation and payment dates (`%Y-%m-%d`, UTC), invoice
-  number, activity, the additional categories (`meta_payment_categories` when truthy: every item must be an object with
-  `payment_category_id`, otherwise a 500; ids naming one of the association's or the global categories are joined by
-  `,`), the category name or `-` (not in petty cash book rows, whose header still has `Causale`), the account name (`-`
+  number, activity, the additional categories (rendered as in the xlsx export below: an item without
+  `payment_category_id` is skipped; ids naming one of the association's or the global categories are joined by `,`),
+  the category name or `-` (not in petty cash book rows, whose header still has `Causale`), the account name (`-`
   without one; the petty cash book reads it directly, so a rendered row without an account is a 500), `Uscita`/`Entrata`,
   the course, the amount (Decimal text), the notes, and the progressive balance.
 - Course: the payment's course subscriptions through `all_objects()` (any state, `scoped_queryset`) first by key, its
