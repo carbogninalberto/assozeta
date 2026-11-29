@@ -47,6 +47,9 @@ class MedicalCertificate(models.Model):
         indexes = [
             models.Index(fields=['medical_id', 'user']),
             models.Index(fields=['medical_id', 'user', 'creation_date'], name='medical_creation_date_idx'),
+            # Expiry statistics join a few subscriptions to their certificates: an
+            # index-only probe lets the planner pick it over a full-table hash join.
+            models.Index(fields=['medical_id'], include=['expiration_date'], name='medical_expiration_cover_idx'),
         ]
 
 
