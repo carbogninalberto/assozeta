@@ -33,7 +33,6 @@ from notifications.services import NotificationService
 from core import settings
 from django.db.models import Max
 from application.printing_tasks import print_document_invoice
-from application.services.invoice_service import InvoiceService
 
 logger = logging.getLogger(__name__)
 
@@ -410,6 +409,8 @@ def mark_payment_as_paid(request, payment, response=True):
                 # The webhook, the payment page and the paid check mark a cart's
                 # payments in separate transactions: take the numbering lock every
                 # other path takes, so the maximum below sees their committed numbers.
+                # Imported here: application.services imports application.tasks, which imports this module.
+                from application.services.invoice_service import InvoiceService
                 InvoiceService._acquire_invoice_lock(payment.sport_association.sport_association_id)
 
                 date_from, date_to = BalanceSheetData.get_range_from_year_and_starting_date(
