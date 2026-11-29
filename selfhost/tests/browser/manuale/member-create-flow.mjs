@@ -24,6 +24,9 @@ export async function createMember({page, api, open, actor, capture, report, inp
             addressCityAssociate: 'Roma', capAssociate: '00100', emailAssociate: 'marta@example.test',
         };
         for (const [name, value] of Object.entries(values)) await active().locator(`[name="${name}"]`).fill(value);
+        // Sex and birth date start empty: the guide picks them.
+        await active().locator('select[name="sexAssociate"]').selectOption('F');
+        await active().locator('input[name="bornDateAssociate"]').fill('2000-01-01');
         await expect(active().locator('input[name="bornDateAssociate"]')).toHaveValue('2000-01-01');
         const taxInput = active().locator('[name="taxCodeAssociate"]');
         const generated = page.waitForResponse(response => new URL(response.url()).pathname === '/api/subscription/calculate-tax-code'
