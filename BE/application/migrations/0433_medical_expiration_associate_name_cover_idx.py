@@ -14,8 +14,13 @@ class Migration(migrations.Migration):
             model_name='associate',
             index=models.Index(fields=['associate_id'], include=('first_name', 'last_name'), name='associate_name_cover_idx'),
         ),
-        migrations.AddIndex(
-            model_name='medicalcertificate',
-            index=models.Index(fields=['medical_id'], include=('expiration_date',), name='medical_expiration_cover_idx'),
+        # Expiry statistics join a few subscriptions to their certificates: an
+        # index-only probe lets the planner pick it over a full-table hash join.
+        # Raw SQL keeps MedicalCertificate's model source (and its parity hash)
+        # unchanged, as 0419 did for associate_tax_code_lower_idx.
+        migrations.RunSQL(
+            sql='CREATE INDEX IF NOT EXISTS medical_expiration_cover_idx '
+                'ON application_medicalcertificate (medical_id) INCLUDE (expiration_date);',
+            reverse_sql='DROP INDEX IF EXISTS medical_expiration_cover_idx;',
         ),
     ]
