@@ -456,9 +456,6 @@ class Associate(GroupModelMixin):
             # Renewal lookups (future_renewal_exists) match tax codes across associations and deleted
             # associates, which the partial unique_tax_code_sport_assoc_upper_active index cannot serve.
             models.Index(Upper('tax_code'), name='associate_tax_code_upper_idx'),
-            # Lists that join a few rows to their associate's name probe it index-only
-            # instead of hashing every associate.
-            models.Index(fields=['associate_id'], include=['first_name', 'last_name'], name='associate_name_cover_idx'),
         ]
 
     @property
