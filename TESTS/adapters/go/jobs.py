@@ -106,6 +106,7 @@ def main():
                         'competing trusted fixture handoffs use generation compare and swap',
                         'ownership waits never lock job rows before the owner',
                         'missing owner row denies claims without losing queued work',
+                        'handoff heartbeat commits asynchronously only for itself',
                     }),
                     ('ownership_migration', './migrations', 'TestOwnershipMigrationPostgres', 'ASSOZETA_JOB_MIGRATION_DSN', {
                         'additive upgrade preserves pending leased jobs and Django history',
