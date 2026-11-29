@@ -55,7 +55,8 @@ func manualReaderResponse(value map[string]any, err error) (*dto.ManualSections,
 	if !a || !b || !c {
 		return nil, manual.ErrReaderUnavailable
 	}
-	return &dto.ManualSections{Status: status, Results: results, Message: message}, nil
+	key, _ := value[manual.SectionsCacheKeyField].(string)
+	return &dto.ManualSections{Status: status, Results: results, Message: message, CacheKey: key}, nil
 }
 func (s *ManualReader) Sections(ctx context.Context, identity domain.ResolvedIdentity, query string) (*dto.ManualSections, error) {
 	if err := manualReaderIdentity(ctx, identity); err != nil {
