@@ -4999,11 +4999,11 @@
       "title": "Indice",
       "content_sha256": "fbdffe3f8283ddce9f203628af95aab89035711275fa2644f3b1365e06d01c1a",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "1f82eb25663c04633b4931bd468982263d6ac60cbf4ead13ad59c2820f202253",
+      "recipe_sha256": "cafeebfd53b5571c990593e304950af0722997381d6643034a4a3d5a4e180938",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "eb157056778b2d5e57dc569b73d263fc124e0508e2e2dddf706a8a730a2b17be",
-        "sha256": "1f82eb25663c04633b4931bd468982263d6ac60cbf4ead13ad59c2820f202253",
+        "previous_sha256": "1f82eb25663c04633b4931bd468982263d6ac60cbf4ead13ad59c2820f202253",
+        "sha256": "cafeebfd53b5571c990593e304950af0722997381d6643034a4a3d5a4e180938",
         "purpose": "editorial-review-only"
       }
     },
@@ -5011,11 +5011,11 @@
       "title": "Prerequisiti",
       "content_sha256": "1ff0c22a9d12c280158506775d526a06eb73784f1e03bab0942c2af8fe739f24",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "267bd061afb464ba4f84b56bda0ad8480d8bed2bab97f0ddc7602be52f07565c",
+      "recipe_sha256": "d559ee4615a2395a9eed41299ef324449e64936dff3a64cfcce401863bb9b931",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "3987ae2d99249f7c76fd5df6675673b54dfe1425fb83c11d07d75066a90e0d09",
-        "sha256": "267bd061afb464ba4f84b56bda0ad8480d8bed2bab97f0ddc7602be52f07565c",
+        "previous_sha256": "267bd061afb464ba4f84b56bda0ad8480d8bed2bab97f0ddc7602be52f07565c",
+        "sha256": "d559ee4615a2395a9eed41299ef324449e64936dff3a64cfcce401863bb9b931",
         "purpose": "editorial-review-only"
       }
     },
@@ -5023,11 +5023,11 @@
       "title": "Collegare il tuo account Stripe",
       "content_sha256": "b21544bb87be9a0c369fb3c45cca9667523e352edb4a3f2c574b748d94407c1b",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "2477c6b99619d5b9b6bb16f76cd5d465dba30f70b58241d02f831d257ef560d7",
+      "recipe_sha256": "ceb388ad4739c90c90468c8c673548cc22d931675809ebfe630058909f185852",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "801e426529c890041362a9406736b52d05c2da92b4d3d2d476fb7da0e94a94f4",
-        "sha256": "2477c6b99619d5b9b6bb16f76cd5d465dba30f70b58241d02f831d257ef560d7",
+        "previous_sha256": "2477c6b99619d5b9b6bb16f76cd5d465dba30f70b58241d02f831d257ef560d7",
+        "sha256": "ceb388ad4739c90c90468c8c673548cc22d931675809ebfe630058909f185852",
         "purpose": "editorial-review-only"
       }
     },
@@ -5035,11 +5035,11 @@
       "title": "Verificare il collegamento",
       "content_sha256": "b08bc9d427618cde2d20a786bf5d214c0373a47bcaacc0f636d567fec3d85f63",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "e5ada9dba0086aa9a0e542ac21f9829999b29a57927f7e339cfd0b920ecfddcb",
+      "recipe_sha256": "bd2721e10d7f4cb007af4bd33cd7ecefb36c2b406673a150e9ec885bdcd98e81",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "a59b51aa821fa5cd69dba1c05edca26aa53a36f7d924b1d773f4c4246f331f11",
-        "sha256": "e5ada9dba0086aa9a0e542ac21f9829999b29a57927f7e339cfd0b920ecfddcb",
+        "previous_sha256": "e5ada9dba0086aa9a0e542ac21f9829999b29a57927f7e339cfd0b920ecfddcb",
+        "sha256": "bd2721e10d7f4cb007af4bd33cd7ecefb36c2b406673a150e9ec885bdcd98e81",
         "purpose": "editorial-review-only"
       }
     },
@@ -5047,11 +5047,11 @@
       "title": "Attivare i pagamenti online",
       "content_sha256": "80987688cfc297674626b2e03febdf797ee044292c443f8b208105dd60f1d0c3",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "8458fa9c6835a6f19adf53287264d142c574a3eb120785f77e51567d6bd2db5f",
+      "recipe_sha256": "00cbe960f57657fe77734894f03bd4af5ecbd872fa1da69b611a8395aeb9f80d",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "76c9a79de4e65bc4ee2451ab4881787a56453fed198bd72830d83f8dcc07c649",
-        "sha256": "8458fa9c6835a6f19adf53287264d142c574a3eb120785f77e51567d6bd2db5f",
+        "previous_sha256": "8458fa9c6835a6f19adf53287264d142c574a3eb120785f77e51567d6bd2db5f",
+        "sha256": "00cbe960f57657fe77734894f03bd4af5ecbd872fa1da69b611a8395aeb9f80d",
         "purpose": "editorial-review-only"
       }
     },
@@ -5059,11 +5059,11 @@
       "title": "Metodi di pagamento disponibili",
       "content_sha256": "623667565fbf50eeffe61cf9d27749989a333e26b1f4d18965f34d49af3302a5",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "d9a6b7908b473cc1841207325144d3c9bf5a431aa19deb620ca4f6dd485ad425",
+      "recipe_sha256": "6bf5c4347d507d0dce3bd1ba60655c9701c4196c974c7ba221de3479e30ffea4",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "a2b00c060ae1c4663ee387c4d62b417b6c8438512312a27785cddab4e44fe49c",
-        "sha256": "d9a6b7908b473cc1841207325144d3c9bf5a431aa19deb620ca4f6dd485ad425",
+        "previous_sha256": "d9a6b7908b473cc1841207325144d3c9bf5a431aa19deb620ca4f6dd485ad425",
+        "sha256": "6bf5c4347d507d0dce3bd1ba60655c9701c4196c974c7ba221de3479e30ffea4",
         "purpose": "editorial-review-only"
       }
     },
@@ -5071,11 +5071,11 @@
       "title": "Come pagano gli atleti",
       "content_sha256": "b35a85b0d1ef0590691a892e2cfd38113f726d358e550cf0332133ef0ae4dc85",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "29bd99295bc6ea40f8e456e9b27de4ddcddee08d06904a54e29bf0823806e68e",
+      "recipe_sha256": "e2367fb7bbf89da1fdfaad9752d9f5c5aed8c190d86242cca75516cf88ecc244",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "4ee63caa3701db3691a269f2825da9d5fb4d9b0fb6a46ce7af2f6568dcee9a2d",
-        "sha256": "d2e0ef8c1ad182891f023318f1fcc7c40847f09f2636e3a6f92ea25ddc56f679",
+        "previous_sha256": "29bd99295bc6ea40f8e456e9b27de4ddcddee08d06904a54e29bf0823806e68e",
+        "sha256": "e2367fb7bbf89da1fdfaad9752d9f5c5aed8c190d86242cca75516cf88ecc244",
         "purpose": "editorial-review-only"
       }
     },
@@ -5107,11 +5107,11 @@
       "title": "Dashboard di Stripe",
       "content_sha256": "a9b7235ec95c54c74a1c35c0373a7970efb36fdf77c0414ce03a01ab35bd71a6",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "e391c73902d912024d218729283050e4e39bcacde981e1bdc75293cc6f8835ee",
+      "recipe_sha256": "6d4c09918605ee6f8647df9b853ca4b7b5b31a47d068d15c6efb7bdf1399771a",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "4196d03b5b72712c644b049de73b5dfb472dab73db57a0079f80b0fc32f009e2",
-        "sha256": "e391c73902d912024d218729283050e4e39bcacde981e1bdc75293cc6f8835ee",
+        "previous_sha256": "e391c73902d912024d218729283050e4e39bcacde981e1bdc75293cc6f8835ee",
+        "sha256": "6d4c09918605ee6f8647df9b853ca4b7b5b31a47d068d15c6efb7bdf1399771a",
         "purpose": "editorial-review-only"
       }
     },
@@ -5119,11 +5119,11 @@
       "title": "Conclusione",
       "content_sha256": "ef1b86f5385a2162b5f4bfe7d607c59cc66e1e4911261da461fb7f3135a94112",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "0d018761f8ecb9d4ad87cc3ff6cde950dd9401f581308d5cacc49ddb0d774e2d",
+      "recipe_sha256": "ae58cddd9d5cea3cd13ef94a41f62cf6bc6463e156c61ea11a6393a65584ef3a",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "4942c7c845a56ea7a2976eb84608b0fbcf05d12a5b39d39e5ff1b15b2b9fd7d6",
-        "sha256": "0d018761f8ecb9d4ad87cc3ff6cde950dd9401f581308d5cacc49ddb0d774e2d",
+        "previous_sha256": "0d018761f8ecb9d4ad87cc3ff6cde950dd9401f581308d5cacc49ddb0d774e2d",
+        "sha256": "ae58cddd9d5cea3cd13ef94a41f62cf6bc6463e156c61ea11a6393a65584ef3a",
         "purpose": "editorial-review-only"
       }
     },
@@ -5131,11 +5131,11 @@
       "title": "Configurare i pagamenti online con Stripe",
       "content_sha256": "1dff9ff8b61dfce155c7e51f91bba4834fbd6650292935fe9b1a4712e834f071",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "3ef51ba6e864b46f409cf1ea9f6d660f63af42bf84a9eae0b8af27e3d3f63ffb",
+      "recipe_sha256": "0e286fd91b386c73fedc94bc7cdaa663c7c7c2ebc307939b8eb516c1f1bc67dc",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "ce81b8611bdec607f8a00ae37bfbba7d6bc9c2b54670e91aeca369166ce32361",
-        "sha256": "3ef51ba6e864b46f409cf1ea9f6d660f63af42bf84a9eae0b8af27e3d3f63ffb",
+        "previous_sha256": "3ef51ba6e864b46f409cf1ea9f6d660f63af42bf84a9eae0b8af27e3d3f63ffb",
+        "sha256": "0e286fd91b386c73fedc94bc7cdaa663c7c7c2ebc307939b8eb516c1f1bc67dc",
         "purpose": "editorial-review-only"
       }
     },
@@ -5143,11 +5143,11 @@
       "title": "Cosa serve per iniziare?",
       "content_sha256": "2a22c3faa3ab9d39e5c4d2cf3bad8360bd078063069ce52f77128c5496d39d42",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "267bd061afb464ba4f84b56bda0ad8480d8bed2bab97f0ddc7602be52f07565c",
+      "recipe_sha256": "d559ee4615a2395a9eed41299ef324449e64936dff3a64cfcce401863bb9b931",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "3987ae2d99249f7c76fd5df6675673b54dfe1425fb83c11d07d75066a90e0d09",
-        "sha256": "267bd061afb464ba4f84b56bda0ad8480d8bed2bab97f0ddc7602be52f07565c",
+        "previous_sha256": "267bd061afb464ba4f84b56bda0ad8480d8bed2bab97f0ddc7602be52f07565c",
+        "sha256": "d559ee4615a2395a9eed41299ef324449e64936dff3a64cfcce401863bb9b931",
         "purpose": "editorial-review-only"
       }
     },
@@ -5155,11 +5155,11 @@
       "title": "Come attivare Stripe",
       "content_sha256": "d255305518a51993005a0d55ceefc47df09ad1ad76a0858fe76a59df2c14b27f",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "50a9585aa9bc575a6d276c6f3da0149b050cd1dc9b837e000781465ace8b41e6",
+      "recipe_sha256": "e6c5c820a84ef2c53ac9cc466a53e342e11d491827b5ee12c2fc20e3fc32bcd5",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "a05d1492319fbd7fcbbd96b8d8e323a0507949a3d121857b98a5770f1ec2d434",
-        "sha256": "50a9585aa9bc575a6d276c6f3da0149b050cd1dc9b837e000781465ace8b41e6",
+        "previous_sha256": "50a9585aa9bc575a6d276c6f3da0149b050cd1dc9b837e000781465ace8b41e6",
+        "sha256": "e6c5c820a84ef2c53ac9cc466a53e342e11d491827b5ee12c2fc20e3fc32bcd5",
         "purpose": "editorial-review-only"
       }
     },
@@ -5167,11 +5167,11 @@
       "title": "Come funziona per i tuoi atleti?",
       "content_sha256": "6fe7f2fd3393d4c2a8d863b1994c93961a32bbc6f0d6dcb4a68667ca0f4b9eea",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "29bd99295bc6ea40f8e456e9b27de4ddcddee08d06904a54e29bf0823806e68e",
+      "recipe_sha256": "e2367fb7bbf89da1fdfaad9752d9f5c5aed8c190d86242cca75516cf88ecc244",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "4ee63caa3701db3691a269f2825da9d5fb4d9b0fb6a46ce7af2f6568dcee9a2d",
-        "sha256": "d2e0ef8c1ad182891f023318f1fcc7c40847f09f2636e3a6f92ea25ddc56f679",
+        "previous_sha256": "29bd99295bc6ea40f8e456e9b27de4ddcddee08d06904a54e29bf0823806e68e",
+        "sha256": "e2367fb7bbf89da1fdfaad9752d9f5c5aed8c190d86242cca75516cf88ecc244",
         "purpose": "editorial-review-only"
       }
     },
@@ -5179,11 +5179,11 @@
       "title": "Domande frequenti",
       "content_sha256": "7cf2aea3c07f75fcb5369a99527346c7cb031148f26d92e3b844558507e62ade",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "e391c73902d912024d218729283050e4e39bcacde981e1bdc75293cc6f8835ee",
+      "recipe_sha256": "6d4c09918605ee6f8647df9b853ca4b7b5b31a47d068d15c6efb7bdf1399771a",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "4196d03b5b72712c644b049de73b5dfb472dab73db57a0079f80b0fc32f009e2",
-        "sha256": "e391c73902d912024d218729283050e4e39bcacde981e1bdc75293cc6f8835ee",
+        "previous_sha256": "e391c73902d912024d218729283050e4e39bcacde981e1bdc75293cc6f8835ee",
+        "sha256": "6d4c09918605ee6f8647df9b853ca4b7b5b31a47d068d15c6efb7bdf1399771a",
         "purpose": "editorial-review-only"
       }
     },
@@ -5203,11 +5203,11 @@
       "title": "I pagamenti sono sicuri?",
       "content_sha256": "c5755aa6b736278d337b07936c486bb24d2835d1c2718c77ef01af3820cd3477",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "baadb7642afbb2534320c1a46ff34ed1a8794f6034a46b236e2cf179ff384e56",
+      "recipe_sha256": "39abe1f242b516574ed90428e75735937d21e1f0b4fa95ddd6e60810dec1b5b0",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "5cf49452acd85b720410781c25dd4dc93ef1f4c68d069f308332d9ecf34a64fd",
-        "sha256": "dd054c7470f8a1a6c6c1323609622caf8055e547ec33f07090567c0bd2fcd7eb",
+        "previous_sha256": "baadb7642afbb2534320c1a46ff34ed1a8794f6034a46b236e2cf179ff384e56",
+        "sha256": "39abe1f242b516574ed90428e75735937d21e1f0b4fa95ddd6e60810dec1b5b0",
         "purpose": "editorial-review-only"
       }
     },
@@ -5215,11 +5215,11 @@
       "title": "Posso disattivare i pagamenti online?",
       "content_sha256": "47f26838623cf3d2b04a3f3915dafe934148b1627fdf082ab8691007a2a844ea",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "b5c83edf0e59e4dd14844f4c65fc8b39736444b1a32a253620bd64b015d5d7f5",
+      "recipe_sha256": "db726b65c657ac6b1fc214e7c64597703e7b3b723c6bdfe708e2bc6e0577fe26",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "7cee66733aa4021a44c1da052ec2c574713204c0a44737bac82787a7439bbc12",
-        "sha256": "b5c83edf0e59e4dd14844f4c65fc8b39736444b1a32a253620bd64b015d5d7f5",
+        "previous_sha256": "b5c83edf0e59e4dd14844f4c65fc8b39736444b1a32a253620bd64b015d5d7f5",
+        "sha256": "db726b65c657ac6b1fc214e7c64597703e7b3b723c6bdfe708e2bc6e0577fe26",
         "purpose": "editorial-review-only"
       }
     },
