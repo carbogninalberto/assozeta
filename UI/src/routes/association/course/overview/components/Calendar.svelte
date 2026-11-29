@@ -21,6 +21,7 @@
     import { UiApp } from 'shim/ui.js';
     import {normalizeCalendarEvents, serializeCalendarEvents} from 'utils/eventCalendar.js';
     import {recurringDates} from 'utils/dateValues.js';
+    import {describeEventMove} from 'utils/calendarEventMove.js';
 
     const EventCalendar = window.EventCalendar;
 
@@ -48,7 +49,59 @@
     let periodicStart = moment().format('HH:mm');
     let periodicEnd = moment().add(1, 'hours').format('HH:mm');
 
-    async function saveCalendarDirectly(updateEvents) {
+    // Drag and resize ask for confirmation and offer an undo, so an accidental
+    // drag no longer reschedules a lesson unnoticed.
+    async function confirmAndSaveMove(info) {
+        const event = info.event;
+        if (!canPerformAction('association.courses.update')) {
+            info.revert?.();
+            toast.error('Non hai i permessi per modificare gli eventi.');
+            return;
+        }
+        const oldSlot = {start: info.oldEvent?.start, end: info.oldEvent?.end};
+        const result = await swal.fire({
+            text: describeEventMove({
+                title: event.title,
+                oldStart: oldSlot.start,
+                oldEnd: oldSlot.end,
+                newStart: event.start,
+                newEnd: event.end,
+                allDay: event.allDay,
+            }),
+            icon: 'question',
+            showCancelButton: true,
+            buttonsStyling: false,
+            confirmButtonText: 'Sposta',
+            cancelButtonText: 'Annulla',
+            reverseButtons: true,
+            customClass: {
+                confirmButton: 'btn font-weight-bold btn-primary',
+                cancelButton: 'btn font-weight-bold btn-light-primary',
+            },
+        });
+        if (!result.isConfirmed) {
+            info.revert?.();
+            return;
+        }
+        const saved = await saveCalendarDirectly(calendar.getEvents(), {successMessage: null});
+        if (!saved) return;
+        toast.success('Evento spostato.', {
+            duration: 10000,
+            action: {label: 'Annulla', onClick: () => undoMove(event.id, oldSlot)},
+        });
+    }
+
+    async function undoMove(eventId, slot) {
+        const current = calendar?.getEventById(eventId);
+        if (!current || !slot.start) {
+            toast.error("Impossibile annullare lo spostamento: riapri l'evento e correggi la data.");
+            return;
+        }
+        calendar.updateEvent({...current, start: slot.start, end: slot.end});
+        await saveCalendarDirectly(calendar.getEvents(), {successMessage: 'Spostamento annullato.'});
+    }
+
+    async function saveCalendarDirectly(updateEvents, {successMessage = 'Calendario aggiornato con successo!'} = {}) {
         UiApp.blockPage({
             overlayColor: '#000000',
             state: 'primary',
@@ -69,15 +122,16 @@
         if (!response.error) {
             await initPage();
             await fetchData();
-            toast.success('Calendario aggiornato con successo!');
+            if (successMessage) toast.success(successMessage);
             calendarStatus = 2;
             if (google_sync_enabled)
                 setTimeout(() => {
                     syncGoogleCalendar();
                 }, 2000);
-        } else {
-            toast.error('Qualcosa è andato storto.');
+            return true;
         }
+        toast.error('Qualcosa è andato storto.');
+        return false;
     }
 
     let linkedEventHandled = null;
@@ -358,8 +412,11 @@
             },
 
             eventDrop: function (info) {
-                let updatedEvents = calendar.getEvents();
-                saveCalendarDirectly(updatedEvents);
+                return confirmAndSaveMove(info);
+            },
+
+            eventResize: function (info) {
+                return confirmAndSaveMove(info);
             },
         });
 
