@@ -7,10 +7,12 @@
 
 
 
-<div style="margin: auto; text-align: center;">
+<div style="margin: auto; text-align: center; max-width: 100%; padding: 0 1rem;">
     <div class="mb-10">
-        <h1 style="font-size: 20rem;">404</h1>
-        <h2 class="display-4 text-center text-dark-75 font-weight-bolder py-3">OPS! Pagina non trovata...</h2>
+        <h1 style="font-size: clamp(6rem, 35vw, 20rem); line-height: 1;">404</h1>
+        <h2 class="display-4 text-center text-dark-75 font-weight-bolder py-3" style="font-size: clamp(1.75rem, 8vw, 3.5rem); overflow-wrap: anywhere;">
+            OPS! Pagina non trovata...
+        </h2>
     </div>
     
 
@@ -26,6 +28,6 @@
             </svg>
             <!--end::Svg Icon-->
         </span>
-        Torna alla dashboard
+        Torna alla bacheca
     </a>
 </div>

@@ -15,6 +15,7 @@
     import { initTooltips } from 'shim/tooltip.js';
     import BottomBarFixedSave from 'components/inputs/BottomBarFixedSave.svelte';
     import TipTapEditor from 'components/inputs/TipTapEditor.svelte';
+    import {oemConfig} from 'store/instanceStore.js';
     import SimpleButton from 'components/buttons/simple-button.svelte';
     import {FileInput} from 'components/formBuilder/preview-blocks/index.js';
     sessionToken.useLocalStorage();
@@ -293,12 +294,12 @@
                                     disabled
                                     value={profileData.email} />
                             </div>
-                            <!-- add comment to update -->
-                            <span class="font-size-sm text-dark font-weight-bold"
-                                >Per modificare contatta
-                                <a href="mailto:{__bakney.OEM_CONFIG?.supportEmail}"
-                                    >{__bakney.OEM_CONFIG?.supportEmail}</a>
-                            </span>
+                            {#if $oemConfig?.supportEmail}
+                                <span class="font-size-sm text-dark font-weight-bold"
+                                    >Per modificarla contatta
+                                    <a href="mailto:{$oemConfig.supportEmail}">{$oemConfig.supportEmail}</a>
+                                </span>
+                            {/if}
                         </div>
                     </div>
 
@@ -490,11 +491,12 @@
                                 Firma del presidente
                             </div>
                             <div
-                                class="col-12 col-md-9 p-2 mx-4 mb-6 bg-light d-flex justify-content-between border rounded-lg">
+                                class="col-12 col-md-9 p-2 mx-md-4 mb-6 bg-light d-flex justify-content-between border rounded-lg">
                                 {#if profileData.sport_association.president_signature}
                                     <!-- {JSON.stringify(profileData.sport_association.president_signature)} -->
                                     <img
                                         height="100"
+                                        style="max-width: 100%; object-fit: contain;"
                                         src={profileData.sport_association.president_signature}
                                         alt="firma del presidente" />
                                 {:else}
@@ -559,10 +561,10 @@
                                 Timbro
                             </div>
                             <div
-                                class="col-12 col-md-9 p-2 mx-4 mb-6 bg-light d-flex justify-content-between border rounded-lg">
+                                class="col-12 col-md-9 p-2 mx-md-4 mb-6 bg-light d-flex justify-content-between border rounded-lg">
                                 {#if profileData.sport_association.stamp}
                                     <!-- {JSON.stringify(profileData.sport_association.stamp)} -->
-                                    <img height="100" src={profileData.sport_association.stamp} alt="timbro" />
+                                    <img height="100" style="max-width: 100%; object-fit: contain;" src={profileData.sport_association.stamp} alt="timbro" />
                                 {:else}
                                     Nessuno timbro presente, inseriscine uno.
                                 {/if}
@@ -889,7 +891,7 @@
                             <div class="col-lg-12 mt-6">
                                 <h5 class="font-weight-boldest mb-2 font-size-h2">Modello Modulo Iscrizione</h5>
                                 <p class="font-size-md mb-2 text-dark-75">
-                                    Puoi cambiare il modello delle ricevute cliccando sui pulsanti qui sotto.
+                                    Puoi cambiare il modello del modulo d'iscrizione cliccando sui pulsanti qui sotto.
                                 </p>
                             </div>
                         </div>
@@ -983,15 +985,17 @@
                         <label class="col-12 col-form-label font-weight-bolder text-left"
                             >Diritto di accesso dell'interessato</label>
 
-                        <div class="col-12 d-flex justify-content-start align-items-center mb-3">
-                            <a
-                                href="mailto:{__bakney.OEM_CONFIG?.supportEmail}"
-                                class="btn btn-sm btn-secondary font-weight-bolder mr-2">Invia un'email di richiesta</a>
-                        </div>
+                        {#if $oemConfig?.supportEmail}
+                            <div class="col-12 d-flex justify-content-start align-items-center mb-3">
+                                <a
+                                    href="mailto:{$oemConfig.supportEmail}"
+                                    class="btn btn-sm btn-secondary font-weight-bolder mr-2">Invia un'email di richiesta</a>
+                            </div>
+                        {/if}
 
                         <div class="col-12 d-flex justify-content-start align-items-center">
                             <small class="text-muted font-size-sm lh-xs">
-                                Secondo l'artico 15 del GDPR, hai il diritto di richiedere i dati personali che abbiamo
+                                Secondo l'articolo 15 del GDPR, hai il diritto di richiedere i dati personali che abbiamo
                                 raccolto su di te.
                             </small>
                         </div>
@@ -1107,7 +1111,7 @@
 
                         <div class="col-12 d-flex justify-content-start align-items-center mb-24">
                             <small class="text-muted font-size-sm lh-xs">
-                                Il tuo account verrà eliminato definitivamento dopo 30 giorni dalla richiesta, se non
+                                Il tuo account verrà eliminato definitivamente dopo 30 giorni dalla richiesta, se non
                                 accedi. <br />
                                 <b>Per annullare la richiesta, accedi al tuo account prima della scadenza.</b>
                             </small>

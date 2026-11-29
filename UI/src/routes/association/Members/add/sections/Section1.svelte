@@ -5,6 +5,7 @@
     import {newAssociate} from 'store/stores';
     import {onMount} from 'svelte';
     import Select from 'svelte-select';
+    import {selectAria} from 'utils/selectAria.js';
     import {AssociateRole, AssociateRoleOptions, MembersListType, MembersListTypeOptions} from 'utils/enumUtils';
 
     newUserAccount.useLocalStorage();
@@ -125,7 +126,7 @@
                 <div class="form-group">
                     <!-- svelte-ignore a11y-label-has-associated-control -->
                     <div class="radio-inline margin-tb-2">
-                        <Select
+                        <Select {...selectAria}
                             hideEmptyState={true}
                             items={availablePlans || []}
                             placeholder="Seleziona una quota associativa"
@@ -159,7 +160,7 @@
                 <div class="form-group">
                     <!-- svelte-ignore a11y-label-has-associated-control -->
                     <div class="radio-inline margin-tb-2">
-                        <Select
+                        <Select {...selectAria}
                             hideEmptyState={true}
                             items={availableMembershipPlans || []}
                             placeholder="Seleziona una quota di tesseramento"

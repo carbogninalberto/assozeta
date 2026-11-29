@@ -6,7 +6,7 @@
     import {scale} from 'svelte/transition';
     import * as easing from 'svelte/easing';
     import {CaretCircleDown, CaretCircleUp, RepeatOnce, Smiley} from 'phosphor-svelte';
-    import ContentLoader from 'svelte-content-loader';
+    import FluidContentLoader from 'components/loading/FluidContentLoader.svelte';
     import {toast} from 'svelte-sonner';
     import {blockPage, unblockPage} from 'store/loadingStore.js';
 
@@ -198,7 +198,7 @@
                 {/each}
             </div>
         {:else}
-            <ContentLoader width="100%" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+            <FluidContentLoader primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
         {/if}
     </div>
 </div>

@@ -3,7 +3,7 @@
     import {apiFetch, replaceUID} from 'utils/ApiMiddleware';
     import {canPerformAction} from 'utils/Permissions';
     import {toast} from 'svelte-sonner';
-    import ContentLoader from 'svelte-content-loader';
+    import FluidContentLoader from 'components/loading/FluidContentLoader.svelte';
     import {NotePencil, ChatsCircle} from 'phosphor-svelte';
     import MessageModal from 'components/staffboard/MessageModal.svelte';
     import MessageContent from 'components/staffboard/MessageContent.svelte';
@@ -166,16 +166,12 @@
                 {:else}
                     {#if loading}
                         <div role="status" aria-label="Caricamento bacheca in corso">
-                            <ContentLoader
-                                width="100%"
-                                height="260"
-                                backgroundColor="var(--bg-surface-secondary)"
-                                foregroundColor="var(--border-color)">
+                            <FluidContentLoader height={260}>
                                 <rect x="0" y="15" rx="4" ry="4" width="40%" height="16" />
                                 <rect x="0" y="45" rx="4" ry="4" width="100%" height="45" />
                                 <rect x="0" y="125" rx="4" ry="4" width="40%" height="16" />
                                 <rect x="0" y="155" rx="4" ry="4" width="100%" height="45" />
-                            </ContentLoader>
+                            </FluidContentLoader>
                         </div>
                     {:else if loadError}
                         <div class="text-center py-10" role="alert">

@@ -1151,11 +1151,13 @@ export default {
         ],
     }),
     '/stripe/onboarding': wrap({
-        asyncComponent: () => import('./routes/stripe/Onboarding.svelte'),
+        // Connect is off on self-hosted instances: send old links to the Stripe settings.
+        asyncComponent: () =>
+            isSelfHostedMode()
+                ? import('./routes/stripe/ConnectDisabled.svelte')
+                : import('./routes/stripe/Onboarding.svelte'),
         conditions: [
             () => {
-                if (isSelfHostedMode()) return false;
-
                 if (isLogged()) {
                     currentPage.set('onboarding');
                     return true;
@@ -1169,11 +1171,13 @@ export default {
         ],
     }),
     '/stripe/onboarded': wrap({
-        asyncComponent: () => import('./routes/stripe/Onboarded.svelte'),
+        // Connect is off on self-hosted instances: send old links to the Stripe settings.
+        asyncComponent: () =>
+            isSelfHostedMode()
+                ? import('./routes/stripe/ConnectDisabled.svelte')
+                : import('./routes/stripe/Onboarded.svelte'),
         conditions: [
             () => {
-                if (isSelfHostedMode()) return false;
-
                 if (isLogged()) {
                     currentPage.set('onboarded');
                     return true;
