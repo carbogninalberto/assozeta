@@ -254,8 +254,8 @@
             document.querySelectorAll('.popover').forEach(popover => popover.remove());
             document.querySelectorAll('.tooltip').forEach(popover => popover.remove());
         });
-        await checkUserData();
-        setInterval(() => { if ($sessionToken && $location !== '/error') checkUserData(); }, 5000);
+        await checkUserData({verifyPermissions: true});
+        setInterval(() => { if ($sessionToken && $location !== '/error') checkUserData({verifyPermissions: true}); }, 5000);
 
         if (
             sessionStorage.getItem('redirectAfterLogin') == 1 &&
@@ -333,7 +333,10 @@
         }
     });
 
-    function checkUserData() {
+    // verifyPermissions: startup and the periodic check also reload an association
+    // identity whose stored permissions are empty (not on every render, so a login
+    // in progress is not interrupted).
+    function checkUserData({verifyPermissions = false} = {}) {
         if (isChangingIdentity()) return;
         let userDataStr = localStorage.getItem('userData');
         let parsedUserData = null;
@@ -347,7 +350,8 @@
 
         if ($sessionToken) {
             // Valid data exists for current user - skip reload
-            if (hasUsableUserContext({userData: parsedUserData, role: $role, permissions: readStoredPermissions()})) {
+            const permissionsReady = !verifyPermissions || hasUsableUserContext({userData: parsedUserData, role: $role, permissions: readStoredPermissions()});
+            if (parsedUserData?.user_id && $role && permissionsReady) {
                 // Not in switched mode, data is valid
                 if (!isSwitchedUser) return;
                 // In switched mode, check if data matches the switched user

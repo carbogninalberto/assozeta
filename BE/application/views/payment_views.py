@@ -1665,7 +1665,7 @@ def payment_list_export(request):
                         ','.join(
                             [payment_categories_dict[mpc['payment_category_id']] for mpc in
                              payment.meta_payment_categories
-                             if 'payment_category_id' in mpc and mpc['payment_category_id'] in payment_categories_dict.keys()
+                             if mpc['payment_category_id'] in payment_categories_dict.keys()
                              ]) if payment.meta_payment_categories and len(payment.meta_payment_categories) > 0
                         else '',
                         payment.custom_accounts.name,
@@ -1692,7 +1692,7 @@ def payment_list_export(request):
                         ','.join(
                             [payment_categories_dict[mpc['payment_category_id']] for mpc in
                              payment.meta_payment_categories
-                             if 'payment_category_id' in mpc and mpc['payment_category_id'] in payment_categories_dict.keys()
+                             if mpc['payment_category_id'] in payment_categories_dict.keys()
                              ]) if payment.meta_payment_categories and len(payment.meta_payment_categories) > 0
                         else '',
                         payment.payment_category.name if payment.payment_category else '-',
