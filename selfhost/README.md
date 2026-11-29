@@ -134,7 +134,9 @@ on Garage also reach MinIO. Use this command for existing data each time you
 change stores. Editing the backend selector alone bypasses synchronization.
 
 `upgrade VERSION` keeps the selected store and includes its documents in
-the pre-upgrade backup. `backup` and `restore ARCHIVE` also operate on that store. An
+the pre-upgrade backup. The first signed Garage upgrade is rehearsed from the
+release that introduces Garage to the following release.
+`backup` and `restore ARCHIVE` also operate on that store. An
 archive from either backend can be restored to the other with the same
 `AWS_LOCATION`. For a disposable end-to-end rehearsal using release images,
 run `selfhost/tests/storage-roundtrip.sh VERSION` on a Docker host. It starts
