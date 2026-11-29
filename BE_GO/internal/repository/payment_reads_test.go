@@ -109,6 +109,27 @@ func TestPaymentReadsAccountChangesStatement(t *testing.T) {
 	}
 }
 
+// TestPaymentExportCoursesStatement checks each course row against the export
+// filter by payment key: no parameter lists the exported ids.
+func TestPaymentExportCoursesStatement(t *testing.T) {
+	group, scope := "20000000-0000-4000-8000-000000000002", "10000000-0000-4000-8000-000000000001"
+	filter := domain.PaymentReadsFilter{AssociationID: scope, Scope: &scope, Group: &group}
+	args := personaArgs{}
+	statement := paymentExportCoursesStatement(filter, &args)
+	for _, want := range []string{" AND p.payment_id=cs.payment_id)", " AND p.payment_id=ci.payment_id)", "TRUE AS subscription", "FALSE AS subscription",
+		"ORDER BY cs.payment_id, cs.course_subscription_id", "ORDER BY ci.payment_id, ci.course_subscription_installment_id"} {
+		if !strings.Contains(statement, want) {
+			t.Errorf("statement misses %q:\n%s", want, statement)
+		}
+	}
+	if strings.Contains(statement, "string_to_array") {
+		t.Errorf("the exported ids must not be passed as a list:\n%s", statement)
+	}
+	if got := args[len(args)-2]; got != filter.Group {
+		t.Errorf("installments must be group-aware, got %v", got)
+	}
+}
+
 // TestBalanceAccountsQueryInlinesPayments keeps the payments CTE inlined, so
 // each account reads its own payments by index.
 func TestBalanceAccountsQueryInlinesPayments(t *testing.T) {
