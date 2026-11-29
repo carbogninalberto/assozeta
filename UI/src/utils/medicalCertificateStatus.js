@@ -40,6 +40,27 @@ function daysText(days) {
     return `${days} ${days === 1 ? 'giorno' : 'giorni'}`;
 }
 
+/**
+ * The certificate warnings of an athlete's current subscriptions (expired or expiring, soonest first).
+ * A subscription without a certificate is reported as missing.
+ */
+export function certificateWarnings(subscriptions, today = new Date()) {
+    return (subscriptions || [])
+        .filter(sub => sub && sub.is_current)
+        .map(sub => {
+            const status = sub.medical == null ? 'missing' : certificateStatus(sub.medical_expiration_date, today);
+            return {
+                subscription_id: sub.subscription_id,
+                name: [sub.associate?.first_name, sub.associate?.last_name].filter(Boolean).join(' '),
+                status,
+                expiration: status === 'missing' ? null : String(sub.medical_expiration_date || '').slice(0, 10) || null,
+                days: certificateDaysLeft(sub.medical_expiration_date, today),
+            };
+        })
+        .filter(warning => warning.status !== 'valid')
+        .sort((a, b) => (a.days ?? -Infinity) - (b.days ?? -Infinity));
+}
+
 /** A short Italian description of the state, e.g. 'Scade oggi', 'Scaduto da 3 giorni'. */
 export function certificateStatusText(expiration, today = new Date()) {
     const days = certificateDaysLeft(expiration, today);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {certificateDaysLeft, certificateStatus, certificateStatusText} from './medicalCertificateStatus.js';
+import {certificateDaysLeft, certificateStatus, certificateStatusText, certificateWarnings} from './medicalCertificateStatus.js';
 
 const today = new Date(2026, 10, 29, 23, 30);
 
@@ -26,4 +26,21 @@ test('describes the state', () => {
     assert.equal(certificateStatusText('2026-11-30', today), 'Scade tra 1 giorno');
     assert.equal(certificateStatusText('2026-11-26', today), 'Scaduto da 3 giorni');
     assert.equal(certificateStatusText('', today), 'Certificato mancante');
+});
+
+test('lists the warnings of current subscriptions only, soonest first', () => {
+    const sub = (id, expiration, extra = {}) => ({subscription_id: id, is_current: true, medical: 'm', medical_expiration_date: expiration,
+        associate: {first_name: 'Nome', last_name: id}, ...extra});
+    const warnings = certificateWarnings([
+        sub('valid', '2027-06-01'),
+        sub('soon', '2026-12-09'),
+        sub('expired', '2026-11-20'),
+        sub('past', '2026-11-01', {is_current: false}),
+        sub('none', null, {medical: null}),
+    ], today);
+    assert.deepEqual(warnings.map(w => [w.subscription_id, w.status, w.days]),
+        [['none', 'missing', null], ['expired', 'expired', -9], ['soon', 'expiring', 10]]);
+    assert.equal(warnings[2].expiration, '2026-12-09');
+    assert.equal(warnings[2].name, 'Nome soon');
+    assert.deepEqual(certificateWarnings(undefined, today), []);
 });
