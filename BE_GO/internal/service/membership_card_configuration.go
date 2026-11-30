@@ -54,14 +54,19 @@ func (s *MembershipCardConfigurations) ensure(ctx context.Context, owner, associ
 		return nil, err
 	}
 	defer tx.Rollback()
-	if err = tx.LockAssociation(ctx, owner, association); err != nil {
-		return nil, err
-	}
-	config, err := tx.FirstConfiguration(ctx, association)
+	// An existing configuration needs no row lock, so the usual login commits
+	// without a WAL flush. Only a missing one locks the parent association.
+	config, found, err := tx.ExistingConfiguration(ctx, owner, association)
 	if err != nil {
 		return nil, err
 	}
+	if !found {
+		return nil, domain.ErrAssociationNotFound
+	}
 	if config == nil {
+		if err = tx.LockAssociation(ctx, owner, association); err != nil {
+			return nil, err
+		}
 		id := uuid.NewString()
 		config = &domain.MembershipCardConfiguration{ID: id, AssociationID: association, CustomizedTemplate: json.RawMessage("null")}
 		if audit.ActorID == nil {
@@ -73,11 +78,19 @@ func (s *MembershipCardConfigurations) ensure(ctx context.Context, owner, associ
 			"emit_only_on_approval": {"None", "False"},
 			"customized_template":   {"None", "null"},
 		}}
-		if err = tx.CreateDefault(ctx, id, association); err != nil {
+		created, err := tx.CreateDefault(ctx, id, association)
+		if err != nil {
 			return nil, err
 		}
-		if err = tx.AppendConfigurationAudit(ctx, event); err != nil {
+		if created {
+			if err = tx.AppendConfigurationAudit(ctx, event); err != nil {
+				return nil, err
+			}
+		} else if config, err = tx.FirstConfiguration(ctx, association); err != nil {
 			return nil, err
+		} else if config == nil {
+			// Created and removed while this call waited for the lock.
+			return nil, domain.ErrCardConfigurationConflict
 		}
 	}
 	if config.AssociationID != association {

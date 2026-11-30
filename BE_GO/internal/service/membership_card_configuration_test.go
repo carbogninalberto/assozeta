@@ -11,6 +11,7 @@ import (
 
 type cardStoreStub struct {
 	begins   int
+	missing  bool
 	existing *domain.MembershipCardConfiguration
 	conflict bool
 	txs      []*cardTxStub
@@ -20,6 +21,7 @@ type cardTxStub struct {
 	event                      domain.MembershipCardConfigurationAudit
 	owner, association         string
 	created, committed, rolled bool
+	locked                     bool
 }
 
 func (s *cardStoreStub) BeginCardConfiguration(context.Context) (domain.MembershipCardConfigurationTransaction, error) {
@@ -28,16 +30,20 @@ func (s *cardStoreStub) BeginCardConfiguration(context.Context) (domain.Membersh
 	s.txs = append(s.txs, tx)
 	return tx, nil
 }
-func (t *cardTxStub) LockAssociation(_ context.Context, owner, association string) error {
+func (t *cardTxStub) ExistingConfiguration(_ context.Context, owner, association string) (*domain.MembershipCardConfiguration, bool, error) {
 	t.owner, t.association = owner, association
+	return t.store.existing, !t.store.missing, nil
+}
+func (t *cardTxStub) LockAssociation(_ context.Context, owner, association string) error {
+	t.locked = true
 	return nil
 }
 func (t *cardTxStub) FirstConfiguration(context.Context, string) (*domain.MembershipCardConfiguration, error) {
 	return t.store.existing, nil
 }
-func (t *cardTxStub) CreateDefault(context.Context, string, string) error {
+func (t *cardTxStub) CreateDefault(context.Context, string, string) (bool, error) {
 	t.created = true
-	return nil
+	return true, nil
 }
 func (t *cardTxStub) AppendConfigurationAudit(_ context.Context, event domain.MembershipCardConfigurationAudit) error {
 	t.event = event
@@ -61,7 +67,7 @@ func TestMembershipCardRoleOwnerAndAudit(t *testing.T) {
 		t.Fatal("default configuration differs")
 	}
 	tx := store.txs[0]
-	if tx.owner != owner || !tx.created || !tx.committed || tx.event.Context.ActorEmail != nil || len(tx.event.Changes) != 4 {
+	if tx.owner != owner || !tx.locked || !tx.created || !tx.committed || tx.event.Context.ActorEmail != nil || len(tx.event.Changes) != 4 {
 		t.Fatal("wrong owner/audit attribution or missing atomic effects")
 	}
 	for _, account := range []domain.Account{{Role: 2}, {Role: 1, Superuser: true}, {Role: 3, Superuser: true}} {
@@ -90,5 +96,18 @@ func TestMembershipCardForeignExistingRowRejected(t *testing.T) {
 	result, err := NewMembershipCardConfigurations(store, time.Now).ForLogin(context.Background(), domain.Account{ID: "owner", Role: 1}, "association", domain.LoginAuditContext{})
 	if result != nil || !errors.Is(err, domain.ErrAssociationNotFound) || store.txs[0].committed {
 		t.Fatal("foreign stored configuration admitted")
+	}
+}
+func TestMembershipCardExistingConfigurationTakesNoLock(t *testing.T) {
+	store := &cardStoreStub{existing: &domain.MembershipCardConfiguration{ID: "config", AssociationID: "association", EmitOnlyOnApproval: true, CustomizedTemplate: []byte(`{"a":1}`)}}
+	result, err := NewMembershipCardConfigurations(store, time.Now).ForLogin(context.Background(), domain.Account{ID: "owner", Role: 1}, "association", domain.LoginAuditContext{})
+	tx := store.txs[0]
+	if err != nil || result == nil || !result.EmitOnlyOnApproval || string(result.CustomizedTemplate) != `{"a":1}` || tx.locked || tx.created || !tx.committed {
+		t.Fatal("existing configuration was locked, recreated or not returned")
+	}
+	store = &cardStoreStub{missing: true}
+	result, err = NewMembershipCardConfigurations(store, time.Now).ForLogin(context.Background(), domain.Account{ID: "owner", Role: 1}, "association", domain.LoginAuditContext{})
+	if result != nil || !errors.Is(err, domain.ErrAssociationNotFound) || store.txs[0].locked || store.txs[0].created {
+		t.Fatal("missing association produced or locked a configuration")
 	}
 }

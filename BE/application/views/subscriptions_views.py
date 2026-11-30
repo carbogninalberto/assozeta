@@ -485,7 +485,7 @@ def subscription_add(request):
         # Handle single subscription
         logger.info("Creating single subscription")
         ok, fresh_sub = create_subscription(data, request.user, request.headers.get('authorization'), is_athlete_request,
-                                            requester=request.subscription_requester)
+                                            requester=request.subscription_requester, require_minor_tutor=True)
         logger.info(f"is creation successful: {ok}")
         payment_amount = fresh_sub.payment.amount if fresh_sub.payment is not None else 0
         payment_id = fresh_sub.payment.payment_id if fresh_sub.payment is not None else None

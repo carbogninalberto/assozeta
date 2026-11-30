@@ -1166,13 +1166,17 @@
    "setup": null
   },
   {
-   "name": "subscription-create-born-date-missing-server-error",
+   "name": "subscription-create-born-date-missing-required",
    "actor": "owner",
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "This field is required."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {
@@ -1193,13 +1197,17 @@
    "setup": null
   },
   {
-   "name": "subscription-create-born-date-unparsed-server-error",
+   "name": "subscription-create-born-date-unparsed-invalid",
    "actor": "owner",
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "Date has wrong format. Use one of these formats instead: DD/MM/YYYY."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {
@@ -1221,13 +1229,17 @@
    "setup": null
   },
   {
-   "name": "subscription-create-born-date-none-server-error",
+   "name": "subscription-create-born-date-none-required",
    "actor": "owner",
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "This field is required."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {
@@ -1241,6 +1253,141 @@
      "sex": "M"
     },
     "associate_tutor_data": null,
+    "signature": {
+     "there_is_signature": false,
+     "data": ""
+    }
+   },
+   "setup": null
+  },
+  {
+   "name": "subscription-create-born-date-empty-required",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/subscription/add",
+   "headers": {},
+   "status": 400,
+   "response": {
+    "born_date": [
+     "This field is required."
+    ]
+   },
+   "effect": null,
+   "body": {
+    "new_user_account": {
+     "new_member": false
+    },
+    "associate_data": {
+     "first_name": "Rita",
+     "last_name": "Vuota",
+     "tax_code": "X",
+     "born_date": "",
+     "sex": "M"
+    },
+    "associate_tutor_data": null,
+    "signature": {
+     "there_is_signature": false,
+     "data": ""
+    }
+   },
+   "setup": null
+  },
+  {
+   "name": "subscription-create-born-date-blank-required",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/subscription/add",
+   "headers": {},
+   "status": 400,
+   "response": {
+    "born_date": [
+     "This field is required."
+    ]
+   },
+   "effect": null,
+   "body": {
+    "new_user_account": {
+     "new_member": false
+    },
+    "associate_data": {
+     "first_name": "Rita",
+     "last_name": "Vuota",
+     "tax_code": "X",
+     "born_date": "  ",
+     "sex": "M"
+    },
+    "associate_tutor_data": null,
+    "signature": {
+     "there_is_signature": false,
+     "data": ""
+    }
+   },
+   "setup": null
+  },
+  {
+   "name": "subscription-create-minor-without-tutor",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/subscription/add",
+   "headers": {},
+   "status": 400,
+   "response": {
+    "associate_tutor_data": [
+     "Per un minorenne inserisci nome e cognome del tutore."
+    ]
+   },
+   "effect": null,
+   "body": {
+    "new_user_account": {
+     "new_member": false
+    },
+    "associate_data": {
+     "first_name": "Lia",
+     "last_name": "Sola",
+     "tax_code": "SLOLIA15A41H501K",
+     "born_date": "01/01/2015",
+     "sex": "F",
+     "is_minor": true
+    },
+    "associate_tutor_data": null,
+    "signature": {
+     "there_is_signature": false,
+     "data": ""
+    }
+   },
+   "setup": null
+  },
+  {
+   "name": "subscription-create-minor-tutor-without-names",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/subscription/add",
+   "headers": {},
+   "status": 400,
+   "response": {
+    "associate_tutor_data": [
+     "Per un minorenne inserisci nome e cognome del tutore."
+    ]
+   },
+   "effect": null,
+   "body": {
+    "new_user_account": {
+     "new_member": false
+    },
+    "associate_data": {
+     "first_name": "Lia",
+     "last_name": "Sola",
+     "tax_code": "SLOLIA15A41H501K",
+     "born_date": "01/01/2015",
+     "sex": "F",
+     "is_minor": "true"
+    },
+    "associate_tutor_data": {
+     "first_name": " ",
+     "last_name": "Sola",
+     "tax_code": "SLOMRA80A01H501K",
+     "sex": "M"
+    },
     "signature": {
      "there_is_signature": false,
      "data": ""
@@ -1574,13 +1721,17 @@
    "setup": null
   },
   {
-   "name": "subscription-create-born-date-italian-month-server-error",
+   "name": "subscription-create-born-date-italian-month-invalid",
    "actor": "owner",
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "Date has wrong format. Use one of these formats instead: DD/MM/YYYY."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {
@@ -1602,13 +1753,17 @@
    "setup": null
   },
   {
-   "name": "subscription-create-born-date-five-numbers-server-error",
+   "name": "subscription-create-born-date-five-numbers-invalid",
    "actor": "owner",
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "Date has wrong format. Use one of these formats instead: DD/MM/YYYY."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {
@@ -1630,13 +1785,17 @@
    "setup": null
   },
   {
-   "name": "subscription-create-born-date-false-server-error",
+   "name": "subscription-create-born-date-false-invalid",
    "actor": "owner",
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "Date has wrong format. Use one of these formats instead: DD/MM/YYYY."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {
@@ -19194,13 +19353,17 @@
    "setup": null
   },
   {
-   "name": "subscription-create-born-date-list-server-error",
+   "name": "subscription-create-born-date-list-invalid",
    "actor": "owner",
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "Date has wrong format. Use one of these formats instead: DD/MM/YYYY."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {
@@ -19224,13 +19387,17 @@
    "setup": null
   },
   {
-   "name": "subscription-create-born-date-dict-server-error",
+   "name": "subscription-create-born-date-dict-invalid",
    "actor": "owner",
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "Date has wrong format. Use one of these formats instead: DD/MM/YYYY."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {
@@ -19259,8 +19426,12 @@
    "method": "POST",
    "path": "/subscription/add",
    "headers": {},
-   "status": 500,
-   "response": "<stable-server-error-page>",
+   "status": 400,
+   "response": {
+    "born_date": [
+     "Date has wrong format. Use one of these formats instead: DD/MM/YYYY."
+    ]
+   },
    "effect": null,
    "body": {
     "new_user_account": {

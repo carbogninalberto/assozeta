@@ -207,7 +207,7 @@ func TestLoginResponsePostgres(t *testing.T) {
 			tc := fixture.Cases[36+i%12]
 			queries := tc.Queries
 			if tc.Created {
-				queries = 7
+				queries = 6 // created by the first pass; now one unlocked card read
 			}
 			want += int64(queries + responseFenceQueries(tc))
 			service := builder(db, tc)
@@ -291,7 +291,7 @@ func TestLoginResponsePostgres(t *testing.T) {
 			}()
 		}
 		wg.Wait()
-		if counter.count.Load() != 352 || db.Stats().InUse != 0 {
+		if counter.count.Load() != 320 || db.Stats().InUse != 0 { // 32 x 10: the existing card is one unlocked read
 			t.Fatalf("query bound/pool release: %d", counter.count.Load())
 		}
 	})

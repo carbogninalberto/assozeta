@@ -8,7 +8,9 @@ an owner sets data['sport_association']; without every required key
 outside the quick branch the answer is 400 {"msg": "validation errors."}.
 
 create_subscription runs in one transaction.atomic(), in this order:
-dateutil's parse of str(associate_data['born_date']) (500 when it fails); with
+dateutil's parse of str(associate_data['born_date']) (missing, null or blank:
+400 'required'; unreadable: 400 DD/MM/YYYY format); for subscription/add's
+single subscription, a minor (is_minor true) without a named tutor is 400; with
 a tutor dict: address city/cap copies, e-mail clean-up (check_email: an
 invalid one is dropped) and sex upper-casing; user.sport_association (an
 athlete is PermissionDenied 'User is not a sport association'); the season
@@ -238,10 +240,24 @@ add('list-body-server-error', 'owner', 500, SERVER, body=[])
 add('quick-without-associate', 'owner', 400, VALIDATION, query='?m=only_associate', body=request(person('Rita', 'R', 'X')))
 add('athlete-denied', 'athlete', 403, {'detail': 'User is not a sport association'}, body=request(person('Rita', 'R', 'X')))
 add('owner-without-association-server-error', 'owner_without_association', 500, SERVER, body=request(person('Rita', 'R', 'X')))
-add('born-date-missing-server-error', 'owner', 500, SERVER,
+# _associate_born_date: a missing, null or blank birth date is the field's 'required' error, a text dateutil does not
+# read its format error; both are 400 before any write (formerly the 500 page).
+BORN_REQUIRED = {'born_date': ['This field is required.']}
+add('born-date-missing-required', 'owner', 400, BORN_REQUIRED,
     body=request({'first_name': 'Rita', 'last_name': 'Senzadata', 'tax_code': 'X', 'sex': 'F'}))
-add('born-date-unparsed-server-error', 'owner', 500, SERVER, body=request(person('Rita', 'Rotta', 'X', born='non una data')))
-add('born-date-none-server-error', 'owner', 500, SERVER, body=request(person('Rita', 'Rotta', 'X', born=None)))
+add('born-date-unparsed-invalid', 'owner', 400, {'born_date': ['Date has wrong format. Use one of these formats instead: DD/MM/YYYY.']},
+    body=request(person('Rita', 'Rotta', 'X', born='non una data')))
+add('born-date-none-required', 'owner', 400, BORN_REQUIRED, body=request(person('Rita', 'Rotta', 'X', born=None)))
+add('born-date-empty-required', 'owner', 400, BORN_REQUIRED, body=request(person('Rita', 'Vuota', 'X', born='')))
+add('born-date-blank-required', 'owner', 400, BORN_REQUIRED, body=request(person('Rita', 'Vuota', 'X', born='  ')))
+# _require_minor_tutor (subscription/add's single subscription): is_minor sent true needs a tutor with a first and a
+# last name; nothing is written.
+MINOR_TUTOR = {'associate_tutor_data': ['Per un minorenne inserisci nome e cognome del tutore.']}
+add('minor-without-tutor', 'owner', 400, MINOR_TUTOR,
+    body=request(person('Lia', 'Sola', 'SLOLIA15A41H501K', born='01/01/2015', is_minor=True, sex='F')))
+add('minor-tutor-without-names', 'owner', 400, MINOR_TUTOR,
+    body=request(person('Lia', 'Sola', 'SLOLIA15A41H501K', born='01/01/2015', is_minor='true', sex='F'),
+                 tutor={'first_name': ' ', 'last_name': 'Sola', 'tax_code': 'SLOMRA80A01H501K', 'sex': 'M'}))
 add('medical-certificate-none-server-error', 'owner', 500, SERVER,
     body=request(person('Rita', 'Medica', 'MDCRTI90C41H501K'), medical_certificate=None))
 add('subscription-type-not-a-number-server-error', 'owner', 500, SERVER,
@@ -255,13 +271,13 @@ add('associate-invalid-fields', 'owner', 400, {
     'email': ['Enter a valid email address.'], 'sex': ['"X" is not a valid choice.']},
     body=request(person('Rita', 'Errata', 'RRTRTI90C41H501K', born='1990-03-15', sex='X', email='non-valida', address_cap='12a')))
 # The birth date is first read by dateutil (the age), day first unless the text starts with the year; the serializer then
-# takes DD/MM/YYYY only. Text dateutil does not read is the 500 page.
+# takes DD/MM/YYYY only. Text dateutil does not read is the same format error.
 BORN_FORMAT = {'born_date': ['Date has wrong format. Use one of these formats instead: DD/MM/YYYY.']}
 for label, born in (('dashed', '15-03-1990'), ('dotted', '15.03.1990'), ('month-name', 'March 15, 1990'), ('with-time', '1990-03-15 10:30'),
                     ('integer', 19900315), ('year-only', '1990')):
     add(f'born-date-{label}-serializer-rejects', 'owner', 400, BORN_FORMAT, body=request(person('Rita', 'Formato', 'FRMRTI90C41H501K', born=born)))
 for label, born in (('italian-month', '15 marzo 1990'), ('five-numbers', '1 2 3 4 5'), ('false', False)):
-    add(f'born-date-{label}-server-error', 'owner', 500, SERVER, body=request(person('Rita', 'Formato', 'FRMRTI90C41H501K', born=born)))
+    add(f'born-date-{label}-invalid', 'owner', 400, BORN_FORMAT, body=request(person('Rita', 'Formato', 'FRMRTI90C41H501K', born=born)))
 add('signature-data-required', 'owner', 400, {'data': ['This field is required.']},
     body=request(person('Rita', 'Firma', 'FRMRTI90C41H501K'), signature={'there_is_signature': False}))
 add('signature-blank-when-signed', 'owner', 400, {'data': ['La firma è obbligatoria.']},
@@ -1337,14 +1353,14 @@ add('minor-day-first-birth-date', 'owner', 200, SUCCESS(25.0), body=request(youn
 # The first step is person_date(str(associate_data['born_date'])): Python str() of a float is its repr ('25.5',
 # '2000.0'), of a list or dict its repr ("['01/01/2000']", "{'d': '01/01/2000'}"). dateutil reads '25.5' as a date,
 # which AssociateSerializer's DateField then rejects because the value is a float; '2000.0' and the containers are
-# texts dateutil does not read, so the call raises before any write. A tutor is saved only when its serializer is
+# texts dateutil does not read: the format error before any write. A tutor is saved only when its serializer is
 # valid: an invalid one is skipped, like a tutor whose birth date is text in another format.
 add('born-date-float-invalid', 'owner', 400, BORN_FORMAT, body=request(person('Fiamma', 'Mobile', 'FLMMBL90A41H501K', born=25.5)))
-add('born-date-list-server-error', 'owner', 500, SERVER,
+add('born-date-list-invalid', 'owner', 400, BORN_FORMAT,
     body=request(person('Lino', 'Lista', 'LSTLNI90A41H501L', born=['01/01/2000'])))
-add('born-date-dict-server-error', 'owner', 500, SERVER,
+add('born-date-dict-invalid', 'owner', 400, BORN_FORMAT,
     body=request(person('Dino', 'Dizionario', 'DZNDNI90A41H501M', born={'d': '01/01/2000'})))
-add('born-date-integer-text-float', 'owner', 500, SERVER,
+add('born-date-integer-text-float', 'owner', 400, BORN_FORMAT,
     body=request(person('Ivan', 'Virgola', 'VGNIVN90A41H501N', born=2000.0)))
 
 tutor_listed = person('Nina', 'Tutelata', 'TTLNNA15A41H501P', born='01/01/2015', is_minor=True, sex='F')
