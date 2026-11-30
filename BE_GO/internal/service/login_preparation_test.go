@@ -21,10 +21,13 @@ type preparationStub struct {
 func (s *preparationStub) BeginLoginPreparation(context.Context) (domain.LoginPreparationTransaction, error) {
 	return s, nil
 }
-func (s *preparationStub) AccountForUpdate(context.Context, string) (domain.LoginChallenge, error) {
+func (s *preparationStub) Account(context.Context, string) (domain.LoginChallenge, error) {
 	return s.state, nil
 }
-func (s *preparationStub) SetUsername(_ context.Context, _, value string) error {
+func (s *preparationStub) SetUsername(_ context.Context, _, before, after string) error {
+	if before != s.state.Username {
+		return errors.New("stale username guard")
+	}
 	s.events = append(s.events, "username")
 	return nil
 }
@@ -95,5 +98,30 @@ func TestLoginPreparationRetriesTransactionConflict(t *testing.T) {
 	result, err := NewLoginPreparation(store, time.Now).Prepare(context.Background(), "target", domain.LoginAuditContext{})
 	if err != nil || result.Username != "MIXED" || store.attempts != 2 {
 		t.Fatal("normalization conflict was not retried")
+	}
+}
+
+type staleUsernameStore struct{ attempts int }
+type staleUsernameTx struct {
+	preparationStub
+	stale bool
+}
+
+func (s *staleUsernameStore) BeginLoginPreparation(context.Context) (domain.LoginPreparationTransaction, error) {
+	s.attempts++
+	return &staleUsernameTx{preparationStub: preparationStub{state: domain.LoginChallenge{Account: domain.Account{ID: "target", Username: "mixed", Active: true}}}, stale: s.attempts == 1}, nil
+}
+func (t *staleUsernameTx) SetUsername(ctx context.Context, id, before, after string) error {
+	if t.stale {
+		// The unlocked read raced another writer; the guarded UPDATE matched no row.
+		return domain.ErrCredentialConflict
+	}
+	return t.preparationStub.SetUsername(ctx, id, before, after)
+}
+func TestLoginPreparationRetriesStaleUnlockedRead(t *testing.T) {
+	store := &staleUsernameStore{}
+	result, err := NewLoginPreparation(store, time.Now).Prepare(context.Background(), "target", domain.LoginAuditContext{})
+	if err != nil || result.Username != "MIXED" || store.attempts != 2 {
+		t.Fatal("stale username write was not retried")
 	}
 }

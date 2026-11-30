@@ -29,7 +29,7 @@ const reviewed = {
   "BE/application/views/carnet_views.py": "709e3ae74f5ceeeb682899b7c95e371d573a94ebc5c4bce19fa3a485d017c0c6",
   "BE/application/views/attendee_views.py": "42339322645259eb8fdaaa60d209fc62f277f4b770e112a628dbfa4e5e868d54",
   "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
-  "BE/application/utils/subscriptions_utils.py": "2befe90fee8d12947e43ce809973792bc84a5600d768bc4ba9b4a7f6709ea2ef",
+  "BE/application/utils/subscriptions_utils.py": "734ec0bd6402e80294908f7180eb2c17cadcf168a65fa3c635a9d704b29cfa7b",
   "BE/application/utils/attendance_utils.py": "cb183a56b6ebf5d6ccd608009f7df4b00b81f9deda7b299b370929aaffb1328f",
   "BE/application/serializers/courses_serializers.py": "6b5ed962bb1aaf588e04ecffba1f6bcedd26f8a5d55c8e9a0d97430c893a1481",
   "BE/application/serializers/carnet_serializers.py": "50c7c38f09e9f60146c418c1816172dfb66310106a25faac6583fc2633146b7c",

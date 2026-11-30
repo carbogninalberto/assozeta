@@ -30,8 +30,7 @@ type BrokerHandoff struct {
 func (h *BrokerHandoff) heartbeat(ctx context.Context) {
 	var owner, admission string
 	var op sql.NullString
-	err := h.DB.QueryRowContext(ctx, `SELECT runtime, admission, operation_id FROM
- public.assozeta_handoff_heartbeat($1,'go','broker')`, h.id).Scan(&owner, &admission, &op)
+	err := h.DB.QueryRowContext(ctx, handoff.HeartbeatSQL("runtime,admission,operation_id", "'broker'"), h.id).Scan(&owner, &admission, &op)
 	if now := time.Now(); err == nil && owner == "go" && admission == "open" && !now.Before(h.nextSMTPRecovery) {
 		h.nextSMTPRecovery = now.Add(time.Second)
 		h.recoverSMTP(ctx)
@@ -51,6 +50,13 @@ func (h *BrokerHandoff) heartbeat(ctx context.Context) {
 func (h *BrokerHandoff) recoverSMTP(ctx context.Context) {
 	// Early-acked outbound tasks can lose their broker delivery before storing an
 	// outcome. The expired lease and unresolved intent suffice to block them.
+	// The sweep locks the ownership row, so each run is a commit that waits for
+	// a WAL flush. Check first, without locks, whether anything has expired: the
+	// sweep rechecks under its locks, and a row missed here is seen a second later.
+	var expired bool
+	if err := h.DB.QueryRowContext(ctx, smtpRecoveryDueSQL).Scan(&expired); err != nil || !expired {
+		return
+	}
 	_, _ = h.DB.ExecContext(ctx, `WITH owner AS MATERIALIZED (
     SELECT generation FROM public.assozeta_go_job_ownership
     WHERE singleton=1 AND runtime='go' AND admission='open' FOR SHARE
@@ -67,6 +73,18 @@ func (h *BrokerHandoff) recoverSMTP(ctx context.Context) {
 )
 SELECT public.assozeta_handoff_finish(attempt_id,'released') FROM expired`)
 }
+
+// smtpRecoveryDueSQL is the recovery sweep's candidate filter as a plain read.
+const smtpRecoveryDueSQL = `SELECT EXISTS (
+    SELECT 1 FROM public.assozeta_go_job_ownership o
+    JOIN public.assozeta_handoff_work w ON w.owner_runtime='go' AND w.owner_generation=o.generation
+        AND w.state='running' AND w.transport='broker'
+    JOIN public.assozeta_handoff_attempts a ON a.task_id=w.task_id AND a.runtime=w.owner_runtime
+        AND a.generation=w.owner_generation
+    WHERE o.singleton=1 AND o.runtime='go' AND o.admission='open'
+      AND a.outcome='running' AND a.lease_until<=clock_timestamp()
+      AND EXISTS (SELECT 1 FROM public.assozeta_handoff_effects e
+                  WHERE e.attempt_id=a.attempt_id AND e.kind IN ('smtp','print') AND e.state='intent'))`
 
 func (h *BrokerHandoff) start(ctx context.Context) {
 	h.id = "go-broker-" + uuid.NewString()

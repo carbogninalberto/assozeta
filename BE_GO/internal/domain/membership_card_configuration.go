@@ -28,9 +28,14 @@ type MembershipCardConfigurationStore interface {
 }
 
 type MembershipCardConfigurationTransaction interface {
+	// ExistingConfiguration reads the owned association's first configuration
+	// without row locks; found reports whether the association exists.
+	ExistingConfiguration(ctx context.Context, owner, association string) (config *MembershipCardConfiguration, found bool, err error)
 	LockAssociation(context.Context, string, string) error
 	FirstConfiguration(context.Context, string) (*MembershipCardConfiguration, error)
-	CreateDefault(context.Context, string, string) error
+	// CreateDefault inserts only while the association has no configuration and
+	// reports whether it did.
+	CreateDefault(ctx context.Context, id, association string) (bool, error)
 	AppendConfigurationAudit(context.Context, MembershipCardConfigurationAudit) error
 	Commit() error
 	Rollback() error

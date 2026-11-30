@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/domain"
+	"github.com/carbogninalberto/assozeta/BE_GO/internal/dto"
 )
 
 // formRenewTransaction is the renewal transaction of a form-body request: only the
@@ -202,8 +203,11 @@ func TestRenewAssociationOwnedByCollaborator(t *testing.T) {
 		body = objectSet(body, "associate_data", associate)
 		_, err := newFormRenewals(tx).Renew(context.Background(), formRenewIdentity(domain.RoleAthlete),
 			SubscriptionCreateRequest{Body: body, Form: true})
-		if text := renewFailureText(t, err); text != "String does not contain a date: " {
-			t.Fatalf("unexpected text: %q", text)
+		// The blank birth date is create_subscription's first check: the field error.
+		var invalid *domain.SubscriptionCreateInvalid
+		if !errors.As(err, &invalid) || len(invalid.Fields["born_date"]) != 1 ||
+			invalid.Fields["born_date"][0] != dto.PaymentCategoryValidationRequired {
+			t.Fatalf("want the born_date field error, got %v", err)
 		}
 	})
 }

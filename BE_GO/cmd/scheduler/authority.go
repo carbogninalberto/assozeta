@@ -95,7 +95,7 @@ func (t *authorityTicker) Tick(ctx context.Context, cursor domain.ScheduleCursor
 
 func (t *authorityTicker) heartbeat(ctx context.Context) error {
 	var operation *uuid.UUID
-	if err := t.db.GetContext(ctx, &operation, "SELECT operation_id FROM public.assozeta_handoff_heartbeat($1,'go','scheduler')", t.holder); err != nil {
+	if err := t.db.GetContext(ctx, &operation, handoff.HeartbeatSQL("operation_id", "'scheduler'"), t.holder); err != nil {
 		return err
 	}
 	var outcome string

@@ -4,7 +4,7 @@ const reviewed = {
   "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
   "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
-  "UI/src/utils/Functions.js": "c9ed79a8214d4e2ceb9d91e2cd3d52f42a32706f96e2890082ba5584c6787147",
+  "UI/src/utils/Functions.js": "50e3f8e013a338c60114d623b66875a204d34bc6e7c685cd886ae83177159dec",
   "UI/src/routes/association/course/campsAndRetreats/CampsAndRetreatsList.svelte": "22150f2bff9e259b3c9ac25e30f3727d3bfa41fb70d5cacf2cfca4ec3bc626f6",
   "UI/src/routes/association/course/campsAndRetreats/modals/AddModal.svelte": "061914f717490b6266becc60010d682806eb14e1e1a101df51a3ba5549f1427d",
   "UI/src/routes/association/course/campsAndRetreats/overview/CampsAndRetreatsOverview.svelte": "4c2acaf4a470d6f58d978075cc48ec9385ecc90d42efa689516432fa0777cb33",

@@ -23,6 +23,7 @@ from django.utils import timezone
 from django.utils.timezone import make_aware
 from rest_framework import status
 from rest_framework.exceptions import PermissionDenied, ValidationError
+from rest_framework.fields import BooleanField, DateField, Field
 from rest_framework.response import Response
 
 from application.models import CourseSubscription, CourseSubscriptionInstallment, Course
@@ -720,7 +721,7 @@ def safe_int(value, default=0):
         return default
 
 
-def create_subscription(data, user, auth_token, is_athlete_request=False, requester=None):
+def create_subscription(data, user, auth_token, is_athlete_request=False, requester=None, require_minor_tutor=False):
     created_storage_keys = []
     try:
         with transaction.atomic():
@@ -731,14 +732,44 @@ def create_subscription(data, user, auth_token, is_athlete_request=False, reques
                 is_athlete_request=is_athlete_request,
                 created_storage_keys=created_storage_keys,
                 requester=requester,
+                require_minor_tutor=require_minor_tutor,
             )
     except Exception:
         cleanup_storage_keys(created_storage_keys)
         raise
 
 
+MINOR_TUTOR_REQUIRED = 'Per un minorenne inserisci nome e cognome del tutore.'
+
+
+def _associate_born_date(associate):
+    """The associate's birth date read for the age.
+
+    A missing, null or blank birth date and one that cannot be read are the field's
+    validation error (400) instead of a server error.
+    """
+    born = None if isinstance(associate, dict) and 'born_date' not in associate else associate['born_date']
+    if born is None or (isinstance(born, str) and not born.strip()):
+        raise ValidationError({'born_date': [Field.default_error_messages['required']]})
+    try:
+        return person_date(str(born))
+    except (ValueError, OverflowError):
+        raise ValidationError({'born_date': [DateField.default_error_messages['invalid'].format(format='DD/MM/YYYY')]})
+
+
+def _require_minor_tutor(associate, tutor):
+    """A minor (is_minor sent true) needs a tutor with a first and a last name."""
+    is_minor = associate.get('is_minor') if isinstance(associate, dict) else None
+    if not isinstance(is_minor, (bool, int, float, str)) or is_minor not in BooleanField.TRUE_VALUES:
+        return
+    named = isinstance(tutor, dict) and all(
+        isinstance(tutor.get(key), str) and tutor.get(key).strip() for key in ('first_name', 'last_name'))
+    if not named:
+        raise ValidationError({'associate_tutor_data': [MINOR_TUTOR_REQUIRED]})
+
+
 def _create_subscription_impl(data, user, auth_token, is_athlete_request=False, created_storage_keys=None,
-                              requester=None):
+                              requester=None, require_minor_tutor=False):
     if created_storage_keys is None:
         created_storage_keys = []
     preregistration = False
@@ -755,7 +786,9 @@ def _create_subscription_impl(data, user, auth_token, is_athlete_request=False, 
         preregistration = True
 
     now = date.today()
-    age = relativedelta(now, person_date(str(data['associate_data']['born_date'])).date()).years
+    age = relativedelta(now, _associate_born_date(data['associate_data']).date()).years
+    if require_minor_tutor and not renewal:
+        _require_minor_tutor(data['associate_data'], data.get('associate_tutor_data'))
 
     if 'associate_tutor_data' in data.keys() and data['associate_tutor_data'] is not None:
         # smart check if associate_data has & associate_tutor_data have

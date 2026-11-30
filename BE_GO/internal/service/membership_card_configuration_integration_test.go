@@ -74,7 +74,7 @@ func TestMembershipCardConfigurationAgainstDjango(t *testing.T) {
 			}
 			counter.count.Store(0)
 			result, err := service.ForLogin(context.Background(), account, tc.Association, tc.Audit)
-			wantQueries := 3 // two business reads plus the shared server fence
+			wantQueries := 2 // one unlocked business read plus the shared server fence
 			switch {
 			case tc.Outcome == "missing":
 				wantQueries = 2
@@ -129,7 +129,10 @@ func TestMembershipCardConfigurationAgainstDjango(t *testing.T) {
 			}()
 		}
 		wg.Wait()
-		if counter.count.Load() != 99 || db.Stats().InUse != 0 {
+		// Each call: fence plus unlocked read. Each of the m>=1 callers that saw no
+		// configuration also locks and tries the guarded insert; the winner adds
+		// audit and index rows, the others reread: 64+2m+2+(m-1) = 65+3m.
+		if n := counter.count.Load(); n < 68 || n > 161 || (n-65)%3 != 0 || db.Stats().InUse != 0 {
 			t.Fatalf("query bound/pool release: %d", counter.count.Load())
 		}
 		var count int
@@ -354,14 +357,15 @@ func (s *failedCardStore) BeginCardConfiguration(ctx context.Context) (domain.Me
 	}
 	return &failedCardTx{tx, s}, nil
 }
-func (t *failedCardTx) CreateDefault(ctx context.Context, id, association string) error {
-	if err := t.MembershipCardConfigurationTransaction.CreateDefault(ctx, id, association); err != nil {
-		return err
+func (t *failedCardTx) CreateDefault(ctx context.Context, id, association string) (bool, error) {
+	created, err := t.MembershipCardConfigurationTransaction.CreateDefault(ctx, id, association)
+	if err != nil {
+		return created, err
 	}
 	if t.store.mode == "after_insert" {
-		return errors.New("injected creation failure")
+		return created, errors.New("injected creation failure")
 	}
-	return nil
+	return created, nil
 }
 func (t *failedCardTx) AppendConfigurationAudit(ctx context.Context, event domain.MembershipCardConfigurationAudit) error {
 	missing := "00000000-0000-4000-8000-999999999999"
