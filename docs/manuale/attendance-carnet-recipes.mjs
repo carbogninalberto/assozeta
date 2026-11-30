@@ -1,8 +1,8 @@
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
-  "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
+  "UI/src/components/Sidebar.svelte": "481bcbf57120ee1f7834eda0abd3338f845ce8fc8aba9b50b61b83af6307c7bb",
+  "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/routes/association/course/overview/OverviewCourse.svelte": "5aed27d46e9ce99c75452e3cd766db412daaaeca7ac2084a20581358195c06ce",
   "UI/src/routes/association/course/overview/components/CourseNavigationTab.svelte": "d93d905aada618ee7254ff78c57808f100a32dcdd426ecd64ddc42aba84e1bf3",
@@ -11,7 +11,7 @@ const reviewed = {
   "UI/src/routes/association/course/overview/components/Calendar.svelte": "5cdbdd7e450b7ccbcc87eee2349be0b156e9bdb2b79f79f750da99656fb6224e",
   "UI/src/routes/association/course/overview/components/modals/AddCalendarEvent.svelte": "8731b27625a0804f17e0eb1960e1daaa609a54befd29c2a9277f056caedf6c57",
   "UI/src/utils/eventCalendar.js": "fb9858b1170a32edd2562e71f05059ecadecf59e6bddc2c830df09114aa9aa4e",
-  "UI/src/routes/association/course/overview/components/Registry.svelte": "b5349c9f22476506f1b1655263ce5692d74e7dc24f52b259b11ea3887bf06f43",
+  "UI/src/routes/association/course/overview/components/Registry.svelte": "9369607837ee805c420e4b53d043a5e66ab4311dfedac3b4cd510d8c44d77d59",
   "UI/src/routes/association/course/overview/components/modals/MarkAttendees.svelte": "598891784c571320c7db54c4c78903a257c8e13fdd783c2a5d7c6744e877602f",
   "UI/src/routes/association/course/carnet/CarnetList.svelte": "2db1b30b6d9750f9a605e8cb5e150d35341f8e4fb64975c4f82bf3dc744fe8a7",
   "UI/src/routes/association/course/carnet/add/AddCarnet.svelte": "50d83cb2bb0b1c3d32001d41dbceaa959ac214681cf4263da14f32bab7232f74",
@@ -21,7 +21,7 @@ const reviewed = {
   "UI/src/routes/association/course/carnet/detail/sections/Info.svelte": "6326b6ff03fc46c26d120fce5a0198c7b392b84d43d398d8a81805320f86c2f7",
   "UI/src/routes/association/course/carnet/detail/sections/Usage.svelte": "569092d44ead6627058eecaf5c0f7bb391dc47f16be54cde5808ca9769c4be4d",
   "UI/src/routes/association/course/carnet/detail/modals/AddCarnetModal.svelte": "00dcea9bfea001c1b12209d79d485448640826173e5bf33da8fc886c7e50857f",
-  "UI/src/routes/accounting/payment/PaymentList.svelte": "af2fa84c061ce9d1432055c00e8e4fd50c1fee04d94e621e50129fa39a034ea1",
+  "UI/src/routes/accounting/payment/PaymentList.svelte": "ec5e686343ece3dbe5ca94857cdb8a879451f911bb08c3c691cf16d4b57eb8e4",
   "BE/application/urls.py": "b475e7ed8c26a891854c4021d7308aefb192d2a26df8b3ee916a33f88e7cc359",
   "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
   "BE/application/views/course_views.py": "28ce719b7f6897bccde939737866533899649def382f68a47def300a5dbc1c66",
