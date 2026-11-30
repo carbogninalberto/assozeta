@@ -7,6 +7,7 @@ import {
     isValidItalianTaxCode,
     memberDataIssues,
     taxCodeError,
+    taxCodeInputsMissing,
     taxCodeValidators,
 } from './taxCodeValidation.js';
 
@@ -70,6 +71,13 @@ test('family members without an Italian tax code are complete', () => {
     assert.deepEqual(memberDataIssues({...member, first_name: '', tax_code: VALID, address_cap: '10100'}), [
         'Mancano: nome.',
     ]);
+});
+
+test('tax code generation names the missing inputs', () => {
+    const data = {first_name: 'Anna', last_name: 'Test', sex: 'F', born_date: '', born_city: 'Roma'};
+    assert.deepEqual(taxCodeInputsMissing(data), ['data di nascita']);
+    assert.deepEqual(taxCodeInputsMissing({...data, born_date: '01/02/2003', sex: 'A'}), ['sesso']);
+    assert.deepEqual(taxCodeInputsMissing({...data, born_date: '01/02/2003'}), []);
 });
 
 test('foreign residence is anything other than Italy', () => {

@@ -5,6 +5,7 @@
     import * as easing from 'svelte/easing';
     import {apiFetch} from 'utils/ApiMiddleware';
     import {toast} from 'svelte-sonner';
+    import {taxCodeInputsMissing} from 'utils/taxCodeValidation.js';
 
     const dispatch = createEventDispatcher();
 
@@ -15,6 +16,11 @@
     export let data = {};
 
     async function calculateTaxCode() {
+        const missing = taxCodeInputsMissing(data);
+        if (missing.length) {
+            toast.error(`Per generare il codice fiscale compila: ${missing.join(', ')}.`);
+            return;
+        }
         let res = await apiFetch(__bakney.env.API.SUBSCRIPTION.CALCULATE_TAX_CODE, {
             method: 'POST',
             body: JSON.stringify(data),
@@ -25,7 +31,7 @@
             dispatch('codice', res.response.tax_code);
         } else {
             if (res.status === 400) {
-                toast.error(res.response.msg);
+                toast.error(res.response?.msg || 'Non è stato possibile generare il codice fiscale: controlla i dati inseriti.');
             } else {
                 toast.error('Qualcosa è andato storto');
             }

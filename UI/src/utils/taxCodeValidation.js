@@ -101,6 +101,19 @@ export function capValidators(optional = () => false) {
     return callbackValidator(value => capError(value, {required: !optional()}));
 }
 
+// The fields the backend needs to calculate a tax code, as labels for a message.
+export function taxCodeInputsMissing(data = {}) {
+    return [
+        ['first_name', 'nome'],
+        ['last_name', 'cognome'],
+        ['sex', 'sesso'],
+        ['born_date', 'data di nascita'],
+        ['born_city', 'luogo di nascita'],
+    ]
+        .filter(([key]) => !String(data?.[key] ?? '').trim() || (key === 'sex' && !['M', 'F'].includes(String(data.sex).toUpperCase())))
+        .map(([, label]) => label);
+}
+
 // Reasons a family/multiple enrollment entry is not ready, in form order.
 export function memberDataIssues(associate = {}, {withoutTaxCode = false} = {}) {
     const issues = [];
