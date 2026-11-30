@@ -1,10 +1,16 @@
 <script>
     import {scale} from 'svelte/transition';
     import * as easing from 'svelte/easing';
-    import {onMount} from 'svelte';
+    import {onDestroy, onMount} from 'svelte';
     import {ArrowRight, FirstAid, FirstAidKit, Info, Lock, PaperPlaneTilt, PersonSimpleRun, Signature} from 'phosphor-svelte';
     import {apiFetch} from 'utils/ApiMiddleware';
     import {applyWizardChoices, hasLoggedInSession, resumeAfterAccountLogin} from 'utils/accountSession.js';
+    import {
+        applyEnrollmentDraft,
+        clearEnrollmentDraft,
+        loadEnrollmentDraft,
+        saveEnrollmentDraft,
+    } from 'utils/enrollmentDraft.js';
     import {register, init, _, waitLocale, locale} from 'svelte-i18n';
     import Step0 from './wizard/Step0.svelte';
     import Step1 from './wizard/Step1.svelte';
@@ -16,6 +22,8 @@
 
     export let params;
     let loaded = false;
+    let draftTimer = null;
+    let submitted = false;
     let language = 'it';
     let creatingSubscription = false;
 
@@ -58,7 +66,7 @@
                 last_name: '',
                 sex: 'F',
                 tax_code: '',
-                born_date: '01/01/2000',
+                born_date: '',
                 born_city: '',
                 address: '',
                 address_city: '',
@@ -170,6 +178,9 @@
         });
 
         if (!res.error) {
+            submitted = true;
+            clearTimeout(draftTimer);
+            clearEnrollmentDraft(draftScope());
             toast.success('Nuova iscrizione creata con successo.');
             setTimeout(() => {
                 if (hasLoggedInSession()) {
@@ -268,8 +279,45 @@
         await loadData();
         // Back from the login: keep the first-step choices on the first step,
         // where the member continues (or renews) with the account.
-        if (resumed) applyWizardChoices(wizardData.formData, resumed.state);
+        if (resumed) {
+            applyWizardChoices(wizardData.formData, resumed.state);
+        } else {
+            restoreDraft();
+        }
         loaded = true;
+    });
+
+    // Logged-in members who leave before sending find the wizard as they left it.
+    function draftScope() {
+        return {association: params?.sportAssociationUsername, preregistration: Boolean(params?.preregistration)};
+    }
+
+    function restoreDraft() {
+        const draft = loadEnrollmentDraft(draftScope());
+        if (!draft) return;
+        applyEnrollmentDraft(wizardData.formData, draft);
+        wizardData.activeStep = draft.step;
+        toast.info("Abbiamo ripristinato l'iscrizione che avevi lasciato in sospeso.");
+    }
+
+    function saveDraft() {
+        clearTimeout(draftTimer);
+        draftTimer = null;
+        if (loaded && !submitted) {
+            saveEnrollmentDraft({...draftScope(), step: wizardData.activeStep, formData: wizardData.formData});
+        }
+    }
+
+    function scheduleDraftSave() {
+        clearTimeout(draftTimer);
+        draftTimer = setTimeout(saveDraft, 500);
+    }
+
+    $: if (loaded && !creatingSubscription) scheduleDraftSave(wizardData.activeStep, wizardData.formData);
+
+    // Leaving the page within the save delay keeps the last answers too.
+    onDestroy(() => {
+        if (draftTimer) saveDraft();
     });
 </script>
 

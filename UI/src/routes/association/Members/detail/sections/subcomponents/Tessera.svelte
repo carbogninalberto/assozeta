@@ -7,6 +7,7 @@
     import QrCode from 'svelte-qrcode';
     import {toast} from 'svelte-sonner';
     import html2canvas from 'html2canvas';
+    import {membershipCardType} from 'utils/membershipCard.js';
 
     userData.useLocalStorage();
 
@@ -288,7 +289,7 @@
                                     <div class="font-weight-boldest col-4 p-0">TIPOLOGIA</div>
                                     <div
                                         class="ml-2 w-100 text-uppercase col-8 bg-white py-1 px-2 text-dark font-weight-boldest text-size-sm">
-                                        {member.subscription_type || 'n/d'}
+                                        {membershipCardType(member)}
                                     </div>
                                 </div>
                                 <div
@@ -378,7 +379,7 @@
                                     <div class="font-weight-boldest col-4 p-0">TIPOLOGIA</div>
                                     <div
                                         class="ml-2 w-100 text-uppercase col-8 bg-white py-1 px-2 text-dark font-weight-boldest text-size-sm">
-                                        {member.subscription_type || 'n/d'}
+                                        {membershipCardType(member)}
                                     </div>
                                 </div>
                                 <div

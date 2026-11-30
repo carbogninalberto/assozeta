@@ -6,8 +6,8 @@
 
     export let creatingSubscription = false;
 
-    function openDrawer(index) {
-        let athlete = wizardData.multipleEntryFormData[index];
+    // The drawer edits a copy of the member: the list changes only on "Salva".
+    function openMemberDrawer(athlete, onSave) {
         let drawer = new MemberDrawer({
             target: document.getElementById('portal-elements'),
             props: {
@@ -16,10 +16,20 @@
                 wizardData: {...wizardData},
             },
         });
+        // Let the closing transition finish, then release the drawer.
+        const release = () => setTimeout(() => drawer.$destroy(), 400);
 
-        drawer.$on('close', e => {
+        drawer.$on('save', e => {
             e.detail.valid = checkValidity(e.detail);
-            wizardData.multipleEntryFormData[index] = e.detail;
+            onSave(e.detail);
+            release();
+        });
+        drawer.$on('cancel', release);
+    }
+
+    function openDrawer(index) {
+        openMemberDrawer(wizardData.multipleEntryFormData[index], athlete => {
+            wizardData.multipleEntryFormData[index] = athlete;
             wizardData.multipleEntryFormData = [...wizardData.multipleEntryFormData];
         });
     }
@@ -107,7 +117,7 @@
                 last_name: '',
                 sex: 'F',
                 tax_code: '',
-                born_date: '01/01/2000',
+                born_date: '',
                 born_city: '',
                 address: '',
                 address_city: '',
@@ -151,20 +161,8 @@
             },
         };
 
-        let drawer = new MemberDrawer({
-            target: document.getElementById('portal-elements'),
-            props: {
-                athlete: athlete,
-                title: 'Anagrafica',
-                wizardData: {...wizardData},
-            },
-        });
-
-        drawer.$on('close', e => {
-            let valid = checkValidity(e.detail);
-            e.detail.valid = valid;
-            // push the new athlete to the array
-            wizardData.multipleEntryFormData = [...wizardData.multipleEntryFormData, {...e.detail}];
+        openMemberDrawer(athlete, saved => {
+            wizardData.multipleEntryFormData = [...wizardData.multipleEntryFormData, saved];
         });
     }
 
