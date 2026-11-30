@@ -138,9 +138,7 @@ func run() (runErr error) {
 		db = sqlx.NewDb(ownedpgx.OpenDB(*dbConfig), "pgx")
 	}
 	defer db.Close()
-	db.SetMaxOpenConns(25)
-	db.SetMaxIdleConns(5)
-	db.SetConnMaxLifetime(30 * time.Minute)
+	configureAPIPool(db.DB)
 	redisOptions := &redis.Options{Addr: cfg.RedisAddress, Username: cfg.RedisUsername, Password: cfg.RedisPassword,
 		DB: 1, MaxRetries: -1, DialTimeout: 2 * time.Second, ReadTimeout: 2 * time.Second, WriteTimeout: 2 * time.Second, ContextTimeoutEnabled: true}
 	if cfg.RedisTLS {
