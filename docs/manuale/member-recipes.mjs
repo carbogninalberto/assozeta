@@ -4,13 +4,13 @@
 // the field and offers the "no Italian tax code" option.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
-  "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
+  "UI/src/components/Sidebar.svelte": "481bcbf57120ee1f7834eda0abd3338f845ce8fc8aba9b50b61b83af6307c7bb",
+  "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/utils/enumUtils.js": "75b14f5fad15f456e7ad15ae691978698c5ef973bfb1ead9105c48fe815dd811",
   "UI/src/routes/association/Members/MembersList.svelte": "2205d4071d49dc3c96bad02299dd157668037807f33811b395f811197841650a",
-  "UI/src/routes/association/Members/add/AddMember.svelte": "5bc111d7386079a1467a38c7941a00d85a748f509cc771ae0107cba72725f82a",
-  "UI/src/routes/association/Members/add/sections/Section1.svelte": "f4c6741669d9daeea510dc527de7609a7d8b77b131b5294f89c469140e16d7ca",
+  "UI/src/routes/association/Members/add/AddMember.svelte": "1fd58fbb209ac74637cf8f0c22a59499cba7d63fc35b174a33b47fd295053be7",
+  "UI/src/routes/association/Members/add/sections/Section1.svelte": "0c810537798fbcea1b14c5487e9aaac851a59f918ef2d6d20aa6fe880075c3b3",
   "UI/src/routes/association/Members/add/sections/Section2.svelte": "be8543dcc3e00e9d4edd9451cc6eebcdebb2cd60910f5ef432d961f9358ffb92",
   "UI/src/components/buttons/GenerateTaxCodeButton.svelte": "33f82155959bcf75680bc409ebffec15f4400f39e62f803e864d3111dcf580c0",
   "UI/src/routes/association/Members/add/sections/Section3.svelte": "432de3a3765b310628f44046a3848f7a14ba8c066670d5530474bdf09993e323",
@@ -23,7 +23,7 @@ const reviewed = {
   "BE/application/models/subscriptions_models.py": "348705bf0908ccd489167eb26c4975dc51ddfd77d82d7699f7cc1dbf69c17c7c",
   "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
   "UI/src/components/buttons/ApproveButton.svelte": "4531bd12ab2764ec6069c516c8797660122deea749f26516ea0851dad58f4f0f",
-  "UI/src/routes/accounting/payment/PaymentList.svelte": "af2fa84c061ce9d1432055c00e8e4fd50c1fee04d94e621e50129fa39a034ea1",
+  "UI/src/routes/accounting/payment/PaymentList.svelte": "ec5e686343ece3dbe5ca94857cdb8a879451f911bb08c3c691cf16d4b57eb8e4",
   "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
   "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1"
 };
