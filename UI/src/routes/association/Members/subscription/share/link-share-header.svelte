@@ -27,6 +27,10 @@
             class="py-4 py-md-0 text-primary font-size-xl font-weight-bold">
             {__bakney.env.DOMAIN}/#/subscribe/{String($userData.username).toLowerCase()}
         </a>
+        <p class="text-muted font-size-sm mb-0 mt-2">
+            I corsi non si scelgono nel modulo: dopo la domanda, chi ha un account si iscrive ai corsi dalla bacheca
+            (pulsante Iscriviti), gli altri li iscrivi tu dalla scheda del socio.
+        </p>
     </div>
     <div class="d-flex align-items-center">
         <button
