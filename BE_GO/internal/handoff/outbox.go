@@ -47,7 +47,7 @@ func (o *OutboxOwner) heartbeat(ctx context.Context, db *sql.DB) error {
 	defer o.mu.Unlock()
 	var operation sql.NullString
 	var owner string
-	err = db.QueryRowContext(ctx, "SELECT runtime,operation_id FROM public.assozeta_handoff_heartbeat($1,'go',$2)", o.ID, o.role).Scan(&owner, &operation)
+	err = db.QueryRowContext(ctx, HeartbeatSQL("runtime,operation_id", "$2"), o.ID, o.role).Scan(&owner, &operation)
 	if err == nil && owner == "go" && operation.Valid {
 		_, err = db.ExecContext(ctx, "SELECT public.assozeta_handoff_acknowledge_freeze($1,$2)", o.ID, operation.String)
 	}

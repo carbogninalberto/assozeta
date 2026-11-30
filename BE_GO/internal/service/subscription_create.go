@@ -47,6 +47,9 @@ type SubscriptionCreateRequest struct {
 	Audit        domain.LoginAuditContext
 	// Language is the request's locale (the welcome e-mail).
 	Language string
+	// RequireMinorTutor is create_subscription(require_minor_tutor=True): the single
+	// subscription of subscription/add refuses a minor without a named tutor.
+	RequireMinorTutor bool
 	// StorageKeys collects the objects stored during the request (cleanup_storage_keys on failure).
 	StorageKeys *[]string
 	// Anonymous marks a request without credentials (request.subscription_requester is None).
@@ -460,6 +463,7 @@ func (s *SubscriptionCreates) create(ctx context.Context, identity domain.Resolv
 	keys := []string{}
 	request.StorageKeys = &keys
 	request.GroupID = group
+	request.RequireMinorTutor = true
 	created, err := s.createSubscription(ctx, tx, identity, data, request)
 	if err == nil {
 		err = tx.Commit()
@@ -470,6 +474,28 @@ func (s *SubscriptionCreates) create(ctx context.Context, identity domain.Resolv
 	}
 	s.afterCommit(ctx, identity, created, request)
 	return &created.result, nil
+}
+
+// subscriptionMinorHasTutor is _require_minor_tutor: an associate whose is_minor
+// is one of DRF's true values needs an associate_tutor_data dict whose
+// first_name and last_name are non-blank strings.
+func subscriptionMinorHasTutor(associate, data domain.RequestObject) bool {
+	flag, _ := associate.Lookup("is_minor")
+	if minor, ok := dto.DRFBoolean(flag); !ok || !minor {
+		return true
+	}
+	tutorValue, _ := data.Lookup("associate_tutor_data")
+	tutor, ok := tutorValue.(domain.RequestObject)
+	if !ok {
+		return false
+	}
+	for _, key := range []string{"first_name", "last_name"} {
+		value, _ := tutor.Lookup(key)
+		if text, isText := value.(string); !isText || dto.PythonStrip(text) == "" {
+			return false
+		}
+	}
+	return true
 }
 
 func (s *SubscriptionCreates) createSubscription(ctx context.Context, tx domain.SubscriptionCreateTransaction, identity domain.ResolvedIdentity,
@@ -507,25 +533,28 @@ func (s *SubscriptionCreates) createSubscription(ctx context.Context, tx domain.
 	if !ok {
 		return nil, pythonSubscriptError(associateValue)
 	}
-	bornValue, present := associate.Lookup("born_date")
-	if !present {
-		return nil, pythonKeyError("born_date")
+	// _associate_born_date: a missing, null or blank birth date is the field's
+	// 'required' error; otherwise person_date(str(born_date)), Python str() of
+	// any JSON value (a boolean, an integer, a float or a container), then
+	// dateutil's reading, whose failure is the DD/MM/YYYY format error. The date
+	// is only used for the age: the serializer validates the text as sent, so a
+	// year before 1000 is no refusal here.
+	bornValue, _ := associate.Lookup("born_date")
+	if bornText, isText := bornValue.(string); bornValue == nil || isText && dto.PythonStrip(bornText) == "" {
+		return nil, &domain.SubscriptionCreateInvalid{Fields: map[string][]string{"born_date": {dto.PaymentCategoryValidationRequired}}}
 	}
-	// person_date(str(born_date)): Python str() of any JSON value (None, a
-	// boolean, an integer, a float or a container), then dateutil's reading. The
-	// date is only used for the age: the serializer validates the text as sent,
-	// so a year before 1000 is no refusal here.
-	bornText := dto.PythonStr(bornValue)
-	born, result, failure := dto.PersonDateTextAnyYear(bornText, now)
+	born, result, _ := dto.PersonDateTextAnyYear(dto.PythonStr(bornValue), now)
 	if result == dto.DateutilUnsupported {
 		// pydateutil's unexpected local zone: every caller passes time.UTC.
 		return nil, domain.ErrSubscriptionCreateUnreachable
 	}
 	if result != dto.DateutilParsed {
-		// str() of dateutil's exception.
-		return nil, &domain.SubscriptionCreateFailure{Text: failure}
+		return nil, &domain.SubscriptionCreateInvalid{Fields: map[string][]string{"born_date": {dto.SubscriptionCreateDateFormat}}}
 	}
 	age := relativeYears(calendarTime(today), born)
+	if request.RequireMinorTutor && !renewal && !subscriptionMinorHasTutor(associate, data) {
+		return nil, &domain.SubscriptionCreateInvalid{Fields: map[string][]string{"associate_tutor_data": {dto.SubscriptionCreateMinorTutor}}}
+	}
 	tutorValue, _ := data.Lookup("associate_tutor_data")
 	var tutor domain.RequestObject
 	if tutorValue != nil {

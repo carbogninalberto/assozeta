@@ -43,7 +43,7 @@ func (s *LoginPreparation) prepareAttempt(ctx context.Context, id string, audit 
 		return empty, err
 	}
 	defer tx.Rollback()
-	account, err := tx.AccountForUpdate(ctx, id)
+	account, err := tx.Account(ctx, id)
 	if err != nil {
 		return empty, err
 	}
@@ -69,7 +69,7 @@ func (s *LoginPreparation) prepareAttempt(ctx context.Context, id string, audit 
 			event.AssociationID = &association
 			event.ResolutionPath = &path
 		}
-		if err = tx.SetUsername(ctx, account.ID, normalized); err != nil {
+		if err = tx.SetUsername(ctx, account.ID, account.Username, normalized); err != nil {
 			return empty, err
 		}
 		if err = tx.AppendUsernameAudit(ctx, event); err != nil {

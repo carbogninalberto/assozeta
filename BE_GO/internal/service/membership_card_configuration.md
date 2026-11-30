@@ -7,8 +7,12 @@ accounts use their own ID; collaborators use the connected owner's ID. Superuser
 and other roles return no configuration without querying the database. This is a
 response stage, not credential admission or a public endpoint.
 
-The service begins a read-committed transaction, locks the nondeleted association
-by both ID and owner, then reads the lowest configuration UUID with `LIMIT 1`.
+The service begins a read-committed transaction and, without row locks, reads the
+nondeleted association by both ID and owner together with its lowest configuration
+UUID (`LIMIT 1`). Only when no configuration exists does it lock the association;
+the insert then runs only if a fresh statement snapshot still finds none, and a
+caller that lost that race rereads the winner's row. The usual login therefore
+takes no row lock and its commit writes no WAL.
 Existing duplicate configurations remain intact. Existing values, including JSON
 null, SQL NULL, scalars and exact large integers, are returned without writes.
 Inactive/deleted owner status does not add a new filter to this stage; complete
@@ -38,10 +42,11 @@ Evidence from `TESTS/adapters/django/membership_card_configuration.py`:
 - Twenty explicitly expected cases use the actual Django login-response builder
   and audit middleware, followed by the Go service on the same private PostgreSQL.
   Django reads and validates every Go-written configuration/audit/index field.
-- Existing configurations (including 2/128/512 duplicates) require three
+- Existing configurations (including 2/128/512 duplicates) require two
   statements including the shared transaction fence; creation requires six.
   BEGIN/COMMIT are excluded.
-- Thirty-two concurrent Go calls use 99 statements including the shared transaction fences, create one
+- Thirty-two concurrent Go calls use 65+3m statements including the shared
+  transaction fences (m callers saw no configuration), create one
   configuration/audit/index, and release a four-connection pool.
 - Real denied-INSERT roles, actor/index foreign-key failures, injected failures
   after configuration/audit writes or before commit, and cancellation leave no

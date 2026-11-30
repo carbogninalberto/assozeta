@@ -18,11 +18,15 @@
     import {scale} from 'svelte/transition';
     import * as easing from 'svelte/easing';
     import {apiFetch} from 'utils/ApiMiddleware.js';
-    import {createEventDispatcher, onMount} from 'svelte';
+    import {createEventDispatcher, onDestroy, onMount} from 'svelte';
+    import {prefillFromAccount, readJson, saveErrorMessage} from './memberWizard.js';
+    import {normalizeDateForApi} from 'utils/dateValues.js';
     import {hideModal} from 'shim/modal.js';
     import {AssociateRole, MembersListType} from 'utils/enumUtils';
     import {toast} from 'svelte-sonner';
     import BackButton from 'components/buttons/BackButton.svelte';
+    import {capValidators, taxCodeValidators} from 'utils/taxCodeValidation.js';
+    import {showInvalidFieldsDialog} from 'utils/validationErrors.js';
 	import { UiApp, UiUtil, UiWizard } from 'shim/ui.js';
     const dipatch = createEventDispatcher();
 
@@ -56,9 +60,9 @@
             is_minor: false,
             first_name: '',
             last_name: '',
-            sex: 'F',
+            sex: '',
             tax_code: '',
-            born_date: '01/01/2000',
+            born_date: '',
             born_city: '',
             address: '',
             address_city: '',
@@ -69,9 +73,9 @@
         associate_tutor_data: {
             first_name: '',
             last_name: '',
-            sex: 'F',
+            sex: '',
             tax_code: '',
-            born_date: '01/01/1990',
+            born_date: '',
             born_city: '',
             address: '',
             address_city: '',
@@ -95,25 +99,20 @@
     // $: showWizardDraftButton = !isModal;
 
     async function createSubscription() {
-        UiApp.blockPage({
-            overlayColor: '#000000',
-            state: 'primary',
-            message: 'Inserimento in corso...',
-        });
-
         const url = __bakney.env.API.SUBSCRIPTION.ADD;
 
-        // reformat certificate_expring_date
-        $medicalCertificate.certificate_expring_date = moment(
-            $medicalCertificate.certificate_expring_date,
-            'DD/MM/YYYY'
-        ).format('YYYY-MM-DD');
+        // certificate_expring_date as YYYY-MM-DD; the store keeps the picked value, so a retry sends the same date.
+        const expiring = $medicalCertificate.certificate_expring_date;
+        const medical = {
+            ...$medicalCertificate,
+            certificate_expring_date: normalizeDateForApi(expiring) || moment(expiring, 'DD/MM/YYYY').format('YYYY-MM-DD'),
+        };
 
         let bodyRequest = {
             new_user_account: $newUserAccount,
             associate_data: $newAssociate.associate_data,
-            associate_tutor_data: $newAssociate.associate_data.is_minor ? $newAssociate.associate_tutor_data : null,
-            medical_certificate: $medicalCertificate,
+            associate_tutor_data: $newAssociate.associate_data.is_minor ? {...$newAssociate.associate_tutor_data} : null,
+            medical_certificate: medical,
             signature: $signature,
             // "payment": $paymentMethod,
         };
@@ -129,31 +128,41 @@
             bodyRequest.associate_tutor_data.address_cap = null;
         }
 
-        const res = await window.fetch(url, {
-            method: 'POST',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + $sessionToken,
-            },
-            body: JSON.stringify(bodyRequest),
+        UiApp.blockPage({
+            overlayColor: '#000000',
+            state: 'primary',
+            message: 'Inserimento in corso...',
         });
+        let res = null;
+        let response = null;
+        try {
+            res = await window.fetch(url, {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    Authorization: 'Bearer ' + $sessionToken,
+                },
+                body: JSON.stringify(bodyRequest),
+            });
+            // A server error page is HTML: no JSON body.
+            response = await readJson(res);
+        } catch (error) {
+            res = null;
+        } finally {
+            UiApp.unblockPage();
+        }
 
-        const response = await res.json();
-        // spinner stop
-        UiApp.unblockPage();
-
-        let result = JSON.stringify(response);
-        if (res.status == 200) {
-if (!inModal) replace('/members/list');
+        if (res?.status == 200) {
+            if (!inModal) replace('/members/list');
             else hideModal('subscriptionModal');
             toast.success('Nuova iscrizione creata con successo.');
             dipatch('subscriptionCreated');
             // dispatch onboarding-checklist-event
             document.dispatchEvent(new CustomEvent('onboarding-checklist-event', {detail: {key: 'create_membership'}}));
-        } else if (res.status == 400 || response.code == 409) {
+        } else if (res?.status == 400 || res?.status == 409 || response?.code == 409) {
             swal.fire({
-                text: response.msg || 'Alcuni dati inseriti non sono validi, ricontrollali.',
+                text: saveErrorMessage(res.status, response),
                 icon: 'warning',
                 buttonsStyling: false,
                 confirmButtonText: 'Ok!',
@@ -164,12 +173,9 @@ if (!inModal) replace('/members/list');
                 UiUtil.scrollTop();
             });
         } else {
-            let modalText = 'Scusa, ho individuato degli errori, riprova.';
-            if (res.status == 409) {
-                modalText = 'Questa iscrizione è già presente.';
-            }
             swal.fire({
-                text: modalText,
+                text: res ? saveErrorMessage(res.status, response)
+                    : "Connessione non riuscita: l'iscrizione potrebbe non essere stata salvata. Controlla l'elenco iscrizioni prima di riprovare.",
                 icon: 'error',
                 buttonsStyling: false,
                 confirmButtonText: 'Ok!',
@@ -215,17 +221,7 @@ if (!inModal) replace('/members/list');
 
                             UiUtil.scrollTop();
                         } else {
-                            Swal.fire({
-                                text: 'Ops, sembra ci siano degli errori, riprova per favore.',
-                                icon: 'error',
-                                buttonsStyling: false,
-                                confirmButtonText: 'Ok, capito!',
-                                customClass: {
-                                    confirmButton: 'btn font-weight-bold btn-light',
-                                },
-                            }).then(function () {
-                                UiUtil.scrollTop();
-                            });
+                            showInvalidFieldsDialog(validator);
                         }
                     });
                 }
@@ -236,6 +232,10 @@ if (!inModal) replace('/members/list');
             // Change event
             _wizardObj.on('changed', function (wizard) {
                 currentWizardStep = wizard.getStep();
+                if (currentWizardStep === 2) {
+                    // The member's details start from the new account's name, e-mail and phone.
+                    $newAssociate.associate_data = prefillFromAccount($newAssociate.associate_data, $newUserAccount);
+                }
                 UiUtil.scrollTop();
             });
 
@@ -269,7 +269,7 @@ if (!inModal) replace('/members/list');
                       notEmpty: {message: "L'indirizzo email è obbligatorio."},
                       emailAddress: {message: 'Non è un indirizzo email valido.'},
                   }
-                : {};
+                : {emailAddress: {message: 'Non è un indirizzo email valido.'}};
             let configurationMandatoryPhone = configuration?.mandatory_phone
                 ? {
                       notEmpty: {message: 'Il numero di telefono è obbligatorio.'},
@@ -282,7 +282,7 @@ if (!inModal) replace('/members/list');
                       notEmpty: {message: "L'indirizzo email è obbligatorio."},
                       emailAddress: {message: 'Non è un indirizzo email valido.'},
                   }
-                : {};
+                : {emailAddress: {message: 'Non è un indirizzo email valido.'}};
             let configurationMandatoryTutorPhone = configuration?.mandatory_tutor_phone
                 ? {
                       notEmpty: {message: 'Il numero di telefono è obbligatorio.'},
@@ -377,16 +377,7 @@ if (!inModal) replace('/members/list');
                             },
                         },
                         taxCodeAssociate: {
-                            validators: {
-                                notEmpty: {
-                                    message: 'Il codice fiscale è obbligatorio.',
-                                },
-                                regexp: {
-                                    regexp: '^[a-zA-Z]{6}[0-9]{2}[abcdehlmprstABCDEHLMPRST]{1}[0-9]{2}([a-zA-Z]{1}[0-9]{3})[a-zA-Z]{1}$',
-                                    flags: 'ig',
-                                    message: 'Il codice fiscale non è in un formato valido',
-                                },
-                            },
+                            validators: taxCodeValidators(() => $newAssociate?.no_tax_code === true),
                         },
                         bornDateAssociate: {
                             validators: {
@@ -417,75 +408,37 @@ if (!inModal) replace('/members/list');
                             },
                         },
                         capAssociate: {
+                            validators: capValidators(() => $newAssociate?.no_tax_code === true),
+                        },
+                        // The minor's tutor (excluded for adults): the fields the backend needs.
+                        firstNameAssociateTutor: {
                             validators: {
                                 notEmpty: {
-                                    message: 'Il cap della città di Residenza è obbligatorio.',
+                                    message: 'Il nome del tutore è obbligatorio.',
                                 },
                             },
                         },
-                        // firstNameAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: 'Il nome è obbligatorio.',
-                        //         },
-                        //     },
-                        // },
-                        // lastNameAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: 'Il cognome è obbligatorio.',
-                        //         },
-                        //     },
-                        // },
-                        // sexAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: 'Il sesso è obbligatorio.',
-                        //         },
-                        //     },
-                        // },
-                        // taxCodeAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: 'Il codice fiscale è obbligatorio.',
-                        //         },
-                        //     },
-                        // },
-                        // bornDateAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: 'La data di nascita è obbligatoria.',
-                        //         },
-                        //     },
-                        // },
-                        // bornCityAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: 'La città di nascita è obbligatoria.',
-                        //         },
-                        //     },
-                        // },
-                        // addressAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: "L'indirizzo di Residenza è obbligatorio.",
-                        //         },
-                        //     },
-                        // },
-                        // addressCityAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: 'La città di Residenza è obbligatoria.',
-                        //         },
-                        //     },
-                        // },
-                        // capAssociateTutor: {
-                        //     validators: {
-                        //         notEmpty: {
-                        //             message: 'Il cap della città di Residenza è obbligatorio.',
-                        //         },
-                        //     },
-                        // },
+                        lastNameAssociateTutor: {
+                            validators: {
+                                notEmpty: {
+                                    message: 'Il cognome del tutore è obbligatorio.',
+                                },
+                            },
+                        },
+                        sexAssociateTutor: {
+                            validators: {
+                                notEmpty: {
+                                    message: 'Il sesso del tutore è obbligatorio.',
+                                },
+                            },
+                        },
+                        bornDateAssociateTutor: {
+                            validators: {
+                                notEmpty: {
+                                    message: 'La data di nascita del tutore è obbligatoria.',
+                                },
+                            },
+                        },
                         phoneAssociate: {
                             validators: configurationMandatoryPhone,
                         },
@@ -495,33 +448,15 @@ if (!inModal) replace('/members/list');
                         phoneAssociateTutor: {
                             validators: configurationMandatoryTutorPhone,
                         },
-                        emailTAssociateTutor: {
+                        emailAssociateTutor: {
                             validators: configurationMandatoryTutorEmail,
                         },
                     },
                     plugins: {
                         excluded: new FormValidation.plugins.Excluded({
-                            excluded: function (field, ele, eles) {
-                                if (!$newAssociate.associate_data.is_minor && String(field).includes('Tutor')) {
-                                    let emailAssociate = configuration?.mandatory_email
-                                        ? $newAssociate.associate_data.email !== ''
-                                        : true;
-                                    let phoneAssociate = configuration?.mandatory_phone
-                                        ? $newAssociate.associate_data.phone !== ''
-                                        : true;
-                                    // tutor
-                                    let emailAssociateTutor = configuration?.mandatory_tutor_email
-                                        ? $newAssociate.associate_data.email !== ''
-                                        : true;
-                                    let phoneAssociateTutor = configuration?.mandatory_tutor_phone
-                                        ? $newAssociate.associate_data.phone !== ''
-                                        : true;
-                                    return (
-                                        emailAssociate && phoneAssociate && emailAssociateTutor && phoneAssociateTutor
-                                    );
-                                }
-                                return false;
-                            },
+                            // The tutor's fields count only for a minor.
+                            excluded: field =>
+                                String(field).includes('Tutor') && !$newAssociate.associate_data.is_minor,
                         }),
                         trigger: new FormValidation.plugins.Trigger(),
                         bootstrap: new FormValidation.plugins.Bootstrap(),
@@ -640,6 +575,9 @@ toast.success('Bozza salvata con successo.');
     onMount(() => {
         UiWizard2.init();
     });
+
+    // Leaving the wizard never leaves the page blocked.
+    onDestroy(() => UiApp.unblockPage());
 </script>
 
 <!--begin::Container-->

@@ -43,8 +43,11 @@ type LoginPreparationStore interface {
 	BeginLoginPreparation(context.Context) (LoginPreparationTransaction, error)
 }
 type LoginPreparationTransaction interface {
-	AccountForUpdate(context.Context, string) (LoginChallenge, error)
-	SetUsername(context.Context, string, string) error
+	// Account reads without a row lock. SetUsername(id, before, after) writes
+	// only while the row still holds before and is active, and returns
+	// ErrCredentialConflict otherwise so the caller re-reads.
+	Account(context.Context, string) (LoginChallenge, error)
+	SetUsername(ctx context.Context, id, before, after string) error
 	AuditAssociations(context.Context, string, *string) (map[string]string, error)
 	AppendUsernameAudit(context.Context, UsernameAudit) error
 	Commit() error

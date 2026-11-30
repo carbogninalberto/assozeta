@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/domain"
+	"github.com/carbogninalberto/assozeta/BE_GO/internal/handoff"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jmoiron/sqlx"
@@ -97,7 +98,7 @@ func (r *Jobs) HandoffHeartbeat(ctx context.Context, consumer string) (*uuid.UUI
 		return nil, err
 	}
 	var operation *uuid.UUID
-	err = r.db.QueryRowxContext(ctx, `SELECT operation_id FROM public.assozeta_handoff_heartbeat($1,'go','durable')`, consumer).Scan(&operation)
+	err = r.db.QueryRowxContext(ctx, handoff.HeartbeatSQL("operation_id", "'durable'"), consumer).Scan(&operation)
 	if err != nil || operation == nil {
 		return nil, err
 	}

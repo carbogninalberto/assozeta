@@ -1,4 +1,7 @@
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
+// Add-member re-reviewed for the tax code: steps, generated code, signature, documents,
+// summary and save are unchanged; step 2 rejects an invalid tax code with a message under
+// the field and offers the "no Italian tax code" option.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
   "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
@@ -6,16 +9,16 @@ const reviewed = {
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/utils/enumUtils.js": "75b14f5fad15f456e7ad15ae691978698c5ef973bfb1ead9105c48fe815dd811",
   "UI/src/routes/association/Members/MembersList.svelte": "2205d4071d49dc3c96bad02299dd157668037807f33811b395f811197841650a",
-  "UI/src/routes/association/Members/add/AddMember.svelte": "61ccbc7d9274ec1d929e84e89008708838ee108c8266ca6370a23220f1534ce4",
+  "UI/src/routes/association/Members/add/AddMember.svelte": "5bc111d7386079a1467a38c7941a00d85a748f509cc771ae0107cba72725f82a",
   "UI/src/routes/association/Members/add/sections/Section1.svelte": "f4c6741669d9daeea510dc527de7609a7d8b77b131b5294f89c469140e16d7ca",
-  "UI/src/routes/association/Members/add/sections/Section2.svelte": "e18a2e868b99abdd02742ade333eeecdd3432f8b3b1c2b38a66e92f3274a8ca3",
-  "UI/src/components/buttons/GenerateTaxCodeButton.svelte": "f57750d056ce12d21cda56441a618afc7da047b2802514b4b51fc69113f564c1",
+  "UI/src/routes/association/Members/add/sections/Section2.svelte": "be8543dcc3e00e9d4edd9451cc6eebcdebb2cd60910f5ef432d961f9358ffb92",
+  "UI/src/components/buttons/GenerateTaxCodeButton.svelte": "33f82155959bcf75680bc409ebffec15f4400f39e62f803e864d3111dcf580c0",
   "UI/src/routes/association/Members/add/sections/Section3.svelte": "432de3a3765b310628f44046a3848f7a14ba8c066670d5530474bdf09993e323",
   "UI/src/components/signature/SmoothSignature.svelte": "c451cf360e2c9bc68340407e1169ce3b6f91d07ae364932e7fe5253c354e4ff6",
   "UI/src/routes/association/Members/add/sections/Section4.svelte": "645c70a5c555ba94b378df755549fa8455d6e4ee64fbb1cb108a3ffad3da5863",
   "UI/src/routes/association/Members/add/sections/Section6.svelte": "97c429b3fe14f919e8c877251eb7bd9d794afdf0da88b61c74758ddace4d5a46",
-  "BE/application/views/subscriptions_views.py": "5fb701ca27d2ca4bbf9a11b0a6f374cd79f6db6bb556f52e10b441aae06f064c",
-  "BE/application/utils/subscriptions_utils.py": "2befe90fee8d12947e43ce809973792bc84a5600d768bc4ba9b4a7f6709ea2ef",
+  "BE/application/views/subscriptions_views.py": "882a1bfcb33989a44c0105fc719779c103fa8d8d828c9772362615afff06ce8d",
+  "BE/application/utils/subscriptions_utils.py": "734ec0bd6402e80294908f7180eb2c17cadcf168a65fa3c635a9d704b29cfa7b",
   "BE/application/serializers/subscriptions_serializers.py": "19b0a153b95d3d82599820ce3d41ecc4e9ab73e335a7924c389203b1a3ee4904",
   "BE/application/models/subscriptions_models.py": "348705bf0908ccd489167eb26c4975dc51ddfd77d82d7699f7cc1dbf69c17c7c",
   "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",

@@ -2,14 +2,17 @@
 
 `PasswordAdmission` composes the password selector, login preparation and OTP gate
 in that order. A wrong, ambiguous, disabled or missing credential never reaches
-normalization. Preparation reloads the selected account under a row lock, checks
+normalization. Preparation reloads the selected account without a row lock, checks
 current active/deleted state, normalizes its username with Unicode uppercase and
-commits its audit invariant. OTP runs **after that commit**: an OTP denial retains
+commits its audit invariant. The username UPDATE is guarded by the read value and
+active/non-deleted state; a guard miss is a conflict that retries the whole
+preparation. An unchanged name therefore takes no row lock and its commit writes
+no WAL, which matters on hosts with slow commit flushes. OTP runs **after that commit**: an OTP denial retains
 the normalization and audit, while returning no admitted account. These components
 still do not build a response, finalize last-login/deletion writes or issue cookies.
 
 The preparation service owns the transaction; the repository owns parameterized
-SQL over existing Django tables. Unchanged names require one locked account read
+SQL over existing Django tables. Unchanged names require one unlocked account read
 and generate no audit. Changed names use one bounded lookup for associations of
 both the target and trusted actor, one update and one audit insert. An applicable
 association index adds one insert. Including the shared transaction fence gives
@@ -34,8 +37,9 @@ Django reads and processes the resulting events and indexes.
 Username, event and index form one invariant. Cancellation, unique-name collisions,
 missing actor/index foreign keys and commit failures roll it back and return no
 challenge. Deadlock/serialization conflicts retry the whole preparation at most
-three times. Concurrent normalization locks the same row and produces one event;
-already-normalized retries/readers do not insert duplicates.
+three times. Concurrent normalization serializes on the guarded UPDATE's row lock
+and produces one event; the losers' guards miss, they retry and see the normalized
+name, and already-normalized retries/readers do not insert duplicates.
 
 This atomic failure boundary intentionally differs from Django's pre-save audit
 hook: a Django username uniqueness failure leaves an audit for a change that did

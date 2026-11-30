@@ -23,6 +23,29 @@ export function normalizeDateForApi(value) {
     return isRealDate(Number(year), Number(month), Number(day)) ? `${year}-${month}-${day}` : null;
 }
 
+/**
+ * A birth date as the member forms store it (DD/MM/YYYY, '' when empty or not a real date)
+ * and whether that date makes the person a minor today.
+ */
+export function bornDateState(value, today = new Date()) {
+    const date = normalizeDateForApi(value);
+    if (!date) return {born_date: '', is_minor: false};
+    const [year, month, day] = date.split('-');
+    let age = today.getFullYear() - Number(year);
+    const monthNow = today.getMonth() + 1;
+    if (monthNow < Number(month) || (monthNow === Number(month) && today.getDate() < Number(day))) age -= 1;
+    return {born_date: `${day}/${month}/${year}`, is_minor: age >= 0 && age < 18};
+}
+
+// Optional date inputs: empty or unparseable values become null (never "Invalid date"),
+// valid ones use the DD/MM/YYYY format the instructor endpoints expect.
+export function optionalDisplayDateForApi(value) {
+    const isoDate = normalizeDateForApi(value);
+    if (!isoDate) return null;
+    const [year, month, day] = isoDate.split('-');
+    return `${day}/${month}/${year}`;
+}
+
 export function recurringDates(startValue, endValue, weekdayNames) {
     const start = normalizeDateForApi(startValue);
     const end = normalizeDateForApi(endValue);

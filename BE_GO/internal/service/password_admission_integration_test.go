@@ -235,8 +235,11 @@ func TestLoginPreparationPostgresAtomicityAndConcurrency(t *testing.T) {
 		}()
 	}
 	wg.Wait()
-	if counter.count.Load() != 68 {
-		t.Fatalf("concurrent normalization queries=%d; want 68 including 32 server fences", counter.count.Load())
+	// Each call: fence plus unlocked read. Each of the k>=1 callers that saw the
+	// unnormalized name looks up associations and tries the guarded UPDATE; the
+	// winner adds audit and index rows, the others retry once: 64+2k+2+2(k-1).
+	if n := counter.count.Load(); n < 68 || n > 192 || n%4 != 0 {
+		t.Fatalf("concurrent normalization queries=%d; want 64+4k including server fences", n)
 	}
 	if db.Get(&count, `SELECT count(*) FROM auditlog_logentry WHERE object_pk=$1`, id) != nil || count != 1 {
 		t.Fatal("concurrent normalization created duplicate audits")
@@ -269,8 +272,8 @@ func (s *crossActorPreparationStore) BeginLoginPreparation(ctx context.Context) 
 	}
 	return &crossActorPreparationTx{tx, s}, nil
 }
-func (t *crossActorPreparationTx) SetUsername(ctx context.Context, id, value string) error {
-	if err := t.LoginPreparationTransaction.SetUsername(ctx, id, value); err != nil {
+func (t *crossActorPreparationTx) SetUsername(ctx context.Context, id, before, after string) error {
+	if err := t.LoginPreparationTransaction.SetUsername(ctx, id, before, after); err != nil {
 		return err
 	}
 	switch t.owner.arrivals.Add(1) {
