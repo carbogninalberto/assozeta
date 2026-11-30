@@ -37,7 +37,7 @@ export const organizationAdditionalReviewedSources = Object.freeze({
     "UI/src/routes/association/course/overview/components/Calendar.svelte": "5cdbdd7e450b7ccbcc87eee2349be0b156e9bdb2b79f79f750da99656fb6224e",
     "UI/src/routes/association/course/overview/components/modals/AddCalendarEvent.svelte": "8731b27625a0804f17e0eb1960e1daaa609a54befd29c2a9277f056caedf6c57",
     "UI/src/routes/association/course/overview/components/modals/EditCalendarEvent.svelte": "9e524c5317b89a1c86c0d5153ba07b9286c9acbb560cef636324d302905819d3",
-    "UI/src/routes/association/course/overview/components/Registry.svelte": "c6940274a3eba0b6cc14a28493622aeaa988b7c95c8b974aec3ee22c94b3ee11",
+    "UI/src/routes/association/course/overview/components/Registry.svelte": "b5349c9f22476506f1b1655263ce5692d74e7dc24f52b259b11ea3887bf06f43",
     "UI/src/routes/association/Members/shared/NavigationTab.svelte": "b00baefb6bd572542cf2b6d2cd74ba67b6bcd87085b923088156617374b9b432",
     "UI/src/routes/association/Members/MembersListArchive.svelte": "8426ce4abf1e1146aaf85d87a983642170548305820bbdb8590813fe666e3578",
     "UI/src/routes/association/course/shared/NavigationTab.svelte": "fa9b0bbffb620d607e4946f7dacae1d55bcd7da4118287391d43e0959665fc96",

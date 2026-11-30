@@ -14,7 +14,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'selfhost/updater'), str(ROOT / 'BE/instance')]
 
-from common import atomic_write, read_env, update_env, update_eligibility_reason
+from common import atomic_write, compose_command, compose_environment, read_env, update_env, update_eligibility_reason
 from distribution import digest, migration_started, prepare, rollback, unpack, validate_manifest
 from recovery import validate as validate_recovery, restore_files, finish as finish_recovery, reconcile
 from engine import Engine, VerificationError
@@ -377,6 +377,26 @@ class DistributionTests(unittest.TestCase):
 
 
 class EngineTests(unittest.TestCase):
+    def test_garage_overlay_is_only_used_by_application_compose(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            env = root / '.env'
+            env.write_text('ASSOZETA_STORAGE_BACKEND=garage\n')
+            overlay = str(root / 'config/compose.garage.yml')
+            self.assertIn(overlay, compose_command(root, env, updater=False))
+            self.assertNotIn(overlay, compose_command(root, env, updater=True))
+            env.write_text('')
+            self.assertNotIn(overlay, compose_command(root, env, updater=True))
+
+    def test_compose_environment_exports_the_selected_storage_backend(self):
+        for configured, expected in [('', 'minio'), ('garage', 'garage')]:
+            with self.subTest(backend=expected), TemporaryDirectory() as directory:
+                root = Path(directory)
+                env = root / '.env'
+                env.write_text(f'ASSOZETA_STORAGE_BACKEND={configured}\n' if configured else '')
+                with patch.dict('os.environ', {'ASSOZETA_STORAGE_BACKEND': 'caller-value'}):
+                    self.assertEqual(compose_environment(root, env)['ASSOZETA_STORAGE_BACKEND'], expected)
+
     def test_upgrade_verification_requires_the_selected_storage_service(self):
         for storage in ('minio', 'garage'):
             with self.subTest(storage=storage), TemporaryDirectory() as directory:

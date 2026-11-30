@@ -1,7 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import {normalizeDateForApi, recurringDates} from './dateValues.js';
+import {normalizeDateForApi, optionalDisplayDateForApi, recurringDates} from './dateValues.js';
+
+test('optional dates are sent as null when empty or missing, never as "Invalid date"', () => {
+    assert.equal(optionalDisplayDateForApi(''), null);
+    assert.equal(optionalDisplayDateForApi(undefined), null);
+    assert.equal(optionalDisplayDateForApi(null), null);
+    assert.equal(optionalDisplayDateForApi('Invalid date'), null);
+    assert.equal(optionalDisplayDateForApi('2026-09-30'), '30/09/2026');
+    assert.equal(optionalDisplayDateForApi('30/09/2026'), '30/09/2026');
+});
 
 test('normalizes both native and Italian display dates without browser parsing', () => {
     assert.equal(normalizeDateForApi('2026-08-24'), '2026-08-24');
