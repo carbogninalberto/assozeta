@@ -8,6 +8,8 @@
 // Reviewed: the Istanza Runtime tab, the owner switch for Django or Go, its password dialog,
 // the operation progress and the recovery instructions, and the maintenance page that shows them.
 // Reviewed the WhatsApp sender, secret and event route fields in the owner integration form.
+// Public form Anagrafica re-reviewed: mandatory email/phone settings apply unchanged; only
+// tax code validation and the "no Italian tax code" option changed.
 export const settingsAdditionalReviewedSources = Object.freeze({
   "BE/application/audit_context.py": "8609c865f5b2d5c4f818cd6b4fe6620ec9504fae2d5a2368fccb5745cbce25ff",
   "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
@@ -20,7 +22,7 @@ export const settingsAdditionalReviewedSources = Object.freeze({
   "BE/application/services/invoice_service.py": "98ba3acf0950b310fb5e47abbd8ba57cc9737b757fa461e5c2989ab18af95519",
   "BE/docmanager/views/printing_views.py": "2986b9d21dbbc85f46d779880e692f700f421136d597a41f16d9cf6f64343e26",
   "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
-  "UI/src/routes/subscribe/wizard/Step1.svelte": "50bbcd39de0d80293f59f6a0953a2498efd488ebf062582ae6b964c4b9a4c4f5",
+  "UI/src/routes/subscribe/wizard/Step1.svelte": "3b1666dd0e77fa22ca90c468a0fc57f2882f9c4c534ec42bae1149d141dfc8b4",
   "UI/src/routes/subscribe/wizard/Step2.svelte": "871d4ff3b52672efd93b0348c3b587d355aeaa31edd60696d777e1b5db35a128",
   "UI/src/routes/subscribe/wizard/Step0.svelte": "6219f8340109f6637059137a679d7e73d272b95a61893a0e2aa2f58d071064a9",
   "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
