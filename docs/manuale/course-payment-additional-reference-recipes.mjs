@@ -1,18 +1,18 @@
 // Only descriptors and sealed source contracts: prose lives in the authored MDX.
 // These are additional unbound sections; existing reviewed sections are not replaced.
 export const coursePaymentAdditionalReviewedSources = Object.freeze({
-    "UI/src/routes/association/course/add/sections/Section1.svelte": "f3e456ade95d87006f5a490dfef3ce9dd0e1f49ace814205a4cca049bb7622f7",
+    "UI/src/routes/association/course/add/sections/Section1.svelte": "2a361067b511528047a905b9c1a871cfdfd37500ef52e84c492b8456123d47e0",
     "UI/src/routes/association/course/add/sections/partials/multiple-quotes.svelte": "7d1f5921db1b5891bdb413b8da935f585b97c9ba36a8521833b41c3deb9b316c",
     "UI/src/routes/association/course/add/sections/partials/membership.svelte": "9ac492d36a980b8889b36e3d414033041f8ad6d342d99927aad8aca92c43acf0",
     "BE/application/models/courses_models.py": "58b9f15cc8b2a946469685305b924aa5db38043ba6197c894bd25c9006819671",
     "UI/src/routes/association/course/overview/components/CourseNavigationTab.svelte": "d93d905aada618ee7254ff78c57808f100a32dcdd426ecd64ddc42aba84e1bf3",
     "UI/src/routes/association/course/CourseList.svelte": "d68233a0b121dcbf15b840ea120348b331d017b4dd7ab936da95c46f1c50ad84",
-    "UI/src/routes/association/course/overview/OverviewCourse.svelte": "5aed27d46e9ce99c75452e3cd766db412daaaeca7ac2084a20581358195c06ce",
+    "UI/src/routes/association/course/overview/OverviewCourse.svelte": "e04fef0db03c00a6318b5aa73f2157c5e50c3e9e805d799189fdfbf7cb062f7f",
     "BE/application/views/course_views.py": "28ce719b7f6897bccde939737866533899649def382f68a47def300a5dbc1c66",
     "BE/application/mixin.py": "ff5595da40005a0b91d599cfb5c95833a05069f28507635b67113a6490e1cb82",
     "BE/application/serializers/courses_serializers.py": "6b5ed962bb1aaf588e04ecffba1f6bcedd26f8a5d55c8e9a0d97430c893a1481",
     "UI/src/routes/association/course/overview/modals/AddEditCourseSubscriptionModal.svelte": "cdb4e69ab6a4b231385aecacdd8c427aa0ca03652c79e50bee154ee3626ea7d7",
-    "UI/src/routes/association/course/overview/partials/course-subscriptions-list.svelte": "061c496436d114b9ed587e8c9f5c8b83ab94a518a142e5118f0a911f3be6ea93",
+    "UI/src/routes/association/course/overview/partials/course-subscriptions-list.svelte": "debb86cca465b6d5b66c7b5e160f0bcfc2b2908760a565090114dc61680eb5e1",
     "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
     "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
     "UI/src/components/eventgenerator/EventGenerator.svelte": "ce771bd5b1543d294f59094218cabe6a19ac15571e92de91dd12210eb7738af9",
