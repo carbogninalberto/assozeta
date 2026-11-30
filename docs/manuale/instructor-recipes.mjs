@@ -7,7 +7,7 @@ const reviewed = {
   "UI/src/utils/Functions.js": "50e3f8e013a338c60114d623b66875a204d34bc6e7c685cd886ae83177159dec",
   "UI/src/components/buttons/EditButton.svelte": "052f6ca21b3a85dfd713d62d96ccf7c81d8b4af93e15aa109a02e6fcbc74dfe9",
   "UI/src/routes/association/course/instructor/InstructorList.svelte": "1bb5636275f07a54fbde9266959cdfa3518d5f88f1274d513379a345797f60ff",
-  "UI/src/routes/association/course/instructor/add/AddInstructor.svelte": "1797eb719e0c25e696388720bd3258f08a0561694be9568759a2228a8ae599b8",
+  "UI/src/routes/association/course/instructor/add/AddInstructor.svelte": "3488ab808282d3e6a57eff1f28d643e8be681488104385ce6242b64f1bc5952c",
   "UI/src/routes/association/course/instructor/add/sections/Section1.svelte": "991fbfebdbf28eb862ce140436ee8444b3ec16dd2c187bad61cce31600b23a28",
   "UI/src/routes/association/course/instructor/modals/EditModal.svelte": "002185a9e3f93ba4e6260b0f529f7e153494aac6df71d829f6d2320f319b48dc",
   "UI/src/routes/association/course/instructor/info/Instructor.svelte": "1501b33bbe3fc27b751a3d0450038c6b47e78dd8e1c0b781fc43ca1a394fe6a5",
