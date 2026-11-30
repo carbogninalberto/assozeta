@@ -348,7 +348,7 @@
                 },
                 {
                     field: 'paid',
-                    title: 'Pagamenti',
+                    title: 'Stato quota',
                     fireClick: false,
                     width: 250,
                     sortable: false,
@@ -383,11 +383,11 @@
                             // return the html for the label and the html for the modal after it
                             rowLabels += `
                                 <span class="label label-outline-secondary label-outline label-inline font-weight-bolder cursor-pointer label-lg" data-toggle="modal" data-target="#bkn_modal_${row.course_subscription_id}">${row.installments.length} rate</span>
-                                <div class="modal fade p-2" id="bkn_modal_${row.course_subscription_id}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal fade p-2" id="bkn_modal_${row.course_subscription_id}" tabindex="-1" role="dialog" aria-labelledby="bkn_modal_title_${row.course_subscription_id}" aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document" style="z-index: 1042!important;position:relative;">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h5 class="modal-title font-weight-boldest" id="exampleModalLabel">Piano rate</h5>
+                                                <h5 class="modal-title font-weight-boldest" id="bkn_modal_title_${row.course_subscription_id}">Piano rate</h5>
                                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                                 </button>
                                             </div>

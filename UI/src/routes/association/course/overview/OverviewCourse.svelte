@@ -41,7 +41,7 @@
 
     export let params;
     let id = params.id;
-    let courseInfo = {
+    const emptyCourseInfo = () => ({
         course: {
             title: null,
             description: null,
@@ -52,7 +52,8 @@
         partial: 0.0,
         total: 0.0,
         waiting: 0,
-    };
+    });
+    let courseInfo = emptyCourseInfo();
     let calendar;
     let calendarStatus = 1;
     let google_sync_enabled = false;
@@ -72,9 +73,11 @@
     let loadRegistry = false;
 
     async function fetchRegistryData() {
+        const courseId = id;
         loadRegistry = true;
         attendanceRegistryEvents = null;
-        const response = await apiFetch(replaceUID(__bakney.env.API.COURSE.ATTENDEES, id));
+        const response = await apiFetch(replaceUID(__bakney.env.API.COURSE.ATTENDEES, courseId));
+        if (courseId !== id) return;
         if (!response.error) {
             attendanceRegistryEvents = response.response?.data?.events;
             // sort events by most recent
@@ -87,9 +90,10 @@
 
     export let fetchData = async function () {
         const request = ++overviewRequest;
+        const courseId = id;
         // fetch attendance fetchRegistryData
         fetchRegistryData();
-        const url = replaceUID(__bakney.env.API.COURSE.OVERVIEW, id);
+        const url = replaceUID(__bakney.env.API.COURSE.OVERVIEW, courseId);
         const res = await apiFetch(url, {
             method: 'GET',
             headers: {
@@ -116,8 +120,8 @@
             overviewLoaded = true;
         }
         // fetch calendar status
-        const calendarResponse = await apiFetch(replaceUID(__bakney.env.API.COURSE.CALENDAR, id));
-        if (!calendarResponse.error) {
+        const calendarResponse = await apiFetch(replaceUID(__bakney.env.API.COURSE.CALENDAR, courseId));
+        if (!calendarResponse.error && courseId === id) {
             calendarStatus = calendarResponse.response.data.status;
         }
 
@@ -297,6 +301,22 @@
         await fetchAvailableStructures();
         initTooltips(document.body);
     });
+
+    // The router keeps this page mounted when only the course in the address
+    // changes (another course's link in the same tab): load that course.
+    function showCourse(nextId) {
+        id = nextId;
+        // Drop any edit and any read still in flight for the previous course.
+        overviewRequest += 1;
+        editingInfo = false;
+        overviewLoaded = false;
+        courseInfo = emptyCourseInfo();
+        calendarStatus = 1;
+        attendanceRegistryEvents = [];
+        fetchData();
+    }
+
+    $: if (params?.id && params.id !== id) showCourse(params.id);
 
     async function updateData() {
         UiUtil.btnWait(updateBtn, 'spinner spinner-right spinner-white pr-15', '');
@@ -789,7 +809,7 @@
         <!-- svelte-ignore a11y-click-events-have-key-events -->
         <!-- svelte-ignore a11y-no-static-element-interactions -->
         <div>
-            {#key params.page}
+            {#key `${id}/${params.page}`}
                 <!--begin::Card-->
                 <div class="mx-0 border-top pt-8">
                     {#if courseInfo?.course?.course_type}
