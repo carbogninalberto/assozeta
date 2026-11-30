@@ -44,7 +44,11 @@ already leased jobs waiting for capacity. The options require renewal plus store
 timeout to fit within the lease. Idle and maintenance polling are explicit;
 production composition must preserve Django's 15-second maintenance cadence unless
 a changed policy is separately verified. The current tests use shorter injected
-intervals where they do not compare that external cadence.
+intervals where they do not compare that external cadence. While intake is open,
+a recoverable store failure (timeout, lost connection or retryable SQLSTATE)
+makes the slot wait one maintenance interval and claim again instead of stopping
+the worker; the lease lets a later claim retry the attempt. Lease or ownership
+loss, invalid and unknown failures still stop it, logged only by a fixed reason.
 
 Shutdown stops intake, gives admitted work its grace period, then cancels remaining
 service contexts and joins every slot. Interrupted work is retried within its

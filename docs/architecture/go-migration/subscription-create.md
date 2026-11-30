@@ -18,7 +18,11 @@ share this code ([subscription-renew](subscription-renew.md)); `subscription/<ui
   `{"msg": "validation errors."}`. Outside it, a body missing `new_user_account`, `associate_data`, `associate_tutor_data` or
   `signature` is the same 400.
 - `create_subscription` runs in one `transaction.atomic()`; any exception rolls everything back. In Django's order:
-  1. `person_date(str(associate_data['born_date']))` (dateutil with the day first unless the text starts with the year) (missing or unparseable: 500) and the age (`relativedelta` from today, UTC);
+  1. `_associate_born_date`: a missing, null or blank `born_date` is 400 `{'born_date': ['This field is required.']}`, otherwise
+     `person_date(str(born_date))` (dateutil with the day first unless the text starts with the year; unreadable: 400 with the
+     `DD/MM/YYYY` format error) and the age (`relativedelta` from today, UTC); for subscription/add's single subscription
+     (`require_minor_tutor`, not a renewal) an `is_minor` DRF reads as true needs an `associate_tutor_data` dict with non-blank
+     string `first_name` and `last_name`, otherwise 400 `{'associate_tutor_data': ['Per un minorenne inserisci nome e cognome del tutore.']}`;
   2. with a tutor dict: address city/cap copied between associate and tutor (to the tutor only under 18), a blank tutor cap becomes
      None, e-mails cleaned (`strip`, spaces removed, `..` -> `.`; an address `check_email` rejects is dropped; a non-string is a
      500), `sex` upper-cased on both (a missing key or non-string: 500);

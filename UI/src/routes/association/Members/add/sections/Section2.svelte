@@ -156,6 +156,7 @@
                     name="sexAssociate"
                     class="form-control selectpicker form-control-solid form-control-lg"
                     id="sex">
+                    <option value="">Seleziona</option>
                     <option value="F">Femmina</option>
                     <option value="M">Maschio</option>
                 </select>
@@ -171,10 +172,7 @@
                     customClasses={'p-0 m-0'}
                     editable={false}
                     active={false}
-                    on:keyup={e => {
-                        $newAssociate.associate_data.born_date = e.detail;
-                        newAssociate.set(updateIsMinor($newAssociate, 'date_input_born_date', __bakney.env.DEBUG));
-                    }}
+                    on:keyup={e => newAssociate.set(updateIsMinor($newAssociate, e.detail))}
                     props={{
                         id: 'date_input_born_date',
                         name: 'bornDateAssociate',

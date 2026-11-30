@@ -16,6 +16,8 @@ const (
 	SubscriptionCreateBoolean    = "boolean"
 	SubscriptionCreateNoData     = "no-data"
 	SubscriptionCreateSignature  = "La firma è obbligatoria."
+	// SubscriptionCreateMinorTutor is MINOR_TUTOR_REQUIRED (a minor without a named tutor).
+	SubscriptionCreateMinorTutor = "Per un minorenne inserisci nome e cognome del tutore."
 )
 
 // PythonFloatText is repr() of a float.

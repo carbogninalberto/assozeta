@@ -37,6 +37,7 @@ type Processor struct {
 	limits  ProcessorLimits
 	formats []imageFormat
 	slots   chan struct{}
+	results *resultCache
 }
 
 func NewProcessor(path string, limits ProcessorLimits) (*Processor, error) {
@@ -47,7 +48,7 @@ func NewProcessor(path string, limits ProcessorLimits) (*Processor, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Processor{limits, formats, make(chan struct{}, limits.Codec.Concurrency)}, nil
+	return &Processor{limits, formats, make(chan struct{}, limits.Codec.Concurrency), newResultCache(resultCacheEntries, resultCacheValueSize)}, nil
 }
 
 const jpegDataPrefix = "data:image/jpeg;base64,"
@@ -84,6 +85,23 @@ func (p *Processor) compress(ctx context.Context, value string, maxSize sizeBoun
 	case <-ctx.Done():
 		return "", ctx.Err()
 	}
+	// Admission and deadlines apply to cached results too; only the work is skipped.
+	key := cacheKey(value, maxSize)
+	if output, ok := p.results.get(key, value); ok {
+		return output, nil
+	}
+	output, err := p.compressAdmitted(ctx, value, maxSize)
+	if err != nil {
+		return "", err
+	}
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
+	p.results.put(key, value, output)
+	return output, nil
+}
+
+func (p *Processor) compressAdmitted(ctx context.Context, value string, maxSize sizeBound) (string, error) {
 	original := func() (string, error) {
 		if err := ctx.Err(); err != nil {
 			return "", err

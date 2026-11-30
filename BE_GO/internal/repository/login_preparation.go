@@ -22,23 +22,27 @@ func (r *LoginPreparations) BeginLoginPreparation(ctx context.Context) (domain.L
 
 type loginPreparationTransaction struct{ *ownedTransaction }
 
-func (t *loginPreparationTransaction) AccountForUpdate(ctx context.Context, id string) (domain.LoginChallenge, error) {
+// Account takes no row lock: a locking read assigns a transaction ID, so even an
+// unchanged login would wait for a WAL flush at commit. SetUsername's guarded
+// UPDATE locks the row only when normalization actually writes.
+func (t *loginPreparationTransaction) Account(ctx context.Context, id string) (domain.LoginChallenge, error) {
 	var account domain.LoginChallenge
-	err := t.tx.GetContext(ctx, &account, `SELECT `+accountColumns+`,first_name,last_name,two_fa,two_fa_secret FROM bakney_user WHERE user_id=$1 AND NOT deleted FOR UPDATE`, id)
+	err := t.tx.GetContext(ctx, &account, `SELECT `+accountColumns+`,first_name,last_name,two_fa,two_fa_secret FROM bakney_user WHERE user_id=$1 AND NOT deleted`, id)
 	account.Password = ""
 	if errors.Is(err, sql.ErrNoRows) {
 		return account, domain.ErrAccountNotFound
 	}
 	return account, credentialTransactionError(err)
 }
-func (t *loginPreparationTransaction) SetUsername(ctx context.Context, id, value string) error {
-	result, err := t.tx.ExecContext(ctx, `UPDATE bakney_user SET username=$1 WHERE user_id=$2`, value, id)
+func (t *loginPreparationTransaction) SetUsername(ctx context.Context, id, before, after string) error {
+	result, err := t.tx.ExecContext(ctx, `UPDATE bakney_user SET username=$1 WHERE user_id=$2 AND username=$3 AND is_active AND NOT deleted`, after, id, before)
 	if err != nil {
 		return credentialTransactionError(err)
 	}
 	n, err := result.RowsAffected()
 	if err == nil && n != 1 {
-		return domain.ErrAccountNotFound
+		// Changed since the unlocked read: retry against the current row.
+		return domain.ErrCredentialConflict
 	}
 	return credentialTransactionError(err)
 }

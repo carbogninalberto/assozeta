@@ -422,10 +422,12 @@ add('renew-missing-associate-data', 'renew', 'owner', 400, error("'associate_dat
     body={k: v for k, v in renewal(basic).items() if k != 'associate_data'})
 add('renew-associate-data-null', 'renew', 'owner', 400, error("'NoneType' object is not subscriptable"), body=renewal(None))
 add('renew-associate-data-list', 'renew', 'owner', 400, error('list indices must be integers or slices, not str'), body=renewal([]))
-add('renew-born-date-missing', 'renew', 'owner', 400, error("'born_date'"),
+# A missing, empty or null birth date is create_subscription's field error (an APIException the view re-raises).
+BORN_REQUIRED = {'born_date': ['This field is required.']}
+add('renew-born-date-missing', 'renew', 'owner', 400, BORN_REQUIRED,
     body=renewal({k: v for k, v in basic.items() if k != 'born_date'}))
-add('renew-born-date-empty', 'renew', 'owner', 400, error('String does not contain a date: '), body=renewal({**basic, 'born_date': ''}))
-add('renew-born-date-none', 'renew', 'owner', 400, error('Unknown string format: None'), body=renewal({**basic, 'born_date': None}))
+add('renew-born-date-empty', 'renew', 'owner', 400, BORN_REQUIRED, body=renewal({**basic, 'born_date': ''}))
+add('renew-born-date-none', 'renew', 'owner', 400, BORN_REQUIRED, body=renewal({**basic, 'born_date': None}))
 add('renew-tutor-sex-missing', 'renew', 'owner', 400, error("'sex'"),
     body=renewal({k: v for k, v in basic.items() if k != 'sex'}, associate_tutor_data=person('Tito', 'Rossa', 'RSSTTI60A01H501Z')))
 add('renew-tutor-email-not-text', 'renew', 'owner', 400, error("'int' object has no attribute 'strip'"),
