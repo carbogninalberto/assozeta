@@ -27,7 +27,7 @@ const reviewed = {
   "BE/application/views/course_views.py": "28ce719b7f6897bccde939737866533899649def382f68a47def300a5dbc1c66",
   // Reviewed: documented carnet workflows are unchanged.
   "BE/application/views/carnet_views.py": "709e3ae74f5ceeeb682899b7c95e371d573a94ebc5c4bce19fa3a485d017c0c6",
-  "BE/application/views/attendee_views.py": "42339322645259eb8fdaaa60d209fc62f277f4b770e112a628dbfa4e5e868d54",
+  "BE/application/views/attendee_views.py": "75804b2a5c230a6dcbba7bfb5b8f012c398e7727ca1c7550be883849bfc2e050",
   "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
   "BE/application/utils/subscriptions_utils.py": "734ec0bd6402e80294908f7180eb2c17cadcf168a65fa3c635a9d704b29cfa7b",
   "BE/application/utils/attendance_utils.py": "cb183a56b6ebf5d6ccd608009f7df4b00b81f9deda7b299b370929aaffb1328f",
