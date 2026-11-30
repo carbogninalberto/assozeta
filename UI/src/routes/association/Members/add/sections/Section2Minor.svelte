@@ -30,7 +30,7 @@
 
     <div class="form-group">
         <!-- svelte-ignore a11y-label-has-associated-control -->
-        <label>Nome</label>
+        <label>Nome <b>*</b></label>
         <input
             bind:value={$newAssociate.associate_tutor_data.first_name}
             name="firstNameAssociateTutor"
@@ -43,7 +43,7 @@
 
     <div class="form-group">
         <!-- svelte-ignore a11y-label-has-associated-control -->
-        <label>Cognome</label>
+        <label>Cognome <b>*</b></label>
         <input
             bind:value={$newAssociate.associate_tutor_data.last_name}
             name="lastNameAssociateTutor"
@@ -79,12 +79,13 @@
         <div class="col-xl-6">
             <div class="form-group">
                 <!-- svelte-ignore a11y-label-has-associated-control -->
-                <label>Sesso </label>
+                <label>Sesso <b>*</b></label>
                 <select
                     bind:value={$newAssociate.associate_tutor_data.sex}
                     name="sexAssociateTutor"
                     class="form-control selectpicker form-control-solid form-control-lg"
                     id="sexTutor">
+                    <option value="">Seleziona</option>
                     <option value="F">Femmina</option>
                     <option value="M">Maschio</option>
                 </select>
@@ -97,7 +98,7 @@
         <div class="col-xl-6">
             <div class="form-group">
                 <!-- svelte-ignore a11y-label-has-associated-control -->
-                <label>Data di Nascita </label>
+                <label>Data di Nascita <b>*</b></label>
                 <DateInput id="bkn_datetimepicker_bornDate_tutor" inputId="date_input_born_date_tutor"
                     name="bornDateAssociateTutor" format="L" placeholder="GG/MM/AAAA"
                     bind:value={$newAssociate.associate_tutor_data.born_date}

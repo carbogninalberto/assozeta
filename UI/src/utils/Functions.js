@@ -1,6 +1,6 @@
 import {apiFetch} from './ApiMiddleware';
 import {isMobileSidebarOpen} from 'store/stores.js';
-import {normalizeDateForApi} from './dateValues.js';
+import {bornDateState} from './dateValues.js';
 export {waitForElementAndExecute} from './waitForElement.js';
 
 export const getAthletesEmails = async function () {
@@ -215,18 +215,11 @@ export const compareObjects = (obj1, obj2) => {
 };
 
 
-export const updateIsMinor = (newAssociate, inputDataValueId, DEBUG) => {
-    const date = normalizeDateForApi(document.getElementById(inputDataValueId).value);
-    const [year, month, day] = date ? date.split('-') : [];
-    newAssociate.associate_data.born_date = date ? `${day}/${month}/${year}` : '';
-    const dateFormatted = date ? new Date(Number(year), Number(month) - 1, Number(day)) : new Date(NaN);
-
-    const today = new Date();
-    let age = today.getFullYear() - dateFormatted.getFullYear();
-    if (today.getMonth() < dateFormatted.getMonth() ||
-        (today.getMonth() === dateFormatted.getMonth() && today.getDate() < dateFormatted.getDate())) age -= 1;
-    newAssociate.associate_data.is_minor = age >= 0 && age < 18;
-
+/** Stores the picked birth date (DD/MM/YYYY) and the minor flag it implies. */
+export const updateIsMinor = (newAssociate, bornDate) => {
+    const {born_date, is_minor} = bornDateState(bornDate);
+    newAssociate.associate_data.born_date = born_date;
+    newAssociate.associate_data.is_minor = is_minor;
     return newAssociate;
 };
 

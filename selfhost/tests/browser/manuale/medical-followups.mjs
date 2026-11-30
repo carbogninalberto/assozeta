@@ -147,6 +147,7 @@ await scenario({id, actions: async ({page, api, open, actor, input, capture, rep
                 bornCityAssociate: 'Roma', addressAssociate: 'Via delle Attività 4', addressCityAssociate: 'Roma',
                 capAssociate: '00100', emailAssociate: 'marta@example.test'}))
                 await active().locator(`[name="${name}"]`).fill(value);
+            await active().locator('select[name="sexAssociate"]').selectOption('F');
             await page.locator('input[name="bornDateAssociate"]').fill('2000-01-01');
             await expect(page.locator('input[name="bornDateAssociate"]')).toHaveValue('2000-01-01');
             const tax = active().locator('[name="taxCodeAssociate"]');
