@@ -61,6 +61,16 @@ export function certificateWarnings(subscriptions, today = new Date()) {
         .sort((a, b) => (a.days ?? -Infinity) - (b.days ?? -Infinity));
 }
 
+/**
+ * True when a backend certificate label ('10 giorni rimanenti', Subscription.get_medical_label) is within the
+ * expiring window. Rows that only carry the label (course roster) use this to flag certificates about to expire.
+ */
+export function labelIsExpiring(label) {
+    const text = String(label || '').replace(/<[^>]*>/g, ' ');
+    const match = /(\d+)\s+giorn[oi]\s+rimanenti/.exec(text);
+    return Boolean(match) && Number(match[1]) <= EXPIRING_WITHIN_DAYS;
+}
+
 /** A short Italian description of the state, e.g. 'Scade oggi', 'Scaduto da 3 giorni'. */
 export function certificateStatusText(expiration, today = new Date()) {
     const days = certificateDaysLeft(expiration, today);

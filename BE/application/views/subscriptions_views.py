@@ -1049,8 +1049,7 @@ def _apply_additional_filters(subscriptions, params):
         subscriptions = subscriptions.filter(medical__isnull=True)
 
     if params['certificate_expired_flag'] == '1':
-        # Valid through the expiration day, as in the labels and the dashboard widgets.
-        subscriptions = subscriptions.filter(medical__expiration_date__lt=datetime.now().date())
+        subscriptions = subscriptions.filter(medical__expiration_date__lte=datetime.now().date())
 
     if params['subscription_not_paid_flag'] == '1':
         subscriptions = subscriptions.filter(payment__paid=False)

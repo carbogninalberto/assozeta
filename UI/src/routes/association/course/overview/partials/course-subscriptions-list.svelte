@@ -23,6 +23,7 @@
     import EditButton from 'components/buttons/EditButton.svelte';
     import CurrentViewPrintingModal from 'components/modals/CurrentViewPrintingModal.svelte';
 	import { UiApp } from 'shim/ui.js';
+    import {labelIsExpiring} from 'utils/medicalCertificateStatus.js';
 
     sessionToken.useLocalStorage();
     userData.useLocalStorage();
@@ -291,7 +292,11 @@
                             `<span class="font-size-xs font-weight-bold">anno ${row?.subscription?.current_year}</span>` +
                             // The backend's certificate label (expired, expiring, missing or exempt).
                             (row?.medical_label
-                                ? `<span class="font-size-xs course-roster-medical">${row.medical_label}</span>`
+                                ? `<span class="font-size-xs course-roster-medical">${row.medical_label}` +
+                                  (labelIsExpiring(row.medical_label)
+                                      ? ' <span class="label label-inline label-light-warning font-weight-bolder ml-1">in scadenza</span>'
+                                      : '') +
+                                  `</span>`
                                 : '') +
                             `</div>`
                         );

@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {certificateDaysLeft, certificateStatus, certificateStatusText, certificateWarnings} from './medicalCertificateStatus.js';
+import {certificateDaysLeft, certificateStatus, certificateStatusText, certificateWarnings, labelIsExpiring} from './medicalCertificateStatus.js';
+
+test('reads the expiring window from the backend label', () => {
+    const label = days => `<span class="text-success font-weight-boldest"><i class="ph-bold ph-first-aid-kit"></i>${days} rimanenti</span>`;
+    assert.equal(labelIsExpiring(label('0 giorni')), true);
+    assert.equal(labelIsExpiring(label('1 giorno')), true);
+    assert.equal(labelIsExpiring(label('30 giorni')), true);
+    assert.equal(labelIsExpiring(label('31 giorni')), false);
+    assert.equal(labelIsExpiring('<span class="text-danger">Scaduto da 3 giorni</span>'), false);
+    assert.equal(labelIsExpiring(null), false);
+});
 
 const today = new Date(2026, 10, 29, 23, 30);
 

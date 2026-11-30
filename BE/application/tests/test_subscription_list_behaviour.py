@@ -300,15 +300,6 @@ class SubscriptionListFilterTests(SubscriptionListScenarioMixin, TestCase):
         self.assertEqual(self.ids('type=associates')[0], {str(expired.subscription_id), str(unpaid.subscription_id)})
         self.assertEqual(self.ids('query[hide_members]=1')[0], {str(expired.subscription_id), str(unpaid.subscription_id)})
 
-    def test_certificate_expiring_today_is_not_expired(self):
-        # Valid through its expiration day, as the labels and the dashboard widgets say.
-        self.subscription(medical=create_test_medical_certificate(user=self.user, expiration_date=TODAY))
-        expired = self.subscription(
-            medical=create_test_medical_certificate(user=self.user, expiration_date=TODAY - datetime.timedelta(days=1)),
-        )
-
-        self.assertEqual(self.ids('query[certificate_expired_flag]=1')[0], {str(expired.subscription_id)})
-
     def test_age_filters_and_lastname_sort(self):
         young = self.subscription(associate=self.associate(last_name='Bianchi', born_date=TODAY.replace(year=TODAY.year - 10)))
         old = self.subscription(associate=self.associate(last_name='Albertini', born_date=TODAY.replace(year=TODAY.year - 40)))

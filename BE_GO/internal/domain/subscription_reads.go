@@ -63,7 +63,7 @@ type SubscriptionReadsFilter struct {
 	Smart            *PersonaSearch
 	CustomContains   *string
 	MedicalMissing   bool
-	MedicalExpiredBy *time.Time // certificates that expired before this day
+	MedicalExpiredBy *time.Time
 	PaymentUnpaid    bool
 	Types            []int
 	// ExcludeCourse is exclude(subscription_id__in=<the course's live course subscriptions>).
