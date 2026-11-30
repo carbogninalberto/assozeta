@@ -8,6 +8,9 @@
 
     let activeTags = [];
 
+    // Where the "Iscriviti" dialog sends a user who has no membership yet.
+    $: subscribeUrl = searchData?.user?.username ? `#/subscribe/${String(searchData.user.username).toLowerCase()}` : '';
+
     function includesAny(arr, target) {
         return target.some(t => arr.includes(t)) || target.length === 0;
     }
@@ -80,8 +83,6 @@
                             data-toggle="modal"
                             data-target="#subscription-course-{course_pinned.course_id}"
                             class="btn btn-sm btn-primary font-size-lg font-weight-bolder px-4 d-flex align-items-center mb-0"
-                            class:disabled={course_pinned.full || false}
-                            style={course_pinned.full ? 'pointer-events: none;' : ''}
                             on:click={course_pinned.modal.reset}>
                             <PencilSimple size={18} weight="duotone" class="mr-2" />
                             Iscriviti
@@ -97,7 +98,7 @@
                 callback={loadProfile}
                 course={course_pinned.title}
                 multiple_quotes={course_pinned.multiple_quotes}
-                bind:full={course_pinned.full} />
+                {subscribeUrl} />
         {/each}
     </div>
 {/if}
@@ -245,8 +246,6 @@
                                 data-toggle="modal"
                                 data-target="#subscription-course-{course.course_id}"
                                 class="btn btn-sm btn-primary font-size-lg font-weight-bolder px-4 d-flex align-items-center mb-0"
-                                class:disabled={course.full || false}
-                                style={course.full ? 'pointer-events: none;' : ''}
                                 on:click={course.modal.reset}>
                                 <PencilSimple size={18} weight="duotone" class="mr-2" />
                                 Iscriviti
@@ -265,7 +264,7 @@
                     course={course.title}
                     multiple_quotes={course.multiple_quotes}
                     one_fee_payment={course.one_fee_payment}
-                    bind:full={course.full} />
+                    {subscribeUrl} />
             {/if}
         {/each}
     {/if}
