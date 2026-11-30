@@ -4,7 +4,7 @@
 // Authored MDX is the only prose source. These descriptors seal code review only.
 // No browser report, capture or runtime success is implied by a verified text reference.
 export const organizationAdditionalReviewedSources = Object.freeze({
-    "UI/src/routes/profile/sections/Settings.svelte": "179d468f2f29f59162d9b722a0e4ee376cad5a633e6d53cbafd55b84594fac7f",
+    "UI/src/routes/profile/sections/Settings.svelte": "b9bda9cafb34189f5d5d61058442b2ac87e91e736ff3de493e27007f205165ac",
     "UI/src/routes/association/Members/detail/sections/Info.svelte": "720d401c86e498d7efdba75321ce399fe2788033cf453690b3c6bf6869d5cff7",
     "UI/src/routes/association/Members/detail/sections/subcomponents/Tessera.svelte": "47539a823dbdc092996cb671eec8044a6168da923a2b2a62550d438673a86fd7",
     "BE/application/views/subscriptions_views.py": "882a1bfcb33989a44c0105fc719779c103fa8d8d828c9772362615afff06ce8d",
@@ -12,7 +12,7 @@ export const organizationAdditionalReviewedSources = Object.freeze({
     "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
     "UI/src/routes/association/Members/shared/ExportData.svelte": "119330667e35cbc6b316abb6c45f484ef4a8aae2ea5951d477f21c32ca9f7307",
     "UI/src/components/modals/CurrentViewPrintingModal.svelte": "89cd17ec6bc9c60c50579a72a88ce83ef716dbd4ffa2719f5c0d3bd064b9be7a",
-    "UI/src/routes/accounting/payment/PaymentList.svelte": "af2fa84c061ce9d1432055c00e8e4fd50c1fee04d94e621e50129fa39a034ea1",
+    "UI/src/routes/accounting/payment/PaymentList.svelte": "ec5e686343ece3dbe5ca94857cdb8a879451f911bb08c3c691cf16d4b57eb8e4",
     "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
     "UI/src/routes/profile/sections/DataManagement.svelte": "349a510108fde62e09cd746c5934f445f3c176efe43946541a59a50cd1890bbd",
     "UI/src/routes/profile/sections/DataExports.svelte": "4fec2d01e6e95c2f7dfc65dfa156e68110e0479264dc86995598948e7f4b2ca9",
@@ -37,11 +37,11 @@ export const organizationAdditionalReviewedSources = Object.freeze({
     "UI/src/routes/association/course/overview/components/Calendar.svelte": "5cdbdd7e450b7ccbcc87eee2349be0b156e9bdb2b79f79f750da99656fb6224e",
     "UI/src/routes/association/course/overview/components/modals/AddCalendarEvent.svelte": "8731b27625a0804f17e0eb1960e1daaa609a54befd29c2a9277f056caedf6c57",
     "UI/src/routes/association/course/overview/components/modals/EditCalendarEvent.svelte": "9e524c5317b89a1c86c0d5153ba07b9286c9acbb560cef636324d302905819d3",
-    "UI/src/routes/association/course/overview/components/Registry.svelte": "c6940274a3eba0b6cc14a28493622aeaa988b7c95c8b974aec3ee22c94b3ee11",
+    "UI/src/routes/association/course/overview/components/Registry.svelte": "0e73e97114f0dad806168b7e22ee2771823803d45cc682b664d167e7f0543d2b",
     "UI/src/routes/association/Members/shared/NavigationTab.svelte": "b00baefb6bd572542cf2b6d2cd74ba67b6bcd87085b923088156617374b9b432",
     "UI/src/routes/association/Members/MembersListArchive.svelte": "8426ce4abf1e1146aaf85d87a983642170548305820bbdb8590813fe666e3578",
     "UI/src/routes/association/course/shared/NavigationTab.svelte": "fa9b0bbffb620d607e4946f7dacae1d55bcd7da4118287391d43e0959665fc96",
-    "UI/src/routes/accounting/payment/PaymentListArchive.svelte": "6d6a23a9476b388069d43efafa3d8446fd8cb3f493f949d96d13f937b97cf07b",
+    "UI/src/routes/accounting/payment/PaymentListArchive.svelte": "363c321654a193aa009627906c143483abc3277efe47c06f13d6599ab7b5c30e",
     "UI/src/routes/accounting/receipts/ReceiptList.svelte": "69b7c0c6188590a5be6db126e497cc1e7aa9dabf5ef91e2e07f05499928b7e51",
     "UI/src/routes/association/archive/Archive.svelte": "dc000f87fcd9fe66213b4b753049d0b9e254e907092ce12f6e4759fbb63d9a24",
     "BE/application/views/profile_views.py": "adea11d45c4364fe508860db111f574d1e99a752bb5e792309d1a74ae6200c09",

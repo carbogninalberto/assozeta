@@ -821,7 +821,7 @@
                                             <!--begin::Title-->
                                             <div class="pb-13 pt-lg-0 pt-5 text-center">
                                                 <h3 class="font-weight-bolder text-dark font-size-h4 font-size-h1-lg">
-                                                    Benvenuto su {$oemConfig?.name || 'assozeta'}.
+                                                    Benvenuto su {$oemConfig?.name || 'assozeta'}
                                                 </h3>
                                                 <span class="text-muted font-weight-bold font-size-h4"
                                                     >Sei nuovo qui?
@@ -832,7 +832,7 @@
                                                             toggleView('signup');
                                                         }}
                                                         id="bkn_login_signup"
-                                                        class="text-primary font-weight-bolder">Crea un Account</a
+                                                        class="text-primary font-weight-bolder">Crea un account</a
                                                     ></span>
                                             </div>
                                             <!--begin::Form group-->
@@ -862,7 +862,7 @@
                                                         class="text-primary font-size-h6 font-weight-bolder text-hover-primary pt-5"
                                                         id="bkn_login_forgot"
                                                         on:click|preventDefault={() => toggleView('reset')}
-                                                        >Password Dimenticata ?</a>
+                                                        >Password dimenticata?</a>
                                                 </div>
                                                 <div class="input-group input-group-solid">
                                                     <input
@@ -1117,7 +1117,7 @@
                                                 <label class="checkbox mb-0" style="font-size: 1rem !important;">
                                                     <input type="checkbox" name="age" bind:checked={ageCheckbox} />
                                                     <span />
-                                                    <div class="pl-2">Dichiario di aver compiuto 18 anni</div>
+                                                    <div class="pl-2">Dichiaro di aver compiuto 18 anni</div>
                                                 </label>
                                             </div>
 
@@ -1177,7 +1177,7 @@
                                             <!--begin::Title-->
                                             <div class="pb-13 pt-lg-0 pt-5">
                                                 <h3 class="font-weight-bolder text-dark font-size-h4 font-size-h1-lg">
-                                                    Password Dimenticata ?
+                                                    Password dimenticata?
                                                 </h3>
                                                 <p class="text-muted font-weight-bold font-size-h4">
                                                     Inserisci la tua email per resettare la password

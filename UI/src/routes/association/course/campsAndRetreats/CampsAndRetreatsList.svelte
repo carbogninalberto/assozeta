@@ -39,7 +39,7 @@
                     <h3 class="card-label font-size-h2">
                         Camp e Ritiri
                         <span class="d-block text-muted pt-2 font-size-sm"
-                            >Clicca sul nome di un modulo per gestire le risposte.</span>
+                            >Clicca sul nome di un camp o ritiro per gestire le iscrizioni.</span>
                     </h3>
                 </div>
                 <div class="card-toolbar">

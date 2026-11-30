@@ -73,7 +73,7 @@
                         <span class="menu-icon m-0 mr-md-3">
                             <Checks size="24" weight="duotone" />
                         </span>
-                        <span class="navi-text font-size-lg">Statische Email</span>
+                        <span class="navi-text font-size-lg">Statistiche Email</span>
                     </a>
                 </div>
             </div>

@@ -81,6 +81,7 @@
                     data-toggle="tooltip"
                     data-placement="bottom"
                     title="Segna tutte come già lette"
+                    aria-label="Segna tutte come già lette"
                     on:click|preventDefault={readAllNotifications}>
                     <Checks size={14} weight="bold" />
                 </button>
@@ -88,8 +89,9 @@
             <button
                 class="btn btn-icon btn-xs rounded-circle close btn-secondary mb-0 font-weight-boldest p-0"
                 type="button"
+                aria-label="Chiudi notifiche"
                 on:click={() => (isOpen = false)}>
-                <X size="14" weight="bold" />
+                <X size="14" weight="bold" aria-hidden="true" />
             </button>
         </div>
     </div>

@@ -2,6 +2,7 @@
     import FilterSelect from 'components/filters/FilterSelect.svelte';
 	import { AlertTriangle } from 'lucide-svelte';
     import ContentLoader from 'svelte-content-loader';
+    import FluidContentLoader from 'components/loading/FluidContentLoader.svelte';
     import {onMount} from 'svelte';
     import {apiFetch} from 'utils/ApiMiddleware.js';
     import {userData} from 'store/stores.js';
@@ -187,22 +188,22 @@ let subscriptionChart = document.getElementById('subscriptions-chart');
 
                 {#if loading}
                     <div class="py-8 px-2">
-                        <ContentLoader height="2rem" width="10rem" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+                        <ContentLoader height={32} width={160} primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
                     </div>
                     <div class="p-2">
-                        <ContentLoader height="30rem" width="100%" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+                        <FluidContentLoader height={480} primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
                     </div>
                     <div class="py-8 px-2">
-                        <ContentLoader height="2rem" width="10rem" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+                        <ContentLoader height={32} width={160} primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
                     </div>
                     <div class="p-2">
-                        <ContentLoader height="30rem" width="100%" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+                        <FluidContentLoader height={480} primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
                     </div>
                     <div class="py-8 px-2">
-                        <ContentLoader height="2rem" width="10rem" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+                        <ContentLoader height={32} width={160} primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
                     </div>
                     <div class="p-2">
-                        <ContentLoader height="30rem" width="100%" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+                        <FluidContentLoader height={480} primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
                     </div>
                 {/if}
             </div>

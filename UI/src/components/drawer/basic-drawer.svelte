@@ -242,8 +242,9 @@
                     <button
                         class="btn btn-icon btn-xs rounded-circle close btn-secondary mb-0 font-weight-boldest p-0"
                         type="button"
+                        aria-label="Chiudi"
                         on:click={close}>
-                        <X size="14" weight="bold" />
+                        <X size="14" weight="bold" aria-hidden="true" />
                     </button>
                 </slot>
             </div>

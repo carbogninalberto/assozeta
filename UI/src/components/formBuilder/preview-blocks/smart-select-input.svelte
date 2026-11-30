@@ -6,6 +6,7 @@
     import {FloppyDisk, Info} from 'phosphor-svelte';
     import {slide} from 'svelte/transition';
     import Select from 'svelte-select';
+    import {selectAria} from 'utils/selectAria.js';
     import VirtualList from 'svelte-tiny-virtual-list';
     import {tick} from 'svelte';
     import {offset, flip, shift, size} from 'svelte-floating-ui/dom';
@@ -122,7 +123,7 @@
     {/if}
     {#if virtualListMode}
         <div />
-        <Select
+        <Select {...selectAria}
             bind:container={selectContainer}
             {floatingConfig}
             listAutoWidth={!fitFilter}
@@ -260,7 +261,7 @@
             </svelte:fragment>
         </Select>
     {:else}
-        <Select
+        <Select {...selectAria}
             bind:container={selectContainer}
             bind:listOpen
             {floatingConfig}

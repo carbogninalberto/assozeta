@@ -10,7 +10,7 @@
         CheckCircle,
     } from 'phosphor-svelte';
     import {apiFetch, replaceUID} from 'utils/ApiMiddleware.js';
-    import ContentLoader from 'svelte-content-loader';
+    import FluidContentLoader from 'components/loading/FluidContentLoader.svelte';
     import {toast} from 'svelte-sonner';
     import SearchProfile from 'routes/search/profile/Profile.svelte';
     import {blockPage, unblockPage} from 'store/loadingStore.js';
@@ -135,7 +135,7 @@
                         </div>
                         <div class="row p-0 p-md-4 mx-0">
                             {#if loading}
-                                <ContentLoader width="100%" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+                                <FluidContentLoader primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
                             {:else}
                                 {#if upcoming_lessons.length === 0}
                                     <div class="col-12 card card-custom p-4">
@@ -244,7 +244,7 @@
 
         <div class="row p-0 p-md-4 mx-0">
             {#if loading}
-                <ContentLoader width="100%" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+                <FluidContentLoader primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
             {:else if loadError}
                 <div class="col-12 card card-custom p-4">
                     <div class="card-body p-8">

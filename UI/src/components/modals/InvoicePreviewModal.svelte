@@ -95,14 +95,16 @@
             <div class="input-group-append">
                 <!-- svelte-ignore a11y-click-events-have-key-events -->
                 <!-- svelte-ignore a11y-missing-attribute -->
-                <a
+                <button
+                    type="button"
+                    aria-label="Copia link"
                     on:click={copy}
                     class="btn btn-primary"
                     style="border-radius: 0 .55rem .55rem 0;"
                     data-clipboard="true"
                     data-clipboard-target="#bkn_clipboard_1">
-                    <Copy size={16} weight="duotone" />
-                </a>
+                    <Copy size={16} weight="duotone" aria-hidden="true" />
+                </button>
             </div>
         </Clipboard>
     </div>

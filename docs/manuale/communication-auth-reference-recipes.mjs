@@ -16,7 +16,7 @@ export const communicationAuthReviewedSources = Object.freeze({
     "BE/application/views/statistic_views.py": "ef067ca1027ba67f32d04e20df927ae5b3c5bf85a48b2f4fa4dae5f12b40783f",
     "BE/communications/serializers.py": "2f53cb68ea3804b35cffea81315f2c17b5c55c2f4ba8129b42f77ccc62dcf354",
     "UI/src/routes/association/communication/settings/sections/EmailSMTP.svelte": "878c6421a023d8e0135b8c0e871c20cbc7391aee8268478b22327efabd9128bb",
-    "UI/src/routes/association/communication/settings/Menu.svelte": "a9162c8839cc6d73eeaed2d138565fc98eb93d413f603884e7a7154d9a2d19d3",
+    "UI/src/routes/association/communication/settings/Menu.svelte": "9b3077be03f76198edf4ae7b5eaa9a68a6cec968145b76cfc6861fb3dcf3d0f8",
     "UI/src/routes/association/communication/settings/sections/Stats.svelte": "f595cb94d796d748b44c26c321702fdd387118b039909ad6c6f89a76949d2a65",
     "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
     "UI/src/routes/association/communication/automation/Automation.svelte": "8a0b6012241c3a32ab2bc92dc119793579d08efd19934b6afaa7f73885d6e699",
@@ -24,12 +24,12 @@ export const communicationAuthReviewedSources = Object.freeze({
     "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
     "UI/src/components/inputs/email-builder/EmailBuilder.svelte": "96085ea1094e0a8ef3c48e38b9ad17b31f9a1d2eb35447a42d10ed5b5de3352d",
     "UI/src/routes/profile/ProfileMenu.svelte": "5bb6b5afa551d786105d4ccea32a42358182e8cff50ddc6662bddb6e79c73e13",
-    "UI/src/routes/profile/sections/TwoFactor.svelte": "45f92360b4bd393d80d06c7f890ca290f172d7166eb8527eb586aa8802cd2a39",
+    "UI/src/routes/profile/sections/TwoFactor.svelte": "8d736a8e170d79c8ebfc27f7ef0b349c9bb013dca8b100467d0418da6656c4f9",
     "BE/application/views/two_fa_views.py": "51b94979b66fae4afc9f65386b0f619258c061fc608b1dd29d3dc59a071cfdf3",
     "BE/application/views/auth_views.py": "f2c585dd36d636ab89cfcd49fb3af048bf61036e93e9924b5808d87be7bf6eb3",
-    "UI/src/routes/login/Login.svelte": "8c5e4b3552f09734d9ca60d256ee6e6a6e008e0f6792e519faac770c106889a1",
-    "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
-    "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
+    "UI/src/routes/login/Login.svelte": "2b33d1cab2167ac8b526200ac3932bc612fc946498c5fec44d19298bd6e79d36",
+    "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
+    "UI/src/components/Sidebar.svelte": "481bcbf57120ee1f7834eda0abd3338f845ce8fc8aba9b50b61b83af6307c7bb",
     "UI/src/components/inputs/email-builder/emailbuilder.js": "1e96505ab77517ff72f491223a91992d80d33ad8b79a42d13868c844ab331f07"
 });
 
@@ -277,7 +277,7 @@ export const communicationAuthSourceContracts = Object.freeze([
     ],
     [
         "UI/src/routes/profile/sections/TwoFactor.svelte",
-        "Scannerizza il codice QR con un'applicazione",
+        "Scansiona il codice QR con un'applicazione",
         3
     ],
     [

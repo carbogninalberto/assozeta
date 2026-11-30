@@ -6,7 +6,7 @@
     import * as easing from 'svelte/easing';
     import {CheckCircle, FileArrowDown, Hourglass, LockSimple, Smiley, Wallet, X, Calendar} from 'phosphor-svelte';
     import {push} from 'svelte-spa-router';
-    import ContentLoader from 'svelte-content-loader';
+    import FluidContentLoader from 'components/loading/FluidContentLoader.svelte';
     import {EURcurrency} from 'utils/Functions.js';
 
     let paymentsList = [];
@@ -258,7 +258,7 @@
                 {/if}
             </div>
         {:else}
-            <ContentLoader width="100%" primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
+            <FluidContentLoader primaryColor="#6b6b6b1f" secondaryColor="#eaf1f7" />
         {/if}
     </div>
 </div>
