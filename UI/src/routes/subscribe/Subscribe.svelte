@@ -13,6 +13,7 @@
     import Step4 from './wizard/Step4.svelte';
     import {toast} from 'svelte-sonner';
     import {oemConfig} from 'store/instanceStore.js';
+    import {publicCourseTitles} from 'utils/courseEnrollment.js';
 
     export let params;
     let loaded = false;
@@ -20,6 +21,9 @@
     let creatingSubscription = false;
 
     let wizardData = {
+        // Titles of the association's courses: the form does not enroll in
+        // courses, so the first step says where to pick one.
+        courseTitles: [],
         sportAssociationData: {
             user: {
                 avatar_image: null,
@@ -249,6 +253,17 @@
         sessionStorage.setItem('wizardData', JSON.stringify(wizardData));
     }
 
+    // Best effort: the note about courses is optional, so a failure here never
+    // blocks the form.
+    async function loadCourseTitles() {
+        try {
+            const result = await apiFetch(`${__bakney.env.API.SEARCH.PROFILE}/${params?.sportAssociationUsername}`);
+            if (!result.error) wizardData.courseTitles = publicCourseTitles(result.response?.data);
+        } catch (error) {
+            console.warn('Could not load the association courses', error);
+        }
+    }
+
     onMount(async () => {
         // load i18n
         register('it', () => import('./lang/it.json'));
@@ -266,6 +281,7 @@
         sessionStorage.setItem('sportAssociationUsername', params?.sportAssociationUsername);
         // sessionStorage.setItem('redirectAfterLogin', 1);
         await loadData();
+        loadCourseTitles();
         // Back from the login: keep the first-step choices on the first step,
         // where the member continues (or renews) with the account.
         if (resumed) applyWizardChoices(wizardData.formData, resumed.state);
