@@ -1,5 +1,8 @@
 // Authored MDX is the only prose source. Frozen contracts seal source review.
 // A verified text reference does not attest browser execution or external delivery.
+// Tax code re-reviewed: add-member and Anagrafica check length, omocodia-aware format and
+// the check character; an empty code is allowed with the "no Italian tax code" option or a
+// foreign country of residence; Genera codice fiscale names missing inputs before calling.
 export const memberAdditionalReviewedSources = Object.freeze({
     "UI/src/routes/association/Members/shared/NavigationTab.svelte": "b00baefb6bd572542cf2b6d2cd74ba67b6bcd87085b923088156617374b9b432",
     "UI/src/utils/enumUtils.js": "75b14f5fad15f456e7ad15ae691978698c5ef973bfb1ead9105c48fe815dd811",
@@ -31,9 +34,9 @@ export const memberAdditionalReviewedSources = Object.freeze({
     "UI/src/components/tables/tableExportQuery.js": "d87d2a6697877a0cf21c040138a11049dbfef080228f8dcfd21953e7503c142f",
     "UI/src/components/modals/CurrentViewPrintingModal.svelte": "89cd17ec6bc9c60c50579a72a88ce83ef716dbd4ffa2719f5c0d3bd064b9be7a",
     "UI/src/store/stores.js": "9aaf9d9ef17cc2187bf76144fd9e8808f7fc801cbcb3bd41fdd991cc5a211ac8",
-    "UI/src/components/buttons/GenerateTaxCodeButton.svelte": "f57750d056ce12d21cda56441a618afc7da047b2802514b4b51fc69113f564c1",
-    "UI/src/routes/association/Members/add/sections/Section2.svelte": "5eb99181c129db31425519f5ace5be0003379e77692de751eb9767be4a2ff6f9",
-    "UI/src/routes/association/personas/detail/partials/associate-form.svelte": "f375ad26484958e3c1fa49e4cc5d1c6fb8549a19d02da6e7dc120407bd06d2ad",
+    "UI/src/components/buttons/GenerateTaxCodeButton.svelte": "33f82155959bcf75680bc409ebffec15f4400f39e62f803e864d3111dcf580c0",
+    "UI/src/routes/association/Members/add/sections/Section2.svelte": "be8543dcc3e00e9d4edd9451cc6eebcdebb2cd60910f5ef432d961f9358ffb92",
+    "UI/src/routes/association/personas/detail/partials/associate-form.svelte": "e6e4b332d3bbcd0d402138c04e4b1b1030655e3ace80f7df9b0e0ffa3489d79a",
     "UI/src/utils/TaxCode.js": "40c46f64f4451097c4a97b3d57f546d8799fcc360949376fc760825855a99b8f",
     "UI/src/routes/association/personas/detail/sections/Info.svelte": "31b128f04d0d22d838c1662deb718e2d7b682ee73084582b78714f3eca13c782",
     "BE/application/views/personas_views.py": "856c768671cbee812191f1340c2e73f7c66c9a29722f830a04e740ad0bd59003",

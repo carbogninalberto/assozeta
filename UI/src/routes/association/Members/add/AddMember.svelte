@@ -25,6 +25,8 @@
     import {AssociateRole, MembersListType} from 'utils/enumUtils';
     import {toast} from 'svelte-sonner';
     import BackButton from 'components/buttons/BackButton.svelte';
+    import {capValidators, taxCodeValidators} from 'utils/taxCodeValidation.js';
+    import {showInvalidFieldsDialog} from 'utils/validationErrors.js';
 	import { UiApp, UiUtil, UiWizard } from 'shim/ui.js';
     const dipatch = createEventDispatcher();
 
@@ -219,17 +221,7 @@
 
                             UiUtil.scrollTop();
                         } else {
-                            Swal.fire({
-                                text: 'Compila o correggi i campi evidenziati prima di continuare.',
-                                icon: 'error',
-                                buttonsStyling: false,
-                                confirmButtonText: 'Ok, capito!',
-                                customClass: {
-                                    confirmButton: 'btn font-weight-bold btn-light',
-                                },
-                            }).then(function () {
-                                UiUtil.scrollTop();
-                            });
+                            showInvalidFieldsDialog(validator);
                         }
                     });
                 }
@@ -385,16 +377,7 @@
                             },
                         },
                         taxCodeAssociate: {
-                            validators: {
-                                notEmpty: {
-                                    message: 'Il codice fiscale è obbligatorio.',
-                                },
-                                regexp: {
-                                    regexp: '^[a-zA-Z]{6}[0-9]{2}[abcdehlmprstABCDEHLMPRST]{1}[0-9]{2}([a-zA-Z]{1}[0-9]{3})[a-zA-Z]{1}$',
-                                    flags: 'ig',
-                                    message: 'Il codice fiscale non è in un formato valido',
-                                },
-                            },
+                            validators: taxCodeValidators(() => $newAssociate?.no_tax_code === true),
                         },
                         bornDateAssociate: {
                             validators: {
@@ -425,11 +408,7 @@
                             },
                         },
                         capAssociate: {
-                            validators: {
-                                notEmpty: {
-                                    message: 'Il cap della città di Residenza è obbligatorio.',
-                                },
-                            },
+                            validators: capValidators(() => $newAssociate?.no_tax_code === true),
                         },
                         // The minor's tutor (excluded for adults): the fields the backend needs.
                         firstNameAssociateTutor: {

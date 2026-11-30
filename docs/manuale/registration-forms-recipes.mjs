@@ -1,6 +1,8 @@
 // Profile, association and mapped-owner table mutations commit with their audit indexes;
 // any index exception rolls back the mutation. Locked reads and selected columns preserve
 // concurrent changes. Successful settings and registration workflows remain unchanged.
+// Public form Anagrafica re-reviewed: mandatory email/phone and additional fields unchanged;
+// the tax code gets the "no Italian tax code" option and field-specific error messages.
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
@@ -21,7 +23,7 @@ const reviewed = {
   "UI/src/routes/association/Members/subscription/share/link-share-header.svelte": "384f60f3b95d3d1acaecf7ede4d2d01d9d29763740a31c84d0c87994a1a30246",
   "UI/src/routes/subscribe/Subscribe.svelte": "0f641909fcb888ca034290f6f781e8ff459851ab9731d9f091322edb790a4502",
   "UI/src/routes/subscribe/wizard/Step0.svelte": "6219f8340109f6637059137a679d7e73d272b95a61893a0e2aa2f58d071064a9",
-  "UI/src/routes/subscribe/wizard/Step1.svelte": "50bbcd39de0d80293f59f6a0953a2498efd488ebf062582ae6b964c4b9a4c4f5",
+  "UI/src/routes/subscribe/wizard/Step1.svelte": "3b1666dd0e77fa22ca90c468a0fc57f2882f9c4c534ec42bae1149d141dfc8b4",
   "UI/src/routes/subscribe/wizard/partials/additional-fields.svelte": "25eacb675ca1f76cf2ceae6af39126b8e32032acc6e395a414b087d838d311b3",
   "UI/src/routes/subscribe/wizard/Step2.svelte": "871d4ff3b52672efd93b0348c3b587d355aeaa31edd60696d777e1b5db35a128",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
