@@ -54,11 +54,13 @@ function getMessage(options, fallback) {
 
 function buildErrorElement(message) {
   const container = document.createElement('div');
-  container.className = 'fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback';
+  // d-block: Bootstrap hides .invalid-feedback unless it follows the invalid
+  // input, which is not the case for inputs wrapped with a button.
+  container.className = 'fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback d-block';
 
   const block = document.createElement('div');
   block.className = 'fv-help-block';
-  block.innerHTML = message;
+  block.textContent = message;
   container.appendChild(block);
 
   return container;
@@ -182,6 +184,7 @@ class ValidationInstance {
     this.fields = options.fields || {};
     this.listeners = [];
     this.events = new Map();
+    this.invalidFields = new Map();
     this.customValidators = new Map();
     this.excludedPlugin = Object.values(options.plugins || {}).find(plugin => plugin instanceof Excluded);
 
@@ -225,6 +228,7 @@ class ValidationInstance {
     const validators = fieldConfig.validators || {};
     const elements = getFieldElements(this.form, field);
 
+    this.invalidFields.delete(field);
     if (this.isFieldExcluded(field, elements)) {
       clearFieldState(elements);
       return 'NotValidated';
@@ -235,6 +239,7 @@ class ValidationInstance {
 
     for (const [validator, options] of Object.entries(validators)) {
       let valid = true;
+      let message = getMessage(options, 'Campo non valido.');
       const input = {field, element, elements, value};
 
       if (validator === 'notEmpty') valid = !isEmpty(value);
@@ -258,6 +263,7 @@ class ValidationInstance {
       else if (validator === 'callback' && typeof options.callback === 'function') {
         const result = await options.callback(input);
         valid = typeof result === 'object' && result !== null && 'valid' in result ? result.valid : result;
+        if (typeof result?.message === 'string' && result.message) message = result.message;
       } else if (validator === 'remote') {
         valid = await validateRemote(field, value, options);
       } else if (this.customValidators.has(validator)) {
@@ -266,7 +272,8 @@ class ValidationInstance {
       }
 
       if (!valid) {
-        showFieldState(elements, false, getMessage(options, 'Campo non valido.'));
+        showFieldState(elements, false, message);
+        this.invalidFields.set(field, {field, element, message});
         this.emit('core.field.invalid', {field, element, validator});
         return 'Invalid';
       }
@@ -290,11 +297,17 @@ class ValidationInstance {
     return status;
   }
 
+  // The fields that failed their last validation, in declaration order.
+  getInvalidFields() {
+    return Object.keys(this.fields).filter(field => this.invalidFields.has(field)).map(field => this.invalidFields.get(field));
+  }
+
   revalidateField(field) {
     return this.validateField(field);
   }
 
   resetForm(resetValues = false) {
+    this.invalidFields.clear();
     Object.keys(this.fields).forEach(field => clearFieldState(getFieldElements(this.form, field)));
     if (resetValues) this.form?.reset?.();
     return this;
