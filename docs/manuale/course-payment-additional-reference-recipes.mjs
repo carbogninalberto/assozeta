@@ -12,7 +12,7 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "BE/application/mixin.py": "ff5595da40005a0b91d599cfb5c95833a05069f28507635b67113a6490e1cb82",
     "BE/application/serializers/courses_serializers.py": "6b5ed962bb1aaf588e04ecffba1f6bcedd26f8a5d55c8e9a0d97430c893a1481",
     "UI/src/routes/association/course/overview/modals/AddEditCourseSubscriptionModal.svelte": "cdb4e69ab6a4b231385aecacdd8c427aa0ca03652c79e50bee154ee3626ea7d7",
-    "UI/src/routes/association/course/overview/partials/course-subscriptions-list.svelte": "061c496436d114b9ed587e8c9f5c8b83ab94a518a142e5118f0a911f3be6ea93",
+    "UI/src/routes/association/course/overview/partials/course-subscriptions-list.svelte": "45bb4e98fbe55a9ffde0b615f0a6b39633a11c0730b0461b4eb7ab95764693a6",
     "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
     "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
     "UI/src/components/eventgenerator/EventGenerator.svelte": "ce771bd5b1543d294f59094218cabe6a19ac15571e92de91dd12210eb7738af9",

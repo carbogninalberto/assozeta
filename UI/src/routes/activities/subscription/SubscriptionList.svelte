@@ -14,13 +14,14 @@
     import DateInput from 'components/inputs/DateInput.svelte';
     import {createDropzone, getDropzone} from 'shim/dropzone.js';
     import {hideModal} from 'shim/modal.js';
+    import {checkExpiration} from 'routes/association/Members/detail/sections/modals/medicalCertificateUpload.js';
 
     export let params = {};
 
     let subscriptionList = [];
     let subscriptionId = null;
-    let certificate_expring_date = moment().format('DD/MM/YYYY');
-    let isValid = false;
+    // The expiration date starts empty: the athlete enters the one on the new certificate.
+    let certificate_expring_date = '';
     let uploadedFile = false;
     let aiSuggestion = false;
     let isLoading = true;
@@ -29,9 +30,7 @@
     let signatureComponent;
     let signatureData;
 
-    $: {
-        isValid = !moment(certificate_expring_date, 'DD/MM/YYYY').isBefore(moment());
-    }
+    $: expirationCheck = checkExpiration(certificate_expring_date);
 
     async function getSubscriptionList() {
         try {
@@ -71,7 +70,7 @@
     async function setCertificateExpiration() {
         // close modal
         hideModal('uploadMedicalCertificateModal');
-        let res = apiFetch(
+        let res = await apiFetch(
             replaceUID(__bakney.env.API.SUBSCRIPTION.MEDICAL_CERTIFICATE.SET_CERTIFICATE_EXPIRATION, subscriptionId),
             {
                 method: 'POST',
@@ -82,6 +81,7 @@
             }
         );
         getDropzone('#bkn_dropzone')?.removeAllFiles();
+        certificate_expring_date = '';
         await getSubscriptionList();
 
         if (res && !res.error) {
@@ -212,6 +212,15 @@
                         </div>
                     </div>
 
+                    {#if expirationCheck.warning}
+                        <div
+                            role="status"
+                            class="d-flex align-items-center text-bold text-warning bg-light-warning p-4 mb-4"
+                            style="border-radius: 0.35rem;">
+                            <Warning size={18} weight="duotone" class="mr-2" />
+                            {expirationCheck.warning}
+                        </div>
+                    {/if}
                     {#if aiSuggestion}
                         <!-- alert -->
                         <div
@@ -234,7 +243,7 @@
                     >Chiudi</button>
                 <button
                     on:click|preventDefault={setCertificateExpiration}
-                    disabled={!isValid}
+                    disabled={!expirationCheck.valid}
                     type="button"
                     class="btn btn-primary font-weight-bold">Salva</button>
             </div>
