@@ -1,106 +1,132 @@
 <script>
-    import {onDestroy} from 'svelte';
+    import {onDestroy, onMount} from 'svelte';
     import {brandPalette, stripeAppearance} from 'utils/BrandTheme.js';
-    let stopAppearance;
-    let destroyed = false;
-    onDestroy(() => { destroyed = true; stopAppearance?.(); });
-    import {scale} from 'svelte/transition';
-    import * as easing from 'svelte/easing';
     import {apiFetch} from 'utils/ApiMiddleware';
     import {getStripe} from 'utils/stripeLoader.js';
     import {replace} from 'svelte-spa-router';
     import {fade} from 'svelte/transition';
     import {Circle} from 'svelte-loading-spinners';
-    import {onMount} from 'svelte';
     import {Files, PersonSimpleRun, Wallet} from 'phosphor-svelte';
+    import {toast} from 'svelte-sonner';
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import {stripeConfig} from 'store/instanceStore.js';
     import {get} from 'svelte/store';
+    import {EURcurrency} from 'utils/Functions.js';
+    import {
+        CART_STORAGE_KEY,
+        CHECKOUT_SUMMARY_KEY,
+        cartIdsFromHash,
+        cartTotal,
+        checkoutSummary,
+        paymentAmount,
+        paymentSubjectLabel,
+        paymentTitle,
+        selectCartPayments,
+        storedCartIds,
+    } from 'utils/cartPayments.js';
 
     export let inModal = false;
-    export let id;
 
-    const subjectMap = {
-        1: {
-            value: 'subscription',
-            text: 'Iscrizione',
-        },
-        2: {
-            value: 'course',
-            text: 'Corso',
-        },
-        0: {
-            value: 'other',
-            text: 'Evento',
-        },
-    };
-    let data = {
-        subject: 1,
-        amount: '0.00',
-        info: {},
-    };
-    let stripeData = {
-        client_secret: '',
-    };
+    const subjectIcons = {0: Wallet, 1: Files, 2: PersonSimpleRun};
+
+    let stopAppearance;
+    let destroyed = false;
+    onDestroy(() => {
+        destroyed = true;
+        stopAppearance?.();
+        // Leaving the page must never leave its loading overlay behind.
+        unblockPage();
+    });
+
+    let cartPayments = [];
+    let checkoutInfo = '';
+    let clientSecret = '';
     let loaded = false;
     let isPaying = false;
 
+    $: total = cartTotal(cartPayments);
+
     onMount(async () => {
-        // if (!$params?.id && id) {
-        loaded = false;
         blockPage({
             overlayColor: '#000000',
             state: 'primary',
             message: 'Caricamento in corso...',
         });
-        // await fetchPaymentInfo(id);
-        await fetchPaymentIntent();
-        loaded = true;
-        setTimeout(async () => {
+        try {
+            if (!(await loadCart()) || destroyed) return;
+            loaded = true;
             await loadStripeComponent();
-        }, 300);
+        } catch (error) {
+            console.error('[STRIPE] Cart checkout failed', error);
+            leave('Non è stato possibile aprire il carrello, riprova.');
+        }
     });
 
-    /**
-     * fetch stripe intent or create a new one if doesn't exists
-     * @param id
-     */
-    async function fetchPaymentIntent() {
-        var urlParams;
-        (window.onpopstate = function () {
-            var match,
-                pl = /\+/g, // Regex for replacing addition symbol with a space
-                search = /([^&=]+)=?([^&]*)/g,
-                decode = function (s) {
-                    return decodeURIComponent(s.replace(pl, ' '));
-                },
-                hash = window.location.hash,
-                query = hash.includes('?') ? hash.split('?')[1] : '';
+    /** Clears the overlay and goes back to the payments with a message. */
+    function leave(message, kind = 'error') {
+        unblockPage();
+        if (destroyed) return;
+        toast[kind](message);
+        replace('/payment/list');
+    }
 
-            urlParams = {};
-            while ((match = search.exec(query))) urlParams[decode(match[1])] = decode(match[2]);
-        })();
-        let payments_ids = [];
-        if (urlParams?.payments_ids) {
-            payments_ids = urlParams?.payments_ids.split(',');
-        } else {
-            payments_ids = JSON.parse(sessionStorage.getItem('cartPayments'));
+    function hasSession() {
+        try {
+            return JSON.parse(localStorage.getItem('sessionToken')) != null;
+        } catch {
+            return false;
         }
+    }
 
-        // fetch payments info
+    /** The signed-in user's payments, or null when they cannot be read. */
+    async function fetchPaymentList() {
+        if (!hasSession()) return null;
+        const res = await apiFetch(__bakney.env.API.PAYMENT.LIST);
+        if (res.error || !res.response?.data) return null;
+        return Object.values(res.response.data);
+    }
+
+    /**
+     * Restores the cart (link ids, the stored cart, or the user's unpaid payments on a bare link)
+     * and creates its PaymentIntent. Returns false after leaving the page.
+     */
+    async function loadCart() {
+        const linked = cartIdsFromHash(window.location.hash);
+        const ids = linked.length ? linked : storedCartIds(sessionStorage.getItem(CART_STORAGE_KEY));
+        const list = await fetchPaymentList();
+        const selected = list ? selectCartPayments(list, ids) : [];
+        // Without the list (no session) the ids are sent as they are and the answer names the payments.
+        const payIds = list ? selected.map(payment => String(payment.payment_id)) : ids;
+        if (!payIds.length) {
+            sessionStorage.removeItem(CART_STORAGE_KEY);
+            leave('Non ci sono pagamenti da saldare nel carrello.', 'info');
+            return false;
+        }
+        sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(payIds));
+
         const res = await apiFetch(__bakney.env.API.STRIPE.MULTIPLE_PAY, {
             method: 'POST',
-            body: JSON.stringify({payments: payments_ids}),
+            body: JSON.stringify({payments: payIds}),
         });
-        if (!res.error && res?.response?.data?.status != 'paid') {
-            if (urlParams?.payments_ids) {
-                sessionStorage.setItem('cartPayments', JSON.stringify(res?.response?.payments));
-            }
-            stripeData.client_secret = res?.response?.data?.client_secret || '';
-            data.info = res?.response?.data?.info;
-        } else {
-            replace('/payment/list');
+        if (res.error || !res.response?.data?.client_secret) {
+            leave(
+                res.status == 409
+                    ? 'I pagamenti online non sono attivi per questa associazione.'
+                    : 'Non è stato possibile avviare il pagamento del carrello, riprova.'
+            );
+            return false;
         }
+        const answered = Array.isArray(res.response.payments) ? res.response.payments : [];
+        // The list rows say what each payment is for; the answer's rows stand in without a session.
+        cartPayments = (selected.length ? selected : answered).filter(payment => payment && payment.paid !== true);
+        if (!cartPayments.length || cartTotal(cartPayments) <= 0) {
+            sessionStorage.removeItem(CART_STORAGE_KEY);
+            leave('Non ci sono pagamenti da saldare nel carrello.', 'info');
+            return false;
+        }
+        clientSecret = res.response.data.client_secret;
+        checkoutInfo = res.response.data.info?.checkout_info || '';
+        return true;
     }
 
     async function initStripe() {
@@ -112,16 +138,12 @@
     }
 
     async function loadStripeComponent() {
-        const client_secret = stripeData.client_secret || null;
         const stripe = await initStripe();
         if (destroyed) return;
-        if (!stripe) return unblockPage();
-
-        if (client_secret == null)
-            return console.warn('[STRIPE] Cannot load Stripe Component because of missing client_secret');
+        if (!stripe) return leave('Il pagamento online non è disponibile al momento, riprova più tardi.');
 
         const options = {
-            clientSecret: client_secret,
+            clientSecret,
             // Fully customizable with appearance API.
             appearance: stripeAppearance(),
         };
@@ -142,6 +164,8 @@
         form.addEventListener('submit', async event => {
             event.preventDefault();
             isPaying = true;
+            // What is being paid, for the confirmation page.
+            sessionStorage.setItem(CHECKOUT_SUMMARY_KEY, JSON.stringify(checkoutSummary(cartPayments, clientSecret)));
             const prefix = __bakney.env.DOMAIN || window.location.origin;
             const {error} = await stripe.confirmPayment({
                 //`Elements` instance that was used to create the Payment Element
@@ -192,7 +216,7 @@
 </script>
 
 <!--begin::Entry-->
-<div  class="d-flex flex-column-fluid">
+<div class="d-flex flex-column-fluid">
     <!--begin::Container-->
     <div class="container {inModal ? 'p-0' : ''}">
         <!-- svelte-ignore missing-declaration -->
@@ -200,21 +224,16 @@
             {#if !inModal}
                 <div class="card-header px-0 bg-white">
                     <div class="card-title d-flex align-items-center justify-content-between w-100">
-                        <div class="font-size-h3 font-weight-boldest text-primary">Cassa</div>
+                        <h1 class="font-size-h3 font-weight-boldest text-primary mb-0">Cassa</h1>
 
-                        <div class="d-flex align-items-center">
-                            <span class="text-dark font-weight-boldest font-size-h5 py-2 mr-4"> Totale </span>
-                            <span class="text-dark font-weight-boldest font-size-h5 py-2">
-                                €{parseFloat(
-                                    JSON.parse(sessionStorage.getItem('cartPayments'))?.reduce(
-                                        (acc, curr) => acc + parseFloat(curr.amount.replace(',', '.')),
-                                        0
-                                    ) || 0
-                                )
-                                    .toFixed(2)
-                                    .replace('.', ',')}
-                            </span>
-                        </div>
+                        {#if loaded}
+                            <div class="d-flex align-items-center">
+                                <span class="text-dark font-weight-boldest font-size-h5 py-2 mr-4"> Totale </span>
+                                <span class="text-dark font-weight-boldest font-size-h5 py-2">
+                                    {EURcurrency.format(total)}
+                                </span>
+                            </div>
+                        {/if}
                     </div>
                 </div>
             {/if}
@@ -223,117 +242,61 @@
                     {#if loaded}
                         <div class="col-12 {!inModal ? 'col-lg-7 px-3' : ''}" style="padding-top: 1rem !important;">
                             <div class="mb-8">
-                                <h4>Riepilogo Costi</h4>
+                                <h2 class="h4">Riepilogo Costi</h2>
                                 <div>
-                                    <div class="card-body p-0 pt-7">
-                                        <!--begin::Item-->
-
-                                        <!--end::Item-->
-                                        <!--begin::Item-->
-                                        {#each JSON.parse(sessionStorage.getItem('cartPayments')) || [] as data, idx}
-                                            <div
-                                                id="accordion-payment-details-{idx}"
-                                                class="accordion accordion-light accordion-toggle-arrow">
-                                                <div
-                                                    class="d-flex align-items-center justify-content-between p-0 rounded gutter-b collapsed"
-                                                    data-toggle="collapse"
-                                                    data-target="#info-payment-invoice-{idx}"
-                                                    style="cursor: pointer;">
+                                    <ul class="card-body p-0 pt-7 list-unstyled mb-0">
+                                        {#each cartPayments as payment (payment.payment_id)}
+                                            <li class="mb-6">
+                                                <div class="d-flex align-items-center justify-content-between p-0 rounded">
                                                     <!--begin::Icon-->
                                                     <div
                                                         class="d-none d-lg-flex align-items-center gap-2 bg-light rounded-lg px-3 py-2">
-                                                        {#if subjectMap[data?.subject]?.value == 'subscription'}
-                                                            <Files size={24} weight="duotone" />
-                                                            <span
-                                                                class="text-dark-75 font-weight-bolder font-size-lg mb-0">
-                                                                {subjectMap[data?.subject]?.text}
-                                                            </span>
-                                                        {:else if subjectMap[data?.subject]?.value == 'course'}
-                                                            <PersonSimpleRun size={24} weight="duotone" />
-                                                            <span
-                                                                class="text-dark-75 font-weight-bolder font-size-lg mb-0">
-                                                                {subjectMap[data?.subject]?.text}
-                                                            </span>
-                                                        {:else if subjectMap[data?.subject]?.value == 'other'}
-                                                            <Wallet size={24} weight="duotone" />
-                                                            <span
-                                                                class="text-dark-75 font-weight-bolder font-size-lg mb-0">
-                                                                {subjectMap[data?.subject]?.text}
-                                                            </span>
-                                                        {/if}
+                                                        <svelte:component
+                                                            this={subjectIcons[payment?.subject] || Wallet}
+                                                            size={24}
+                                                            weight="duotone" />
+                                                        <span class="text-dark-75 font-weight-bolder font-size-lg mb-0">
+                                                            {paymentSubjectLabel(payment)}
+                                                        </span>
                                                     </div>
                                                     <!--end::Icon-->
                                                     <!--begin::Description-->
-                                                    <div class="ml-1 p-0">
-                                                        <h3 class="text-dark-75 font-weight-bolder font-size-lg">
-                                                            {data?.meta?.type || ''} -
-                                                            {#if data?.subject == 1}
-                                                                {data?.sport_association_denomination || ''}
-                                                            {:else}
-                                                                {data?.meta?.name || ''}
-                                                            {/if}
+                                                    <div class="ml-1 p-0 flex-grow-1 px-lg-4">
+                                                        <h3 class="text-dark-75 font-weight-bolder font-size-lg mb-1">
+                                                            {paymentTitle(payment)}
                                                         </h3>
+                                                        {#if payment?.associate?.first_name || payment?.associate?.last_name}
+                                                            <span class="text-muted font-weight-bold">
+                                                                Intestatario: {payment?.associate?.first_name || ''}
+                                                                {payment?.associate?.last_name || ''}
+                                                            </span>
+                                                        {/if}
                                                     </div>
-                                                    <div class="ml-1 p-4">
-                                                        <span class="text-dark-80 font-weight-bold font-size-lg"
-                                                            >€{data?.amount?.replace(',', '').replace('.', ',') || ''} x
-                                                            1</span>
-                                                    </div>
-                                                    <!--end::Description-->
-                                                </div>
-                                                <div
-                                                    id="info-payment-invoice-{idx}"
-                                                    data-parent="#accordion-payment-details-{idx}"
-                                                    class="p-2 mb-5 collapse show"
-                                                    style="max-width:100%;">
-                                                    <!--begin::Description-->
-                                                    <div>
-                                                        <h4 class="mb-6">Informazioni Ricevuta</h4>
-                                                        <span
-                                                            class="text-primary font-weight-bolder font-size-lg py-2 mr-4"
-                                                            >Intestatario</span>
-                                                        <br />
-                                                        <span class="text-dark font-weight-bolder font-size-lg py-2"
-                                                            >{data?.associate?.first_name || ''}
-                                                            {data?.associate?.last_name || ''}</span>
-                                                        <br /><br />
+                                                    <div class="ml-1 p-4 text-nowrap">
+                                                        <span class="text-dark-80 font-weight-bold font-size-lg">
+                                                            {EURcurrency.format(paymentAmount(payment))}
+                                                        </span>
                                                     </div>
                                                     <!--end::Description-->
                                                 </div>
-                                            </div>
+                                            </li>
                                         {/each}
-                                        <!--end::Item-->
-                                        <!--begin::Item-->
-                                        <div
-                                            class="d-flex align-items-center"
-                                            style="border-top: 0.2rem solid var(--border-color);">
-                                            <!--begin::Content-->
-                                            <div class="d-flex align-items-center flex-wrap flex-row-fluid p-2">
-                                                <!--begin::Text-->
-                                                <div class="d-flex flex-column pr-5 flex-grow-1" />
-                                                <!--end::Text-->
-                                                <!--begin::Label-->
-                                                <span class="text-dark font-weight-boldest font-size-h3 py-2 mr-4"
-                                                    >Totale</span>
-
-                                                <span class="text-dark font-weight-boldest font-size-h3 py-2"
-                                                    >€ {parseFloat(
-                                                        JSON.parse(sessionStorage.getItem('cartPayments'))?.reduce(
-                                                            (acc, curr) =>
-                                                                acc + parseFloat(curr.amount.replace(',', '.')),
-                                                            0
-                                                        ) || 0
-                                                    )
-                                                        .toFixed(2)
-                                                        .replace('.', ',')}
-                                                    <!-- {data?.amount?.replace(',', '').replace('.', ',') || ''} -->
-                                                </span>
-                                                <!--end::Label-->
-                                            </div>
-                                            <!--end::Content-->
+                                    </ul>
+                                    <!--begin::Item-->
+                                    <div
+                                        class="d-flex align-items-center"
+                                        style="border-top: 0.2rem solid var(--border-color);">
+                                        <!--begin::Content-->
+                                        <div class="d-flex align-items-center flex-wrap flex-row-fluid p-2">
+                                            <div class="d-flex flex-column pr-5 flex-grow-1" />
+                                            <span class="text-dark font-weight-boldest font-size-h3 py-2 mr-4">Totale</span>
+                                            <span class="text-dark font-weight-boldest font-size-h3 py-2">
+                                                {EURcurrency.format(total)}
+                                            </span>
                                         </div>
-                                        <!--end::Item-->
+                                        <!--end::Content-->
                                     </div>
+                                    <!--end::Item-->
                                 </div>
                             </div>
                         </div>
@@ -341,9 +304,9 @@
                     <div class="col-12 {!inModal ? 'col-lg-5 p-4 p-lg-8' : ''}" style="padding-top: 1rem !important;">
                         <form id="payment-form">
                             <div class="mb-8">
-                                <h4>Dati pagamento</h4>
+                                <h2 class="h4">Dati pagamento</h2>
                             </div>
-                            {#if data?.info?.checkout_info && data?.info?.checkout_info !== '' && data?.info?.checkout_info !== '<p><br></p>'}
+                            {#if checkoutInfo && checkoutInfo !== '<p><br></p>'}
                                 <div class="border border-secondary rounded-xl p-4 mb-6">
                                     <h6
                                         class="text-dark
@@ -351,7 +314,7 @@
                                         Informazioni aggiuntive
                                     </h6>
                                     <div>
-                                        {@html data?.info?.checkout_info}
+                                        {@html checkoutInfo}
                                     </div>
                                 </div>
                             {/if}
@@ -362,16 +325,17 @@
                                 <button
                                     in:fade
                                     class="btn btn-primary mt-8 w-100 d-flex align-items-center justify-content-center"
+                                    disabled={isPaying}
                                     id="submit">
                                     {#if isPaying}
                                         <Circle size="18" color="#FFFFFF" unit="px" duration="1s" />
                                         <span class="ml-2">Pagamento in corso</span>
                                     {:else}
-                                        Paga ora
+                                        Paga ora {EURcurrency.format(total)}
                                     {/if}
                                 </button>
                             {/if}
-                            <div id="error-message">
+                            <div id="error-message" role="alert">
                                 <!-- Display error message to your customers here -->
                             </div>
                         </form>

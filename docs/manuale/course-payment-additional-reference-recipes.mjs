@@ -36,9 +36,9 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "BE/instance/integrations.py": "86725e639fa6e6dcf5650f64c85ccb393a13efbfc8206760acdaa7bc3767b650",
     "BE/instance/permissions.py": "ce413a53cb3dcf3cca2478c4df656078cd105f6faff868b53a4073e973885f58",
     "BE/application/utils/stripe_utils.py": "5eb9238ba059bd0e2247235dc33cbd2502c38d8cb1e81f793583b34e270b9bab",
-    "BE/application/views/stripe_views.py": "4501535744d50336d5a3a041552c9543c94c8b2d84dd7e4a631245960bb1df1f",
-    "UI/src/routes/activities/payment/PaymentList.svelte": "9f913de33eea435d9a5c0487f28b1df466ee8198d66564fd7ffdeee817256151",
-    "UI/src/routes/stripe/Checkout.svelte": "bfe206182d72ed3ce6ee1efb85517e1653b9af80e8c68760cad1169be38f7d73",
+    "BE/application/views/stripe_views.py": "eed3bc1a539bccb8dc36b93a74c6db81017f9df6f3faaa97f5ccbd079a5937e4",
+    "UI/src/routes/activities/payment/PaymentList.svelte": "8482ff0f33a94b316893e574dc3b2a75befb9b2852142ab81025eab63ad54dfe",
+    "UI/src/routes/stripe/Checkout.svelte": "dd31ade170174a7ebac76d07389e425650bf83d2c83cdf52ea7f69d38992413a",
     "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b"
 });
 

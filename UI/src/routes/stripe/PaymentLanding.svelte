@@ -2,9 +2,12 @@
     import {onMount} from 'svelte';
     import {apiFetch, replaceUID} from 'utils/ApiMiddleware';
     import {ArrowRight} from 'phosphor-svelte';
+    import {EURcurrency} from 'utils/Functions.js';
+    import {CART_STORAGE_KEY, CHECKOUT_SUMMARY_KEY, summaryForIntent} from 'utils/cartPayments.js';
 
     let paymentSuccess = false;
     let showResult = false;
+    let summary = null;
     let redirTo = sessionStorage.getItem('redirTo') || '/#/payment/list';
 
     onMount(() => {
@@ -34,9 +37,17 @@
                 paymentSuccess = true;
             }
         }
+        // What was paid, kept by the checkout page before it handed over to Stripe.
+        summary = summaryForIntent(sessionStorage.getItem(CHECKOUT_SUMMARY_KEY), urlParams.payment_intent);
+        if (paymentSuccess) sessionStorage.removeItem(CART_STORAGE_KEY);
         showResult = true;
         redirTo = sessionStorage.getItem('redirTo') || '/#/payment/list';
     });
+
+    function finish() {
+        sessionStorage.removeItem('redirTo');
+        sessionStorage.removeItem(CHECKOUT_SUMMARY_KEY);
+    }
 </script>
 
 {#if showResult}
@@ -57,10 +68,32 @@
                     Si sono verificati degli errori nel completare il pagamento!
                 </h2>
             {/if}
+            {#if summary}
+                <div class="border rounded-lg p-4 mx-auto mt-4 text-left" style="max-width: 32rem;">
+                    <p class="font-weight-bolder text-dark mb-3">
+                        {paymentSuccess ? 'Hai pagato' : 'Importo non addebitato'}
+                    </p>
+                    <ul class="list-unstyled mb-3">
+                        {#each summary.items as item}
+                            <li class="d-flex justify-content-between mb-2">
+                                <span class="mr-4">{item.title}</span>
+                                <span class="text-nowrap font-weight-bold">{EURcurrency.format(item.amount)}</span>
+                            </li>
+                        {/each}
+                    </ul>
+                    <div class="d-flex justify-content-between border-top pt-3 font-weight-boldest font-size-h5">
+                        <span>Totale</span>
+                        <span>{EURcurrency.format(summary.total)}</span>
+                    </div>
+                    {#if paymentSuccess}
+                        <p class="text-muted mt-3 mb-0">La ricevuta sarà disponibile nella sezione Pagamenti.</p>
+                    {/if}
+                </div>
+            {/if}
         </div>
         <a
             href={redirTo}
-            on:click={() => sessionStorage.removeItem('redirTo')}
+            on:click={finish}
             class="btn btn-pill btn-primary font-weight-bolder py-4 px-8">
             Continua
             <ArrowRight size={16} weight="bold" class="text-primary ml-2" />
