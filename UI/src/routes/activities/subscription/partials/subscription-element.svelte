@@ -22,6 +22,7 @@
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import DocumentButton from 'components/buttons/DocumentButton.svelte';
     import CertificateButton from 'components/buttons/CertificateButton.svelte';
+    import {certificateDaysLeft, certificateStatus} from 'utils/medicalCertificateStatus.js';
     import SignatureModal from 'routes/association/Members/modals/SignatureModal.svelte';
     import {toast} from 'svelte-sonner';
     import RenewalModal from 'routes/association/Members/modals/RenewalModal.svelte';
@@ -87,23 +88,14 @@
         3: 'light-danger',
     };
 
+    function medicalCertificateKey(row) {
+        if (row.medical == null) return 'not_present';
+        const status = certificateStatus(row.medical_expiration_date);
+        return status === 'missing' ? 'not_present' : status;
+    }
+
     function getExpirationDaysColor(row) {
-        const currentDate = new Date();
-        const expirationDate = new Date(row.medical_expiration_date);
-        let daysLeft = Math.max(Math.floor((expirationDate - currentDate) / (1000 * 60 * 60 * 24)), 0);
-
-        let medicalCertificateKey = 'not_present';
-
-        if (row.medical != null) {
-            if (daysLeft <= 0) {
-                medicalCertificateKey = 'expired';
-            } else if (daysLeft <= 30) {
-                medicalCertificateKey = 'expiring';
-            } else {
-                medicalCertificateKey = 'valid';
-            }
-        }
-        return statusMedicalCertificateColorDictionary[medicalCertificateKey];
+        return statusMedicalCertificateColorDictionary[medicalCertificateKey(row)];
     }
 
     async function payInOneFee(course_course_id, subscription_id, fee) {
@@ -161,22 +153,12 @@
     }
 
     function getExpirationDays(row) {
-        const currentDate = new Date();
-        const expirationDate = new Date(row.medical_expiration_date);
-        let daysLeft = Math.max(Math.floor((expirationDate - currentDate) / (1000 * 60 * 60 * 24)), 0);
-
-        let medicalCertificateKey = 'not_present';
-
-        if (row.medical != null) {
-            if (daysLeft <= 0) {
-                medicalCertificateKey = 'expired';
-            } else if (daysLeft <= 30) {
-                medicalCertificateKey = 'expiring';
-            } else {
-                medicalCertificateKey = 'valid';
-            }
-        }
-        return statusMedicalCertificateDictionary[medicalCertificateKey].replace('[DAYS]', daysLeft);
+        const key = medicalCertificateKey(row);
+        const days = certificateDaysLeft(row.medical_expiration_date);
+        const until = row.medical_expiration_date
+            ? ` (scadenza ${String(row.medical_expiration_date).slice(0, 10).split('-').reverse().join('/')})`
+            : '';
+        return statusMedicalCertificateDictionary[key].replace('[DAYS]', days) + (key === 'not_present' ? '' : until);
     }
 </script>
 
