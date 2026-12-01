@@ -3,8 +3,10 @@ package repository
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/domain"
 	"github.com/jmoiron/sqlx"
@@ -34,29 +36,62 @@ func personaColumns(alias string) string {
 }
 
 // personaSearchFields are get_controlled_searchable_fields(Associate): every
-// concrete non-relation field, then tutors__{first_name,last_name,tax_code,
-// email,phone}, as Django's icontains operands (`field::text`; a timestamptz
-// renders in the connection's UTC zone).
+// concrete non-relation field as Django's icontains operand (`field::text`; a
+// timestamptz renders in the connection's UTC zone). personaTutorSearchFields
+// are its tutors__{first_name,last_name,tax_code,email,phone} lookups.
 var personaSearchFields = []string{"a.associate_id::text", "a.picture_path::text", "a.first_name::text", "a.last_name::text",
 	"a.sex::text", "a.tax_code::text", "a.born_date::text", "a.born_city::text", "a.address_city::text", "a.address::text",
 	"a.address_cap::text", "a.nationality::text", "a.nationality_residence::text", "a.email::text", "a.phone::text",
 	"a.phone_2::text", "a.phone_3::text", "a.phone_4::text", "a.phone_label::text", "a.phone_2_label::text",
 	"a.phone_3_label::text", "a.phone_4_label::text", "a.is_minor::text", "a.disabled::text", "a.draft::text",
-	"a.deleted::text", "a.family_role::text", "a.id_number::text", personaCreationText, "a.migrated::text", "a.notes::text",
-	"t5.first_name::text", "t5.last_name::text", "t5.tax_code::text", "t5.email::text", "t5.phone::text"}
+	"a.deleted::text", "a.family_role::text", "a.id_number::text", personaCreationText, "a.migrated::text", "a.notes::text"}
+
+var personaTutorSearchFields = []string{"t5.first_name::text", "t5.last_name::text", "t5.tax_code::text", "t5.email::text",
+	"t5.phone::text"}
 
 const personaCreationText = "((a.creation_date AT TIME ZONE 'UTC')::text || '+00')"
 
 // Fields whose name contains 'date' or 'created' take the date variations.
 var personaDateFields = []string{"a.born_date::text", personaCreationText}
 
-// Fields whose name contains 'name', 'address', 'city' or 'notes' take the permutations.
-var personaPermutationFields = []string{"a.first_name::text", "a.last_name::text", "a.born_city::text", "a.address_city::text",
-	"a.address::text", "a.address_cap::text", "a.notes::text", "t5.first_name::text", "t5.last_name::text"}
+// personaSearchText is the expression of the associate_search_trgm_idx trigram
+// index (application migration 0433): the search fields other than the date
+// fields (whose text depends on DateStyle, so they cannot be indexed) joined
+// by U+001F and upper-cased. UPPER works character by character and no search
+// pattern contains U+001F (words are \w+ runs, date variations digits and
+// . / -), so the text matches a pattern exactly when one of the fields does.
+var personaSearchText = func() string {
+	parts := []string{}
+	for _, field := range personaSearchFields {
+		if !slices.Contains(personaDateFields, field) {
+			parts = append(parts, "COALESCE("+field+", '')")
+		}
+	}
+	return "UPPER(" + strings.Join(parts, ` || E'\x1f' || `) + ")"
+}()
+
+// personaDateWord reports whether a search word can match the ISO text of a
+// date field: upper-cased, that text holds only digits, - : . + and space and
+// the letters of BC and (-)infinity, and its digit runs are at most 7 long
+// (years up to 5874897). Any other ASCII character rules a word out; other
+// characters are kept conservatively.
+func personaDateWord(word string) bool {
+	digits := true
+	for _, r := range word {
+		switch {
+		case r >= '0' && r <= '9':
+		case r < utf8.RuneSelf && !strings.ContainsRune("bcinftyBCINFTY", r):
+			return false
+		default:
+			digits = false
+		}
+	}
+	return !digits || len(word) <= 7
+}
 
 // personaOrderColumns resolve domain.PersonaOrderFields to columns or annotations.
 var personaOrderColumns = func() map[string]string {
-	columns := map[string]string{"pk": "a.associate_id", "is_tutor_annotated": personaIsTutor, "tutors_count": "COUNT(r.id)"}
+	columns := map[string]string{"pk": "a.associate_id", "is_tutor_annotated": personaIsTutor, "tutors_count": personaTutorsCount}
 	for _, name := range domain.PersonaOrderFields {
 		if _, ok := columns[name]; ok {
 			continue
@@ -73,6 +108,14 @@ var personaOrderColumns = func() map[string]string {
 
 const personaIsTutor = `EXISTS(SELECT 1 FROM application_associatetutorrelation u WHERE u.tutor_id=a.associate_id)`
 
+// personaTutorsCount is Count('tutor_relations').
+const personaTutorsCount = `(SELECT COUNT(*) FROM application_associatetutorrelation r WHERE r.associate_id=a.associate_id)`
+
+// personaTutorRows are the tutor relations joined to their tutor t5: the
+// search's second tutor join.
+const personaTutorRows = ` FROM application_associatetutorrelation t4
+ LEFT JOIN application_associate t5 ON t5.associate_id=t4.tutor_id`
+
 type personaArgs []any
 
 func (a *personaArgs) add(value any) string {
@@ -84,51 +127,107 @@ func personaLike(field, parameter string) string {
 	return "UPPER(" + field + ") LIKE UPPER(" + parameter + ")"
 }
 
-// personaQuery builds FROM ... GROUP BY for get_queryset, plus the relevance
+// personaSearchWord is one bound search word: its pattern parameter, its date
+// variation parameters, whether it can match a date field itself and whether
+// the trigram index serves it.
+type personaSearchWord struct {
+	pattern        string
+	dates          []string
+	dated, indexed bool
+}
+
+func newPersonaSearchWord(args *personaArgs, pattern string, variations []string) personaSearchWord {
+	word := strings.ReplaceAll(strings.TrimSuffix(strings.TrimPrefix(pattern, "%"), "%"), `\`, "")
+	bound := personaSearchWord{pattern: args.add(pattern), dated: personaDateWord(word)}
+	for _, variation := range variations {
+		bound.dates = append(bound.dates, args.add(variation))
+	}
+	// pg_trgm needs three characters; a shorter word scans the whole index.
+	bound.indexed = !bound.dated && len(bound.dates) == 0 && utf8.RuneCountInString(word) >= 3
+	return bound
+}
+
+// personaSearchCondition is sqlite_search's filter on a row of a (tutor: on a
+// row of a joined to one tutor t5): each word in a field, or a date variation
+// of it in a date field. An indexed word is matched on personaSearchText, the
+// others field by field (the first matching field ends the scan); the two are
+// equivalent. Date fields are skipped for a word that cannot match them.
+// sqlite_search also ORs in the joined word sequences over the
+// name/address/city/notes fields (search.Permutations); a field containing a
+// sequence contains each of its words, so those terms never add a row.
+func personaSearchCondition(words []personaSearchWord, tutor bool) string {
+	conditions := make([]string, len(words))
+	for i, word := range words {
+		terms := []string{}
+		if word.indexed {
+			terms = append(terms, personaSearchText+" LIKE UPPER("+word.pattern+")")
+		} else {
+			for _, field := range personaSearchFields {
+				if word.dated || !slices.Contains(personaDateFields, field) {
+					terms = append(terms, personaLike(field, word.pattern))
+				}
+			}
+		}
+		for _, variation := range word.dates {
+			for _, field := range personaDateFields {
+				terms = append(terms, personaLike(field, variation))
+			}
+		}
+		if tutor {
+			for _, field := range personaTutorSearchFields {
+				terms = append(terms, personaLike(field, word.pattern))
+			}
+		}
+		conditions[i] = "(" + strings.Join(terms, " OR ") + ")"
+	}
+	return "(" + strings.Join(conditions, " AND ") + ")"
+}
+
+// personaTutorSource is FROM ... for the tutor relations t4 and their tutors
+// t5 that can add rows. A tutor adds a row only when a word is in one of its
+// fields (otherwise the row matches on its own fields), so when every word is
+// indexed the tutors are looked up by their personaSearchText (a superset of
+// their tutor fields) through the trigram index; otherwise every relation is
+// read.
+func personaTutorSource(words []personaSearchWord) string {
+	text := strings.ReplaceAll(personaSearchText, "(a.", "(t5.")
+	terms := make([]string, len(words))
+	for i, word := range words {
+		if !word.indexed {
+			return personaTutorRows
+		}
+		terms[i] = text + " LIKE UPPER(" + word.pattern + ")"
+	}
+	return " FROM application_associate t5 JOIN application_associatetutorrelation t4 ON t4.tutor_id=t5.associate_id AND (" +
+		strings.Join(terms, " OR ") + ")"
+}
+
+// personaQuery builds FROM ... WHERE for get_queryset, the relevance
 // expression when searched and ordered by it (its parameters are bound only
-// then: PostgreSQL cannot type unused parameters). The search joins the tutors
-// a second time (a new multi-valued join after the Count annotation), as
-// Django does.
-func personaQuery(query domain.PersonaQuery, ordered bool) (string, string, personaArgs) {
+// then: PostgreSQL cannot type unused parameters) and the tutors_count
+// expression. Django's search joins the tutors a second time (a new
+// multi-valued join after the Count annotation) and applies distinct(): a row
+// matches on its own fields or together with one of its tutors, and
+// tutors_count becomes relations x matching tutor rows. Both are evaluated per
+// associate here, so the rows need no join and no GROUP BY.
+func personaQuery(query domain.PersonaQuery, ordered bool) (string, string, string, personaArgs) {
 	args := personaArgs{}
-	from := ` FROM application_associate a
- LEFT JOIN application_associatetutorrelation r ON r.associate_id=a.associate_id`
 	association, group := args.add(query.AssociationID), args.add(query.GroupID)
 	where := []string{"NOT a.deleted", "a.sport_association_id=" + association, "(" + group + "::uuid IS NULL OR a.group_id=" + group + "::uuid)"}
-	relevance := ""
-	if search := query.Search; search != nil {
-		if len(search.Words) > 0 {
-			from += `
- LEFT JOIN application_associatetutorrelation t4 ON t4.associate_id=a.associate_id
- LEFT JOIN application_associate t5 ON t5.associate_id=t4.tutor_id`
-			words := make([]string, len(search.Words))
-			for i, word := range search.Words {
-				parameter := args.add(word)
-				terms := make([]string, 0, len(personaSearchFields))
-				for _, field := range personaSearchFields {
-					terms = append(terms, personaLike(field, parameter))
-				}
-				for _, variation := range search.Dates[i] {
-					variationParameter := args.add(variation)
-					for _, field := range personaDateFields {
-						terms = append(terms, personaLike(field, variationParameter))
-					}
-				}
-				words[i] = "(" + strings.Join(terms, " OR ") + ")"
-			}
-			condition := "(" + strings.Join(words, " AND ") + ")"
-			if len(search.Permutations) > 0 {
-				terms := []string{}
-				for _, permutation := range search.Permutations {
-					parameter := args.add(permutation)
-					for _, field := range personaPermutationFields {
-						terms = append(terms, personaLike(field, parameter))
-					}
-				}
-				condition = "(" + condition + " OR " + strings.Join(terms, " OR ") + ")"
-			}
-			where = append(where, condition)
+	relevance, tutorsCount := "", personaTutorsCount
+	if search := query.Search; search != nil && len(search.Words) > 0 {
+		words := make([]personaSearchWord, len(search.Words))
+		for i, pattern := range search.Words {
+			words[i] = newPersonaSearchWord(&args, pattern, search.Dates[i])
 		}
+		// The rows matching through a tutor are an uncorrelated set (the inner
+		// a shadows the outer one), so the outer rows are still found through
+		// the indexes.
+		where = append(where, "("+personaSearchCondition(words, false)+"\n OR a.associate_id = ANY(ARRAY(SELECT t4.associate_id"+
+			personaTutorSource(words)+"\n JOIN application_associate a ON a.associate_id=t4.associate_id WHERE "+
+			personaSearchCondition(words, true)+")))")
+		tutorsCount = "(" + personaTutorsCount + " * (SELECT COUNT(*)" + personaTutorRows +
+			"\n WHERE t4.associate_id=a.associate_id AND " + personaSearchCondition(words, true) + "))"
 	}
 	if search := query.Search; search != nil && ordered && personaOrdersByRelevance(query.Order) {
 		term, prefix, contains := args.add(search.Term), args.add(search.Prefix), args.add(search.Contains)
@@ -155,26 +254,29 @@ func personaQuery(query domain.PersonaQuery, ordered bool) (string, string, pers
 	if query.ID != nil {
 		where = append(where, "a.associate_id="+args.add(*query.ID)+"::uuid")
 	}
-	return from + "\n WHERE " + strings.Join(where, " AND ") + "\n GROUP BY a.associate_id", relevance, args
+	return " FROM application_associate a\n WHERE " + strings.Join(where, " AND "), relevance, tutorsCount, args
 }
 
 func (r *Personas) CountPersonas(ctx context.Context, query domain.PersonaQuery) (int64, error) {
-	body, _, args := personaQuery(query, false)
+	body, _, _, args := personaQuery(query, false)
 	var count int64
-	err := r.db.GetContext(ctx, &count, "SELECT COUNT(*) FROM (SELECT a.associate_id"+body+") s", args...)
+	err := r.db.GetContext(ctx, &count, "SELECT COUNT(*)"+body, args...)
 	return count, err
 }
 
 func (r *Personas) Personas(ctx context.Context, query domain.PersonaQuery, limit, offset int64) ([]domain.PersonaListed, error) {
-	body, relevance, args := personaQuery(query, true)
+	body, relevance, tutorsCount, args := personaQuery(query, true)
 	sql := "SELECT " + personaColumns("a") + ", " + personaIsTutor + " AS is_tutor_annotated" + body
 	switch order := query.Order; {
 	case order != nil && order.Random:
 		sql += " ORDER BY RANDOM()"
 	case order != nil:
-		expression := relevance
-		if order.Key != "relevance" {
-			expression = personaOrderColumns[order.Key]
+		expression := personaOrderColumns[order.Key]
+		switch order.Key {
+		case "relevance":
+			expression = relevance
+		case "tutors_count":
+			expression = tutorsCount
 		}
 		if expression == "" {
 			return nil, fmt.Errorf("persona ordering %q is not resolvable", order.Key)
