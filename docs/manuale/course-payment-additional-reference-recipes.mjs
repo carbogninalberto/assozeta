@@ -12,7 +12,7 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "BE/application/mixin.py": "ff5595da40005a0b91d599cfb5c95833a05069f28507635b67113a6490e1cb82",
     "BE/application/serializers/courses_serializers.py": "6b5ed962bb1aaf588e04ecffba1f6bcedd26f8a5d55c8e9a0d97430c893a1481",
     "UI/src/routes/association/course/overview/modals/AddEditCourseSubscriptionModal.svelte": "cdb4e69ab6a4b231385aecacdd8c427aa0ca03652c79e50bee154ee3626ea7d7",
-    "UI/src/routes/association/course/overview/partials/course-subscriptions-list.svelte": "061c496436d114b9ed587e8c9f5c8b83ab94a518a142e5118f0a911f3be6ea93",
+    "UI/src/routes/association/course/overview/partials/course-subscriptions-list.svelte": "45bb4e98fbe55a9ffde0b615f0a6b39633a11c0730b0461b4eb7ab95764693a6",
     "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
     "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
     "UI/src/components/eventgenerator/EventGenerator.svelte": "ce771bd5b1543d294f59094218cabe6a19ac15571e92de91dd12210eb7738af9",
@@ -36,9 +36,9 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "BE/instance/integrations.py": "86725e639fa6e6dcf5650f64c85ccb393a13efbfc8206760acdaa7bc3767b650",
     "BE/instance/permissions.py": "ce413a53cb3dcf3cca2478c4df656078cd105f6faff868b53a4073e973885f58",
     "BE/application/utils/stripe_utils.py": "5eb9238ba059bd0e2247235dc33cbd2502c38d8cb1e81f793583b34e270b9bab",
-    "BE/application/views/stripe_views.py": "4501535744d50336d5a3a041552c9543c94c8b2d84dd7e4a631245960bb1df1f",
-    "UI/src/routes/activities/payment/PaymentList.svelte": "9f913de33eea435d9a5c0487f28b1df466ee8198d66564fd7ffdeee817256151",
-    "UI/src/routes/stripe/Checkout.svelte": "bfe206182d72ed3ce6ee1efb85517e1653b9af80e8c68760cad1169be38f7d73",
+    "BE/application/views/stripe_views.py": "eed3bc1a539bccb8dc36b93a74c6db81017f9df6f3faaa97f5ccbd079a5937e4",
+    "UI/src/routes/activities/payment/PaymentList.svelte": "8482ff0f33a94b316893e574dc3b2a75befb9b2852142ab81025eab63ad54dfe",
+    "UI/src/routes/stripe/Checkout.svelte": "dd31ade170174a7ebac76d07389e425650bf83d2c83cdf52ea7f69d38992413a",
     "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b"
 });
 

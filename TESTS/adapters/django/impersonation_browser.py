@@ -42,6 +42,7 @@ SELECTED = ('instance/status', 'instance/config', 'instance/access', 'oauth2/log
     'profile/info', 'profile/settings/tables', 'association/impersonation/users', 'association/impersonation',
     'administration/impersonation/users', 'administration/impersonation')
 COEXISTENCE = ('instance/logo.png', 'instance/manifest.json', 'association/export/active', 'statistic/athlete-dashboard', 'statistic/dashboard', 'communications/staff-board/list',
+    'subscription/list',
     'search/profile/BROWSER-OWNER', 'profile/associates/sport-association/'+str(UUID(int=511001)))
 WORKFLOW_SOURCES = ('src/App.svelte', 'src/routes.js', 'src/store/stores.js', 'src/store/instanceStore.js',
     'src/utils/ApiMiddleware.js', 'src/utils/impersonation.js', 'src/utils/loginSession.js', 'src/utils/userContext.js',
@@ -50,7 +51,8 @@ WORKFLOW_SOURCES = ('src/App.svelte', 'src/routes.js', 'src/store/stores.js', 's
     'src/routes/tools/SportAssociationsManager.svelte', 'src/routes/tools/ImpersonationActions.svelte',
     'src/components/buttons/UserSwitch.svelte', 'src/routes/login/Login.svelte',
     'src/routes/dashboard/Dashboard.svelte', 'src/routes/dashboard/EmptyDasbhoard.svelte',
-    'src/routes/userdashboard/Dashboard.svelte', 'src/routes/search/profile/Profile.svelte',
+    'src/routes/userdashboard/Dashboard.svelte', 'src/routes/userdashboard/MedicalCertificateWarnings.svelte',
+    'src/utils/medicalCertificateStatus.js', 'src/routes/search/profile/Profile.svelte',
     'src/components/tables/BKNDatatable.svelte')
 SOURCES = ('TESTS/adapters/django/impersonation_browser.py', 'TESTS/browser/impersonation.mjs',
     'TESTS/adapters/django/profile_browser.py', 'TESTS/adapters/go/payment_category_image.py',

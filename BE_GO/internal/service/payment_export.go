@@ -99,11 +99,10 @@ func (s *PaymentExport) Export(ctx context.Context, request PaymentReadsRequest)
 	if err != nil {
 		return nil, err
 	}
-	ids := make([]string, len(payments))
-	for i, payment := range payments {
-		ids[i] = payment.ID
+	courses := map[string]domain.PaymentExportCourse{}
+	if len(payments) > 0 {
+		courses, err = s.store.Courses(ctx, filter)
 	}
-	courses, err := s.store.Courses(ctx, ids, group, scope)
 	if err != nil {
 		return nil, err
 	}

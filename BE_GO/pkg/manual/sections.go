@@ -2,6 +2,9 @@ package manual
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
 	"sort"
 	"strings"
 	"unicode"
@@ -31,12 +34,46 @@ func (l *Loader) PreviewSections(ctx context.Context, query string) (map[string]
 	return snapshot.Sections(ctx, query)
 }
 
+// SectionsCacheKeyField names the optional result entry that identifies a
+// response fully determined by its sealed index and applicable sections. It is
+// never part of the public JSON; HTTP callers may reuse encoded bytes by it.
+const SectionsCacheKeyField = "cache_key"
+
 func (l *Loader) Sections(ctx context.Context, features []string, query string) (map[string]any, error) {
 	snapshot, err := l.LoadReader(ctx, features)
 	if err != nil {
 		return nil, err
 	}
-	return snapshot.Sections(ctx, query)
+	result, err := snapshot.Sections(ctx, query)
+	if err == nil && result != nil {
+		if key := snapshot.cacheKey(query); key != "" {
+			result[SectionsCacheKeyField] = key
+		}
+	}
+	return result, err
+}
+
+// cacheKey covers every input of the unfiltered ordinary projection: the
+// sealed index identity, asset URL mode and the applicable section order after
+// feature and staleness selection. Searches and previews are not cached.
+func (s *ReaderSnapshot) cacheKey(query string) string {
+	if s == nil || s.preview != nil || query != "" {
+		return ""
+	}
+	identity, ok := s.index["identity"].(string)
+	if !ok || identity == "" {
+		return ""
+	}
+	h := sha256.New()
+	fmt.Fprintf(h, "sections:%d:%s:%t", len(identity), identity, s.assetRoot != "")
+	for _, chunk := range s.applicable {
+		id, ok := chunk["id"].(string)
+		if !ok {
+			return ""
+		}
+		fmt.Fprintf(h, ":%d:%s", len(id), id)
+	}
+	return hex.EncodeToString(h.Sum(nil))
 }
 
 // Sections projects request-local data. The caller owns query trimming, length

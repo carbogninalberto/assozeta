@@ -59,11 +59,14 @@ Stripe settings are `effective_integration('stripe')`: the self-hosted instance 
   the payment. Then `PaymentIntent.create(amount, currency='eur', description='Associato: … - Utente: … - Pagamento di
   <amount> euro per <denomination>', payment_method_types=<association methods>)` (no associate or user: 500 before the
   call) and `payment.save()`. Answer `{'data': {'client_secret': client_secret or None}}`.
-- **multiple-pay** (AllowAny): `len(request.data.get('payments', []))` (a non-dict body, or a payments value without
-  `len`, is a 500); empty: `400 {'data': {'msg': 'no payments provided.'}}`. A list of strings, or of objects holding a
+- **multiple-pay** (AllowAny): `multiple_pay_ids` checks the request first and answers `400 {'data': {'msg': <reason>}}`:
+  a body that is not an object (`the request body must be an object.`), a missing, null or other falsy `payments`, or a
+  list of only nulls (`no payments provided.`), a `payments` value that is not a list (`payments must be a list of payment
+  ids.`), an item that is not an id or an object holding a valid `payment_id` (`invalid payment id.`), and a list whose
+  ids match no row in scope (`no payments found.`). A list of strings, or of objects holding a
   `payment_id`, is the ids: `PaymentSerializer` of `filter(payment_id__in=...)` (the rows are loaded and nothing else an
-  object carries is read, so the association, the checkout text and the amounts come from the stored rows; an object without
-  `payment_id` is a 500, a null `payment_id` drops out of the list). Payments are
+  object carries is read, so the association, the checkout text and the amounts come from the stored rows; a null
+  `payment_id` drops out of the list). Payments are
   grouped by `sport_association`; `checkout_info` comes from the first payment's association (scoped, live); only the
   first group is processed: each payment `.get()` (missing: 500), online check (409 — after any earlier marks), the
   association's methods (default `['card', 'sepa_debit']`), a stored intent of an unpaid payment retrieved and marked when
@@ -205,8 +208,8 @@ The fixture has 127 cases (17 new) and Go reproduces these inputs instead of ref
   `10000000000000000000000` by both backends (the float repr is pinned by the client unit test).
 - multiple-pay id lists: `payment_id__in` drops `None` in both modes (ids and objects with a `payment_id`), converts a
   string with `uuid.UUID(hex=...)` and an int or bool with `uuid.UUID(int=...)` (`5` -> `...0005`, `true` -> `...0001`,
-  `false` -> `...0000`); a float, list or dict, a malformed string, or a negative/oversized integer is the lookup's 500
-  before any write or Stripe call. A rendered item's `sport_association`/`payment_id` is always a uuid string or null, so
+  `false` -> `...0000`); a float, list or dict, a malformed string, or a negative/oversized integer is
+  `400 invalid payment id.` before any write or Stripe call. A rendered item's `sport_association`/`payment_id` is always a uuid string or null, so
   the two later branches are now a plain 500.
 - webhook `charge.succeeded` `payment_intent`: `CharField.to_python` is `str(value)` for anything that is not a string or
   None, so a float is `str(float)`, a list of scalars/lists Python's `str(list)`, and an object the SDK's

@@ -29,7 +29,7 @@ const reviewed = {
   "UI/src/components/widgets/TodayLessons.svelte": "f326520f681e642ab0c8fceb7ca2df82169dfdfde8c1fae67da54c1a2ca6ea6e",
   "UI/src/components/widgets/ExpiringCarnets.svelte": "4bcea1d25d2ff49845207240e59b3bb768a9ea3a0f8683aca42cc0b06fe7e534",
   "UI/src/components/widgets/SubscriptionsToApprove.svelte": "643903b6af944a5e63ca9f12e5b449e637af6125e870ed3a6c7472c5501a8d8a",
-  "UI/src/components/widgets/ExpiringMedicalCertificates.svelte": "92b85d8bcd047a6fd097096a0b455244540408feddaac6eaff318477ad5e0592",
+  "UI/src/components/widgets/ExpiringMedicalCertificates.svelte": "b78e2f519ca1235417514896b433b242244f17c4a7cb54dc6ea30071dd111792",
   "UI/src/components/widgets/IncomeAndExpenses.svelte": "d7c5a167a21ce0ad992cf4ebd50db81165766b6e305cf1d4e6db352a2dce41de",
   "UI/src/components/widgets/ExpiredPayments.svelte": "c27713e3023614df7e997cf10f1b53d740cda7a3aa5af9d8a84d12311f2f552e",
   "UI/src/components/widgets/ExpiredMedicalCertificates.svelte": "9ef5000617081a07a048cc6a502b283fca7b860f6385404c6b3ee4ac21709615"

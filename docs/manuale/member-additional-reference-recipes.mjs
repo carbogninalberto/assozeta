@@ -1,5 +1,8 @@
 // Authored MDX is the only prose source. Frozen contracts seal source review.
 // A verified text reference does not attest browser execution or external delivery.
+// Tax code re-reviewed: add-member and Anagrafica check length, omocodia-aware format and
+// the check character; an empty code is allowed with the "no Italian tax code" option or a
+// foreign country of residence; Genera codice fiscale names missing inputs before calling.
 export const memberAdditionalReviewedSources = Object.freeze({
     "UI/src/routes/association/Members/shared/NavigationTab.svelte": "b00baefb6bd572542cf2b6d2cd74ba67b6bcd87085b923088156617374b9b432",
     "UI/src/utils/enumUtils.js": "75b14f5fad15f456e7ad15ae691978698c5ef973bfb1ead9105c48fe815dd811",
@@ -10,7 +13,7 @@ export const memberAdditionalReviewedSources = Object.freeze({
     "BE/application/utils/subscriptions_utils.py": "734ec0bd6402e80294908f7180eb2c17cadcf168a65fa3c635a9d704b29cfa7b",
     "UI/src/routes/association/Members/subscription/partials/QuoteIscrizione.svelte": "c9d41719a3ec8cff5fd5d7896564d7a6c471f8904cae7d3765ceb36ae2d0351c",
     "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
-    "UI/src/routes/association/Members/MembersList.svelte": "2205d4071d49dc3c96bad02299dd157668037807f33811b395f811197841650a",
+    "UI/src/routes/association/Members/MembersList.svelte": "3e2e8fb0c9700f7196ee5a31f679c61165470a658f6ec22a153962597a2bda83",
     "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
     "UI/src/components/modals/ShareModuleSubscriptionLink.svelte": "999bf9e16be7b8389a0181cd7f5c45f383dcb9c690925b653b9bf7d3333261ea",
     "UI/src/routes/association/Members/MembersBook.svelte": "e123edd1de7d765f5a9b98d9ad019940ed2de36c40df3d78d1e605205849ae7d",
@@ -31,17 +34,17 @@ export const memberAdditionalReviewedSources = Object.freeze({
     "UI/src/components/tables/tableExportQuery.js": "d87d2a6697877a0cf21c040138a11049dbfef080228f8dcfd21953e7503c142f",
     "UI/src/components/modals/CurrentViewPrintingModal.svelte": "89cd17ec6bc9c60c50579a72a88ce83ef716dbd4ffa2719f5c0d3bd064b9be7a",
     "UI/src/store/stores.js": "9aaf9d9ef17cc2187bf76144fd9e8808f7fc801cbcb3bd41fdd991cc5a211ac8",
-    "UI/src/components/buttons/GenerateTaxCodeButton.svelte": "f57750d056ce12d21cda56441a618afc7da047b2802514b4b51fc69113f564c1",
-    "UI/src/routes/association/Members/add/sections/Section2.svelte": "5eb99181c129db31425519f5ace5be0003379e77692de751eb9767be4a2ff6f9",
-    "UI/src/routes/association/personas/detail/partials/associate-form.svelte": "f375ad26484958e3c1fa49e4cc5d1c6fb8549a19d02da6e7dc120407bd06d2ad",
+    "UI/src/components/buttons/GenerateTaxCodeButton.svelte": "33f82155959bcf75680bc409ebffec15f4400f39e62f803e864d3111dcf580c0",
+    "UI/src/routes/association/Members/add/sections/Section2.svelte": "be8543dcc3e00e9d4edd9451cc6eebcdebb2cd60910f5ef432d961f9358ffb92",
+    "UI/src/routes/association/personas/detail/partials/associate-form.svelte": "e6e4b332d3bbcd0d402138c04e4b1b1030655e3ace80f7df9b0e0ffa3489d79a",
     "UI/src/utils/TaxCode.js": "40c46f64f4451097c4a97b3d57f546d8799fcc360949376fc760825855a99b8f",
     "UI/src/routes/association/personas/detail/sections/Info.svelte": "31b128f04d0d22d838c1662deb718e2d7b682ee73084582b78714f3eca13c782",
     "BE/application/views/personas_views.py": "856c768671cbee812191f1340c2e73f7c66c9a29722f830a04e740ad0bd59003",
-    "UI/src/routes/association/Members/detail/sections/Medical.svelte": "79d036985cf8fd39eccb9885255b1ccfb9baa4dfa5c657a0bc3d0efcee07e150",
-    "UI/src/routes/association/Members/detail/sections/modals/AddMedicalCertificate.svelte": "5f24574bfba22af294439d2844ff6ada728fbc9ed483dac5f0d22badf54ec7ae",
-    "UI/src/routes/association/Members/detail/sections/modals/medicalCertificateUpload.js": "8b78ae7aaf29c309c5eaf6d8f2ed00078a085beba54ef7316675a585f2a83f21",
+    "UI/src/routes/association/Members/detail/sections/Medical.svelte": "348b6e02ea17cdf8dfab79f9088dfa2b07ca61993bb737c690cdea421655f4fc",
+    "UI/src/routes/association/Members/detail/sections/modals/AddMedicalCertificate.svelte": "ad2c15c11b74e10f5096658918dfb08cac1de92726dab5bfe353f58fe25bca72",
+    "UI/src/routes/association/Members/detail/sections/modals/medicalCertificateUpload.js": "6921beb40609689445b90f30ae49c4b3c50fbc35176038d180cbba7a05842a5e",
     "BE/application/views/statistic_views.py": "ef067ca1027ba67f32d04e20df927ae5b3c5bf85a48b2f4fa4dae5f12b40783f",
-    "UI/src/components/widgets/ExpiringMedicalCertificates.svelte": "92b85d8bcd047a6fd097096a0b455244540408feddaac6eaff318477ad5e0592",
+    "UI/src/components/widgets/ExpiringMedicalCertificates.svelte": "b78e2f519ca1235417514896b433b242244f17c4a7cb54dc6ea30071dd111792",
     "UI/src/components/widgets/ExpiredMedicalCertificates.svelte": "9ef5000617081a07a048cc6a502b283fca7b860f6385404c6b3ee4ac21709615",
     "UI/src/routes/dashboard/Dashboard.svelte": "d5cd8e48b8fb6f07c310735ae87169911c145daae237a5e84ec21d1876e41f9a",
     "UI/src/routes/association/Members/subscription/partials/AdditionalFields.svelte": "cb891aa575f32dcd3dde1e51c7d45dec9c2527875c96d7beb3f110b933617872"

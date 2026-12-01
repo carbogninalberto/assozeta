@@ -63,3 +63,39 @@ func TestManualSnapshotComposesOrdinaryProjection(t *testing.T) {
 		}
 	}
 }
+
+func TestManualSectionsCacheKeyCoversProjectionInputs(t *testing.T) {
+	index, chunks := retrievalFixture(t)
+	if len(chunks) < 2 {
+		t.Fatal("fixture needs two applicable sections")
+	}
+	base := (&ReaderSnapshot{index: index, applicable: chunks, assetRoot: "fixture"}).cacheKey("")
+	if base == "" || base != (&ReaderSnapshot{index: index, applicable: chunks, assetRoot: "other"}).cacheKey("") {
+		t.Fatal("stable key", base)
+	}
+	other := map[string]any{}
+	for k, v := range index {
+		other[k] = v
+	}
+	other["identity"] = "another corpus"
+	reordered := append([]map[string]any{chunks[1], chunks[0]}, chunks[2:]...)
+	for name, key := range map[string]string{
+		"fewer sections": (&ReaderSnapshot{index: index, applicable: chunks[1:], assetRoot: "fixture"}).cacheKey(""),
+		"reordered":      (&ReaderSnapshot{index: index, applicable: reordered, assetRoot: "fixture"}).cacheKey(""),
+		"no asset urls":  (&ReaderSnapshot{index: index, applicable: chunks}).cacheKey(""),
+		"other corpus":   (&ReaderSnapshot{index: other, applicable: chunks, assetRoot: "fixture"}).cacheKey(""),
+	} {
+		if key == "" || key == base {
+			t.Fatal(name, key)
+		}
+	}
+	for name, key := range map[string]string{
+		"search":   (&ReaderSnapshot{index: index, applicable: chunks}).cacheKey("codice"),
+		"preview":  (&ReaderSnapshot{preview: map[string]any{"sections": []any{}}}).cacheKey(""),
+		"unsealed": (&ReaderSnapshot{index: map[string]any{}, applicable: chunks}).cacheKey(""),
+	} {
+		if key != "" {
+			t.Fatal(name, "must not be cached")
+		}
+	}
+}

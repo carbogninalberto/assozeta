@@ -562,6 +562,22 @@
     {/if}
 {/if}
 
+{#if wizardData?.courseTitles?.length > 0 && !wizardData?.formData?.subscription_id}
+    <div class="alert alert-custom alert-light-info mt-8 mb-0 rounded-lg" role="note">
+        <div class="alert-text">
+            <b>Vuoi iscriverti a un corso?</b>
+            Questo modulo raccoglie la domanda di iscrizione all'associazione; il corso
+            ({wizardData.courseTitles.join(', ')}) si sceglie dopo.
+            {#if !wizardData.sportAssociationData.user.disable_account_creation}
+                Con un account, quando la domanda è inviata trovi i corsi nella tua bacheca e premi
+                <b>Iscriviti</b>; senza account ti iscrive l'associazione.
+            {:else}
+                Ti iscrive l'associazione dopo aver ricevuto la domanda.
+            {/if}
+        </div>
+    </div>
+{/if}
+
 {#if !wizardData.sportAssociationData.user.disable_account_creation}
     <h3 class="font-weight-bolder font-size-h1 mb-4 mt-12">Account associato</h3>
     <p>

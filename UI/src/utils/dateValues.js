@@ -37,6 +37,15 @@ export function bornDateState(value, today = new Date()) {
     return {born_date: `${day}/${month}/${year}`, is_minor: age >= 0 && age < 18};
 }
 
+// Optional date inputs: empty or unparseable values become null (never "Invalid date"),
+// valid ones use the DD/MM/YYYY format the instructor endpoints expect.
+export function optionalDisplayDateForApi(value) {
+    const isoDate = normalizeDateForApi(value);
+    if (!isoDate) return null;
+    const [year, month, day] = isoDate.split('-');
+    return `${day}/${month}/${year}`;
+}
+
 export function recurringDates(startValue, endValue, weekdayNames) {
     const start = normalizeDateForApi(startValue);
     const end = normalizeDateForApi(endValue);

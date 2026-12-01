@@ -12,6 +12,7 @@ from rest_framework.decorators import api_view, permission_classes
 from application.serializers.payment_serializers import PaymentSerializer
 from core.middleware import IsAuthenticated
 from rest_framework.exceptions import ValidationError, NotFound
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils import timezone
 from datetime import datetime
 
@@ -82,24 +83,57 @@ def stripe_on_boarding(request):
     return stripe_connect_disabled_response()
 
 
+def multiple_pay_ids(data):
+    """
+    The payment ids a multiple-pay request names, as (ids, None), or (None, reason) for a
+    request that names none or is malformed (answered 400 with the reason).
+
+    payments is a list of ids, or of objects whose payment_id is the id (nothing else of an
+    object is read: the rows are loaded and the association and amounts come from them).
+    A null id is skipped, like payment_id__in does.
+    """
+    if not isinstance(data, dict):
+        return None, 'the request body must be an object.'
+    payments = data.get('payments')
+    if not payments:
+        return None, 'no payments provided.'
+    if not isinstance(payments, list):
+        return None, 'payments must be a list of payment ids.'
+    ids_only = isinstance(payments[0], str)
+    id_field = Payment._meta.get_field('payment_id')
+    payment_ids = []
+    for item in payments:
+        if not ids_only:
+            if not isinstance(item, dict) or 'payment_id' not in item:
+                return None, 'invalid payment id.'
+            item = item['payment_id']
+        if item is None:
+            continue
+        try:
+            payment_ids.append(id_field.to_python(item))
+        except DjangoValidationError:
+            return None, 'invalid payment id.'
+    if not payment_ids:
+        return None, 'no payments provided.'
+    return payment_ids, None
+
+
 @api_view(['POST'])
 def stripe_multiple_pay(request):
-    logger.info("Processing multiple Stripe payments", extra={'payment_count': len(request.data.get("payments", []))})
-    payments = request.data.get("payments", [])
+    payment_ids, reason = multiple_pay_ids(request.data)
+    if reason is not None:
+        return Response({"data": {"msg": reason}}, status=status.HTTP_400_BAD_REQUEST)
+    logger.info("Processing multiple Stripe payments", extra={'payment_count': len(payment_ids)})
+    payments = PaymentSerializer(
+        scoped_queryset(request, Payment.objects).filter(payment_id__in=payment_ids), many=True
+    ).data
+    if not payments:
+        return Response({"data": {"msg": "no payments found."}}, status=status.HTTP_400_BAD_REQUEST)
 
     payments_groups = {}
 
-    if payments and len(payments) > 0:
+    if payments:
         checkout_info = ''
-        # check if payments is a list of strings or objects
-        if isinstance(payments, list) and len(payments) > 0:
-            # check if first element is a string (payment ID) or object
-            # payments sent as objects are only a list of ids: the rows are loaded here and
-            # the association and amounts come from them, not from the request
-            payment_ids = payments if isinstance(payments[0], str) else [item['payment_id'] for item in payments]
-            payments = scoped_queryset(request, Payment.objects).filter(payment_id__in=payment_ids)
-            # serialize payments
-            payments = PaymentSerializer(payments, many=True).data
 
         for payment in payments:
             if payment['sport_association'] not in payments_groups.keys():
