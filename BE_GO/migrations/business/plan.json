@@ -1875,6 +1875,11 @@
     "sql": "000141_application_0432_moduleresponses_attachment_token_hash.up.sql"
   },
   {
+    "app": "application",
+    "name": "0433_associate_search_trgm_idx",
+    "sql": "000239_application_0433_associate_search_trgm_idx.up.sql"
+  },
+  {
     "app": "auditlog",
     "name": "0002_auto_support_long_primary_keys",
     "sql": "000142_auditlog_0002_auto_support_long_primary_keys.up.sql"
