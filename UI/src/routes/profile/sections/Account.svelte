@@ -10,6 +10,7 @@
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import {FileArchive, Signature, Warning} from 'phosphor-svelte';
     import SignatureModal from './modals/SignatureModal.svelte';
+    import AthletePersonalData from './AthletePersonalData.svelte';
     import {toast} from 'svelte-sonner';
     import {onMount} from 'svelte';
     import { initTooltips } from 'shim/tooltip.js';
@@ -251,20 +252,18 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <!-- svelte-ignore a11y-label-has-associated-control -->
-                        <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Nome</label>
+                        <label for="bkn_account_nome" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Nome</label>
                         <div class="col-lg-9 col-xl-5">
-                            <input
+                            <input id="bkn_account_nome"
                                 class="form-control rounded-lg form-control-solid"
                                 type="text"
                                 bind:value={profileData.first_name} />
                         </div>
                     </div>
                     <div class="form-group row">
-                        <!-- svelte-ignore a11y-label-has-associated-control -->
-                        <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Cognome</label>
+                        <label for="bkn_account_cognome" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Cognome</label>
                         <div class="col-lg-9 col-xl-5">
-                            <input
+                            <input id="bkn_account_cognome"
                                 class="form-control rounded-lg form-control-solid"
                                 type="text"
                                 bind:value={profileData.last_name} />
@@ -272,10 +271,9 @@
                     </div>
 
                     <div class="form-group row">
-                        <!-- svelte-ignore a11y-label-has-associated-control -->
-                        <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Username</label>
+                        <label for="bkn_account_username" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Username</label>
                         <div class="col-lg-9 col-xl-5">
-                            <input
+                            <input id="bkn_account_username"
                                 name="username"
                                 class="form-control rounded-lg form-control-solid"
                                 type="text"
@@ -283,11 +281,10 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <!-- svelte-ignore a11y-label-has-associated-control -->
-                        <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Email</label>
+                        <label for="bkn_account_email" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Email</label>
                         <div class="col-lg-9 col-xl-5">
                             <div class="input-group input-group-md rounded-lg input-group-solid">
-                                <input
+                                <input id="bkn_account_email"
                                     class="form-control rounded-lg form-control-solid opacity-50"
                                     type="text"
                                     disabled
@@ -302,6 +299,10 @@
                         </div>
                     </div>
 
+                    {#if $role == 'athlete'}
+                        <AthletePersonalData />
+                    {/if}
+
                     {#if $role == 'association' && canPerformAction('other.settings.read')}
                         <div class="row">
                             <div class="col-lg-9 col-xl-5 mt-12">
@@ -310,11 +311,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold"
-                                >Denominazione</label>
+                            <label for="bkn_account_denominazione" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Denominazione</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_denominazione"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -324,11 +323,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold"
-                                >Codice Fiscale</label>
+                            <label for="bkn_account_codice_fiscale" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Codice Fiscale</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_codice_fiscale"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -338,11 +335,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold"
-                                >Partita IVA</label>
+                            <label for="bkn_account_partita_iva" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Partita IVA</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_partita_iva"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -352,10 +347,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Città</label>
+                            <label for="bkn_account_citta" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Città</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_citta"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -365,10 +359,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Cap</label>
+                            <label for="bkn_account_cap" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Cap</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_cap"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -378,10 +371,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Indirizzo</label>
+                            <label for="bkn_account_indirizzo" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Indirizzo</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_indirizzo"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -391,10 +383,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">IBAN</label>
+                            <label for="bkn_account_iban" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">IBAN</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_iban"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -404,10 +395,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Sito Web</label>
+                            <label for="bkn_account_sito_web" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Sito Web</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_sito_web"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -417,11 +407,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold"
-                                >Nome Abbreviato</label>
+                            <label for="bkn_account_nome_abbreviato" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Nome Abbreviato</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_nome_abbreviato"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -431,10 +419,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">WhatsApp</label>
+                            <label for="bkn_account_whatsapp" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">WhatsApp</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_whatsapp"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -444,11 +431,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold"
-                                >Federazione</label>
+                            <label for="bkn_account_federazione" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Federazione</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_federazione"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -458,11 +443,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold"
-                                >Matricola federazione</label>
+                            <label for="bkn_account_matricola_federazione" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Matricola federazione</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_matricola_federazione"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
@@ -472,10 +455,9 @@
                         </div>
 
                         <div class="form-group row">
-                            <!-- svelte-ignore a11y-label-has-associated-control -->
-                            <label class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Sport</label>
+                            <label for="bkn_account_sport" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Sport</label>
                             <div class="col-lg-9 col-xl-5">
-                                <input
+                                <input id="bkn_account_sport"
                                     disabled={!canPerformAction('other.settings.update')}
                                     class="form-control rounded-lg form-control-solid"
                                     type="text"
