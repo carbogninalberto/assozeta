@@ -11,8 +11,9 @@ import (
 )
 
 type paymentExportFakeStore struct {
-	payments []domain.PaymentExportRow
-	filter   domain.PaymentReadsFilter
+	payments      []domain.PaymentExportRow
+	filter        domain.PaymentReadsFilter
+	coursesFilter domain.PaymentReadsFilter
 }
 
 func (s *paymentExportFakeStore) ScopedAssociation(context.Context, string, *string) (*domain.PaymentExportAssociation, error) {
@@ -25,7 +26,8 @@ func (s *paymentExportFakeStore) Payments(_ context.Context, filter domain.Payme
 	return s.payments, nil
 }
 
-func (s *paymentExportFakeStore) Courses(context.Context, []string, *string, *string) (map[string]domain.PaymentExportCourse, error) {
+func (s *paymentExportFakeStore) Courses(_ context.Context, filter domain.PaymentReadsFilter) (map[string]domain.PaymentExportCourse, error) {
+	s.coursesFilter = filter
 	return map[string]domain.PaymentExportCourse{}, nil
 }
 
@@ -93,8 +95,8 @@ func TestPaymentExportCSVToleratesMetaWithoutCategoryID(t *testing.T) {
 				t.Fatalf("csv does not name the meta category: %q", file)
 			}
 		}
-		if store.filter.AssociationID != "assoc-1" {
-			t.Fatalf("m=%s: export not scoped to the association: %+v", mode, store.filter)
+		if store.filter.AssociationID != "assoc-1" || store.coursesFilter.AssociationID != "assoc-1" {
+			t.Fatalf("m=%s: export not scoped to the association: payments %+v, courses %+v", mode, store.filter, store.coursesFilter)
 		}
 	}
 }
