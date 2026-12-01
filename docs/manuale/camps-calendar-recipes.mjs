@@ -27,7 +27,7 @@ const reviewed = {
   "UI/src/routes/calendar/Calendar.svelte": "4ba491bb4384adef00abe3c50996f8eac3302a43e64ad07df8d3c3977ebba63e",
   "UI/src/routes/calendar/modals/AddCalendarEvent.svelte": "764483c367969b378edbbf2b0348e6d6fe5626d53de98782fbfd79a1b9b5db6f",
   "UI/src/routes/association/course/overview/OverviewCourse.svelte": "5aed27d46e9ce99c75452e3cd766db412daaaeca7ac2084a20581358195c06ce",
-  "UI/src/routes/association/course/overview/components/Calendar.svelte": "5cdbdd7e450b7ccbcc87eee2349be0b156e9bdb2b79f79f750da99656fb6224e",
+  "UI/src/routes/association/course/overview/components/Calendar.svelte": "ab187a868a5cf2faf337f9ada804f1b96d5e0d172b697991ffdd2c5b806ad03d",
   "UI/src/routes/calendar/SharedCalendar.svelte": "e227f0c66c62b3fe02e546509939453fc7bd8dbe5e4e5cd07fb99affdc0e5a42",
   "BE/application/views/attendee_views.py": "75804b2a5c230a6dcbba7bfb5b8f012c398e7727ca1c7550be883849bfc2e050",
   "BE/application/utils/global_calendar.py": "eac4ba8a31d10419af31d18fd36d972ba85a6d3f7251193a56aeda97ec717b47",
