@@ -18,18 +18,19 @@
 </script>
 
 <button
+    type="button"
     {disabled}
-    
     class="btn btn-xs btn-clean btn-icon text-primary m-0 mr-2 {hidden ? 'd-none' : ''}"
     data-toggle="tooltip"
     data-placement="bottom"
     title={popover_text}
+    aria-label={popover_text}
     on:touchend={open}
     on:click={open}>
     {#if type == 'generic'}
-        <FileText size="24" weight="duotone" />
+        <FileText size="24" weight="duotone" aria-hidden="true" />
     {:else if type == 'pdf'}
-        <FilePdf size="24" weight="duotone" />
+        <FilePdf size="24" weight="duotone" aria-hidden="true" />
     {:else}
         Documento
     {/if}

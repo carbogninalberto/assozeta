@@ -328,8 +328,8 @@ class PaidRehearsal(Rehearsal):
         bodies = [json.loads(base64.b64decode(json.loads(item)['body'])) for item in raw]
         published = []
         for body in bodies:
-            (invoice, token), kwargs, _ = body
-            assert UUID4.fullmatch(invoice) and token is None and kwargs == {}, body
+            (invoice, token, receipt_email), kwargs, _ = body
+            assert UUID4.fullmatch(invoice) and token is None and receipt_email is True and kwargs == {}, body
             published.append(names.get(invoice, 'invoice:rolled-back'))
         redis_state = {key: normalize_text(UUID1.sub('uuid1', re.sub(r'"expires": \d+', '"expires": "ttl"', value)), names, since, until)
                        for key, value in self.redis_state().items()}

@@ -20,6 +20,7 @@
 </script>
 
 <button
+    type="button"
     {disabled}
     class="btn btn-xs btn-clean btn-icon {tones[status] || 'text-primary'} m-0 mr-2 position-relative {hidden ? 'd-none' : ''}"
     data-toggle="tooltip"
@@ -28,7 +29,7 @@
     aria-label={popover_text}
     on:touch={open}
     on:click={open}>
-    <Certificate size="24" weight="duotone" />
+    <Certificate size="24" weight="duotone" aria-hidden="true" />
     {#if badges[status]}
         <span
             class="label label-dot {badges[status]} position-absolute"

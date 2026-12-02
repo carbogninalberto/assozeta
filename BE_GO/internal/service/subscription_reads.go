@@ -1140,6 +1140,10 @@ func (s *SubscriptionReads) Calendar(ctx context.Context, request SubscriptionRe
 			if registry.CourseTitle != nil {
 				title = *registry.CourseTitle
 			}
+			locations, err := subscriptionLessonLocations(registry.CourseLocations)
+			if err != nil {
+				return nil, err
+			}
 			for _, entry := range list {
 				event, ok := entry.(domain.RequestObject)
 				if !ok {
@@ -1154,9 +1158,70 @@ func (s *SubscriptionReads) Calendar(ctx context.Context, request SubscriptionRe
 					values[name] = value
 				}
 				events = append(events, domain.RequestObject{{Name: "title", Value: dto.PythonStr(values["title"]) + " (" + title + ")"},
-					{Name: "start", Value: values["start"]}, {Name: "end", Value: values["end"]}, {Name: "allDay", Value: values["allDay"]}})
+					{Name: "start", Value: values["start"]}, {Name: "end", Value: values["end"]}, {Name: "allDay", Value: values["allDay"]},
+					{Name: "extendedProps", Value: subscriptionLessonDetails(event, registry.CourseTitle, locations)}})
 			}
 		}
 	}
 	return domain.RequestObject{{Name: "data", Value: domain.RequestObject{{Name: "events", Value: events}}}}, nil
+}
+
+// subscriptionLessonLocations decodes the course's locations as {title, address} objects.
+func subscriptionLessonLocations(text string) ([]any, error) {
+	rows := []struct {
+		Title   *string `json:"title"`
+		Address *string `json:"address"`
+	}{}
+	if text != "" {
+		if err := json.Unmarshal([]byte(text), &rows); err != nil {
+			return nil, err
+		}
+	}
+	locations := make([]any, 0, len(rows))
+	for _, row := range rows {
+		locations = append(locations, domain.RequestObject{{Name: "title", Value: row.Title}, {Name: "address", Value: row.Address}})
+	}
+	return locations, nil
+}
+
+// subscriptionLessonDetails is what an athlete reads about one lesson: the
+// course, the lesson notes, the instructors' names and the course venues.
+func subscriptionLessonDetails(event domain.RequestObject, courseTitle *string, locations []any) domain.RequestObject {
+	value, _ := event.Lookup("extendedProps")
+	extended, _ := value.(domain.RequestObject)
+	var description any
+	if text, ok := subscriptionLessonString(extended, "description"); ok && dto.PythonStrip(text) != "" {
+		description = text
+	}
+	var items []any
+	if value, present := extended.Lookup("instructor"); present {
+		switch typed := value.(type) {
+		case domain.RequestObject:
+			items = []any{typed}
+		case []any:
+			items = typed
+		}
+	}
+	instructors := []any{}
+	for _, item := range items {
+		object, ok := item.(domain.RequestObject)
+		if !ok {
+			continue
+		}
+		if label, ok := subscriptionLessonString(object, "label"); ok && dto.PythonStrip(label) != "" {
+			instructors = append(instructors, dto.PythonStrip(label))
+		}
+	}
+	var course any
+	if courseTitle != nil {
+		course = *courseTitle
+	}
+	return domain.RequestObject{{Name: "course", Value: course}, {Name: "description", Value: description},
+		{Name: "instructors", Value: instructors}, {Name: "locations", Value: locations}}
+}
+
+func subscriptionLessonString(object domain.RequestObject, name string) (string, bool) {
+	value, _ := object.Lookup(name)
+	text, ok := value.(string)
+	return text, ok
 }

@@ -27,6 +27,7 @@
     import {toast} from 'svelte-sonner';
     import RenewalModal from 'routes/association/Members/modals/RenewalModal.svelte';
     import {userData} from 'store/stores';
+    import {saveDocument} from 'utils/download.js';
 
     userData.useLocalStorage();
 
@@ -152,6 +153,20 @@
         });
     }
 
+    let saving = false;
+    async function saveStoredDocument(documentId, name, label) {
+        if (!documentId || saving) return;
+        saving = true;
+        try {
+            const filename = await saveDocument(`${__bakney.env.API.DOCUMENT.RETRIEVE}/${documentId}`, {name});
+            if (filename) toast.success(`${label} scaricato: ${filename}`);
+        } catch {
+            toast.error(`${label} non disponibile, riprova più tardi.`);
+        } finally {
+            saving = false;
+        }
+    }
+
     function getExpirationDays(row) {
         const key = medicalCertificateKey(row);
         const days = certificateDaysLeft(row.medical_expiration_date);
@@ -271,13 +286,21 @@
                                         props: {
                                             id: subscription.subscription_id,
                                             show: true,
+                                            documentId: subscription.document_pdf,
+                                            signerName: [subscription.associate?.first_name, subscription.associate?.last_name]
+                                                .filter(Boolean)
+                                                .join(' '),
+                                            associationName: subscription.sport_association?.denomination || '',
                                         },
                                     });
-                                    sign.$on('close', async () => {
-                                        toast.success('Firma aggiunta con successo.');
-                                        setTimeout(async () => {
-                                            await getSubscriptionList();
-                                        }, 500);
+                                    sign.$on('cancel', () => setTimeout(() => sign.$destroy(), 300));
+                                    sign.$on('close', async event => {
+                                        setTimeout(() => sign.$destroy(), 300);
+                                        if (event.detail?.signed) {
+                                            setTimeout(async () => {
+                                                await getSubscriptionList();
+                                            }, 500);
+                                        }
                                     });
                                 }}>
                                 <Signature size="15" weight="duotone" class="mr-1" />
@@ -324,16 +347,14 @@
                             <!-- svelte-ignore missing-declaration -->
                             <DocumentButton
                                 on:open={() =>
-                                    downloadPdf(`${__bakney.env.API.DOCUMENT.RETRIEVE}/${subscription.document_pdf}`)}
+                                    saveStoredDocument(subscription.document_pdf, 'modulo-iscrizione', "Modulo d'iscrizione")}
                                 popover_text="Scarica Modulo d'Iscrizione" />
 
                             {#if subscription.medical}
                                 <!-- svelte-ignore missing-declaration -->
                                 <CertificateButton
                                     on:open={() =>
-                                        downloadPdf(
-                                            `${__bakney.env.API.DOCUMENT.RETRIEVE}/${subscription.medical_document}`
-                                        )}
+                                        saveStoredDocument(subscription.medical_document, 'certificato-medico', 'Certificato medico')}
                                     popover_text="Scarica Certificato Medico" />
                             {/if}
                         </div>
