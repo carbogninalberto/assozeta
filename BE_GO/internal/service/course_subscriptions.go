@@ -135,7 +135,12 @@ func (s *CourseSubscriptions) render(ctx context.Context, tx domain.CourseSubscr
 	return renders, nil
 }
 
-func (s *CourseSubscriptions) items(renders []dto.CourseSubscriptionRender) ([]map[string]any, error) {
+// items renders the serializer data, limited to what the caller may read.
+func (s *CourseSubscriptions) items(renders []dto.CourseSubscriptionRender, identity domain.ResolvedIdentity) ([]map[string]any, error) {
+	scope, err := courseRosterScopeFor(identity)
+	if err != nil {
+		return nil, err
+	}
 	now := s.now()
 	items := make([]map[string]any, 0, len(renders))
 	for _, render := range renders {
@@ -143,6 +148,7 @@ func (s *CourseSubscriptions) items(renders []dto.CourseSubscriptionRender) ([]m
 		if err != nil {
 			return nil, domain.ErrCourseSubscriptionServer
 		}
+		scope.apply(item)
 		items = append(items, item)
 	}
 	return items, nil
@@ -179,6 +185,14 @@ func (s *CourseSubscriptions) List(ctx context.Context, identity domain.Resolved
 		}
 	}
 	if export {
+		// The export file lists the athletes' contact details.
+		people, err := collaboratorHolds(identity, courseRosterPeoplePermission)
+		if err != nil {
+			return nil, err
+		}
+		if !people {
+			return nil, denial("Missing permission: " + courseRosterPeoplePermission)
+		}
 		// The handler reads request.data next, then calls Export.
 		return nil, &CourseSubscriptionExport{query: query}
 	}
@@ -190,7 +204,7 @@ func (s *CourseSubscriptions) List(ctx context.Context, identity domain.Resolved
 	if err != nil {
 		return nil, err
 	}
-	items, err := s.items(renders)
+	items, err := s.items(renders, identity)
 	if err != nil {
 		return nil, err
 	}
@@ -475,7 +489,7 @@ func (s *CourseSubscriptions) Retrieve(ctx context.Context, identity domain.Reso
 	if err != nil {
 		return nil, err
 	}
-	items, err := s.items(renders)
+	items, err := s.items(renders, identity)
 	if err != nil {
 		return nil, err
 	}

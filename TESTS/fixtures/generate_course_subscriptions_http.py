@@ -686,6 +686,16 @@ LIST_OPTIONS = {**OPTIONS, 'actions': {'POST': {
     'events': field('field', 'Events'), 'medical_label': field('field', 'Medical label', read_only=True),
     'carnets': field('field', 'Carnets', read_only=True)}}}
 
+# Collaborators of the own association's owner with limited grants (the harness inserts them, the runner sets the role).
+COURSE_ONLY = ['association.courses.read', 'association.courses.attendance.read', 'association.courses.attendance.update']
+EXTRA_USERS = {label: {'id': f'a1000000-0000-4000-8000-{669001 + index:012d}', 'username': f'course-subscriptions-{label.replace("_", "-")}',
+                       'email': f'course-subscriptions-{label.replace("_", "-")}@example.test', 'connected_user': OWNER,
+                       'collaborator_role': role, 'permissions': permissions}
+               for index, (label, role, permissions) in enumerate([
+                   ('course_collaborator', 3, COURSE_ONLY),
+                   ('accounting_collaborator', 2, ['association.courses.read', 'bookeeping.payments.read']),
+                   ('members_collaborator', 3, COURSE_ONLY + ['association.members.read'])])}
+
 # --- list ------------------------------------------------------------------
 YOGA = ('cs_yoga', 'cs_carnet', 'cs_nosub', 'cs_senza', 'cs_gino', 'cs_del', 'cs_del2', 'cs_del3', 'cs_del4', 'cs_del5', 'cs_bd1', 'cs_bd3')
 add('list-owner', 'owner', LIST, 200, listing(*own_rows()))
@@ -716,6 +726,33 @@ add('list-owner-without-association-server-error', 'owner_without_association', 
 add('list-athlete-not-association', 'athlete', LIST, 403, NOT_ASSOCIATION)
 add('list-owner-scoped-athlete-denied', 'owner', LIST, 403, SCOPED_DENIED, headers=SCOPED)
 add('list-restricted-missing-permission', 'restricted_collaborator', LIST, 403, missing('read'))
+# A collaborator without the members permission reads the athlete's id and name only (no medical label); without the
+# payments permission, no payment fields.
+ROSTER_PEOPLE = ('associate_id', 'first_name', 'last_name')
+ROSTER_PAYMENTS = ('paid', 'multi_payments', 'multiple_quote', 'one_fee_payment', 'installments', 'membership_fee', 'membership_payments')
+
+
+def roster_scope(response, people, payments):
+    response = copy.deepcopy(response)
+    for entry in response['data']:
+        if not people:
+            del entry['medical_label']
+            if entry['subscription']:
+                entry['subscription']['associate'] = {key: entry['subscription']['associate'][key] for key in ROSTER_PEOPLE}
+        if not payments:
+            for key in ROSTER_PAYMENTS:
+                del entry[key]
+    return response
+
+
+add('list-course-collaborator-roster-scope', 'course_collaborator', f'{LIST}?course_id={C("yoga")}', 200,
+    roster_scope(listing(*YOGA), people=False, payments=False))
+add('list-course-collaborator-membership-scope', 'course_collaborator', f'{LIST}?course_id={C("palestra")}', 200,
+    roster_scope(listing('cs_member', 'cs_dup', 'cs_mismatch', 'cs_recover', 'cs_badmeta', 'cs_bd2'), people=False, payments=False))
+add('list-accounting-collaborator-roster-scope', 'accounting_collaborator', f'{LIST}?course_id={C("palestra")}', 200,
+    roster_scope(listing('cs_member', 'cs_dup', 'cs_mismatch', 'cs_recover', 'cs_badmeta', 'cs_bd2'), people=False, payments=True))
+add('list-members-collaborator-roster-scope', 'members_collaborator', f'{LIST}?course_id={C("yoga")}', 200,
+    roster_scope(listing(*YOGA), people=True, payments=False))
 add('list-admin-without-session', 'admin', LIST, 403, ADMIN)
 add('list-anonymous', 'anonymous', LIST, 401, ANONYMOUS)
 add('list-wrong-method', 'owner', LIST, 405, method('PUT'), method='PUT', body={})
@@ -732,6 +769,14 @@ add('list-export-form-format-server-error', 'owner', LIST, 500, SERVER, method='
 add('list-export-athlete-not-association', 'athlete', LIST, 403, NOT_ASSOCIATION, method='POST', body={'format': 'pdf'})
 add('list-export-malformed-filter-server-error', 'owner', f'{LIST}?subscription_id=abc', 500, SERVER, method='POST', body={'format': 'pdf'})
 add('list-export-restricted-missing-permission', 'restricted_collaborator', LIST, 403, missing('read'), method='POST', body={'format': 'pdf'})
+# The export lists contact details: it needs the members permission (checked once the filters parsed).
+MEMBERS_MISSING = {'detail': 'Missing permission: association.members.read'}
+add('list-export-course-collaborator-missing-members-permission', 'course_collaborator', f'{LIST}?course_id={C("yoga")}', 403,
+    MEMBERS_MISSING, method='POST', body={'format': 'excel'})
+add('list-export-accounting-collaborator-missing-members-permission', 'accounting_collaborator', LIST, 403, MEMBERS_MISSING,
+    method='POST', body={'format': 'pdf'})
+add('list-export-course-collaborator-malformed-filter-server-error', 'course_collaborator', f'{LIST}?subscription_id=abc', 500, SERVER,
+    method='POST', body={'format': 'pdf'})
 
 # POST excel: current_view_course_subscription over get_queryset() (database order: the seed order of CS).
 EXCEL = {'format': 'excel'}
@@ -1315,6 +1360,6 @@ OUTPUT.write_text(json.dumps({'matrix_version': 1, 'scope': 'Course subscription
                               'subscriptions': SUBSCRIPTIONS, 'courses': COURSES, 'payments': PAYMENTS, 'course_subscriptions': CS,
                               'installments': INSTALLMENTS, 'carnets': CARNETS, 'holdings': HOLDINGS, 'instructor': INSTRUCTOR,
                               'tags': TAGS, 'subscription_tags': SUBSCRIPTION_TAGS,
-                              'invoice': INVOICE, 'cases': cases},
+                              'invoice': INVOICE, 'extra_users': EXTRA_USERS, 'cases': cases},
                              ensure_ascii=False, indent=1) + '\n')
 print(len(cases), 'cases')

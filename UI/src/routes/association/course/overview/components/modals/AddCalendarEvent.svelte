@@ -6,11 +6,15 @@
     import {onMount, createEventDispatcher} from 'svelte';
     import Select from 'svelte-select';
     import {showModal, hideModal} from 'shim/modal.js';
+    import {canPerformAction} from 'utils/Permissions';
+    import {INSTRUCTOR_PERMISSION_MESSAGE} from 'utils/courseRosterAccess.js';
 
     const dispatch = createEventDispatcher();
 
     export let instructors = [];
     export let row;
+
+    const canPickInstructors = canPerformAction('association.instructor.read');
 
     let form;
 
@@ -184,7 +188,11 @@
                                 multiple={true}
                                 bind:items={instructors}
                                 placeholder="Seleziona l'istruttore"
+                                disabled={!canPickInstructors}
                                 name="instructor" />
+                            {#if !canPickInstructors}
+                                <span class="form-text text-muted">{INSTRUCTOR_PERMISSION_MESSAGE}</span>
+                            {/if}
                         </div>
                     </div>
                 </div>

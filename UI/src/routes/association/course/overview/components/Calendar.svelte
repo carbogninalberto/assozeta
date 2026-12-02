@@ -14,6 +14,7 @@
     import EditCalendarEvent from './modals/EditCalendarEvent.svelte';
     import Select from 'svelte-select';
     import {canPerformAction} from 'utils/Permissions';
+    import {INSTRUCTOR_PERMISSION_MESSAGE} from 'utils/courseRosterAccess.js';
     import {toast} from 'svelte-sonner';
     import {querystring} from 'svelte-spa-router';
     import {openCalendarLesson} from 'utils/calendarLessonNavigation.js';
@@ -408,7 +409,12 @@
         queue_events = [];
     });
 
+    const canPickInstructors = canPerformAction('association.instructor.read');
+
     async function fetchInstructors() {
+        instructors = [];
+        // The instructors list needs its own permission; without it the picker shows a message instead.
+        if (!canPickInstructors) return;
         let res = await apiFetch(__bakney.env.API.INSTRUCTOR.LIST);
         let response = res.response;
         let tmpInstructors = response.data || [];
@@ -560,7 +566,11 @@
                             bind:value={instructor}
                             bind:items={instructors}
                             placeholder="Seleziona l'istruttore"
+                            disabled={!canPickInstructors}
                             name="instructor" />
+                        {#if !canPickInstructors}
+                            <span class="form-text text-muted">{INSTRUCTOR_PERMISSION_MESSAGE}</span>
+                        {/if}
                     </div>
                 {/if}
                 <!-- svelte-ignore a11y-missing-attribute -->

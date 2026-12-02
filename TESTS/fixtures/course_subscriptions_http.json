@@ -2003,6 +2003,44 @@
    "numero": 7
   }
  },
+ "extra_users": {
+  "course_collaborator": {
+   "id": "a1000000-0000-4000-8000-000000669001",
+   "username": "course-subscriptions-course-collaborator",
+   "email": "course-subscriptions-course-collaborator@example.test",
+   "connected_user": "a1000000-0000-4000-8000-000000700001",
+   "collaborator_role": 3,
+   "permissions": [
+    "association.courses.read",
+    "association.courses.attendance.read",
+    "association.courses.attendance.update"
+   ]
+  },
+  "accounting_collaborator": {
+   "id": "a1000000-0000-4000-8000-000000669002",
+   "username": "course-subscriptions-accounting-collaborator",
+   "email": "course-subscriptions-accounting-collaborator@example.test",
+   "connected_user": "a1000000-0000-4000-8000-000000700001",
+   "collaborator_role": 2,
+   "permissions": [
+    "association.courses.read",
+    "bookeeping.payments.read"
+   ]
+  },
+  "members_collaborator": {
+   "id": "a1000000-0000-4000-8000-000000669003",
+   "username": "course-subscriptions-members-collaborator",
+   "email": "course-subscriptions-members-collaborator@example.test",
+   "connected_user": "a1000000-0000-4000-8000-000000700001",
+   "collaborator_role": 3,
+   "permissions": [
+    "association.courses.read",
+    "association.courses.attendance.read",
+    "association.courses.attendance.update",
+    "association.members.read"
+   ]
+  }
+ },
  "cases": [
   {
    "name": "course-subscriptions-list-owner",
@@ -7949,6 +7987,1625 @@
    "effect": null
   },
   {
+   "name": "course-subscriptions-list-course-collaborator-roster-scope",
+   "actor": "course_collaborator",
+   "method": "GET",
+   "path": "/course-subscriptions/list?course_id=a1000000-0000-4000-8000-000000660020",
+   "headers": {},
+   "status": 200,
+   "response": {
+    "data": [
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660058",
+      "creation_date": "2026-09-10T08:00:00.250000Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660013",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660004",
+        "first_name": "Mario",
+        "last_name": "Rossi"
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660060",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660015",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660006",
+        "first_name": "Piccolo",
+        "last_name": "Verdi"
+       },
+       "current_year": "successivo"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": [
+       {
+        "carnet_subscription_id": "a1000000-0000-4000-8000-000000660109",
+        "carnet_id": "a1000000-0000-4000-8000-000000660107",
+        "title": "Dieci ingressi",
+        "lessons_total": 10,
+        "lessons_left": 7,
+        "lessons_used": 3,
+        "lessons_display": "7/10",
+        "creation_date": "15/09/2026"
+       },
+       {
+        "carnet_subscription_id": "a1000000-0000-4000-8000-000000660111",
+        "carnet_id": "a1000000-0000-4000-8000-000000660107",
+        "title": "Dieci ingressi",
+        "lessons_total": 10,
+        "lessons_left": 10,
+        "lessons_used": 0,
+        "lessons_display": "10/10",
+        "creation_date": "17/09/2026"
+       },
+       {
+        "carnet_subscription_id": "a1000000-0000-4000-8000-000000660112",
+        "carnet_id": "a1000000-0000-4000-8000-000000660108",
+        "title": "Libero",
+        "lessons_total": 0,
+        "lessons_left": 0,
+        "lessons_used": 0,
+        "lessons_display": null,
+        "creation_date": "18/09/2026"
+       }
+      ]
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660061",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": null,
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660062",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660016",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660007",
+        "first_name": "Senza",
+        "last_name": "Data"
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660063",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660017",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660008",
+        "first_name": "Gino",
+        "last_name": "Neri"
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": false,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660070",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660013",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660004",
+        "first_name": "Mario",
+        "last_name": "Rossi"
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660071",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660017",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660008",
+        "first_name": "Gino",
+        "last_name": "Neri"
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660072",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660073",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660074",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660015",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660006",
+        "first_name": "Piccolo",
+        "last_name": "Verdi"
+       },
+       "current_year": "successivo"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660075",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660013",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660004",
+        "first_name": "Mario",
+        "last_name": "Rossi"
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": [
+       {
+        "carnet_subscription_id": "a1000000-0000-4000-8000-000000660109",
+        "carnet_id": "a1000000-0000-4000-8000-000000660107",
+        "title": "Dieci ingressi",
+        "lessons_total": 10,
+        "lessons_left": 7,
+        "lessons_used": 3,
+        "lessons_display": "7/10",
+        "creation_date": "15/09/2026"
+       }
+      ]
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660077",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": null,
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     }
+    ]
+   },
+   "effect": null
+  },
+  {
+   "name": "course-subscriptions-list-course-collaborator-membership-scope",
+   "actor": "course_collaborator",
+   "method": "GET",
+   "path": "/course-subscriptions/list?course_id=a1000000-0000-4000-8000-000000660021",
+   "headers": {},
+   "status": 200,
+   "response": {
+    "data": [
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660059",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-01-01T00:00:00Z",
+      "billed_until": "2026-03-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": true,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660066",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-01-01T00:00:00Z",
+      "billed_until": "2026-05-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660067",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-01-01T00:00:00Z",
+      "billed_until": "2026-06-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660068",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-04-01T00:00:00Z",
+      "billed_until": "2026-05-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660069",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-07-01T00:00:00Z",
+      "billed_until": "2026-08-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660076",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-01-01T00:00:00Z",
+      "billed_until": "2026-03-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "carnets": []
+     }
+    ]
+   },
+   "effect": null
+  },
+  {
+   "name": "course-subscriptions-list-accounting-collaborator-roster-scope",
+   "actor": "accounting_collaborator",
+   "method": "GET",
+   "path": "/course-subscriptions/list?course_id=a1000000-0000-4000-8000-000000660021",
+   "headers": {},
+   "status": 200,
+   "response": {
+    "data": [
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660059",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "paid": false,
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "multi_payments": false,
+      "multiple_quote": null,
+      "one_fee_payment": false,
+      "installments": [],
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-01-01T00:00:00Z",
+      "billed_until": "2026-03-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "membership_fee": "25.00",
+      "auto_renewal": true,
+      "membership_payments": [
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660034",
+        "user": {
+         "first_name": "Message",
+         "last_name": "Fixture",
+         "email": "message-reads-700001@example.test",
+         "phone": null,
+         "username": "message-reads-700001",
+         "role": 1
+        },
+        "associate": {
+         "associate_id": "a1000000-0000-4000-8000-000000660005",
+         "address": null,
+         "address_cap": null,
+         "address_city": null,
+         "born_city": null,
+         "born_date": "1985-02-02",
+         "email": null,
+         "sex": "F",
+         "first_name": "Luisa",
+         "last_name": "Bianchi",
+         "is_minor": false,
+         "sport_association": "a1000000-0000-4000-8000-000000701001",
+         "tax_code": null,
+         "user": "a1000000-0000-4000-8000-000000700001",
+         "phone": null,
+         "family": null,
+         "family_role": null
+        },
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [
+         {
+          "document_id": "a1000000-0000-4000-8000-000000660002",
+          "creation_date": "2026-01-02T08:00:00Z",
+          "filepath": "docs/ricevuta.pdf",
+          "filename": "ricevuta è.pdf",
+          "file_size_bytes": 2048,
+          "token": "a1000000-0000-4000-8000-000000660003"
+         }
+        ],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-01-01T00:00:00Z",
+        "payment_date": "2026-01-01T00:00:00Z",
+        "paid": true,
+        "expense": false,
+        "description": "Abbonamento: Palestra dal 01/01/2026 al 01/02/2026",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 01/01/2026 al 01/02/2026",
+         "billed_from": "2026-01-01",
+         "billed_until": "2026-02-01",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       },
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660035",
+        "user": {
+         "first_name": "Message",
+         "last_name": "Fixture",
+         "email": "message-reads-700001@example.test",
+         "phone": null,
+         "username": "message-reads-700001",
+         "role": 1
+        },
+        "associate": {
+         "associate_id": "a1000000-0000-4000-8000-000000660005",
+         "address": null,
+         "address_cap": null,
+         "address_city": null,
+         "born_city": null,
+         "born_date": "1985-02-02",
+         "email": null,
+         "sex": "F",
+         "first_name": "Luisa",
+         "last_name": "Bianchi",
+         "is_minor": false,
+         "sport_association": "a1000000-0000-4000-8000-000000701001",
+         "tax_code": null,
+         "user": "a1000000-0000-4000-8000-000000700001",
+         "phone": null,
+         "family": null,
+         "family_role": null
+        },
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": null,
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-02-01T00:00:00Z",
+        "payment_date": "2026-02-01T00:00:00Z",
+        "paid": false,
+        "expense": false,
+        "description": "Abbonamento: Palestra dal 01/02/2026 al 01/03/2026",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 01/02/2026 al 01/03/2026",
+         "billed_from": "2026-02-01",
+         "billed_until": "2026-03-01",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": null,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       },
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660037",
+        "user": null,
+        "associate": {
+         "associate_id": "a1000000-0000-4000-8000-000000660005",
+         "address": null,
+         "address_cap": null,
+         "address_city": null,
+         "born_city": null,
+         "born_date": "1985-02-02",
+         "email": null,
+         "sex": "F",
+         "first_name": "Luisa",
+         "last_name": "Bianchi",
+         "is_minor": false,
+         "sport_association": "a1000000-0000-4000-8000-000000701001",
+         "tax_code": null,
+         "user": "a1000000-0000-4000-8000-000000700001",
+         "phone": null,
+         "family": null,
+         "family_role": null
+        },
+        "subscription_id": "a1000000-0000-4000-8000-000000660014",
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 0,
+        "amount": "5.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": true,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "billed_from": "2025-12-01",
+         "billed_until": "2026-01-01"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       }
+      ],
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660066",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "paid": false,
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "multi_payments": false,
+      "multiple_quote": null,
+      "one_fee_payment": false,
+      "installments": [],
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-01-01T00:00:00Z",
+      "billed_until": "2026-05-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "membership_fee": "25.00",
+      "auto_renewal": false,
+      "membership_payments": [
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660038",
+        "user": null,
+        "associate": null,
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": false,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 01/04/2026 al 01/05/2026",
+         "billed_from": "2026-04-01",
+         "billed_until": "2026-05-01",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       },
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660039",
+        "user": null,
+        "associate": null,
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": false,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 01/04/2026 al 01/05/2026",
+         "billed_from": "2026-04-01",
+         "billed_until": "2026-05-01",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       }
+      ],
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660067",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "paid": false,
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "multi_payments": false,
+      "multiple_quote": null,
+      "one_fee_payment": false,
+      "installments": [],
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-01-01T00:00:00Z",
+      "billed_until": "2026-06-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "membership_fee": "25.00",
+      "auto_renewal": false,
+      "membership_payments": [
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660040",
+        "user": null,
+        "associate": null,
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": false,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 01/06/2026 al 01/07/2026",
+         "billed_from": "2026-06-01",
+         "billed_until": "2026-07-01",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       },
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660041",
+        "user": null,
+        "associate": null,
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": true,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 15/05/2026 al 15/06/2026",
+         "billed_from": "2026-05-15",
+         "billed_until": "2026-06-15",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       }
+      ],
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660068",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "paid": false,
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "multi_payments": false,
+      "multiple_quote": null,
+      "one_fee_payment": false,
+      "installments": [],
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-04-01T00:00:00Z",
+      "billed_until": "2026-05-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "membership_fee": "25.00",
+      "auto_renewal": false,
+      "membership_payments": [
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660042",
+        "user": null,
+        "associate": null,
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": false,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 01/03/2026 al 01/04/2026",
+         "billed_from": "2026-03-01",
+         "billed_until": "2026-04-01",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       }
+      ],
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660069",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "paid": false,
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "multi_payments": false,
+      "multiple_quote": null,
+      "one_fee_payment": false,
+      "installments": [],
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-07-01T00:00:00Z",
+      "billed_until": "2026-08-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "membership_fee": "25.00",
+      "auto_renewal": false,
+      "membership_payments": [
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660043",
+        "user": null,
+        "associate": null,
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": false,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "billed_until": "2026-08-01"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       }
+      ],
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660076",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "paid": false,
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "first_name": "Luisa",
+        "last_name": "Bianchi"
+       },
+       "current_year": "precedente"
+      },
+      "multi_payments": false,
+      "multiple_quote": null,
+      "one_fee_payment": false,
+      "installments": [],
+      "course": "a1000000-0000-4000-8000-000000660021",
+      "type": 3,
+      "billed_frequency": 1,
+      "billed_from": "2026-01-01T00:00:00Z",
+      "billed_until": "2026-03-01T00:00:00Z",
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "membership_fee": "25.00",
+      "auto_renewal": false,
+      "membership_payments": [
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660050",
+        "user": null,
+        "associate": null,
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": false,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 01/02/2026 al 01/03/2026",
+         "billed_from": "2026-02-01",
+         "billed_until": "2026-03-01",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       },
+       {
+        "payment_id": "a1000000-0000-4000-8000-000000660051",
+        "user": null,
+        "associate": null,
+        "subscription_id": null,
+        "instructor_id": null,
+        "instructor": null,
+        "supplier": null,
+        "supplier_id": null,
+        "custom_account_type": null,
+        "custom_account_name": null,
+        "invoice": null,
+        "attachments": [],
+        "payment_category_name": "Corsi fixture",
+        "type": "default",
+        "subject": 2,
+        "amount": "25.00",
+        "creation_date": "2026-10-01T08:00:00Z",
+        "payment_date": null,
+        "paid": true,
+        "expense": false,
+        "description": "Quota",
+        "meta_payment_categories": null,
+        "payment_intent_id": null,
+        "archived": false,
+        "invoice_fiscal_code": null,
+        "meta": {
+         "description": "Abbonamento: Palestra dal 01/01/2026 al 01/02/2026",
+         "billed_from": "2026-01-01",
+         "billed_until": "2026-02-01",
+         "amount": "25.00"
+        },
+        "notes": null,
+        "deleted": false,
+        "course": null,
+        "payment_category": "a1000000-0000-4000-8000-000000660001",
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "custom_accounts": null,
+        "signature": null,
+        "group": null
+       }
+      ],
+      "carnets": []
+     }
+    ]
+   },
+   "effect": null
+  },
+  {
+   "name": "course-subscriptions-list-members-collaborator-roster-scope",
+   "actor": "members_collaborator",
+   "method": "GET",
+   "path": "/course-subscriptions/list?course_id=a1000000-0000-4000-8000-000000660020",
+   "headers": {},
+   "status": 200,
+   "response": {
+    "data": [
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660058",
+      "creation_date": "2026-09-10T08:00:00.250000Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660013",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660004",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "1990-05-10",
+        "email": "mario@example.test",
+        "sex": "M",
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": "RSSMRA90E10H501Z",
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-danger font-weight-boldest\"><i class=\"ph-bold ph-first-aid-kit\"></i>Scaduto da {since:2020-01-15}</span><span class=\"badge badge-info ml-1\" title=\"Certificato Medico Agonistico\">AG</span>",
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660060",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660015",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660006",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "2024-06-01",
+        "email": null,
+        "sex": "M",
+        "first_name": "Piccolo",
+        "last_name": "Verdi",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": null,
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "successivo"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-success font-weight-boldest\">Esente per {toage:2024-06-01}</span>",
+      "carnets": [
+       {
+        "carnet_subscription_id": "a1000000-0000-4000-8000-000000660109",
+        "carnet_id": "a1000000-0000-4000-8000-000000660107",
+        "title": "Dieci ingressi",
+        "lessons_total": 10,
+        "lessons_left": 7,
+        "lessons_used": 3,
+        "lessons_display": "7/10",
+        "creation_date": "15/09/2026"
+       },
+       {
+        "carnet_subscription_id": "a1000000-0000-4000-8000-000000660111",
+        "carnet_id": "a1000000-0000-4000-8000-000000660107",
+        "title": "Dieci ingressi",
+        "lessons_total": 10,
+        "lessons_left": 10,
+        "lessons_used": 0,
+        "lessons_display": "10/10",
+        "creation_date": "17/09/2026"
+       },
+       {
+        "carnet_subscription_id": "a1000000-0000-4000-8000-000000660112",
+        "carnet_id": "a1000000-0000-4000-8000-000000660108",
+        "title": "Libero",
+        "lessons_total": 0,
+        "lessons_left": 0,
+        "lessons_used": 0,
+        "lessons_display": null,
+        "creation_date": "18/09/2026"
+       }
+      ]
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660061",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": null,
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": null,
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660062",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660016",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660007",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": null,
+        "email": null,
+        "sex": "A",
+        "first_name": "Senza",
+        "last_name": "Data",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": null,
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-success font-weight-boldest\">Esente per 0 giorni</span>",
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660063",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660017",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660008",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "1970-03-03",
+        "email": null,
+        "sex": "M",
+        "first_name": "Gino",
+        "last_name": "Neri",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": null,
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": false,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-warning font-weight-boldest\">Mancante da {missing:2026-09-01T10:00:00Z}</span>",
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660070",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660013",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660004",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "1990-05-10",
+        "email": "mario@example.test",
+        "sex": "M",
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": "RSSMRA90E10H501Z",
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-danger font-weight-boldest\"><i class=\"ph-bold ph-first-aid-kit\"></i>Scaduto da {since:2020-01-15}</span><span class=\"badge badge-info ml-1\" title=\"Certificato Medico Agonistico\">AG</span>",
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660071",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660017",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660008",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "1970-03-03",
+        "email": null,
+        "sex": "M",
+        "first_name": "Gino",
+        "last_name": "Neri",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": null,
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-warning font-weight-boldest\">Mancante da {missing:2026-09-01T10:00:00Z}</span>",
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660072",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "1985-02-02",
+        "email": null,
+        "sex": "F",
+        "first_name": "Luisa",
+        "last_name": "Bianchi",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": null,
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-success font-weight-boldest\"><i class=\"ph-bold ph-first-aid-kit\"></i>{until:2099-12-31} rimanenti</span>",
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660073",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660014",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660005",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "1985-02-02",
+        "email": null,
+        "sex": "F",
+        "first_name": "Luisa",
+        "last_name": "Bianchi",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": null,
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "precedente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-success font-weight-boldest\"><i class=\"ph-bold ph-first-aid-kit\"></i>{until:2099-12-31} rimanenti</span>",
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660074",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660015",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660006",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "2024-06-01",
+        "email": null,
+        "sex": "M",
+        "first_name": "Piccolo",
+        "last_name": "Verdi",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": null,
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "successivo"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-success font-weight-boldest\">Esente per {toage:2024-06-01}</span>",
+      "carnets": []
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660075",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": {
+       "subscription_id": "a1000000-0000-4000-8000-000000660013",
+       "associate": {
+        "associate_id": "a1000000-0000-4000-8000-000000660004",
+        "address": null,
+        "address_cap": null,
+        "address_city": null,
+        "born_city": null,
+        "born_date": "1990-05-10",
+        "email": "mario@example.test",
+        "sex": "M",
+        "first_name": "Mario",
+        "last_name": "Rossi",
+        "is_minor": false,
+        "sport_association": "a1000000-0000-4000-8000-000000701001",
+        "tax_code": "RSSMRA90E10H501Z",
+        "user": "a1000000-0000-4000-8000-000000700001",
+        "phone": null,
+        "family": null,
+        "family_role": null
+       },
+       "current_year": "corrente"
+      },
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": "<span class=\"text-danger font-weight-boldest\"><i class=\"ph-bold ph-first-aid-kit\"></i>Scaduto da {since:2020-01-15}</span><span class=\"badge badge-info ml-1\" title=\"Certificato Medico Agonistico\">AG</span>",
+      "carnets": [
+       {
+        "carnet_subscription_id": "a1000000-0000-4000-8000-000000660109",
+        "carnet_id": "a1000000-0000-4000-8000-000000660107",
+        "title": "Dieci ingressi",
+        "lessons_total": 10,
+        "lessons_left": 7,
+        "lessons_used": 3,
+        "lessons_display": "7/10",
+        "creation_date": "15/09/2026"
+       }
+      ]
+     },
+     {
+      "course_subscription_id": "a1000000-0000-4000-8000-000000660077",
+      "creation_date": "2026-09-10T08:00:00Z",
+      "subscription": null,
+      "course": "a1000000-0000-4000-8000-000000660020",
+      "type": 1,
+      "billed_frequency": 1,
+      "billed_from": null,
+      "billed_until": null,
+      "billed_from_day_of_month": 1,
+      "membership_active": true,
+      "auto_renewal": false,
+      "medical_label": null,
+      "carnets": []
+     }
+    ]
+   },
+   "effect": null
+  },
+  {
    "name": "course-subscriptions-list-admin-without-session",
    "actor": "admin",
    "method": "GET",
@@ -9322,6 +10979,49 @@
    "response": {
     "detail": "Missing permission: association.courses.read"
    },
+   "effect": null,
+   "body": {
+    "format": "pdf"
+   }
+  },
+  {
+   "name": "course-subscriptions-list-export-course-collaborator-missing-members-permission",
+   "actor": "course_collaborator",
+   "method": "POST",
+   "path": "/course-subscriptions/list?course_id=a1000000-0000-4000-8000-000000660020",
+   "headers": {},
+   "status": 403,
+   "response": {
+    "detail": "Missing permission: association.members.read"
+   },
+   "effect": null,
+   "body": {
+    "format": "excel"
+   }
+  },
+  {
+   "name": "course-subscriptions-list-export-accounting-collaborator-missing-members-permission",
+   "actor": "accounting_collaborator",
+   "method": "POST",
+   "path": "/course-subscriptions/list",
+   "headers": {},
+   "status": 403,
+   "response": {
+    "detail": "Missing permission: association.members.read"
+   },
+   "effect": null,
+   "body": {
+    "format": "pdf"
+   }
+  },
+  {
+   "name": "course-subscriptions-list-export-course-collaborator-malformed-filter-server-error",
+   "actor": "course_collaborator",
+   "method": "POST",
+   "path": "/course-subscriptions/list?subscription_id=abc",
+   "headers": {},
+   "status": 500,
+   "response": "<stable-server-error-page>",
    "effect": null,
    "body": {
     "format": "pdf"

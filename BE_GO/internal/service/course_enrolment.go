@@ -888,7 +888,7 @@ func (s *CourseEnrolment) Add(ctx context.Context, identity domain.ResolvedIdent
 	for index := range renders {
 		renders[index].QuoteSet, renders[index].Quote = quotes[index].QuoteSet, quotes[index].Quote
 	}
-	result, err := s.renderer.items(renders)
+	result, err := s.renderer.items(renders, identity)
 	if err != nil {
 		return nil, err
 	}
