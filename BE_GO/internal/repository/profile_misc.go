@@ -105,33 +105,44 @@ func (q *profileMiscQuery) subscriptionScope(scope domain.ProfileAssociateScope)
 	return where
 }
 
-func (r *ProfileMisc) CourseSubscribed(ctx context.Context, course string, associates []string, scope domain.ProfileAssociateScope) ([]string, error) {
+// CourseAssociates reads profile_associates_course in one statement: the
+// associates of users, whether each has a non-deleted subscription to
+// course, and the first of user's subscriptions for it in association. The
+// associate set stays in SQL instead of round-tripping as uuid arrays.
+func (r *ProfileMisc) CourseAssociates(ctx context.Context, course, user, association string, users []string, scope domain.ProfileAssociateScope) ([]domain.ProfileCourseAssociate, error) {
 	q := &profileMiscQuery{}
-	where := `cs.course_id=` + q.arg(course) + `::uuid AND NOT cs.deleted AND s.associate_id=ANY(` + q.arg(associates) + `::uuid[])`
+	associates := `NOT a.deleted AND ` + q.group("a", scope) + ` AND a.user_id=ANY(` + q.arg(users) + `::uuid[])`
+	if scope.Association != nil {
+		associates += ` AND a.sport_association_id=` + q.arg(*scope.Association) + `::uuid`
+		if scope.Family {
+			associates += ` AND a.associate_id IN (` + q.members(scope) + `)`
+		}
+	}
+	subscribed := `cs.course_id=` + q.arg(course) + `::uuid AND NOT cs.deleted`
 	if scope.Association != nil {
 		// scoped_queryset(CourseSubscription.objects): the subscription's and
 		// the course's association, then the family subscriptions.
-		association := q.arg(*scope.Association) + "::uuid"
-		where += ` AND s.sport_association_id=` + association + ` AND c.sport_association_id=` + association
+		scoped := q.arg(*scope.Association) + "::uuid"
+		subscribed += ` AND s.sport_association_id=` + scoped + ` AND c.sport_association_id=` + scoped
 		if scope.Family {
-			where += ` AND cs.subscription_id IN (` + q.subscriptions(scope) + `)`
+			subscribed += ` AND cs.subscription_id IN (` + q.subscriptions(scope) + `)`
 		}
 	}
-	ids := []string{}
-	err := r.db.SelectContext(ctx, &ids, `SELECT DISTINCT s.associate_id::text FROM application_coursesubscription cs
+	subscriptions := q.group("s", scope) + ` AND s.user_id=` + q.arg(user) + `::uuid AND s.sport_association_id=` + q.arg(association) + `::uuid`
+	subscriptions += q.subscriptionScope(scope)
+	rows := []domain.ProfileCourseAssociate{}
+	// Both sets are left-joined to the associates, so they need no associate
+	// filter of their own. The first subscription is the first in heap order,
+	// as a scan of the subscriptions returns them.
+	err := r.db.SelectContext(ctx, &rows, `WITH subscribed AS (SELECT DISTINCT s.associate_id FROM application_coursesubscription cs
  JOIN application_subscription s ON s.subscription_id=cs.subscription_id JOIN application_course c ON c.course_id=cs.course_id
- WHERE `+where, q.args...)
-	return ids, err
-}
-
-func (r *ProfileMisc) UserSubscriptions(ctx context.Context, user, association string, associates []string, scope domain.ProfileAssociateScope) ([]domain.ProfileAssociateSubscription, error) {
-	q := &profileMiscQuery{}
-	where := q.group("s", scope) + ` AND s.user_id=` + q.arg(user) + `::uuid AND s.associate_id=ANY(` + q.arg(associates) +
-		`::uuid[]) AND s.sport_association_id=` + q.arg(association) + `::uuid`
-	where += q.subscriptionScope(scope)
-	rows := []domain.ProfileAssociateSubscription{}
-	err := r.db.SelectContext(ctx, &rows, `SELECT s.subscription_id::text AS subscription_id, s.associate_id::text AS associate_id
- FROM application_subscription s WHERE `+where, q.args...)
+ WHERE `+subscribed+`),
+first_subscription AS (SELECT DISTINCT ON (s.associate_id) s.associate_id, s.subscription_id FROM application_subscription s
+ WHERE `+subscriptions+` ORDER BY s.associate_id, s.ctid)
+SELECT a.associate_id::text AS associate_id, a.first_name, a.last_name, a.is_minor,
+ sd.associate_id IS NOT NULL AS subscribed, f.subscription_id::text AS subscription_id
+ FROM application_associate a LEFT JOIN subscribed sd ON sd.associate_id=a.associate_id
+ LEFT JOIN first_subscription f ON f.associate_id=a.associate_id WHERE `+associates, q.args...)
 	return rows, err
 }
 
