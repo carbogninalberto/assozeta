@@ -1957,7 +1957,10 @@
    "multi": false,
    "fee": "50.00",
    "deleted": false,
-   "events": null
+   "events": null,
+   "locations": [
+    "pool"
+   ]
   },
   "gym": {
    "id": "c0a5ec0a-eeee-4eee-8eee-eeeeeeeeebea",
@@ -2140,7 +2143,17 @@
      "end": "2025-10-01T19:00:00",
      "allDay": false,
      "extendedProps": {
-      "description": "Vasca grande"
+      "description": "Vasca grande",
+      "instructor": [
+       {
+        "value": "x",
+        "label": " Ida Istruttrice "
+       },
+       {
+        "label": " "
+       },
+       7
+      ]
      }
     },
     {
@@ -2204,6 +2217,14 @@
      "allDay": false
     }
    ]
+  }
+ },
+ "locations": {
+  "pool": {
+   "id": "10c4710c-ffff-4fff-8fff-ffffffffffbb",
+   "title": "Piscina comunale",
+   "address": "Via del Porto 3",
+   "association": "a1000000-0000-4000-8000-000000701001"
   }
  },
  "files": {
@@ -43676,7 +43697,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeebed",
         "creation_date": "2025-09-03T08:00:00Z",
@@ -43988,7 +44011,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeebed",
         "creation_date": "2025-09-03T08:00:00Z",
@@ -44303,7 +44328,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeebed",
         "creation_date": "2025-09-03T08:00:00Z",
@@ -44618,7 +44645,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeebed",
         "creation_date": "2025-09-03T08:00:00Z",
@@ -44930,7 +44959,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeebed",
         "creation_date": "2025-09-03T08:00:00Z",
@@ -45163,7 +45194,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeebfb",
         "creation_date": "2025-09-07T08:00:00Z",
@@ -45481,7 +45514,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeebfb",
         "creation_date": "2025-09-07T08:00:00Z",
@@ -46121,7 +46156,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeebed",
         "creation_date": "2025-09-03T08:00:00Z",
@@ -46726,19 +46763,49 @@
        "title": "Lezione (Corso nuoto)",
        "start": "2025-10-01T18:00:00",
        "end": "2025-10-01T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": "Vasca grande",
+        "instructors": [
+         "Ida Istruttrice"
+        ],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "Recupero (Corso nuoto)",
        "start": "2025-10-08",
        "end": null,
-       "allDay": true
+       "allDay": true,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": null,
+        "instructors": [],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "7 (Corso palestra)",
        "start": "2025-11-01T10:00:00Z",
        "end": 3,
-       "allDay": "si"
+       "allDay": "si",
+       "extendedProps": {
+        "course": "Corso palestra",
+        "description": null,
+        "instructors": [],
+        "locations": []
+       }
       }
      ]
     }
@@ -46759,19 +46826,49 @@
        "title": "Lezione (Corso nuoto)",
        "start": "2025-10-01T18:00:00",
        "end": "2025-10-01T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": "Vasca grande",
+        "instructors": [
+         "Ida Istruttrice"
+        ],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "Recupero (Corso nuoto)",
        "start": "2025-10-08",
        "end": null,
-       "allDay": true
+       "allDay": true,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": null,
+        "instructors": [],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "7 (Corso palestra)",
        "start": "2025-11-01T10:00:00Z",
        "end": 3,
-       "allDay": "si"
+       "allDay": "si",
+       "extendedProps": {
+        "course": "Corso palestra",
+        "description": null,
+        "instructors": [],
+        "locations": []
+       }
       }
      ]
     }
@@ -46795,19 +46892,49 @@
        "title": "Lezione (Corso nuoto)",
        "start": "2025-10-01T18:00:00",
        "end": "2025-10-01T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": "Vasca grande",
+        "instructors": [
+         "Ida Istruttrice"
+        ],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "Recupero (Corso nuoto)",
        "start": "2025-10-08",
        "end": null,
-       "allDay": true
+       "allDay": true,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": null,
+        "instructors": [],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "7 (Corso palestra)",
        "start": "2025-11-01T10:00:00Z",
        "end": 3,
-       "allDay": "si"
+       "allDay": "si",
+       "extendedProps": {
+        "course": "Corso palestra",
+        "description": null,
+        "instructors": [],
+        "locations": []
+       }
       }
      ]
     }
@@ -46831,19 +46958,49 @@
        "title": "Lezione (Corso nuoto)",
        "start": "2025-10-01T18:00:00",
        "end": "2025-10-01T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": "Vasca grande",
+        "instructors": [
+         "Ida Istruttrice"
+        ],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "Recupero (Corso nuoto)",
        "start": "2025-10-08",
        "end": null,
-       "allDay": true
+       "allDay": true,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": null,
+        "instructors": [],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "7 (Corso palestra)",
        "start": "2025-11-01T10:00:00Z",
        "end": 3,
-       "allDay": "si"
+       "allDay": "si",
+       "extendedProps": {
+        "course": "Corso palestra",
+        "description": null,
+        "instructors": [],
+        "locations": []
+       }
       }
      ]
     }
@@ -46864,13 +47021,37 @@
        "title": "Lezione (Corso nuoto)",
        "start": "2025-10-01T18:00:00",
        "end": "2025-10-01T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": "Vasca grande",
+        "instructors": [
+         "Ida Istruttrice"
+        ],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "Recupero (Corso nuoto)",
        "start": "2025-10-08",
        "end": null,
-       "allDay": true
+       "allDay": true,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": null,
+        "instructors": [],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       }
      ]
     }
@@ -46971,19 +47152,49 @@
        "title": "Lezione (Corso nuoto)",
        "start": "2025-10-01T18:00:00",
        "end": "2025-10-01T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": "Vasca grande",
+        "instructors": [
+         "Ida Istruttrice"
+        ],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "Recupero (Corso nuoto)",
        "start": "2025-10-08",
        "end": null,
-       "allDay": true
+       "allDay": true,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": null,
+        "instructors": [],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "7 (Corso palestra)",
        "start": "2025-11-01T10:00:00Z",
        "end": 3,
-       "allDay": "si"
+       "allDay": "si",
+       "extendedProps": {
+        "course": "Corso palestra",
+        "description": null,
+        "instructors": [],
+        "locations": []
+       }
       }
      ]
     }
@@ -51157,7 +51368,9 @@
        "sport_association": "a1000000-0000-4000-8000-000000701001",
        "group": null,
        "tags": [],
-       "locations": [],
+       "locations": [
+        "10c4710c-ffff-4fff-8fff-ffffffffffbb"
+       ],
        "course_subscription": {
         "course_subscription_id": "c5c5c5c5-eeee-4eee-8eee-eeeeeeeeeccf",
         "creation_date": "2025-09-14T09:00:00.125000Z",
@@ -54518,7 +54731,13 @@
        "title": "Pratica (Corso yoga)",
        "start": "2025-10-02T18:00:00",
        "end": "2025-10-02T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso yoga",
+        "description": null,
+        "instructors": [],
+        "locations": []
+       }
       }
      ]
     }
@@ -54539,19 +54758,49 @@
        "title": "Lezione (Corso nuoto)",
        "start": "2025-10-01T18:00:00",
        "end": "2025-10-01T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": "Vasca grande",
+        "instructors": [
+         "Ida Istruttrice"
+        ],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "Recupero (Corso nuoto)",
        "start": "2025-10-08",
        "end": null,
-       "allDay": true
+       "allDay": true,
+       "extendedProps": {
+        "course": "Corso nuoto",
+        "description": null,
+        "instructors": [],
+        "locations": [
+         {
+          "title": "Piscina comunale",
+          "address": "Via del Porto 3"
+         }
+        ]
+       }
       },
       {
        "title": "Pratica (Corso yoga)",
        "start": "2025-10-02T18:00:00",
        "end": "2025-10-02T19:00:00",
-       "allDay": false
+       "allDay": false,
+       "extendedProps": {
+        "course": "Corso yoga",
+        "description": null,
+        "instructors": [],
+        "locations": []
+       }
       }
      ]
     }

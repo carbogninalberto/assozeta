@@ -6,7 +6,7 @@ const reviewed = {
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/routes/association/course/overview/OverviewCourse.svelte": "5aed27d46e9ce99c75452e3cd766db412daaaeca7ac2084a20581358195c06ce",
   "UI/src/routes/association/course/overview/components/CourseNavigationTab.svelte": "d93d905aada618ee7254ff78c57808f100a32dcdd426ecd64ddc42aba84e1bf3",
-  "UI/src/routes/association/course/overview/partials/course-subscriptions-list.svelte": "061c496436d114b9ed587e8c9f5c8b83ab94a518a142e5118f0a911f3be6ea93",
+  "UI/src/routes/association/course/overview/partials/course-subscriptions-list.svelte": "45bb4e98fbe55a9ffde0b615f0a6b39633a11c0730b0461b4eb7ab95764693a6",
   "UI/src/routes/association/course/overview/modals/AddEditCourseSubscriptionModal.svelte": "cdb4e69ab6a4b231385aecacdd8c427aa0ca03652c79e50bee154ee3626ea7d7",
   "UI/src/routes/association/course/overview/components/Calendar.svelte": "5cdbdd7e450b7ccbcc87eee2349be0b156e9bdb2b79f79f750da99656fb6224e",
   "UI/src/routes/association/course/overview/components/modals/AddCalendarEvent.svelte": "8731b27625a0804f17e0eb1960e1daaa609a54befd29c2a9277f056caedf6c57",
@@ -27,7 +27,7 @@ const reviewed = {
   "BE/application/views/course_views.py": "28ce719b7f6897bccde939737866533899649def382f68a47def300a5dbc1c66",
   // Reviewed: documented carnet workflows are unchanged.
   "BE/application/views/carnet_views.py": "709e3ae74f5ceeeb682899b7c95e371d573a94ebc5c4bce19fa3a485d017c0c6",
-  "BE/application/views/attendee_views.py": "42339322645259eb8fdaaa60d209fc62f277f4b770e112a628dbfa4e5e868d54",
+  "BE/application/views/attendee_views.py": "75804b2a5c230a6dcbba7bfb5b8f012c398e7727ca1c7550be883849bfc2e050",
   "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
   "BE/application/utils/subscriptions_utils.py": "734ec0bd6402e80294908f7180eb2c17cadcf168a65fa3c635a9d704b29cfa7b",
   "BE/application/utils/attendance_utils.py": "cb183a56b6ebf5d6ccd608009f7df4b00b81f9deda7b299b370929aaffb1328f",

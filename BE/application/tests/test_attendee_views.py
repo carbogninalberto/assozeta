@@ -770,6 +770,28 @@ class SubscriptionCalendarTests(BaseAPITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.data['data']['events']), 1)
 
+    def test_subscription_calendar_lesson_details(self):
+        from application.models.courses_models import CourseLocation
+        course = create_test_course(sport_association=self.sport_association, title='Yoga')
+        course.locations.add(
+            CourseLocation.objects.create(title='Sala B', address='Via Due 2', sport_association=self.sport_association),
+            CourseLocation.objects.create(title='Sala A', address=None, sport_association=self.sport_association),
+        )
+        CourseSubscription.objects.create(course=course, subscription=self.subscription)
+        event = create_test_event(title='Yoga Session')
+        event['extendedProps']['instructor'] = [{'value': '1', 'label': ' Ida Bianchi '}, {'label': ' '}, 'x']
+        create_test_attendance_registry(course, events=[event])
+
+        response = self.client.get(f'/subscription/{self.subscription.subscription_id}/calendar')
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['data']['events'][0]['extendedProps'], {
+            'course': 'Yoga',
+            'description': 'Yoga Session description',
+            'instructors': ['Ida Bianchi'],
+            'locations': [{'title': 'Sala A', 'address': None}, {'title': 'Sala B', 'address': 'Via Due 2'}],
+        })
+
     def test_get_subscription_calendar_as_athlete(self):
         athlete = create_test_user(role=User.ATHLETE)
         associate = create_test_associate(

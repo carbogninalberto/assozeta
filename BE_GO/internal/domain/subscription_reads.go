@@ -166,10 +166,12 @@ type SubscriptionReadsCard struct {
 	CustomizedTemplate *string `db:"customized_template"`
 }
 
-// SubscriptionReadsRegistry is one attendance registry with its course title.
+// SubscriptionReadsRegistry is one attendance registry with its course title
+// and the course's locations (a JSON array of {title, address}, by title).
 type SubscriptionReadsRegistry struct {
-	Events      *string `db:"events"`
-	CourseTitle *string `db:"course_title"`
+	Events          *string `db:"events"`
+	CourseTitle     *string `db:"course_title"`
+	CourseLocations string  `db:"course_locations"`
 }
 
 // SubscriptionReadsStore is the data access of the five views.

@@ -6962,7 +6962,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -7151,7 +7152,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$authorization"
+       "$authorization",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -7340,7 +7342,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -7532,7 +7535,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -7724,7 +7728,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -7898,7 +7903,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -8072,7 +8078,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -8295,7 +8302,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       null
+       null,
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -8554,7 +8562,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       null
+       null,
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -8770,7 +8779,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -8946,7 +8956,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -9124,7 +9135,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -9298,7 +9310,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -9472,7 +9485,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -9656,7 +9670,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -9826,7 +9841,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
@@ -10000,7 +10016,8 @@
       "task": "print_document_invoice",
       "args": [
        "$invoice",
-       "$bypass"
+       "$bypass",
+       true
       ],
       "kwargs": [],
       "committed": {
