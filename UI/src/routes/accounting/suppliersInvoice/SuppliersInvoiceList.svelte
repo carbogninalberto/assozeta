@@ -10,6 +10,7 @@
     import {PlusCircle, Smiley} from 'phosphor-svelte';
     import {onMount} from 'svelte';
     import {getDataFromForm, waitForElementAndExecute} from 'utils/Functions';
+    import {AMOUNT_INPUT_MESSAGE, isPositiveAmountInput, parseAmountInput} from 'utils/amountInput.js';
     import Select from 'svelte-select';
     import {writable} from 'svelte/store';
     import {canPerformAction} from 'utils/Permissions.js';
@@ -310,7 +311,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
             }
 
             data.paid = JSON.parse(data.paid).value || false;
-            data.amount = parseFloat(data.amount.replace(',', '.'));
+            data.amount = parseAmountInput(data.amount);
             data.supplier_id = JSON.parse(data.supplier).value;
             delete data.supplier;
 
@@ -378,10 +379,9 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                         notEmpty: {
                             message: 'Seleziona un importo valido.',
                         },
-                        regexp: {
-                            regexp: '^[0-9]{1,9},[0-9]{2}$',
-                            flags: 'ig',
-                            message: "L'importo deve essere > 0.",
+                        callback: {
+                            message: AMOUNT_INPUT_MESSAGE,
+                            callback: input => input.value === '' || isPositiveAmountInput(input.value),
                         },
                     },
                 },
