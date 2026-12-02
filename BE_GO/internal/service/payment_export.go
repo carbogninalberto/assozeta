@@ -217,7 +217,7 @@ func (s *PaymentExport) Export(ctx context.Context, request PaymentReadsRequest)
 	paymentExportWriteRow(&out, header)
 	for i := 0; i < count; i++ {
 		payment := payments[i]
-		meta, err := paymentExportMeta(payment.MetaCategories, categories)
+		meta, err := paymentExportMetaNames(payment.MetaCategories, categories)
 		if err != nil {
 			return nil, err
 		}
@@ -386,41 +386,6 @@ func paymentExportTruthy(value any) bool {
 	return true
 }
 
-// paymentExportMeta is ','.join(names[mpc['payment_category_id']] for mpc in
-// meta if mpc['payment_category_id'] in names) when meta is truthy: anything
-// but a list of objects holding the key (a missing key, a str, a number, an
-// unhashable id) raises.
-func paymentExportMeta(text *string, names map[string]string) (string, error) {
-	value, err := paymentExportJSON(text)
-	if err != nil || !paymentExportTruthy(value) {
-		return "", err
-	}
-	items, ok := value.([]any)
-	if !ok {
-		return "", domain.ErrPaymentReadsServer
-	}
-	parts := []string{}
-	for _, item := range items {
-		object, ok := item.(map[string]any)
-		if !ok {
-			return "", domain.ErrPaymentReadsServer
-		}
-		id, ok := object["payment_category_id"]
-		if !ok {
-			return "", domain.ErrPaymentReadsServer
-		}
-		switch typed := id.(type) {
-		case []any, map[string]any:
-			return "", domain.ErrPaymentReadsServer // unhashable
-		case string:
-			if name, ok := names[typed]; ok {
-				parts = append(parts, name)
-			}
-		}
-	}
-	return strings.Join(parts, ","), nil
-}
-
 // paymentExportCourseLabel is payment.course['label'] if course is not None
 // and course != "" and 'label' in course, else the empty string.
 func paymentExportCourseLabel(text *string) (string, error) {
@@ -517,7 +482,7 @@ func (s *PaymentExport) workbook(association *domain.PaymentExportAssociation, p
 				invoice = xlsxexport.IntValue(*payment.InvoiceNumber)
 			}
 		}
-		meta, err := paymentExportMetaXlsx(payment.MetaCategories, categories)
+		meta, err := paymentExportMetaNames(payment.MetaCategories, categories)
 		if err != nil {
 			return nil, err
 		}
@@ -576,12 +541,13 @@ func (s *PaymentExport) workbook(association *domain.PaymentExportAssociation, p
 	return domain.RequestObject{{Name: "data", Value: data}}, nil
 }
 
-// paymentExportMetaXlsx is the xlsx branch's ','.join(names[mpc[k]] for mpc
-// in meta if k in mpc and mpc[k] in names) when meta is truthy and
-// len(meta) > 0 (k is 'payment_category_id'): a str meta iterates its
-// characters and a dict its keys; 'in' on a number, bool or None raises, as
-// does indexing a str or list that contains k, or an unhashable mpc[k].
-func paymentExportMetaXlsx(text *string, names map[string]string) (string, error) {
+// paymentExportMetaNames is ','.join(names[mpc[k]] for mpc in meta if k in
+// mpc and mpc[k] in names) when meta is truthy and len(meta) > 0 (k is
+// 'payment_category_id'), shared by the CSV and xlsx exports: an entry
+// without the key is skipped. A str meta iterates its characters and a dict
+// its keys; 'in' on a number, bool or None raises, as does indexing a str or
+// list that contains k, or an unhashable mpc[k].
+func paymentExportMetaNames(text *string, names map[string]string) (string, error) {
 	const key = "payment_category_id"
 	value, err := paymentExportJSON(text)
 	if err != nil || !paymentExportTruthy(value) {

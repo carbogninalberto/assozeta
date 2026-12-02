@@ -271,10 +271,10 @@
       "title": "Anno fiscale",
       "content_sha256": "2fe3b9caae287def2b8f4e6a9be848da121d50db8226e5a3116008140870d70f",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -283,10 +283,10 @@
       "title": "Bilancio",
       "content_sha256": "82607fc40904c10c22ca45d98e67689d9d3110256bba69eedfa69f194e9827e5",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -295,22 +295,22 @@
       "title": "Conti economici",
       "content_sha256": "93eca82f4117f77d52f82a31bb35edf40eb8651f68a5404c154a2865aaf9a84c",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
     },
     "docs/bilancio.mdx#giroconti": {
       "title": "Giroconti",
-      "content_sha256": "7ab9d87ead6922b6454ff1aeca09a6eb538fb096baa5a418a628b2e48c30d85f",
+      "content_sha256": "809ada287c0de6619375ea671f5c323b17b87343069e56125326137c3aab7488",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -319,10 +319,10 @@
       "title": "Pubblicazione del bilancio",
       "content_sha256": "a16ff0df79cd1a392586b50da7c8a9683565db7eac21de15a31aedbeec5c927e",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -331,10 +331,10 @@
       "title": "Risorse correlate",
       "content_sha256": "9d406c16a6089d8f20cfbb9321f5eab17aa868b491cf1bc6276d0c9e8aa4a25b",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1147,10 +1147,10 @@
       "title": "Aggiungere un fornitore o cliente",
       "content_sha256": "56311aabedead5f6f0aa305f220c9999374709c7245234c80920244b522d5da0",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1159,10 +1159,10 @@
       "title": "Causali aggiuntive nei pagamenti",
       "content_sha256": "1a36029d6d6b14878cc4da1c04fff33e61149352453bf78b86d63f57076206ba",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+      "recipe_sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
       "recipe_review": {
-        "previous_sha256": "9e2cd778059cfae2c65cb79c33b17144089121d89bcfebb2ca366ed08ce7eb25",
-        "sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "previous_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1171,10 +1171,10 @@
       "title": "Causali detraibili 730",
       "content_sha256": "c5aca0e40cf541fee2f79bcad451156bc5101d67779b05ed75d22915b16cfcf1",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+      "recipe_sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
       "recipe_review": {
-        "previous_sha256": "9e2cd778059cfae2c65cb79c33b17144089121d89bcfebb2ca366ed08ce7eb25",
-        "sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "previous_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1183,10 +1183,10 @@
       "title": "Causali di pagamento",
       "content_sha256": "3eb4b3d7361b59d92473b9d427ee36c55db7f6afda40181d832f186ab211e799",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+      "recipe_sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
       "recipe_review": {
-        "previous_sha256": "9e2cd778059cfae2c65cb79c33b17144089121d89bcfebb2ca366ed08ce7eb25",
-        "sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "previous_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1195,22 +1195,22 @@
       "title": "Conti finanziari",
       "content_sha256": "72e9b771bcbc8b45bc221a040f33c0b55c32cc84df646bbf96a141df24bdac42",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
     },
     "docs/contabilita-avanzata.mdx#creare-un-giroconto": {
       "title": "Creare un giroconto",
-      "content_sha256": "40658bb3539f0b9fd5d9a79f47b7e6312abe3f5fbc90f684fc4890167b99fc99",
+      "content_sha256": "fdea735331bbc445437d60a7aba5178a198cb7d823a4a3992df76ee0ba83187e",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1219,10 +1219,10 @@
       "title": "Creare un nuovo conto",
       "content_sha256": "df8bbaf772c3bdd25d0b60d525597d65c5e1d445a7bda1cdcc03efa488d9efbd",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1231,10 +1231,10 @@
       "title": "Creare una causale",
       "content_sha256": "23655f601c8d2416a77d5b29542e6a4555e54e3cf53fdf53208c5a88426af891",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+      "recipe_sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
       "recipe_review": {
-        "previous_sha256": "9e2cd778059cfae2c65cb79c33b17144089121d89bcfebb2ca366ed08ce7eb25",
-        "sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "previous_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1243,10 +1243,10 @@
       "title": "Creare una fattura attiva",
       "content_sha256": "b7bd753a3eb65797d0cdc1e2ab1d781e95e824544fcbd5b14cd9f1ca41a07d65",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1255,10 +1255,10 @@
       "title": "Eliminare un fornitore o cliente",
       "content_sha256": "6f024b05e53f1d861e02c37ff534d5e3716e91bd9532fc95c4280960f76735b0",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1267,10 +1267,10 @@
       "title": "Eliminare un giroconto",
       "content_sha256": "df6e987446329281b59c330cda14dfa550b744baf075c346bb6bff7aa84c4873",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1279,10 +1279,10 @@
       "title": "Fatture attive",
       "content_sha256": "1c79f6dd73204207c7020971564597eb0eb5a2ad6f18d81a4426fae6c5c9ec3a",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1291,10 +1291,10 @@
       "title": "Fatture passive",
       "content_sha256": "86afda25d53359dfa07c6e83f65a6ff3558e480040ccdf7d235091c5a37e404b",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1303,10 +1303,10 @@
       "title": "Fornitori e clienti",
       "content_sha256": "fd09e85b97836440059fefb2a835fe76745f7443bc537922e2a13a583dd30776",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1315,10 +1315,10 @@
       "title": "Giroconti",
       "content_sha256": "cfd748f76db2fc9834feaf4551a1544c4de9eba9ee7627d620ee23ad03c59b5f",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1327,10 +1327,10 @@
       "title": "Modificare un conto",
       "content_sha256": "e29ef85649d6a8fca465b2f1bd9dff0ac8d89f6b6a6e0097283601c7d75e8cd8",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1339,10 +1339,10 @@
       "title": "Modificare un fornitore o cliente",
       "content_sha256": "c6f05981b02c491ea81e91bef494413611cd93eb3b7486785859e603e43713a6",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1351,10 +1351,10 @@
       "title": "Modificare una causale",
       "content_sha256": "e60c97c303790ab176a04578823675281f597ed3d7ea9ee9270f3aae080a98be",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+      "recipe_sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
       "recipe_review": {
-        "previous_sha256": "9e2cd778059cfae2c65cb79c33b17144089121d89bcfebb2ca366ed08ce7eb25",
-        "sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "previous_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1363,10 +1363,10 @@
       "title": "Modificare una fattura attiva",
       "content_sha256": "a91f0d2c15bb31269829da991b9f628bfe30f6dc741512cc48b63808d2dcece4",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1375,10 +1375,10 @@
       "title": "Modificare una fattura passiva",
       "content_sha256": "ebf67e4d8c4cfce03648cc9d337c11ff0ba27eb810eb04ec900db9ca018ed6b5",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1387,10 +1387,10 @@
       "title": "Panoramica",
       "content_sha256": "1ea42d00911f07cf882230ba675a01aa68abd9dab936dcf2321cc7211a12478d",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1399,10 +1399,10 @@
       "title": "Registrare una fattura passiva",
       "content_sha256": "fb54261fc9933596516f79fb7c8713caf03e4121db373dec936915233e7e21ae",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1411,10 +1411,10 @@
       "title": "Segnare una fattura come pagata",
       "content_sha256": "02b44b4dca43bab6caf6c22abfb536dd1f1c8553f1035706c1209b03f7f08f0e",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1423,10 +1423,10 @@
       "title": "Segnare una fattura passiva come pagata",
       "content_sha256": "63e3c8f3988edba8b1ba8c1114f9b2e90bd7135a1b3f04b365125fad2ffa5178",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1435,10 +1435,10 @@
       "title": "Tipologie di causali",
       "content_sha256": "c3e8592f72fd21e65d90c1d87160be21ddf9c17657568482178a8ee212a7784f",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+      "recipe_sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
       "recipe_review": {
-        "previous_sha256": "9e2cd778059cfae2c65cb79c33b17144089121d89bcfebb2ca366ed08ce7eb25",
-        "sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "previous_sha256": "a5aeb0710776315e00ce7b173f0dc69e398dcfa3d0fcbf56104a8f488915654e",
+        "sha256": "88ec6f72d260edcd2e3ca07568543cb7213084a651f2b91d25e546f6243b741d",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1447,10 +1447,10 @@
       "title": "Tipologie di conto",
       "content_sha256": "a33f417ceb48067889d880348aa21c7848a7b533ae46d52639acb31f7dcc6a01",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1603,10 +1603,10 @@
       "title": "Cosa desideri approfondire?",
       "content_sha256": "1e78b794b47e515f143363ec6326427372b636a5ebc050336f1bd076aa5743cd",
       "recipe_module": "docs/manuale/overview-recipes.mjs",
-      "recipe_sha256": "25fc63292924699876e0210518e6536fef4136235e38e234a599a845ae77ad49",
+      "recipe_sha256": "cb2077f6f9c7cb1f6d2b918367b8585c6190c6219cfc9b1ac4671b686b53e97b",
       "recipe_review": {
-        "previous_sha256": "d1c0147eb498fa03dc67035f1580d6390a540a33b49ba1f03e3108178f2a40b2",
-        "sha256": "25fc63292924699876e0210518e6536fef4136235e38e234a599a845ae77ad49",
+        "previous_sha256": "25fc63292924699876e0210518e6536fef4136235e38e234a599a845ae77ad49",
+        "sha256": "cb2077f6f9c7cb1f6d2b918367b8585c6190c6219cfc9b1ac4671b686b53e97b",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1615,10 +1615,10 @@
       "title": "Manuale",
       "content_sha256": "e9d1d8beb001cbdb5e696e966b3feacca5875f967c0b4d0bcb754192945ba57e",
       "recipe_module": "docs/manuale/overview-recipes.mjs",
-      "recipe_sha256": "25fc63292924699876e0210518e6536fef4136235e38e234a599a845ae77ad49",
+      "recipe_sha256": "cb2077f6f9c7cb1f6d2b918367b8585c6190c6219cfc9b1ac4671b686b53e97b",
       "recipe_review": {
-        "previous_sha256": "d1c0147eb498fa03dc67035f1580d6390a540a33b49ba1f03e3108178f2a40b2",
-        "sha256": "25fc63292924699876e0210518e6536fef4136235e38e234a599a845ae77ad49",
+        "previous_sha256": "25fc63292924699876e0210518e6536fef4136235e38e234a599a845ae77ad49",
+        "sha256": "cb2077f6f9c7cb1f6d2b918367b8585c6190c6219cfc9b1ac4671b686b53e97b",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1627,10 +1627,10 @@
       "title": "Per iniziare",
       "content_sha256": "a5c4699cf1ac0bcaf1cb7d8bb631e2c34bb3657528087083127d24e369bbe325",
       "recipe_module": "docs/manuale/overview-recipes.mjs",
-      "recipe_sha256": "cb654f14b40812093f9853f6119d108452febae5b04b3d752421c97fd9a04f62",
+      "recipe_sha256": "1a27d73ee0db0f5543f03c449ac83ce34e73d82dc00b674d3913d6b93469c7a6",
       "recipe_review": {
-        "previous_sha256": "5e04aee61c71aa6be56f735c25af9f399bd4376c9af2478421b5bd2ba135711c",
-        "sha256": "cb654f14b40812093f9853f6119d108452febae5b04b3d752421c97fd9a04f62",
+        "previous_sha256": "cb654f14b40812093f9853f6119d108452febae5b04b3d752421c97fd9a04f62",
+        "sha256": "1a27d73ee0db0f5543f03c449ac83ce34e73d82dc00b674d3913d6b93469c7a6",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2599,10 +2599,10 @@
       "title": "Allineamento dell'anno fiscale",
       "content_sha256": "86c3a860e82b690682f8688f6af57e35e35a66013c6ee3bd10b1cde064d5269c",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2611,10 +2611,10 @@
       "title": "Configurare i conti economici",
       "content_sha256": "46f2bd38ee3911af5ef937ef5430541c0f6cf0ed98756fe02dd4fbcf6e70e94e",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2623,10 +2623,10 @@
       "title": "Cos'è il bilancio",
       "content_sha256": "d9b79589d21ce9321744f82317c21c02a34125bc6747905fcfa6cf6d1a6db317",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2635,22 +2635,22 @@
       "title": "Generare e consultare il bilancio",
       "content_sha256": "686c1d0a9cc8beb2a24223438237dc3e9b71ce6768723a9a40087b59d4d0b499",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
     },
     "faq/come-generare-bilancio.mdx#i-giroconti-trasferimenti-tra-conti": {
       "title": "I giroconti (trasferimenti tra conti)",
-      "content_sha256": "9a22254a49bc0cbb579b833d8e41140e7e47e1c1781f59043c415c7b057d999c",
+      "content_sha256": "c73f61187626ed82311bde344775d05da704f3b1ed026656af3992c01c39bb66",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2659,10 +2659,10 @@
       "title": "Pubblicare il bilancio",
       "content_sha256": "30b9e093cdc19ebaa64d92b1865dc6956d731b8ab658c21b7dc5e586894b6974",
       "recipe_module": "docs/manuale/accounting-balance-recipes.mjs",
-      "recipe_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+      "recipe_sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
       "recipe_review": {
-        "previous_sha256": "1b72ab722fe8edc32ce76a46de0e625c5eab4fda0c455d4cc7ef512395b8e0c9",
-        "sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "previous_sha256": "e82d7a962b653c2b50482bda50b2591e986554ff8482507a4377ba92b795d7e3",
+        "sha256": "233a62decea1ca31e4b57deb45c4ba47ad7f8b4f27cff67e3f9fc79630e92f6c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
