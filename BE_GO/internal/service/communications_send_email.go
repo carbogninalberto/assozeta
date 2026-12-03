@@ -176,7 +176,7 @@ func (s *CommunicationSendEmail) Send(ctx context.Context, identity domain.Resol
 		}
 		return SendEmailResult{}, err
 	}
-	return s.sendEmail(ctx, configuration, input, recipients, auditContext)
+	return s.sendEmail(ctx, configuration, input, recipients, true, auditContext)
 }
 
 func sendEmailConfigured(row domain.CommunicationConfigurationRecord) bool {
@@ -206,7 +206,7 @@ func (s *CommunicationSendEmail) DeliverTemplate(ctx context.Context, associatio
 		return false, err
 	}
 	result, err := s.sendEmail(ctx, configuration, dto.SendEmailInput{Email: row.Recipient, Subject: row.Subject, Message: row.Body},
-		[]string{row.Recipient}, audit)
+		[]string{row.Recipient}, false, audit)
 	return result.Result, err
 }
 
@@ -239,9 +239,18 @@ func (s *CommunicationSendEmail) refuseUnsupported(ctx context.Context, associat
 	})
 }
 
-// sendEmail is CommunicationConfiguration.send_email(subject, body, recipient_list).
+// undisclosedRecipients is the To header of a group send: the recipients stay
+// in the SMTP envelope only.
+const undisclosedRecipients = "undisclosed-recipients:;"
+
+// sendEmail is CommunicationConfiguration.send_email(subject, body,
+// recipient_list, hide_recipients=hide). A hidden group send never puts one
+// recipient's address in a message another recipient receives: the SMTP
+// delivery carries undisclosedRecipients as To, and the fallback queues one
+// send_mail_async per recipient.
 func (s *CommunicationSendEmail) sendEmail(ctx context.Context, row domain.CommunicationConfigurationRecord, input dto.SendEmailInput,
-	recipients []string, audit domain.LoginAuditContext) (SendEmailResult, error) {
+	recipients []string, hide bool, audit domain.LoginAuditContext) (SendEmailResult, error) {
+	hidden := hide && len(recipients) > 1
 	if row.DailyBalance >= row.DailyLimit {
 		return SendEmailResult{Msg: "Daily email limit reached", Result: false}, nil
 	}
@@ -250,7 +259,11 @@ func (s *CommunicationSendEmail) sendEmail(ctx context.Context, row domain.Commu
 	if sendEmailConfigured(row) {
 		server := sendEmailServer(row)
 		if err := s.smtp.Verify(work, server); err == nil {
-			message, err := s.render(row, input, recipients)
+			headerTo := recipients
+			if hidden {
+				headerTo = []string{undisclosedRecipients}
+			}
+			message, err := s.render(row, input, headerTo)
 			if errors.Is(err, smtpsend.ErrRaises) {
 				// as_string() raises inside send_email's try: (False, exception).
 				return SendEmailResult{}, errors.Join(domain.ErrSendEmailServerError, err)
@@ -281,20 +294,28 @@ func (s *CommunicationSendEmail) sendEmail(ctx context.Context, row domain.Commu
 	if denomination == nil {
 		return SendEmailResult{}, domain.ErrSendEmailServerError // str.replace(..., None)
 	}
-	list := make([]any, len(recipients))
+	batches := [][]any{make([]any, len(recipients))}
 	for i, recipient := range recipients {
-		list[i] = recipient
+		batches[0][i] = recipient
+	}
+	if hidden {
+		batches = make([][]any, len(recipients))
+		for i, recipient := range recipients {
+			batches[i] = []any{recipient}
+		}
 	}
 	publishCtx, cancel := context.WithTimeout(work, 30*time.Second)
 	defer cancel()
-	if _, err := s.publisher.Publish(publishCtx, celery.Task{Name: "core.tasks.send_mail_async", Kwargs: celery.Dict{
-		{Key: "subject", Value: input.Subject}, {Key: "message", Value: input.Message},
-		{Key: "from_email", Value: strings.ReplaceAll(s.settings.DefaultFromEmail, s.settings.WhitelabelName, *denomination)},
-		{Key: "recipient_list", Value: list}, {Key: "fail_silently", Value: false},
-		{Key: "sport_association_id", Value: uuid.MustParse(*row.AssociationID)}, {Key: "reply_to", Value: nil},
-		{Key: "skip_association_check", Value: true},
-	}}); err != nil {
-		return SendEmailResult{}, errors.Join(domain.ErrSendEmailServerError, err)
+	for _, list := range batches {
+		if _, err := s.publisher.Publish(publishCtx, celery.Task{Name: "core.tasks.send_mail_async", Kwargs: celery.Dict{
+			{Key: "subject", Value: input.Subject}, {Key: "message", Value: input.Message},
+			{Key: "from_email", Value: strings.ReplaceAll(s.settings.DefaultFromEmail, s.settings.WhitelabelName, *denomination)},
+			{Key: "recipient_list", Value: list}, {Key: "fail_silently", Value: false},
+			{Key: "sport_association_id", Value: uuid.MustParse(*row.AssociationID)}, {Key: "reply_to", Value: nil},
+			{Key: "skip_association_check", Value: true},
+		}}); err != nil {
+			return SendEmailResult{}, errors.Join(domain.ErrSendEmailServerError, err)
+		}
 	}
 	return SendEmailResult{Msg: "Ok", Result: true}, nil
 }

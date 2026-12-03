@@ -9,6 +9,7 @@
     import {ChatCircle, NotePencil, Warning} from 'phosphor-svelte';
     import {getDataFromForm, waitForElementAndExecute} from 'utils/Functions';
     import {apiFetch} from 'utils/ApiMiddleware';
+    import {EMAIL_LIST_PATTERN, withNormalizedEmailList} from 'utils/emailList.js';
     import DeleteButton from 'components/buttons/DeleteButton.svelte';
     import SendButton from 'components/buttons/SendButton.svelte';
     import Send from './modals/Send.svelte';
@@ -341,7 +342,7 @@ toast.success('Eliminato!');
                         message: 'Lista email obbligatoria',
                     },
                     regexp: {
-                        regexp: /^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})(,([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}))*$/,
+                        regexp: EMAIL_LIST_PATTERN,
                         message: 'Inserisci una lista di email valida',
                     },
                 },
@@ -388,7 +389,7 @@ toast.success('Eliminato!');
         if (!messageForm) initForm();
         messageForm?.validate().then(function (status) {
             if (status === 'Valid') {
-                create(getDataFromForm(e));
+                create(withNormalizedEmailList(getDataFromForm(e)));
                 hideModal('addModal');
             }
         });

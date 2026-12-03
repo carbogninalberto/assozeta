@@ -87,3 +87,44 @@ class SmtpTimeoutTests(BaseAPITestCase):
             config.verify_smtp(send_email=False)
         self.assertEqual(plain.call_args.kwargs['timeout'], SMTP_TIMEOUT_SECONDS)
         self.assertEqual(secure.call_args.kwargs['timeout'], SMTP_TIMEOUT_SECONDS)
+
+
+class SendEmailHiddenRecipientsTests(BaseAPITestCase):
+    RECIPIENTS = ['uno@example.test', 'due@example.test', 'tre@example.test']
+
+    def setUp(self):
+        super().setUp()
+        self.caller = create_test_user(role=User.ASSOCIATION)
+        self.association = create_test_sport_association(user=self.caller)
+        self.client.force_authenticate(self.caller)
+
+    def send(self, email):
+        return self.client.post('/communications/send/email', {'email': email, 'subject': 'Avviso', 'message': 'Ciao'}, format='json')
+
+    def test_smtp_group_send_lists_recipients_only_in_the_envelope(self):
+        CommunicationConfiguration.objects.create(sport_association=self.association, email_smtp_host='smtp.example.test',
+                                                  email_smtp_port=587, email_smtp_user='mittente@example.test',
+                                                  email_smtp_password='p', email_encryption='TLS')
+        with patch('communications.models.smtplib.SMTP') as smtp:
+            self.assertEqual(self.send(','.join(self.RECIPIENTS)).status_code, 200)
+        sender, envelope, message = smtp.return_value.sendmail.call_args.args
+        self.assertEqual(envelope, self.RECIPIENTS)
+        headers = message.split('\n\n', 1)[0]
+        self.assertIn('\nTo: undisclosed-recipients:;\n', headers)
+        for recipient in self.RECIPIENTS:
+            self.assertNotIn(recipient, headers)
+
+    def test_smtp_single_send_keeps_the_recipient_in_to(self):
+        CommunicationConfiguration.objects.create(sport_association=self.association, email_smtp_host='smtp.example.test',
+                                                  email_smtp_port=587, email_smtp_user='mittente@example.test',
+                                                  email_smtp_password='p', email_encryption='TLS')
+        with patch('communications.models.smtplib.SMTP') as smtp:
+            self.assertEqual(self.send(self.RECIPIENTS[0]).status_code, 200)
+        self.assertIn(f'\nTo: {self.RECIPIENTS[0]}\n', smtp.return_value.sendmail.call_args.args[2])
+
+    def test_fallback_group_send_queues_one_message_per_recipient(self):
+        CommunicationConfiguration.objects.create(sport_association=self.association, email_smtp_port=587, email_encryption='TLS')
+        with patch('communications.models.send_mail_async.apply_async') as queued:
+            self.assertEqual(self.send(','.join(self.RECIPIENTS)).status_code, 200)
+        self.assertEqual([call.kwargs['kwargs']['recipient_list'] for call in queued.call_args_list],
+                         [[recipient] for recipient in self.RECIPIENTS])

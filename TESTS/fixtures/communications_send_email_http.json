@@ -885,7 +885,48 @@
        [
         "recipient_list",
         [
-         "uno@example.test",
+         "uno@example.test"
+        ]
+       ],
+       [
+        "fail_silently",
+        false
+       ],
+       [
+        "sport_association_id",
+        {
+         "uuid": "a1000000-0000-4000-8000-000000701001"
+        }
+       ],
+       [
+        "reply_to",
+        null
+       ],
+       [
+        "skip_association_check",
+        true
+       ]
+      ]
+     },
+     {
+      "task": "core.tasks.send_mail_async",
+      "args": [],
+      "kwargs": [
+       [
+        "subject",
+        "Avviso"
+       ],
+       [
+        "message",
+        "Ciao a tutti"
+       ],
+       [
+        "from_email",
+        "$from:own"
+       ],
+       [
+        "recipient_list",
+        [
          "due@example.test"
         ]
        ],
@@ -1636,7 +1677,7 @@
        "rcpt to:<uno@example.test>\r\n",
        "rcpt to:<due@example.test>\r\n",
        "data\r\n",
-       "Content-Type: multipart/mixed; boundary=\"<boundary>\"\r\nMIME-Version: 1.0\r\nFrom: mittente@example.test\r\nTo: uno@example.test, due@example.test\r\nSubject: =?utf-8?q?Novit=C3=A0_per_i_soci?=\r\n\r\n--<boundary>\r\nContent-Type: text/plain; charset=\"utf-8\"\r\nMIME-Version: 1.0\r\nContent-Transfer-Encoding: base64\r\n\r\nR2VudGlsaSBzb2NpLApsYSByaXVuaW9uZSDDqCBjb25mZXJtYXRhLgpSaWdhIGx1bmdhIFJpZ2Eg\r\nbHVuZ2EgUmlnYSBsdW5nYSBSaWdhIGx1bmdhIFJpZ2EgbHVuZ2EgUmlnYSBsdW5nYSBSaWdhIGx1\r\nbmdhIFJpZ2EgbHVuZ2EgUmlnYSBsdW5nYSBSaWdhIGx1bmdhIFJpZ2EgbHVuZ2EgUmlnYSBsdW5n\r\nYQ==\r\n\r\n--<boundary>--\r\n.\r\n",
+       "Content-Type: multipart/mixed; boundary=\"<boundary>\"\r\nMIME-Version: 1.0\r\nFrom: mittente@example.test\r\nTo: undisclosed-recipients:;\r\nSubject: =?utf-8?q?Novit=C3=A0_per_i_soci?=\r\n\r\n--<boundary>\r\nContent-Type: text/plain; charset=\"utf-8\"\r\nMIME-Version: 1.0\r\nContent-Transfer-Encoding: base64\r\n\r\nR2VudGlsaSBzb2NpLApsYSByaXVuaW9uZSDDqCBjb25mZXJtYXRhLgpSaWdhIGx1bmdhIFJpZ2Eg\r\nbHVuZ2EgUmlnYSBsdW5nYSBSaWdhIGx1bmdhIFJpZ2EgbHVuZ2EgUmlnYSBsdW5nYSBSaWdhIGx1\r\nbmdhIFJpZ2EgbHVuZ2EgUmlnYSBsdW5nYSBSaWdhIGx1bmdhIFJpZ2EgbHVuZ2EgUmlnYSBsdW5n\r\nYQ==\r\n\r\n--<boundary>--\r\n.\r\n",
        "quit\r\n",
        "<quit>"
       ]
@@ -1870,7 +1911,7 @@
        "rcpt to:<socio@example.test>\r\n",
        "rcpt to:<rifiutato@example.test>\r\n",
        "data\r\n",
-       "Content-Type: multipart/mixed; boundary=\"<boundary>\"\r\nMIME-Version: 1.0\r\nFrom: Associazione Prova <mittente@example.test>\r\nTo: socio@example.test, rifiutato@example.test\r\nSubject: Avviso\r\n\r\n--<boundary>\r\nContent-Type: text/plain; charset=\"utf-8\"\r\nMIME-Version: 1.0\r\nContent-Transfer-Encoding: base64\r\n\r\nQ2lhbyBhIHR1dHRp\r\n\r\n--<boundary>--\r\n.\r\n",
+       "Content-Type: multipart/mixed; boundary=\"<boundary>\"\r\nMIME-Version: 1.0\r\nFrom: Associazione Prova <mittente@example.test>\r\nTo: undisclosed-recipients:;\r\nSubject: Avviso\r\n\r\n--<boundary>\r\nContent-Type: text/plain; charset=\"utf-8\"\r\nMIME-Version: 1.0\r\nContent-Transfer-Encoding: base64\r\n\r\nQ2lhbyBhIHR1dHRp\r\n\r\n--<boundary>--\r\n.\r\n",
        "quit\r\n",
        "<quit>"
       ]
@@ -2310,7 +2351,7 @@
        "rcpt to:<socio@[127.0.0.1]>\r\n",
        "rcpt to:<due@example.test>\r\n",
        "data\r\n",
-       "Content-Type: multipart/mixed; boundary=\"<boundary>\"\r\nMIME-Version: 1.0\r\nFrom: Associazione Prova <mittente@example.test>\r\nTo: socio@[127.0.0.1], due@example.test\r\nSubject: Avviso\r\n\r\n--<boundary>\r\nContent-Type: text/plain; charset=\"utf-8\"\r\nMIME-Version: 1.0\r\nContent-Transfer-Encoding: base64\r\n\r\nQ2lhbyBhIHR1dHRp\r\n\r\n--<boundary>--\r\n.\r\n",
+       "Content-Type: multipart/mixed; boundary=\"<boundary>\"\r\nMIME-Version: 1.0\r\nFrom: Associazione Prova <mittente@example.test>\r\nTo: undisclosed-recipients:;\r\nSubject: Avviso\r\n\r\n--<boundary>\r\nContent-Type: text/plain; charset=\"utf-8\"\r\nMIME-Version: 1.0\r\nContent-Transfer-Encoding: base64\r\n\r\nQ2lhbyBhIHR1dHRp\r\n\r\n--<boundary>--\r\n.\r\n",
        "quit\r\n",
        "<quit>"
       ]
