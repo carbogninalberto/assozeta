@@ -31,10 +31,10 @@
       "title": "Aggiungere un widget",
       "content_sha256": "1c4204674a46766e09c6c88e78652b41ebf5d7e4958ff683b0816d3d29ff890f",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -43,10 +43,10 @@
       "title": "Carnet in esaurimento",
       "content_sha256": "c99d7380b867c5fad2e61a546ef76faa71fe6ae58287b17fb18f5165b8cf82b8",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "697ce82542951dfcbda617dba44d851a5975b25d1bc044141e29a5f4a1837412",
+      "recipe_sha256": "e63965f512076d0dad75767770561d56284357e259c71b27e5918636a1d18d18",
       "recipe_review": {
-        "previous_sha256": "1887473e3b87f14c81b79e790ababba787a3ec0d83f6c33195667e6d4cd30035",
-        "sha256": "697ce82542951dfcbda617dba44d851a5975b25d1bc044141e29a5f4a1837412",
+        "previous_sha256": "697ce82542951dfcbda617dba44d851a5975b25d1bc044141e29a5f4a1837412",
+        "sha256": "e63965f512076d0dad75767770561d56284357e259c71b27e5918636a1d18d18",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -55,10 +55,10 @@
       "title": "Certificati medici in scadenza",
       "content_sha256": "9a2bc9288c7f6263c477498c0983fe1b6f225f7d6bf66dea836795d977c28b06",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "9d48e6c24befa6a864db171ae0a643bb3918b95af8a6810d85f6cfd72414ba1e",
+      "recipe_sha256": "998e2a99e2fdd3ea5d3eff0eb35059d1d1cd7ffb96e61a781ffb4f328e4c0955",
       "recipe_review": {
-        "previous_sha256": "719ddb7a1d8e3f8e1020ac3c4a2f12799ca14982c8c026719d4d2768cdf46776",
-        "sha256": "9d48e6c24befa6a864db171ae0a643bb3918b95af8a6810d85f6cfd72414ba1e",
+        "previous_sha256": "9d48e6c24befa6a864db171ae0a643bb3918b95af8a6810d85f6cfd72414ba1e",
+        "sha256": "998e2a99e2fdd3ea5d3eff0eb35059d1d1cd7ffb96e61a781ffb4f328e4c0955",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -67,10 +67,10 @@
       "title": "Certificati medici scaduti",
       "content_sha256": "28155a48cc7256d488b54fabbf0d8ce90c28cd9312c76f4cd710af891b6c5ede",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "6ce17e04471b6dd71c4c838178e2090da5c57df87ea6c02b5226cf17dee4dfff",
+      "recipe_sha256": "5209bf452a9f53b0d4f9dbfc56cf4e6b2d0fa62607774df69c1459f564f2859e",
       "recipe_review": {
-        "previous_sha256": "92ad817b8f5352ecb7ad6cdecdbb7d983f74b7735b5e895dc593ead8292b72c6",
-        "sha256": "6ce17e04471b6dd71c4c838178e2090da5c57df87ea6c02b5226cf17dee4dfff",
+        "previous_sha256": "6ce17e04471b6dd71c4c838178e2090da5c57df87ea6c02b5226cf17dee4dfff",
+        "sha256": "5209bf452a9f53b0d4f9dbfc56cf4e6b2d0fa62607774df69c1459f564f2859e",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -79,10 +79,10 @@
       "title": "Consigli utili",
       "content_sha256": "c40a9b410bbf5cdd42d98bfa4f9e29a49a7329de8ad36d903f791a552ccb77dc",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -91,10 +91,10 @@
       "title": "Entrate e uscite",
       "content_sha256": "61ca8f042a427eeb8036dd700f62200725700bb8375acf5761372b171c914d75",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "ae5cb0bacb929cb80c3c0c2fe3a9cedbfb255de92d161e5684319816a40037b7",
+      "recipe_sha256": "c668ae6da860c8a9fefaa8683e63e541ff5ebe7e34a3a33c1c118334451d2d63",
       "recipe_review": {
-        "previous_sha256": "0d016f63d3c043374d9fd94581b10e1cf81c8b5c51a2dae6a432386a7e31c188",
-        "sha256": "ae5cb0bacb929cb80c3c0c2fe3a9cedbfb255de92d161e5684319816a40037b7",
+        "previous_sha256": "ae5cb0bacb929cb80c3c0c2fe3a9cedbfb255de92d161e5684319816a40037b7",
+        "sha256": "c668ae6da860c8a9fefaa8683e63e541ff5ebe7e34a3a33c1c118334451d2d63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -103,10 +103,10 @@
       "title": "Introduzione",
       "content_sha256": "f07a49dca2df1dae72a004e8e61762fe4f8b89ba5eb736cf95db495d3d859ec6",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -115,10 +115,10 @@
       "title": "Iscrizioni anno corrente",
       "content_sha256": "7c36a23dae4a2ea9571c2cfbd744f41f91c4c7f65b32c0c72a79d89a9e2f8fbb",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "e8077f38eb893d3664e5a3bc8e45d544e325885d6928984a9a92124c2f65b940",
+      "recipe_sha256": "3a28011d27aa71713e9aa1f9d1cb582d986a41ce34ae7bb9aaa47a699ffeb872",
       "recipe_review": {
-        "previous_sha256": "15ed67330deca771b67d61e0d8da56d8e4222eb3e5cd29031449f43c779e7271",
-        "sha256": "e8077f38eb893d3664e5a3bc8e45d544e325885d6928984a9a92124c2f65b940",
+        "previous_sha256": "e8077f38eb893d3664e5a3bc8e45d544e325885d6928984a9a92124c2f65b940",
+        "sha256": "3a28011d27aa71713e9aa1f9d1cb582d986a41ce34ae7bb9aaa47a699ffeb872",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -127,10 +127,10 @@
       "title": "Iscrizioni da approvare",
       "content_sha256": "330a3fe04e974fb2e984ec5f05230d904f6301e10197dd3bb88e78bcdfb585ef",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "26ddf5e256953e33ec346986b9853d46e5e3cdf694f33a29f8c41c5a5cacb407",
+      "recipe_sha256": "0f88efbf434a647959452fac00500796317e6f99e0b8b1859edf08b36bee2605",
       "recipe_review": {
-        "previous_sha256": "5fecdb489653a72922b4e44109b628c3e37f4953c45ceb56850cc7e2152a7460",
-        "sha256": "26ddf5e256953e33ec346986b9853d46e5e3cdf694f33a29f8c41c5a5cacb407",
+        "previous_sha256": "26ddf5e256953e33ec346986b9853d46e5e3cdf694f33a29f8c41c5a5cacb407",
+        "sha256": "0f88efbf434a647959452fac00500796317e6f99e0b8b1859edf08b36bee2605",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -139,10 +139,10 @@
       "title": "Lezioni di oggi",
       "content_sha256": "24150536af997277615f2688c485c34034af3b19b7b9f7d9b17ca554ade8f3c6",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "3d77134c4fcffe685224a6ffbd0aeee367a31704ab407077d4bd01491900b4c5",
+      "recipe_sha256": "9c26627acc76f05cb6c09cf368903b581284cf0dc78cf06bc7fe53de94d18a08",
       "recipe_review": {
-        "previous_sha256": "61e3953afc703ce08d366e463203b5ec2e164766090479cc0fe203ca653746f1",
-        "sha256": "3d77134c4fcffe685224a6ffbd0aeee367a31704ab407077d4bd01491900b4c5",
+        "previous_sha256": "3d77134c4fcffe685224a6ffbd0aeee367a31704ab407077d4bd01491900b4c5",
+        "sha256": "9c26627acc76f05cb6c09cf368903b581284cf0dc78cf06bc7fe53de94d18a08",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -151,10 +151,10 @@
       "title": "Migliori 3 corsi per iscritti",
       "content_sha256": "d73b0901728ccc742a3c587710a16f892b718de48e5083931372d8a35427b9a8",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fada46b4a4b00799959317093a5ad2fb6eb18d2cb090f5656c6460becb25c599",
+      "recipe_sha256": "284fab65ddb9f37d65bb9373ef752f284901faad5d91bf2999d591c6cd177303",
       "recipe_review": {
-        "previous_sha256": "5a21610fcd940bb69ca22bd9fd9a4c910ca715dc2c04848f10756c61c8bfc3f9",
-        "sha256": "fada46b4a4b00799959317093a5ad2fb6eb18d2cb090f5656c6460becb25c599",
+        "previous_sha256": "fada46b4a4b00799959317093a5ad2fb6eb18d2cb090f5656c6460becb25c599",
+        "sha256": "284fab65ddb9f37d65bb9373ef752f284901faad5d91bf2999d591c6cd177303",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -163,10 +163,10 @@
       "title": "Pagamenti incassati",
       "content_sha256": "4cba849b5576751307f8c0f582c48cbf94bd9c2715250704edf7a29d78f96d8e",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "edf7f885c44af63aef55bf48790c5f0e5baa0ff27641a2dc2aa99233b1edd08b",
+      "recipe_sha256": "bef6f70168601b6a6c56641cd9346d1505bc8eebdaf9c1ea8f8c8d73ed8a6f78",
       "recipe_review": {
-        "previous_sha256": "01f0ba66d589d415a1c1df37ced639e98cebe15d91fd2c5d36ee49f3d7eb3e57",
-        "sha256": "edf7f885c44af63aef55bf48790c5f0e5baa0ff27641a2dc2aa99233b1edd08b",
+        "previous_sha256": "edf7f885c44af63aef55bf48790c5f0e5baa0ff27641a2dc2aa99233b1edd08b",
+        "sha256": "bef6f70168601b6a6c56641cd9346d1505bc8eebdaf9c1ea8f8c8d73ed8a6f78",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -175,10 +175,10 @@
       "title": "Pagamenti scaduti",
       "content_sha256": "f8fb30af130c993b17e2b69ffc33308b43a3d8caf58325da75aef151ee5e8c26",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "7905bff4e5d1601e0bde5e4fd88e4b3b580bb1146c6f3167f69c2612592f2409",
+      "recipe_sha256": "2e9d29ca444ea13de6cadb463d40fd7d1269373231e2f0bbc2eb4254ca11dcd9",
       "recipe_review": {
-        "previous_sha256": "73e0a1219e282b41582e2c491802d864f360fa3fcb1bb74345342e7da2b8b868",
-        "sha256": "7905bff4e5d1601e0bde5e4fd88e4b3b580bb1146c6f3167f69c2612592f2409",
+        "previous_sha256": "7905bff4e5d1601e0bde5e4fd88e4b3b580bb1146c6f3167f69c2612592f2409",
+        "sha256": "2e9d29ca444ea13de6cadb463d40fd7d1269373231e2f0bbc2eb4254ca11dcd9",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -187,10 +187,10 @@
       "title": "Personalizzare la bacheca",
       "content_sha256": "497352bb8aafddcd43b00e47a9719a622e094caa96c7b25df975361a0c4f76c2",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -199,10 +199,10 @@
       "title": "Ridimensionare i widget",
       "content_sha256": "ee51cc6b3a264c8fbd57386ef8e1e9be294810f3783dbbc44c403473409bb29a",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -211,10 +211,10 @@
       "title": "Rimuovere un widget",
       "content_sha256": "9724f72a7f4e13ef814ad9b9aaf332bea7390dd49e18c08cc8d38074eb05c98d",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -223,10 +223,10 @@
       "title": "Riordinare i widget",
       "content_sha256": "8bb92d3ad21108479a5101527032056d96170c443db51cd46dd675bf1552b383",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -235,10 +235,10 @@
       "title": "Ripristinare il layout predefinito",
       "content_sha256": "b390ae2fe711b9738045bb42e5143f5748ce358e70529d5c298334b8b6bf846e",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -247,10 +247,10 @@
       "title": "Soci",
       "content_sha256": "266f2dd19435c1439e879e4b253b007b1c17d0e2783d77bd0f15a154b13a2748",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "d641dfeb2a1049f397b889e376b67a2b577b8e640d5b67df78d8b3da03ae971f",
+      "recipe_sha256": "08de79444d471e3ae61027e31065f0d761e81fca5701a526f72bb7fd23fb493d",
       "recipe_review": {
-        "previous_sha256": "e36d9a4842de208cafaafc82ca51e15b89272e42dc53898f032cc33d567f102f",
-        "sha256": "d641dfeb2a1049f397b889e376b67a2b577b8e640d5b67df78d8b3da03ae971f",
+        "previous_sha256": "d641dfeb2a1049f397b889e376b67a2b577b8e640d5b67df78d8b3da03ae971f",
+        "sha256": "08de79444d471e3ae61027e31065f0d761e81fca5701a526f72bb7fd23fb493d",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -259,10 +259,10 @@
       "title": "Widget disponibili",
       "content_sha256": "bc95c6092f6ff0717d5339046002b6ef11c87c4e7639091ee0bce9e3e2e1bad6",
       "recipe_module": "docs/manuale/dashboard-recipes.mjs",
-      "recipe_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+      "recipe_sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
       "recipe_review": {
-        "previous_sha256": "b36f8bc4ada55306a6cfae7c97cd236103e0af7029dd7cd902f40292f6a9a16a",
-        "sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "previous_sha256": "fe6b21fc8d4d9fb70753bd904486943a7041a49760de18108540594dab38bedf",
+        "sha256": "ee0dfaaaf77a314026245aeecec1887abad82d88951ec9c17da37fc945afe2fd",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -787,10 +787,10 @@
       "title": "Assegnare un carnet ad un atleta",
       "content_sha256": "6125c7532ecab5f22e4d0e0799e2ef151924e4c82c97ea82abfcf612f6d7cbc8",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -799,10 +799,10 @@
       "title": "Assegnare un corso ad un carnet",
       "content_sha256": "e81f7121973e835ef2591b59ca079fc5625fd6606e8060469b7f6ec8c89d1156",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -811,10 +811,10 @@
       "title": "Blocco per assenza prevista",
       "content_sha256": "ebd5499d038b26b5dc3ff7a547f0b80b2f6cd0e8d0d2d58e91c21afba12e2ead",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -823,10 +823,10 @@
       "title": "Carnet pubblici e privati",
       "content_sha256": "ca8118188fdad61dc2e50890b1f3ecaba4cbb7856b4ab85f1fcae5653476fe11",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -835,10 +835,10 @@
       "title": "Come funziona un carnet?",
       "content_sha256": "b39deda25dd0cfb8b9c3cd18d9547eef54270ac80f7549acb97f9f231e89f2af",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -847,10 +847,10 @@
       "title": "Cos'è un carnet?",
       "content_sha256": "4583b6ba64a25fda69f4a72b581714b649e9b52a5bb159ae8a078768a2cce0c7",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -859,10 +859,10 @@
       "title": "Creare e gestire un carnet",
       "content_sha256": "a5aef65bf8b0ad6499a49db834da351a64bacaea0c7b25fc716b5db89c74a0bd",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -871,10 +871,10 @@
       "title": "Logica di scalamento lezioni",
       "content_sha256": "d8d676b4937f4b6f8cf17776f044a940e967d9b365f48320e55a47bf148d623b",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -883,10 +883,10 @@
       "title": "Registro presenze automatico con carnet",
       "content_sha256": "fbdc03f9ab4f0aa4e2af7c1f7ff855fcd02442a0f4d9a1cf7b26647da58d90a6",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -895,10 +895,10 @@
       "title": "Ricaricare un carnet",
       "content_sha256": "78f7ffcb5d3c9ae1d878d63e00fbd2431e3272049f6778d3e3834a2deee7e968",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -907,10 +907,10 @@
       "title": "Riepilogo delle regole di funzionamento",
       "content_sha256": "f0dd0b7d5cb5fa0b0a80e08fe54eabcdd2c0837a7c8481bf3c3a6d1a0d01388c",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -919,10 +919,10 @@
       "title": "Risorse correlate",
       "content_sha256": "9f2d00ae2f2d46bac4e69410bff5346d0543b22a3c7631b86ec3af6ee33b4989",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1459,11 +1459,11 @@
       "title": "Aggiungere o rimuovere atleti",
       "content_sha256": "f63df5c75d09b0066809476525296aaa884e0f442a267d2e7a6e1a106acd3f0e",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       }
     },
@@ -1471,11 +1471,11 @@
       "title": "Calendario delle lezioni",
       "content_sha256": "166ac9790dc5c20f80e9ad94c378a8a4f069fe64d23475bf8ae225e4904bab6b",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       }
     },
@@ -1483,11 +1483,11 @@
       "title": "Corso con pagamento per lezione",
       "content_sha256": "2b0527543e815f2092e48b24ed208df4a0e02790f07d4d8a61d38984a304b73d",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       }
     },
@@ -1507,11 +1507,11 @@
       "title": "Gestire le lezioni",
       "content_sha256": "d9930ce03a776ce1400e323d7030f0dbb7f595e5a312117cf7e548ba1f59d4b5",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       }
     },
@@ -1519,11 +1519,11 @@
       "title": "Lezione singola",
       "content_sha256": "d5104ef27a3917ac46ed3a0357348da7e4e792d661d18c136f67902781569f31",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       }
     },
@@ -1543,11 +1543,11 @@
       "title": "Pubblicare il calendario",
       "content_sha256": "6b44b8c9597ed0b604f1fd7822d32c8e508169ddda6a31d7f8d5adea286565a9",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       }
     },
@@ -1555,10 +1555,10 @@
       "title": "Anno fiscale",
       "content_sha256": "e88ca39aeddcff3a2b81246b6786afd16ef5f5870576a55efeec2372e22aa78c",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1567,10 +1567,10 @@
       "title": "Durata delle iscrizioni e tesseramenti",
       "content_sha256": "1e445ceb7551b1c7d059a310616b171ffaabb0f97c76a59e087762f7e265985e",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1579,10 +1579,10 @@
       "title": "Informazioni dell'organizzazione",
       "content_sha256": "84d7014b5d695cbdbc5d8d9e6464f429ea2e4455d8bd711cdf31fd482459bbda",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1591,10 +1591,10 @@
       "title": "Stagione sportiva",
       "content_sha256": "6db1e7d37e7ac866613206ce7cbe2e268f01f115fcafb456491fb45dc34cb5db",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1807,10 +1807,10 @@
       "title": "1. Informazioni Profilo",
       "content_sha256": "4b4941fdb7f04f13b227d16b5f34dedd1b2d061fd46703f6df027c60b567342d",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+      "recipe_sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
       "recipe_review": {
-        "previous_sha256": "82f06af6782e3c991a6d868ae0eb225bb171dcb712c892325bdb1adcbdec4bb1",
-        "sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "previous_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1819,10 +1819,10 @@
       "title": "2. Informazioni Anagrafiche",
       "content_sha256": "25b2caf7c61c85ece8a3fb6343bf1c049cc7533fc5efbabf6869a85804b11e49",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+      "recipe_sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
       "recipe_review": {
-        "previous_sha256": "82f06af6782e3c991a6d868ae0eb225bb171dcb712c892325bdb1adcbdec4bb1",
-        "sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "previous_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1831,10 +1831,10 @@
       "title": "3. Firma del Documento",
       "content_sha256": "769c2fbc777861aec73c0b15aaeaf5f78add5123ea0837624d56b5af36286fb7",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+      "recipe_sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
       "recipe_review": {
-        "previous_sha256": "82f06af6782e3c991a6d868ae0eb225bb171dcb712c892325bdb1adcbdec4bb1",
-        "sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "previous_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1843,10 +1843,10 @@
       "title": "4. Certificato Medico",
       "content_sha256": "b2cab6a1e4144411a30e6104f5152eb4ec2d45ab1fa3c84e562c8ff745f3aad8",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+      "recipe_sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
       "recipe_review": {
-        "previous_sha256": "82f06af6782e3c991a6d868ae0eb225bb171dcb712c892325bdb1adcbdec4bb1",
-        "sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "previous_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1855,10 +1855,10 @@
       "title": "5. Riepilogo e Creazione",
       "content_sha256": "9f6f93af87f1c0baeb9dd983fbfdf3d0e845a6c95ea99457dfb85cdc3a6e3e7a",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+      "recipe_sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
       "recipe_review": {
-        "previous_sha256": "82f06af6782e3c991a6d868ae0eb225bb171dcb712c892325bdb1adcbdec4bb1",
-        "sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "previous_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1867,10 +1867,10 @@
       "title": "Aggiungi un Socio",
       "content_sha256": "fe262605cde85e6e9b0a401bfc25b264ce4f3206e1631678912a0d3063176e11",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+      "recipe_sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
       "recipe_review": {
-        "previous_sha256": "82f06af6782e3c991a6d868ae0eb225bb171dcb712c892325bdb1adcbdec4bb1",
-        "sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "previous_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1879,10 +1879,10 @@
       "title": "Anagrafica Smart",
       "content_sha256": "e21541a8fb00d05df084e9bef948c0ccc97fe79f60e83289070319b0f942306a",
       "recipe_module": "docs/manuale/profile-recipes.mjs",
-      "recipe_sha256": "9a3a163c9134c62fc345c8affd07a6c68631ecc6e957b69a30b154488b377056",
+      "recipe_sha256": "c1450e2709de4ef5b4a145705421cf2c700c9ca9138e1554e0ede5032a6f1179",
       "recipe_review": {
-        "previous_sha256": "964b0f55d5d442f62fc8fcbac4ae8b7275e8ef315bcf9a45642d4d7df02485ae",
-        "sha256": "9a3a163c9134c62fc345c8affd07a6c68631ecc6e957b69a30b154488b377056",
+        "previous_sha256": "9a3a163c9134c62fc345c8affd07a6c68631ecc6e957b69a30b154488b377056",
+        "sha256": "c1450e2709de4ef5b4a145705421cf2c700c9ca9138e1554e0ede5032a6f1179",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1891,10 +1891,10 @@
       "title": "Ciclo di vita dell'iscrizione",
       "content_sha256": "99bdc7464b0d1672d4a96b506b9af7a98c26be5e3b424ae7c318d1a1d34062e5",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "75594464afab09c5a3a934dfb7da0c85e399df7cefcbb367a5111d8b6e90b86c",
+      "recipe_sha256": "f239d0e0d5ba6eb70266674d1195331afeae6dec30f2513c4dfd14d0c5a64cdf",
       "recipe_review": {
-        "previous_sha256": "a948f4aff96a457b123db8dbb79f5a3ffea5b2fa6216e897022459a7c850d274",
-        "sha256": "75594464afab09c5a3a934dfb7da0c85e399df7cefcbb367a5111d8b6e90b86c",
+        "previous_sha256": "75594464afab09c5a3a934dfb7da0c85e399df7cefcbb367a5111d8b6e90b86c",
+        "sha256": "f239d0e0d5ba6eb70266674d1195331afeae6dec30f2513c4dfd14d0c5a64cdf",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1903,10 +1903,10 @@
       "title": "Introduzione",
       "content_sha256": "d63f72cdea72d1588b736e790c75fee87044577d37a1c05aab2743db0f231cb5",
       "recipe_module": "docs/manuale/search-recipes.mjs",
-      "recipe_sha256": "572d126f3667725c6926d9be32aee2e8c1586b84c0c059fa96c2565ea95e55e8",
+      "recipe_sha256": "868a6910d02c2cbcc28e031c99809d318a429fee4a3c66644b4803aef12471b7",
       "recipe_review": {
-        "previous_sha256": "a720d757b27936ff862326848817882806fb252d033da45d9e3efbde3df61b77",
-        "sha256": "572d126f3667725c6926d9be32aee2e8c1586b84c0c059fa96c2565ea95e55e8",
+        "previous_sha256": "572d126f3667725c6926d9be32aee2e8c1586b84c0c059fa96c2565ea95e55e8",
+        "sha256": "868a6910d02c2cbcc28e031c99809d318a429fee4a3c66644b4803aef12471b7",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1951,10 +1951,10 @@
       "title": "Attivare le presenze automatiche",
       "content_sha256": "d178fa915bcbbc7d3a0200afd48b678f64655413a739dec8b3b8ff8b2930f821",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1963,10 +1963,10 @@
       "title": "Casi particolari con i carnet",
       "content_sha256": "5aafe893a2570210ae30b258bf23c0ed909309c0fc332ee9bdc195a517264f00",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1975,10 +1975,10 @@
       "title": "Come funziona",
       "content_sha256": "fae2f41378e2be6ad48596ea67f20304e33d24a0ccd206d1c6753e1a21dc65f5",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1987,10 +1987,10 @@
       "title": "Come funziona la sincronizzazione",
       "content_sha256": "2dcc5a1fa7fa736595d6b13d805dd0bcf69aea583ac3903d7484ef591e6ecce5",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -1999,10 +1999,10 @@
       "title": "Consultare lo storico presenze di un atleta",
       "content_sha256": "d34524b80d71a45b517d6041a5a97204bb612f442188d3e45a4792fe2917ae4c",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2011,10 +2011,10 @@
       "title": "Eliminare una lezione dal registro",
       "content_sha256": "e1af3fe677cfd0b24a5df248d402e14394d300f71531c66f8c34a133fa9bb283",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2023,10 +2023,10 @@
       "title": "Interazione con i carnet",
       "content_sha256": "ff61b9dd428993f222606b026f267a2caa426d8038a09d3169a97f01beadeab4",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2035,10 +2035,10 @@
       "title": "Introduzione",
       "content_sha256": "37ab21d0a1a03d190fa4ad90b7bff65047cfaf0834ce068066fcbbdfd7a1cf7a",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2047,10 +2047,10 @@
       "title": "Presenze automatiche (Pro/Teams)",
       "content_sha256": "bf2b1a71fbb2f841348d50693c8e06b1c9b911fdc2e744de35d373b1673af517",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2059,10 +2059,10 @@
       "title": "Restituzione alla rimozione",
       "content_sha256": "f4ab090c64141cc79ee47c2ad940086abfa63b92b8ade287a71bc2c2edf13766",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2071,10 +2071,10 @@
       "title": "Risorse correlate",
       "content_sha256": "c690fd2f9780eb355b74b618ea0a87700c21df99428f7238af75210bdb31a2f9",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2083,10 +2083,10 @@
       "title": "Scalamento alla presenza",
       "content_sha256": "e8b4a8edaaf20d2b3f52784ebff8cf5c4f705e5a506646160783849b2486dea8",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2095,10 +2095,10 @@
       "title": "Segnalazione assenze da parte degli atleti",
       "content_sha256": "5ed7023694ba9b320c0c4dd9dcb4b51f433c650e82a0758458e0b1a4f6707946",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2107,10 +2107,10 @@
       "title": "Segnare le presenze manualmente",
       "content_sha256": "9ef8a6d0e24980f8a06af89dbbe8a40b1d0b81a20ca3782cbe8f58f1cf9b4a7e",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2119,10 +2119,10 @@
       "title": "Sincronizzazione con il calendario",
       "content_sha256": "11e744970c28a492589e6bd08eb0aa12e62360445eecaaca6cbcc78afb886aa1",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2347,10 +2347,10 @@
       "title": "Come funziona",
       "content_sha256": "237b22611c666266316bbf633b46ac2f150de29c3d96d26c46722ff3dc9c3ac9",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+      "recipe_sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
       "recipe_review": {
-        "previous_sha256": "82f06af6782e3c991a6d868ae0eb225bb171dcb712c892325bdb1adcbdec4bb1",
-        "sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "previous_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2359,10 +2359,10 @@
       "title": "Cambiare l'anno sportivo e fiscale",
       "content_sha256": "6ee2d4e5f6a4b6b46bc0e05f0ad6370a95a4fd0f8c53f9eecb034869c7c5cdb6",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2371,10 +2371,10 @@
       "title": "Come cambiare l'anno fiscale",
       "content_sha256": "5e2207b385abdaf47068dfabab56403dbc7e484a2d097af0879be6d9d696c20b",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2383,10 +2383,10 @@
       "title": "Come cambiare la stagione sportiva",
       "content_sha256": "8f6f58f2b01270d4f7e1d5d509d2c860f54f7b9adbfc9c4d10befeb9b4fc727b",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2395,10 +2395,10 @@
       "title": "Cosa cambia dopo la modifica",
       "content_sha256": "68e944c342cc12ce0840f893d79e9424ded918d4e693d26ed3b0d5cd8a6088ae",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2407,10 +2407,10 @@
       "title": "Opzioni disponibili",
       "content_sha256": "e4a2ae278e0b9ef2604d382c2927292de601c2a4eee58060aa49e0eafa3fc787",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2419,10 +2419,10 @@
       "title": "Qual è la differenza?",
       "content_sha256": "792b26d967698835096f754a304c61a52cc1c432569a77131ed84fad3973322b",
       "recipe_module": "docs/manuale/organization-access-recipes.mjs",
-      "recipe_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+      "recipe_sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
       "recipe_review": {
-        "previous_sha256": "5382c4a3ef2d2f4842684fe2792cb0482b3b6138e7f2ec0ea62f24836cc3efaf",
-        "sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "previous_sha256": "3799e5c54e3fa82b6135c6f2a1a73723a3c6b05951308221078bb3ef9ee6bc0d",
+        "sha256": "620cd1c602e1d4988518ecd00406403f7a65db5d753661a866efa87b32fdd82c",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2767,10 +2767,10 @@
       "title": "Creare un socio, socio tesserato o tesserato",
       "content_sha256": "0b777a09c140d11bda6cc335827a08ff9c46c687c26f96407b196cbb9e809950",
       "recipe_module": "docs/manuale/member-recipes.mjs",
-      "recipe_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+      "recipe_sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
       "recipe_review": {
-        "previous_sha256": "82f06af6782e3c991a6d868ae0eb225bb171dcb712c892325bdb1adcbdec4bb1",
-        "sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "previous_sha256": "fe64c8c726b5a48867788e65f15205823b394953d686e5e98416b7a9e2d78216",
+        "sha256": "2e856eb6cb48cff10c6810f68cc9dd7f8b751521d5955bd222b8cbc07e148b63",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2779,10 +2779,10 @@
       "title": "La barra di ricerca",
       "content_sha256": "a8530581bef00170ffb1db3e443b8d7ecf5afc857f4c9993f112f4aa8c48779b",
       "recipe_module": "docs/manuale/search-recipes.mjs",
-      "recipe_sha256": "572d126f3667725c6926d9be32aee2e8c1586b84c0c059fa96c2565ea95e55e8",
+      "recipe_sha256": "868a6910d02c2cbcc28e031c99809d318a429fee4a3c66644b4803aef12471b7",
       "recipe_review": {
-        "previous_sha256": "a720d757b27936ff862326848817882806fb252d033da45d9e3efbde3df61b77",
-        "sha256": "572d126f3667725c6926d9be32aee2e8c1586b84c0c059fa96c2565ea95e55e8",
+        "previous_sha256": "572d126f3667725c6926d9be32aee2e8c1586b84c0c059fa96c2565ea95e55e8",
+        "sha256": "868a6910d02c2cbcc28e031c99809d318a429fee4a3c66644b4803aef12471b7",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2923,10 +2923,10 @@
       "title": "Assegna Tag",
       "content_sha256": "8b9932cd971ebc9fac3dfddcd87daf2e28b47dd3ba6f19e562a90577c581a0cd",
       "recipe_module": "docs/manuale/tag-recipes.mjs",
-      "recipe_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+      "recipe_sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
       "recipe_review": {
-        "previous_sha256": "6de021bcbe35269a78afe7d5e8da6cfdca50b5d2ebb09fd09511bc13f4428138",
-        "sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "previous_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2935,10 +2935,10 @@
       "title": "Creare un nuovo tag",
       "content_sha256": "a093052a217a9b08e50c7aa254d88cf33b004a7d094d5c9c7fdb4efe09cf1ab6",
       "recipe_module": "docs/manuale/tag-recipes.mjs",
-      "recipe_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+      "recipe_sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
       "recipe_review": {
-        "previous_sha256": "6de021bcbe35269a78afe7d5e8da6cfdca50b5d2ebb09fd09511bc13f4428138",
-        "sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "previous_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2947,10 +2947,10 @@
       "title": "Indice",
       "content_sha256": "1d40d9496f8f40259b7c69f6c9e652f1e6e38e10b3ac1747de53a03f90a53d3a",
       "recipe_module": "docs/manuale/tag-recipes.mjs",
-      "recipe_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+      "recipe_sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
       "recipe_review": {
-        "previous_sha256": "6de021bcbe35269a78afe7d5e8da6cfdca50b5d2ebb09fd09511bc13f4428138",
-        "sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "previous_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2959,10 +2959,10 @@
       "title": "Modificare e/o eliminare uno o più tag",
       "content_sha256": "536198b3cab0d4664bf61f23432bce9795377598bb1bc329e8bdfbb9f9c49f6a",
       "recipe_module": "docs/manuale/tag-recipes.mjs",
-      "recipe_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+      "recipe_sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
       "recipe_review": {
-        "previous_sha256": "6de021bcbe35269a78afe7d5e8da6cfdca50b5d2ebb09fd09511bc13f4428138",
-        "sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "previous_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2971,10 +2971,10 @@
       "title": "Seleziona gli atleti",
       "content_sha256": "dfc298d12ced4f8735c4b056e5089e54684a4a3abf4562ba41982ad08d422183",
       "recipe_module": "docs/manuale/tag-recipes.mjs",
-      "recipe_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+      "recipe_sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
       "recipe_review": {
-        "previous_sha256": "6de021bcbe35269a78afe7d5e8da6cfdca50b5d2ebb09fd09511bc13f4428138",
-        "sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "previous_sha256": "10a4ff08bc3b2a4187cabdadd8ebf1719317ea65d77f8ce7e617f24ee4286151",
+        "sha256": "282932ed1c75b213431bd9978dc19a911fd12590d62351cd20933485a535d3ce",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3163,11 +3163,11 @@
       "title": "Consigli per una gestione efficiente",
       "content_sha256": "f729345b2224cfb21a7db1b57fce3a3e770a37e8024e8e2e2c1c75eacc76a520",
       "recipe_module": "docs/manuale/profile-recipes.mjs",
-      "recipe_sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+      "recipe_sha256": "c59f05b5a8102df3fe607b3f83abb9869bc7e4b9a01d41371f6d607cead011af",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "0c6575b751b32668db9810014b4deb4d2fdcb0e977c1a180f5dcc5c08a8bcba0",
-        "sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+        "previous_sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+        "sha256": "c59f05b5a8102df3fe607b3f83abb9869bc7e4b9a01d41371f6d607cead011af",
         "purpose": "editorial-review-only"
       }
     },
@@ -3175,11 +3175,11 @@
       "title": "Dal profilo dell'atleta",
       "content_sha256": "43d5dbfe2f7bd342b80b75c89c9dd33bb18ea0249eea04069d08dbc07c359423",
       "recipe_module": "docs/manuale/profile-recipes.mjs",
-      "recipe_sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+      "recipe_sha256": "c59f05b5a8102df3fe607b3f83abb9869bc7e4b9a01d41371f6d607cead011af",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "0c6575b751b32668db9810014b4deb4d2fdcb0e977c1a180f5dcc5c08a8bcba0",
-        "sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+        "previous_sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+        "sha256": "c59f05b5a8102df3fe607b3f83abb9869bc7e4b9a01d41371f6d607cead011af",
         "purpose": "editorial-review-only"
       }
     },
@@ -3187,11 +3187,11 @@
       "title": "Impostare la data di scadenza",
       "content_sha256": "26b00057a3718068cdd30b4ef1a7771a195cfbc8a54b8f6ec12e0a83328b14ce",
       "recipe_module": "docs/manuale/profile-recipes.mjs",
-      "recipe_sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+      "recipe_sha256": "c59f05b5a8102df3fe607b3f83abb9869bc7e4b9a01d41371f6d607cead011af",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "0c6575b751b32668db9810014b4deb4d2fdcb0e977c1a180f5dcc5c08a8bcba0",
-        "sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+        "previous_sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+        "sha256": "c59f05b5a8102df3fe607b3f83abb9869bc7e4b9a01d41371f6d607cead011af",
         "purpose": "editorial-review-only"
       }
     },
@@ -3199,11 +3199,11 @@
       "title": "Tieni traccia dei certificati agonistici",
       "content_sha256": "9c6c681f1b2b568cc42a69836735ea5a92393723a0645ab63f9d5227281c1ef4",
       "recipe_module": "docs/manuale/profile-recipes.mjs",
-      "recipe_sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+      "recipe_sha256": "c59f05b5a8102df3fe607b3f83abb9869bc7e4b9a01d41371f6d607cead011af",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "0c6575b751b32668db9810014b4deb4d2fdcb0e977c1a180f5dcc5c08a8bcba0",
-        "sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+        "previous_sha256": "600322a235d2a0b63550a1ffade738e955d0f760e8ad7deacd072e259fffacb3",
+        "sha256": "c59f05b5a8102df3fe607b3f83abb9869bc7e4b9a01d41371f6d607cead011af",
         "purpose": "editorial-review-only"
       }
     },
@@ -3211,10 +3211,10 @@
       "title": "Aggiungere una presenza mancante",
       "content_sha256": "3d5c295f3b0132077b921cf75f8e0a9af48d8dad30ca7e27bc51b305ff648677",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3223,10 +3223,10 @@
       "title": "Assegnare un nuovo carnet",
       "content_sha256": "21ed08fd12a55e846f18d1bbdb03dc59e69d38bce80760f5b6b39abab3d7ba8a",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3235,10 +3235,10 @@
       "title": "Come funziona",
       "content_sha256": "76efe2a09a4bc835949093ec09db0aba06c850776a726d6a511bff515b3ea8c2",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3247,10 +3247,10 @@
       "title": "Come funzionano i carnet con le presenze",
       "content_sha256": "ecfc32ea1b2900bb8fbdb9b0e203a3db5e29d93f6b392cc2fbb2b5a8eb15aeff",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3259,10 +3259,10 @@
       "title": "Come si attivano le presenze automatiche",
       "content_sha256": "5d5974ec3e447e9eae10a9610f2e9a68f812226a5200f10719c9636f3c7bc553",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3271,10 +3271,10 @@
       "title": "Conclusione",
       "content_sha256": "fc7c404c61d29e12e4c793b5503bfc7babf158fafc1eba160de9f93d3249a441",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3283,10 +3283,10 @@
       "title": "Consigli per la gestione dei carnet",
       "content_sha256": "d317e8fb0209ad0bd1e90be967354d62c9df949cb0c994be20fe2afed2603eea",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3295,10 +3295,10 @@
       "title": "Controllare le lezioni rimanenti",
       "content_sha256": "7ff787d84c261283ad2ff8528b0fa86c681c8d4ae0edb2920e1169e9aea2e5a7",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3307,10 +3307,10 @@
       "title": "Correggere una presenza errata",
       "content_sha256": "b604b71e916497341699aceb2b6f7929d3092959f96761e75877534809a4f6a4",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3319,10 +3319,10 @@
       "title": "Gestire le lezioni perse e le correzioni",
       "content_sha256": "020b0a34a74e7435341089e377b05abf365035437267145be3ae947f0e37b18e",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3331,10 +3331,10 @@
       "title": "Indice",
       "content_sha256": "f588538d6264d395e0163bb59532246729e2c6e8beab07512fbdefc57eefc5b1",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3343,10 +3343,10 @@
       "title": "Modificare le lezioni rimanenti",
       "content_sha256": "2dc562fc11039b98956771c733ef7a3c13c96daa8f9ef07eb14424420c396af4",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3355,10 +3355,10 @@
       "title": "Presenze automatiche (Pro/Teams)",
       "content_sha256": "49296c3b13fac5b2e8fef0570d199699976e2ee5c004fb22e617cc757094fb13",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3367,10 +3367,10 @@
       "title": "Registro lezioni nel carnet",
       "content_sha256": "b1a2a3186a7c763a246c439da9c4cf64bde83276753f53dd1825610511c3fbb4",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3379,10 +3379,10 @@
       "title": "Ripristino delle lezioni",
       "content_sha256": "349a559afad401d5d0be3a107fdb200bff5afe2da235b31de5ffaecb572bf781",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3391,10 +3391,10 @@
       "title": "Scalamento delle lezioni",
       "content_sha256": "5036f36e1c1b67fe978706eda87f70970c93167b9107945c52b08b0945ac7226",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3403,10 +3403,10 @@
       "title": "Segnare le presenze manualmente",
       "content_sha256": "2213093eb160567fa2ea8e6f3b88973136c87dc11a43d265b28feb9bae668e3c",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3415,10 +3415,10 @@
       "title": "Visualizzare il registro presenze",
       "content_sha256": "351db860b316908c7bc7b8cdf70f3a0812ae0b798bcc3c1d760f9fb5b9a38ae8",
       "recipe_module": "docs/manuale/attendance-carnet-recipes.mjs",
-      "recipe_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+      "recipe_sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
       "recipe_review": {
-        "previous_sha256": "e2ed9c75c4e1710d12e687f004324104bf576f44761ccf54983044944d2f8827",
-        "sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "previous_sha256": "fcb0229fa01128fd78e0610e4b429a5e72081c4395a3143749722846fc2ec3dd",
+        "sha256": "d43a648e1702e529a966f4e132279c19f454d67ff30c7fcfd14c1646b6d8cde5",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -3835,11 +3835,11 @@
       "title": "Durata delle iscrizioni",
       "content_sha256": "06b481a7e9561e65416e23f80e2481b40a178031f20f11f46ab05bd97b77404e",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "25b5f3a4a5c928b8f0e22e2839194907f58203b97a8571695e1cab91dd9c8912",
+      "recipe_sha256": "c4e8aa9f057fc7a6126f5cbe85a2ee4ed64cb705efd5e92cb08f9bea937a406c",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "56130500ff8154a0b5602b78fdb0b4780b31df3e0a52e2b22f27aa3b31d84be7",
-        "sha256": "25b5f3a4a5c928b8f0e22e2839194907f58203b97a8571695e1cab91dd9c8912",
+        "previous_sha256": "25b5f3a4a5c928b8f0e22e2839194907f58203b97a8571695e1cab91dd9c8912",
+        "sha256": "c4e8aa9f057fc7a6126f5cbe85a2ee4ed64cb705efd5e92cb08f9bea937a406c",
         "purpose": "editorial-review-only"
       }
     },
@@ -3859,11 +3859,11 @@
       "title": "Esenzione certificato medico per minori di 6 anni",
       "content_sha256": "6421f6ec6f9669e42872d6952012235afd15f4a25bbdf42fcc0b6d271b68ba2e",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "0f0db1ebaf1a8611e54ee3c82528db728393b8073fb2360eeb17a607323fde3f",
+      "recipe_sha256": "c78f5721b185042eba610fe2ba26446fcc18404586a32cf655d3aec2724988c7",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "8a6ce9aab239d9327e30410764333bbfd84599831ad58769e1b4e304a135a661",
-        "sha256": "0f0db1ebaf1a8611e54ee3c82528db728393b8073fb2360eeb17a607323fde3f",
+        "previous_sha256": "0f0db1ebaf1a8611e54ee3c82528db728393b8073fb2360eeb17a607323fde3f",
+        "sha256": "c78f5721b185042eba610fe2ba26446fcc18404586a32cf655d3aec2724988c7",
         "purpose": "editorial-review-only"
       }
     },
@@ -3907,11 +3907,11 @@
       "title": "Deduplicazione automatica durante l'importazione",
       "content_sha256": "2b81ce877c2a55d133a802beb8e1a91728aed5427b45c75864ca4b3c1a411ac2",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "c85d6ec07d00ed49815e05a988b747812e66d3a75b1d42b1665b2f0de493bbca",
+      "recipe_sha256": "1676bdf383c03a534d4bf4d8804074ed8dd8d7795c2a2e322140e0d9e83e7396",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "e066ce8b062720ed28a5f1cb6123e34cbaa15b81240ffaeee8d0d7d19e510c5f",
-        "sha256": "c85d6ec07d00ed49815e05a988b747812e66d3a75b1d42b1665b2f0de493bbca",
+        "previous_sha256": "c85d6ec07d00ed49815e05a988b747812e66d3a75b1d42b1665b2f0de493bbca",
+        "sha256": "1676bdf383c03a534d4bf4d8804074ed8dd8d7795c2a2e322140e0d9e83e7396",
         "purpose": "editorial-review-only"
       }
     },
@@ -3979,11 +3979,11 @@
       "title": "Prima di iniziare",
       "content_sha256": "57add32beb474a8b92e3d6be4d3a5314e8900f9ea7e3f9b8a5e413158ce3a0da",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "1170f0c943f6dac0fb945c7b397fc3e455b1b35fa56743fee5b87aaa94e84cde",
+      "recipe_sha256": "e44f8d7cc84908f44b7057d572fd43603a875036b48c2ef6629bc05876b0a84c",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "38ccb0684a416902d6ec3a9f36de50d0dac0f7ad69cb890495e86491301dfafd",
-        "sha256": "1170f0c943f6dac0fb945c7b397fc3e455b1b35fa56743fee5b87aaa94e84cde",
+        "previous_sha256": "1170f0c943f6dac0fb945c7b397fc3e455b1b35fa56743fee5b87aaa94e84cde",
+        "sha256": "e44f8d7cc84908f44b7057d572fd43603a875036b48c2ef6629bc05876b0a84c",
         "purpose": "editorial-review-only"
       }
     },
@@ -4111,11 +4111,11 @@
       "title": "Consigli utili",
       "content_sha256": "9eb35d37efe4b0adf3386875d98ddb6babbfe955f49a7fe0bc83f73673bfeb61",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "9a432847322e03709c550910e441840eb9165f21ffb7b0a347da5a49875767d7",
+      "recipe_sha256": "4bbb4f7cdaf8059db35006de2b5085cd04252ada54c44423610c29d24e3146eb",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "385e2dbda42e71938ac3a0050049ce44f25f01f9be27eb72b4234040ab92dad6",
-        "sha256": "9a432847322e03709c550910e441840eb9165f21ffb7b0a347da5a49875767d7",
+        "previous_sha256": "9a432847322e03709c550910e441840eb9165f21ffb7b0a347da5a49875767d7",
+        "sha256": "4bbb4f7cdaf8059db35006de2b5085cd04252ada54c44423610c29d24e3146eb",
         "purpose": "editorial-review-only"
       }
     },
@@ -4303,11 +4303,11 @@
       "title": "Gestire i certificati medici",
       "content_sha256": "99a33c9bc977c06b4bc74d35c5fde581d2fa45bf66734e55830ce5b677d376f9",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "bdbae1faf2f158fb53413513a43f9c38866f9c0eed6d0598922a9badbd16b6e1",
+      "recipe_sha256": "7aef4d22331baf47d970d14fb92ae7b97e5325027320ce558cd52ac663daeb86",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "255e2beb11a12a6c723215bae014f3f0ac382227860daeeecbba05adafc61e1f",
-        "sha256": "bdbae1faf2f158fb53413513a43f9c38866f9c0eed6d0598922a9badbd16b6e1",
+        "previous_sha256": "bdbae1faf2f158fb53413513a43f9c38866f9c0eed6d0598922a9badbd16b6e1",
+        "sha256": "7aef4d22331baf47d970d14fb92ae7b97e5325027320ce558cd52ac663daeb86",
         "purpose": "editorial-review-only"
       }
     },
@@ -4339,11 +4339,11 @@
       "title": "Controllare lo stato dei certificati",
       "content_sha256": "c4aa0fac366092ed5d9a1b35a201b415c6dfa6a8d7cf2a5450e893878edc0842",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "fef73a0f3969dc5234c565b791f176776100b64c767a734d20e92dfe1d11a640",
+      "recipe_sha256": "c17f75db867f4ecfcee6f94bf06c5d94ae66b8f8913dc65976ac46dc41c68437",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "88c540aa42a0db4562a33e18e80902cd21c04e044853670cbaff806cbe262c12",
-        "sha256": "fef73a0f3969dc5234c565b791f176776100b64c767a734d20e92dfe1d11a640",
+        "previous_sha256": "fef73a0f3969dc5234c565b791f176776100b64c767a734d20e92dfe1d11a640",
+        "sha256": "c17f75db867f4ecfcee6f94bf06c5d94ae66b8f8913dc65976ac46dc41c68437",
         "purpose": "editorial-review-only"
       }
     },
@@ -4363,11 +4363,11 @@
       "title": "Indice",
       "content_sha256": "d2a3d7157d0b9deef3ca98d440633027da076d34603afcabd8401095517fd170",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "3aa54ea1d5f7f73260797f3c11b5dfa5f1c267b2d0844e1945847831773cbecd",
+      "recipe_sha256": "2bb551a564225008e57b7d9d35be857f43fc3f8ddd9ec37acabc575f1e8c1019",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "f0b6fe9c36a7a3a4b8e2f7ee03486cedc457c412d534f8c7a52ec0c8b6e5ede8",
-        "sha256": "3aa54ea1d5f7f73260797f3c11b5dfa5f1c267b2d0844e1945847831773cbecd",
+        "previous_sha256": "3aa54ea1d5f7f73260797f3c11b5dfa5f1c267b2d0844e1945847831773cbecd",
+        "sha256": "2bb551a564225008e57b7d9d35be857f43fc3f8ddd9ec37acabc575f1e8c1019",
         "purpose": "editorial-review-only"
       }
     },
@@ -4421,13 +4421,13 @@
     },
     "tutorials/come-gestire-certificati-medici.mdx#esenzione-per-bambini-sotto-i-6-anni": {
       "title": "Esenzione per bambini sotto i 6 anni",
-      "content_sha256": "7530df557df817e04176c49397bd569ceca6549064d510699f4b4f98dcff5dc3",
+      "content_sha256": "0ddbc9b0abc8b27e93b23985cd4339f108c3582149fc6dfdffbd27444ff1d483",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "0f0db1ebaf1a8611e54ee3c82528db728393b8073fb2360eeb17a607323fde3f",
+      "recipe_sha256": "c78f5721b185042eba610fe2ba26446fcc18404586a32cf655d3aec2724988c7",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "8a6ce9aab239d9327e30410764333bbfd84599831ad58769e1b4e304a135a661",
-        "sha256": "0f0db1ebaf1a8611e54ee3c82528db728393b8073fb2360eeb17a607323fde3f",
+        "previous_sha256": "0f0db1ebaf1a8611e54ee3c82528db728393b8073fb2360eeb17a607323fde3f",
+        "sha256": "c78f5721b185042eba610fe2ba26446fcc18404586a32cf655d3aec2724988c7",
         "purpose": "editorial-review-only"
       }
     },
@@ -4483,11 +4483,11 @@
       "title": "Conclusione",
       "content_sha256": "d351481e94846de4d8d9d31213bb9b197b03804808452f7bd0d0f2925c57a558",
       "recipe_module": "docs/manuale/member-additional-reference-recipes.mjs",
-      "recipe_sha256": "6a10612b3e66374582747c43338bb7b8f92cae0099cb8e2714f46b94fd69e18a",
+      "recipe_sha256": "b84ba728f937ec243f03b2a13020b76835e16e1f02c21242289d59d0e0c73766",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "131535c3d8f188260107300309091a9be0cf093378df0b2d835f03c06d016259",
-        "sha256": "6a10612b3e66374582747c43338bb7b8f92cae0099cb8e2714f46b94fd69e18a",
+        "previous_sha256": "6a10612b3e66374582747c43338bb7b8f92cae0099cb8e2714f46b94fd69e18a",
+        "sha256": "b84ba728f937ec243f03b2a13020b76835e16e1f02c21242289d59d0e0c73766",
         "purpose": "editorial-review-only"
       }
     },
@@ -6043,11 +6043,11 @@
       "title": "Pagamenti di importo zero",
       "content_sha256": "5adf400a5e30673a805f56e2e96e8aab94232c6738477eeb4d9f24ed5f46cae6",
       "recipe_module": "docs/manuale/settings-additional-reference-recipes.mjs",
-      "recipe_sha256": "4b6078a4bceaecccdca6dfcde01529d660ceefa4184d3dcc473a69cafa46218e",
+      "recipe_sha256": "251a8250f1d6f4fa90ce12b4c774300e0b451ff52005552556d8140bf1130ec1",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "bc5447dff9889f5f9190267f0fa39334bf9bc004a948bbed81265503ee9bcd8e",
-        "sha256": "4b6078a4bceaecccdca6dfcde01529d660ceefa4184d3dcc473a69cafa46218e",
+        "previous_sha256": "4b6078a4bceaecccdca6dfcde01529d660ceefa4184d3dcc473a69cafa46218e",
+        "sha256": "251a8250f1d6f4fa90ce12b4c774300e0b451ff52005552556d8140bf1130ec1",
         "purpose": "editorial-review-only"
       }
     },

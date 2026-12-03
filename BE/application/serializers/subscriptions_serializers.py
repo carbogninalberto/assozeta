@@ -15,7 +15,7 @@ from core.settings import STORAGE_DIR
 from docmanager.models import Document
 from application.serializers.primary_key import ReadOnlyPrimaryKeyMixin
 
-SUBSCRIPTION_INTERNAL_FIELDS = ('signature_storage_key',)
+SUBSCRIPTION_INTERNAL_FIELDS = ('signature_storage_key', 'preregistered_at')
 
 
 def _active_payments(associate):

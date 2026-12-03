@@ -7,7 +7,7 @@ and GET, OPTIONS elsewhere. The checks are http_family.assert_case's, plus:
 - request-time values are tokens: '{age:D}' is int(days since D / 365.25) and
   '{minor:D}' that age below 18 (both on the UTC date, Django's TIME_ZONE);
   '{since:D}', '{until:D}' and '{missing:T}' are day counts against today in
-  Europe/Rome and '{toage:D}' int(6 * 365.25 - days since D) in UTC, each
+  Europe/Rome and '{toage:D}' the days until the sixth birthday in Rome, each
   rendered as 'N giorno/giorni';
 - lists the serializers render without an ordering (tags, the info tags,
   subscription files and installments, calendar events) are compared sorted; 'unordered' cases
@@ -18,6 +18,7 @@ and GET, OPTIONS elsewhere. The checks are http_family.assert_case's, plus:
   '{"$xlsx": spec}' is a workbook checked part by part with the opt-in XLSX
   standard of TESTS/contracts/xlsx.py within the request window.
 """
+from calendar import monthrange
 from datetime import date, datetime, timezone
 import json
 from pathlib import Path
@@ -74,7 +75,10 @@ def materialized(value, now):
         if kind == 'missing':
             created = datetime.fromisoformat(text.replace('Z', '+00:00')).astimezone(ROME).date()
             return days_text(max((rome - created).days, 0))
-        return days_text(int(6 * 365.25 - (utc - date.fromisoformat(text)).days))
+        born = date.fromisoformat(text)
+        year = born.year + 6
+        birthday = date(year, born.month, min(born.day, monthrange(year, born.month)[1]))
+        return days_text((birthday - rome).days)
     return TOKEN.sub(fill, value)
 
 

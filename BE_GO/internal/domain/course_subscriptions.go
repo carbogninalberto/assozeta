@@ -65,6 +65,7 @@ type CourseSubscriptionPerson struct {
 	StartDate          *time.Time `db:"start_date"`
 	EndDate            *time.Time `db:"end_date"`
 	CreationDate       time.Time  `db:"creation_date"`
+	PreregisteredAt    *time.Time `db:"preregistered_at"`
 	MedicalID          *string    `db:"medical_id"`
 	MedicalExpiration  *time.Time `db:"expiration_date"`
 	MedicalCompetitive *bool      `db:"competitive_medical_certificate"`

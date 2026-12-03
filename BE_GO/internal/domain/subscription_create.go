@@ -130,6 +130,7 @@ type SubscriptionCreateRow struct {
 	Number                                 string
 	SubscriptionType                       *string
 	Created                                time.Time
+	PreregisteredAt                        *time.Time
 	Start, End                             *CalendarDate
 	// Renewal stores RenewedUser (the renewed subscription's account, possibly none) instead of UserID.
 	Renewal     bool

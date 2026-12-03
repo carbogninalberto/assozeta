@@ -1,10 +1,5 @@
 [
   {
-    "app": "django_celery_beat",
-    "name": "0001_initial",
-    "sql": "000101_django_celery_beat_0001_initial.up.sql"
-  },
-  {
     "app": "contenttypes",
     "name": "0001_initial",
     "sql": "000102_contenttypes_0001_initial.up.sql"
@@ -1780,6 +1775,81 @@
     "sql": "000122_auditlog_0001_initial.up.sql"
   },
   {
+    "app": "auditlog",
+    "name": "0002_auto_support_long_primary_keys",
+    "sql": "000142_auditlog_0002_auto_support_long_primary_keys.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0003_logentry_remote_addr",
+    "sql": "000143_auditlog_0003_logentry_remote_addr.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0004_logentry_detailed_object_repr",
+    "sql": "000144_auditlog_0004_logentry_detailed_object_repr.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0005_logentry_additional_data_verbose_name",
+    "sql": "000145_auditlog_0005_logentry_additional_data_verbose_name.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0006_object_pk_index",
+    "sql": "000146_auditlog_0006_object_pk_index.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0007_object_pk_type",
+    "sql": "000147_auditlog_0007_object_pk_type.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0008_action_index",
+    "sql": "000148_auditlog_0008_action_index.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0009_alter_logentry_additional_data",
+    "sql": "000149_auditlog_0009_alter_logentry_additional_data.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0010_alter_logentry_timestamp",
+    "sql": "000150_auditlog_0010_alter_logentry_timestamp.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0011_logentry_serialized_data",
+    "sql": "000151_auditlog_0011_logentry_serialized_data.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0012_add_logentry_action_access",
+    "sql": "000152_auditlog_0012_add_logentry_action_access.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0013_alter_logentry_timestamp",
+    "sql": "000153_auditlog_0013_alter_logentry_timestamp.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0014_logentry_cid",
+    "sql": "000154_auditlog_0014_logentry_cid.up.sql"
+  },
+  {
+    "app": "auditlog",
+    "name": "0015_alter_logentry_changes",
+    "sql": "000155_auditlog_0015_alter_logentry_changes.up.sql"
+  },
+  {
+    "app": "django_celery_beat",
+    "name": "0001_initial",
+    "sql": "000101_django_celery_beat_0001_initial.up.sql"
+  },
+  {
     "app": "application",
     "name": "0414_add_signature_url_to_subscription",
     "sql": "000123_application_0414_add_signature_url_to_subscription.up.sql"
@@ -1880,74 +1950,9 @@
     "sql": "000239_application_0433_associate_search_trgm_idx.up.sql"
   },
   {
-    "app": "auditlog",
-    "name": "0002_auto_support_long_primary_keys",
-    "sql": "000142_auditlog_0002_auto_support_long_primary_keys.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0003_logentry_remote_addr",
-    "sql": "000143_auditlog_0003_logentry_remote_addr.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0004_logentry_detailed_object_repr",
-    "sql": "000144_auditlog_0004_logentry_detailed_object_repr.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0005_logentry_additional_data_verbose_name",
-    "sql": "000145_auditlog_0005_logentry_additional_data_verbose_name.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0006_object_pk_index",
-    "sql": "000146_auditlog_0006_object_pk_index.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0007_object_pk_type",
-    "sql": "000147_auditlog_0007_object_pk_type.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0008_action_index",
-    "sql": "000148_auditlog_0008_action_index.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0009_alter_logentry_additional_data",
-    "sql": "000149_auditlog_0009_alter_logentry_additional_data.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0010_alter_logentry_timestamp",
-    "sql": "000150_auditlog_0010_alter_logentry_timestamp.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0011_logentry_serialized_data",
-    "sql": "000151_auditlog_0011_logentry_serialized_data.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0012_add_logentry_action_access",
-    "sql": "000152_auditlog_0012_add_logentry_action_access.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0013_alter_logentry_timestamp",
-    "sql": "000153_auditlog_0013_alter_logentry_timestamp.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0014_logentry_cid",
-    "sql": "000154_auditlog_0014_logentry_cid.up.sql"
-  },
-  {
-    "app": "auditlog",
-    "name": "0015_alter_logentry_changes",
-    "sql": "000155_auditlog_0015_alter_logentry_changes.up.sql"
+    "app": "application",
+    "name": "0434_subscription_preregistered_at",
+    "sql": "000240_application_0434_subscription_preregistered_at.up.sql"
   },
   {
     "app": "auditlog",

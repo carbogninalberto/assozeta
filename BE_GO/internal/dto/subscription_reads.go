@@ -35,10 +35,6 @@ func subscriptionReadsDay(value time.Time) time.Time {
 	return time.Date(value.Year(), value.Month(), value.Day(), 0, 0, 0, 0, time.UTC)
 }
 
-func subscriptionReadsDays(later, earlier time.Time) int {
-	return int(subscriptionReadsDay(later).Sub(subscriptionReadsDay(earlier)).Hours() / 24)
-}
-
 // SubscriptionReadsCurrent is Subscription.is_current against the UTC date.
 func SubscriptionReadsCurrent(row domain.SubscriptionReadsRow, now time.Time) bool {
 	if row.StartDate == nil || row.EndDate == nil {
@@ -56,34 +52,9 @@ func SubscriptionReadsNextYear(row domain.SubscriptionReadsRow, now time.Time) b
 	return subscriptionReadsDay(now.UTC()).Before(subscriptionReadsDay(*row.StartDate))
 }
 
-// SubscriptionReadsPlainLabel is Subscription.get_plain_medical_label() (the
-// associate is present): the age from the UTC date, the certificate against
-// today in Europe/Rome.
 func SubscriptionReadsPlainLabel(row domain.SubscriptionReadsRow, now time.Time) string {
-	today := subscriptionReadsDay(now.UTC())
-	rome := subscriptionReadsDay(now.In(courseSubscriptionRome))
-	born := row.Associate.BornDate
-	age, days := 0, 0
-	if born != nil {
-		days = subscriptionReadsDays(today, *born)
-		age = int(float64(days) / 365.25)
-	}
-	if age < 6 {
-		remaining := 0
-		if born != nil {
-			remaining = int(6*365.25 - float64(days))
-		}
-		return "Esente per " + courseSubscriptionDaysText(remaining)
-	}
-	if row.MedicalID == nil || row.MedicalExpiration == nil {
-		missing := max(subscriptionReadsDays(rome, row.CreationDate.In(courseSubscriptionRome)), 0)
-		return "Mancante da " + courseSubscriptionDaysText(missing)
-	}
-	expiration := subscriptionReadsDay(*row.MedicalExpiration)
-	if expiration.Before(rome) {
-		return "Scaduto da " + courseSubscriptionDaysText(subscriptionReadsDays(rome, expiration))
-	}
-	return courseSubscriptionDaysText(subscriptionReadsDays(expiration, rome)) + " rimanenti"
+	label, _, _ := medicalLabel(row.Associate.BornDate, row.CreationDate, row.PreregisteredAt, row.MedicalID, row.MedicalExpiration, now)
+	return label
 }
 
 func subscriptionReadsTags(text string) (any, error) {
