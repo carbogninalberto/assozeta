@@ -406,6 +406,13 @@ def mark_payment_as_paid(request, payment, response=True):
                     if membership_fee > 0:
                         membership_fee = float(membership_fee) - activity_fee
 
+                # The webhook, the payment page and the paid check mark a cart's
+                # payments in separate transactions: take the numbering lock every
+                # other path takes, so the maximum below sees their committed numbers.
+                # Imported here: application.services imports application.tasks, which imports this module.
+                from application.services.invoice_service import InvoiceService
+                InvoiceService._acquire_invoice_lock(payment.sport_association.sport_association_id)
+
                 date_from, date_to = BalanceSheetData.get_range_from_year_and_starting_date(
                     date=datetime.now(),
                     starting_day=payment.sport_association.user.balance_sheet_start_day,

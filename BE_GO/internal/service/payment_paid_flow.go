@@ -516,7 +516,8 @@ func (s *PaymentStates) paySupplierInvoice(ctx context.Context, tx domain.Paymen
 // stripePaidFlow is mark_payment_as_paid for an unpaid payment without an
 // invoice, inside the mark's transaction after stripeMarkPaid: the fees, the
 // next number (the association's invoices created in the current balance
-// year, no lock), the description, the invoice, the payment save recording it,
+// year, under the association's numbering lock), the description, the
+// invoice, the payment save recording it,
 // the course subscription or installment paid flag, validate_broadcast for
 // payment.user and the on-commit print_document_invoice.delay (returned with
 // the notification, published after the commit). memory is the instance the
@@ -564,6 +565,12 @@ func (s *StripeRoutes) stripePaidFlow(ctx context.Context, tx domain.PaymentPaid
 	}
 	_, owner, err := tx.PaidFlowOwner(ctx, row.AssociationID)
 	if err != nil {
+		return nil, err
+	}
+	// The webhook, the payment page and the paid check mark a cart's payments
+	// in separate transactions: the lock (the one every numbering path takes)
+	// makes the maximum below see the numbers the others committed.
+	if err = tx.LockInvoiceNumbering(ctx, row.AssociationID); err != nil {
 		return nil, err
 	}
 	from, to, err := paymentMiscBalanceYear(s.now().UTC(), owner.StartDay, owner.StartMonth)
