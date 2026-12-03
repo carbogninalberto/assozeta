@@ -626,7 +626,8 @@ jobs:
   appliance:
     name: ${{ needs.verify.outputs.appliance_scope == 'full' && format('Historical appliance rehearsal ({0})', matrix.part) || 'Package startup, reader and access checks' }}
     needs: verify
-    if: ${{ needs.verify.outputs.appliance_required == 'true' }}
+    # Sequential capture skips the shard jobs upstream of verify.
+    if: ${{ !cancelled() && needs.verify.result == 'success' && needs.verify.outputs.appliance_required == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -703,7 +704,9 @@ jobs:
     needs: [verify, appliance]
     # Only the split full run needs a merge; the compatibility run already
     # uploaded the final artifact, and a failed part leaves nothing to merge.
-    if: ${{ needs.verify.outputs.appliance_required == 'true' && needs.verify.outputs.appliance_scope == 'full' }}
+    if: >-
+      ${{ !cancelled() && needs.verify.result == 'success' && needs.appliance.result == 'success' &&
+          needs.verify.outputs.appliance_required == 'true' && needs.verify.outputs.appliance_scope == 'full' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
