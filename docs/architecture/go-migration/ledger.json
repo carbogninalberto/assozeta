@@ -2984,15 +2984,15 @@
       "kind": "model_hook",
       "django": {
         "file": "BE/application/models/subscriptions_models.py",
-        "line": 365,
+        "line": 366,
         "symbol": "Subscription.save",
-        "sha256": "348705bf0908ccd489167eb26c4975dc51ddfd77d82d7699f7cc1dbf69c17c7c"
+        "sha256": "64b1bd5c2f57d2b24cf2601bcc96b577ae00172466c0352e6e2ff08a1c5ca6ed"
       },
       "source_present": true,
       "declaration": {
         "arguments": "self, *args, **kwargs"
       },
-      "status": "verified",
+      "status": "needs_review",
       "go": [
         "BE_GO/internal/domain/subscription_dates.go",
         "BE_GO/internal/importeffects/overrides.go",

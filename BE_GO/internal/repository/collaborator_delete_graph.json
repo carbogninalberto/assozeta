@@ -6622,6 +6622,12 @@
       "null": true
      },
      {
+      "column": "preregistered_at",
+      "kind": "datetime",
+      "name": "preregistered_at",
+      "null": true
+     },
+     {
       "column": "resignation_date",
       "kind": "value",
       "name": "resignation_date",
