@@ -484,6 +484,9 @@ jobs:
       - name: Verify changed pages and retain compatible render evidence
         run: python3 docs/scripts/manuale-ci.py phase --run "$RUNNER_TEMP/manuale-run" --phase render
       - name: Check current reader, access control, MCP and assistant
+        env:
+          # Read one complete chapter at a time on the shared CI fixture.
+          MANUALE_READER_WORKERS: "1"
         run: python3 docs/scripts/manuale-ci.py phase --run "$RUNNER_TEMP/manuale-run" --phase runtime
       - name: Bind package to the exact application revision and release
         run: >-
