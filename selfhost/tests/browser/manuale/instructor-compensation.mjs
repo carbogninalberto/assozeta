@@ -215,7 +215,7 @@ await scenario({id, actions: async ({page, api, open, actor, input, capture, rep
             const lesson = (await read(`course/${owned.course}/attendees`)).data.events.find(item => item.title === 'Lezione report compensi');
             expect(lesson).toBeTruthy(); expect(lesson.attendance_day_id).toBeTruthy();
             await page.goto(input.origin + `/#/course/overview/${owned.course}/attendance`);
-            await page.locator(`a[data-target="#attendance-day-${lesson.attendance_day_id}"]`).click();
+            await page.locator(`button[data-target="#attendance-day-${lesson.attendance_day_id}"]`).click();
             const attendance = page.locator(`#attendance-day-${lesson.attendance_day_id}`);
             const giulia = attendance.locator('.list-item-attendees').filter({hasText: 'Bianchi Giulia'});
             const checkin = page.waitForResponse(res => new URL(res.url()).pathname === `/api/course/${owned.course}/attendees/${lesson.attendance_day_id}/update`

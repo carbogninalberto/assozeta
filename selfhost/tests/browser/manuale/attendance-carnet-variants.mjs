@@ -13,7 +13,7 @@ await scenario({id,actions:async({page,api,actor,input,capture,report})=>{
         data=attendanceHarness('prepare',input);await settleAttendanceCases(api,data,input,expect);
         const initial=attendanceHarness('inspect',input);
         await page.goto(input.origin+`/#/course/overview/${data.course_id}/attendance`);
-        await page.locator(`a[data-target="#attendance-day-${data.day_id}"]`).click();
+        await page.locator(`button[data-target="#attendance-day-${data.day_id}"]`).click();
         const modal=page.locator(`#attendance-day-${data.day_id}`);await expect(modal).toBeVisible();
         const item=key=>{const member=data.cases.find(c=>c.key===key);const [first,last]=member.name.split(' ');
             return modal.locator('.list-item-attendees').filter({hasText:new RegExp(last+'\\s+'+first)});};
@@ -58,7 +58,7 @@ await scenario({id,actions:async({page,api,actor,input,capture,report})=>{
         const denied=await reader.api(`course/${data.course_id}/attendees/${data.day_id}/update`,{method:'POST',data:{attendees:[]}});
         expect(denied.status()).toBe(403);expect(attendanceHarness('inspect',input)).toEqual(initial);
         report.expected_denials.push({identity:'reader',path:route,status:403});
-        await page.reload();await page.locator(`a[data-target="#attendance-day-${data.day_id}"]`).click();
+        await page.reload();await page.locator(`button[data-target="#attendance-day-${data.day_id}"]`).click();
         await expect(modal.locator('input[type="checkbox"]:checked')).toHaveCount(0);
         await take('carnet-variants-no-residual-consumptions',modal.locator('.modal-content'));
         report.carnet_variants={unpaid_ui_denied:true,exhausted_ui_denied:true,lowest_unpaid_blocks_paid_alternative:true,
