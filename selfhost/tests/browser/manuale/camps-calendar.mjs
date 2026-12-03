@@ -192,7 +192,7 @@ await scenario({id: 'camps-calendar-manage', actions: async ({page, api, actor, 
         await expect(page.locator('#general_calendar .ec-event').filter({hasText: globalEvent.title})).toBeVisible();
         await take('global-event-persists-after-reload');
         await page.locator('#general_calendar .ec-event').filter({hasText: globalEvent.title}).click();
-        await expect(modal.locator('[name="event_start"]')).toBeDisabled();
+        await expect(modal.locator('[name="event_start"]')).toBeEnabled();
         await modal.locator('[name="event_title"]').fill('Riunione Aurora aggiornata');
         await modal.locator('[name="description"]').fill('Controllo del programma e dei materiali.');
         await take('global-event-edit-title-description-and-fixed-dates', modal.locator('.modal-content'));

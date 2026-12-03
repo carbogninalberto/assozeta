@@ -11,6 +11,7 @@
         normalizeCalendarEvents,
         serializeCalendarEvents,
     } from 'utils/eventCalendar.js';
+    import {describeEventMove, formatEventSlot} from 'utils/calendarEventMove.js';
     import Upgrade from 'routes/Upgrade.svelte';
     import AddCalendarEvent from './modals/AddCalendarEvent.svelte';
     import {v4 as uuidv4} from 'uuid';
@@ -61,7 +62,111 @@
         return COLOR_MAP[oldCls] || (oldCls.startsWith('ec-event-') ? oldCls : 'ec-event-solid-primary');
     }
 
-    async function saveCalendarDirectly(updateEvents, id, action = 'update', eventId = null) {
+    function toSavedEvent(e, overrides = {}) {
+        return {
+            id: e.id,
+            title: e.title,
+            start: e.start,
+            end: e.end,
+            allDay: e.allDay,
+            className: getClassNameFromEvent(e),
+            extendedProps: {
+                instructor: e.extendedProps.instructor,
+                course: e.extendedProps.course,
+                description: e.extendedProps.description,
+                reminder_amount: e.extendedProps.reminder_amount || null,
+                reminder_enabled: e.extendedProps.reminder_enabled || false,
+                reminder_unit: e.extendedProps.reminder_unit || null,
+            },
+            ...overrides,
+        };
+    }
+
+    // Start/end typed in the edit dialog (datetime-local, or a date for all-day
+    // events, which keep their length); falls back to the event's current slot.
+    function editedSlot(e, detail) {
+        if (!detail?.event_start) return {start: e.start, end: e.end};
+        const start = moment(detail.event_start).toDate();
+        if (e.allDay) {
+            const shift = start.getTime() - new Date(e.start).getTime();
+            return {start, end: e.end ? new Date(new Date(e.end).getTime() + shift) : null};
+        }
+        return {start, end: detail.event_end ? moment(detail.event_end).toDate() : e.end};
+    }
+
+    // Saves the calendar's current state for the event's course (or the global events).
+    function saveEventsOf(eventId, courseId, options) {
+        const updatedEvents = calendar
+            .getEvents()
+            .filter(e => (courseId ? e.extendedProps?.course == courseId : e.extendedProps?.course == null))
+            .map(e => toSavedEvent(e));
+        return courseId
+            ? saveCalendarDirectly(updatedEvents, courseId, 'update', null, options)
+            : saveCalendarDirectly(updatedEvents, null, 'update', eventId, options);
+    }
+
+    async function confirmAndSaveMove(info) {
+        const event = info.event;
+        const courseId = event.extendedProps?.course;
+
+        // global events require association.events.update
+        if (!canPerformAction(courseId ? 'association.courses.update' : 'association.events.update')) {
+            info.revert?.();
+            toast.error('Non hai i permessi per modificare gli eventi.');
+            return;
+        }
+
+        const oldSlot = {start: info.oldEvent?.start, end: info.oldEvent?.end};
+        const result = await swal.fire({
+            text: describeEventMove({
+                title: event.title,
+                oldStart: oldSlot.start,
+                oldEnd: oldSlot.end,
+                newStart: event.start,
+                newEnd: event.end,
+                allDay: event.allDay,
+            }),
+            icon: 'question',
+            showCancelButton: true,
+            buttonsStyling: false,
+            confirmButtonText: 'Sposta',
+            cancelButtonText: 'Annulla',
+            reverseButtons: true,
+            customClass: {
+                confirmButton: 'btn font-weight-bold btn-primary',
+                cancelButton: 'btn font-weight-bold btn-light-primary',
+            },
+        });
+        if (!result.isConfirmed) {
+            info.revert?.();
+            return;
+        }
+
+        const saved = await saveEventsOf(event.id, courseId, {successMessage: null});
+        if (!saved) return;
+        toast.success('Evento spostato.', {
+            duration: 10000,
+            action: {label: 'Annulla', onClick: () => undoMove(event.id, courseId, oldSlot)},
+        });
+    }
+
+    async function undoMove(eventId, courseId, slot) {
+        const current = calendar?.getEventById(eventId);
+        if (!current || !slot.start) {
+            toast.error("Impossibile annullare lo spostamento: riapri l'evento e correggi la data.");
+            return;
+        }
+        calendar.updateEvent({...current, start: slot.start, end: slot.end});
+        await saveEventsOf(eventId, courseId, {successMessage: 'Spostamento annullato.'});
+    }
+
+    async function saveCalendarDirectly(
+        updateEvents,
+        id,
+        action = 'update',
+        eventId = null,
+        {successMessage = 'Calendario aggiornato con successo!'} = {}
+    ) {
         UiApp.blockPage({
             overlayColor: '#000000',
             state: 'primary',
@@ -97,11 +202,12 @@
         if (!response.error) {
             calendar.refetchEvents();
             await fetchInstructors();
-            toast.success('Successo.', 'Calendario aggiornato con successo!');
-        } else {
-            calendar.refetchEvents();
-            toast.error('Qualcosa è andato storto.');
+            if (successMessage) toast.success(successMessage);
+            return true;
         }
+        calendar.refetchEvents();
+        toast.error('Qualcosa è andato storto.');
+        return false;
     }
 
     // Opens the add-event modal for a given ISO date string (YYYY-MM-DDTHH:mm:ss).
@@ -402,118 +508,14 @@
                         console.info(info);
                     },
 
-                    eventDrop: async function (info) {
-                        const event = info.event;
-                        const courseId = event.extendedProps?.course;
-
-                        // global events require association.events.update
-                        if (!canPerformAction(courseId ? 'association.courses.update' : 'association.events.update')) {
-                            info.revert?.();
-                            toast.error('Non hai i permessi per modificare gli eventi.');
-                            return;
-                        }
-
-                        let updatedEvents = calendar.getEvents();
-                        if (courseId) {
-                            updatedEvents = updatedEvents.filter(e => {
-                                return e.extendedProps?.course == courseId;
-                            });
-                            updatedEvents = updatedEvents.map(e => ({
-                                id: e.id,
-                                title: e.title,
-                                start: e.start,
-                                end: e.end,
-                                allDay: e.allDay,
-                                className: getClassNameFromEvent(e),
-                                extendedProps: {
-                                    instructor: e.extendedProps.instructor,
-                                    course: e.extendedProps.course,
-                                    description: e.extendedProps.description,
-                                    reminder_amount: e.extendedProps.reminder_amount || null,
-                                    reminder_enabled: e.extendedProps.reminder_enabled || false,
-                                    reminder_unit: e.extendedProps.reminder_unit || null,
-                                },
-                            }));
-                            saveCalendarDirectly(updatedEvents, courseId);
-                        } else {
-                            updatedEvents = updatedEvents.filter(e => {
-                                return e.extendedProps?.course == null;
-                            });
-                            updatedEvents = updatedEvents.map(e => ({
-                                id: e.id,
-                                title: e.title,
-                                start: e.start,
-                                end: e.end,
-                                allDay: e.allDay,
-                                className: getClassNameFromEvent(e),
-                                extendedProps: {
-                                    instructor: e.extendedProps.instructor,
-                                    course: e.extendedProps.course,
-                                    description: e.extendedProps.description,
-                                    reminder_amount: e.extendedProps.reminder_amount || null,
-                                    reminder_enabled: e.extendedProps.reminder_enabled || false,
-                                    reminder_unit: e.extendedProps.reminder_unit || null,
-                                },
-                            }));
-                            saveCalendarDirectly(updatedEvents, null, 'update', info.event.id);
-                        }
+                    // Drag and resize ask for confirmation and offer an undo, so an
+                    // accidental drag no longer reschedules a lesson unnoticed.
+                    eventDrop: function (info) {
+                        return confirmAndSaveMove(info);
                     },
 
-                    eventResize: async function (info) {
-                        const event = info.event;
-                        const courseId = event.extendedProps?.course;
-
-                        // global events require association.events.update
-                        if (!canPerformAction(courseId ? 'association.courses.update' : 'association.events.update')) {
-                            info.revert?.();
-                            toast.error('Non hai i permessi per modificare gli eventi.');
-                            return;
-                        }
-
-                        let updatedEvents = calendar.getEvents();
-                        if (courseId) {
-                            updatedEvents = updatedEvents.filter(e => {
-                                return e.extendedProps?.course == courseId;
-                            });
-                            updatedEvents = updatedEvents.map(e => ({
-                                id: e.id,
-                                title: e.title,
-                                start: e.start,
-                                end: e.end,
-                                allDay: e.allDay,
-                                className: getClassNameFromEvent(e),
-                                extendedProps: {
-                                    instructor: e.extendedProps.instructor,
-                                    course: e.extendedProps.course,
-                                    description: e.extendedProps.description,
-                                    reminder_amount: e.extendedProps.reminder_amount || null,
-                                    reminder_enabled: e.extendedProps.reminder_enabled || false,
-                                    reminder_unit: e.extendedProps.reminder_unit || null,
-                                },
-                            }));
-                            saveCalendarDirectly(updatedEvents, courseId);
-                        } else {
-                            updatedEvents = updatedEvents.filter(e => {
-                                return e.extendedProps?.course == null;
-                            });
-                            updatedEvents = updatedEvents.map(e => ({
-                                id: e.id,
-                                title: e.title,
-                                start: e.start,
-                                end: e.end,
-                                allDay: e.allDay,
-                                className: getClassNameFromEvent(e),
-                                extendedProps: {
-                                    instructor: e.extendedProps.instructor,
-                                    course: e.extendedProps.course,
-                                    description: e.extendedProps.description,
-                                    reminder_amount: e.extendedProps.reminder_amount || null,
-                                    reminder_enabled: e.extendedProps.reminder_enabled || false,
-                                    reminder_unit: e.extendedProps.reminder_unit || null,
-                                },
-                            }));
-                            saveCalendarDirectly(updatedEvents, null, 'update', info.event.id);
-                        }
+                    eventResize: function (info) {
+                        return confirmAndSaveMove(info);
                     },
 
                     eventResizeStop: async function (info) {
@@ -565,8 +567,7 @@
                                         return {
                                             id: e.id,
                                             title: data.detail?.event_title,
-                                            start: e.start,
-                                            end: e.end,
+                                            ...editedSlot(e, data.detail),
                                             allDay: e.allDay,
                                             className: data.detail?.color,
                                             extendedProps: {
@@ -609,8 +610,7 @@
                                         return {
                                             id: e.id,
                                             title: data.detail?.event_title,
-                                            start: e.start,
-                                            end: e.end,
+                                            ...editedSlot(e, data.detail),
                                             allDay: e.allDay,
                                             className: data.detail?.color,
                                             extendedProps: {
@@ -709,6 +709,13 @@
                             var desc = info.event.extendedProps.description;
                             if (desc.length > 80) desc = desc.substring(0, 80) + '…';
                             tooltipText += '\n' + desc;
+                        }
+                        // Screen readers get the date too, not only the time and title.
+                        if (info.event.start) {
+                            el.setAttribute(
+                                'aria-label',
+                                `${formatEventSlot(info.event.start, info.event.end, {allDay: info.event.allDay})} — ${info.event.title}`
+                            );
                         }
                         el.setAttribute('data-toggle', 'tooltip');
                         el.setAttribute('data-original-title', tooltipText);
