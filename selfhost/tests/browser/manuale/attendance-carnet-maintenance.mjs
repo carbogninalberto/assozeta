@@ -143,7 +143,7 @@ await scenario({id, actions: async scenarioContext => {
         proof('denials_preserve_state', true);
         await page.goto(input.origin + courseUrl + '/attendance');
         expect((await get(`course/${input.course_id}/attendees`)).events[0].attendees).toEqual([]);
-        const deletion = page.locator('.timeline-item').filter({hasText: event.title}).locator('a.btn-light-danger');
+        const deletion = page.locator('.timeline-item').filter({hasText: event.title}).getByRole('button', {name: /^Elimina dal registro la lezione del /});
         await deletion.click(); popup = page.locator('.swal2-popup');
         await expect(popup).toContainText('Desideri eliminare la data dal registro presenze?');
         await take('attendance-empty-date-delete-cancel', page, popup);
