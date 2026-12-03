@@ -14,7 +14,7 @@ await scenario({id, actions: async ({page, api, open, actor, input, capture, rep
         const persona = () => json(`personas/${uid}/info`), original = await persona();
         expect(original.sport_association).toBe(input.association_id);
         const originalOthers = (await json('personas/list?pagination[perpage]=100')).data.filter(row => row.associate_id !== uid);
-        const documentCode = 'BNCGLI96C50H501J', previousCode = 'BNCGLI96C50H501A';
+        const documentCode = 'BNCGLI96C50H501Q', previousCode = 'BNCGLI96C50H501A';
         const patch = async data => {const response = await api(`personas/${uid}/update`, {method: 'PATCH', data});
             expect(response.status()).toBe(200); return response.json();};
         const facts = {}, proof = (key, value) => {expect(value, key).toEqual(spec.outcome.expected[key]); facts[key] = value;};
