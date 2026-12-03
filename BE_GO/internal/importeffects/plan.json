@@ -8048,6 +8048,22 @@
      "auto_now_add": false
     },
     {
+     "name": "preregistered_at",
+     "attname": "preregistered_at",
+     "column": "preregistered_at",
+     "null": true,
+     "db_type": "timestamp with time zone",
+     "default": {
+      "kind": "none"
+     },
+     "type": "DateTimeField",
+     "primary_key": false,
+     "kind": "datetime",
+     "parsed": true,
+     "auto_now": false,
+     "auto_now_add": false
+    },
+    {
      "name": "start_date",
      "attname": "start_date",
      "column": "start_date",

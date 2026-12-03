@@ -2984,9 +2984,9 @@
       "kind": "model_hook",
       "django": {
         "file": "BE/application/models/subscriptions_models.py",
-        "line": 365,
+        "line": 366,
         "symbol": "Subscription.save",
-        "sha256": "348705bf0908ccd489167eb26c4975dc51ddfd77d82d7699f7cc1dbf69c17c7c"
+        "sha256": "64b1bd5c2f57d2b24cf2601bcc96b577ae00172466c0352e6e2ff08a1c5ca6ed"
       },
       "source_present": true,
       "declaration": {
@@ -3056,130 +3056,130 @@
       ],
       "evidence": [
         {
-          "command": "python tools/go-migration/family.py run celery-routes-a --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run celery-routes-a --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/celery-routes-a-http-sweep-final-3/results.json",
-          "receipt_sha256": "3bbc773109e4190122d2bcb3b930184cf0f988a937a7c8e3480536eef8f71f68",
+          "artifact": "quality-reports/go-migration/celery-routes-a-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "fb2f84075a2ef0cfeac37e67942a93ec09c36e88030fb9af8e7cbbe1d05b6b9b",
           "scope": "HTTP family celery-routes-a: 93/93 cases on native Django and native Go, 93/93 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run document-render --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run document-render --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/document-render-http-sweep-final-3/results.json",
-          "receipt_sha256": "3e6a69c7451b32790c3e1d75990b221b187964dd8fb238e3a753cf4d084465dd",
-          "scope": "HTTP family document-render: 241/241 cases on native Django and native Go, 241/241 on Caddy /api/v1 and /api/v2."
+          "artifact": "quality-reports/go-migration/document-render-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "45ae2892a20e327db5e293b8536ab9b584b32587eb030f5769952662091a2ce3",
+          "scope": "HTTP family document-render: 253/253 cases on native Django and native Go, 253/253 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run documents-writes --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run documents-writes --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/documents-writes-http-sweep-final-3/results.json",
-          "receipt_sha256": "b8ebcc5eebe6c9f772ddaa81c508e4ef71b1bce9cb97bbec61e5329f945a89e5",
-          "scope": "HTTP family documents-writes: 171/171 cases on native Django and native Go, 171/171 on Caddy /api/v1 and /api/v2."
+          "artifact": "quality-reports/go-migration/documents-writes-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "c7c27ed96a4a857bdb45daf118b04de2849dfc76a9f436ebb8a29aae26db4fdc",
+          "scope": "HTTP family documents-writes: 194/194 cases on native Django and native Go, 194/194 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run router-persona-subscriptions --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run router-persona-subscriptions --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/router-persona-subscriptions-http-sweep-final-3/results.json",
-          "receipt_sha256": "c51e5890848230c094e289a57a307d84de7f709741c804333a2e08ea47d1013e",
+          "artifact": "quality-reports/go-migration/router-persona-subscriptions-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "fd849c68627a960684fe80df4b27946742036a1ea49165f858c0178d65dfbb73",
           "scope": "HTTP family router-persona-subscriptions: 94/94 cases on native Django and native Go, 94/94 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run subscription-approve --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run subscription-approve --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/subscription-approve-http-sweep-final-3/results.json",
-          "receipt_sha256": "50d0bf4a6507ce1f69ce7d7aa0c6436659c73cd4cd4820eb70ab2f820e7033e6",
+          "artifact": "quality-reports/go-migration/subscription-approve-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "b09c5594833dc59a3d87a4b0306034ba92da3a0b2236425f6d44acb7c2f283fe",
           "scope": "HTTP family subscription-approve: 27/27 cases on native Django and native Go, 27/27 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run subscription-create --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run subscription-create --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/subscription-create-http-sweep-final-3/results.json",
-          "receipt_sha256": "32d5b4263d23fba58c1b6b99d5e5487676fe0c4ee80a6eac896fd54b2b5f7360",
-          "scope": "HTTP family subscription-create: 212/212 cases on native Django and native Go, 212/212 on Caddy /api/v1 and /api/v2."
+          "artifact": "quality-reports/go-migration/subscription-create-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "82ac8935f4218c6d7a7cfff1783c80153063c5a5cd1bb94cacbdc99b8b4fcbb2",
+          "scope": "HTTP family subscription-create: 264/264 cases on native Django and native Go, 264/264 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run subscription-lifecycle --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run subscription-lifecycle --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/subscription-lifecycle-http-sweep-final-3/results.json",
-          "receipt_sha256": "49fc9674a4de5c36bb9953a7cb07a88160f835b16241cd0c00f73fc7546649e1",
-          "scope": "HTTP family subscription-lifecycle: 74/74 cases on native Django and native Go, 74/74 on Caddy /api/v1 and /api/v2."
+          "artifact": "quality-reports/go-migration/subscription-lifecycle-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "4f03822371794b6f51ca3e89697fead4d56b25e055085b6ec55a9dc0f6fec414",
+          "scope": "HTTP family subscription-lifecycle: 77/77 cases on native Django and native Go, 77/77 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run subscription-medical --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run subscription-medical --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/subscription-medical-http-sweep-final-3/results.json",
-          "receipt_sha256": "9aba2d72c1b737d1bc73fcd80089d974d8fe02f43e80576ab23adc7c12e0ff66",
-          "scope": "HTTP family subscription-medical: 135/135 cases on native Django and native Go, 135/135 on Caddy /api/v1 and /api/v2."
+          "artifact": "quality-reports/go-migration/subscription-medical-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "1efcf2f601d60f5806500b2b64f7fddfbb2c6b9160b57efd565885fb7be2667b",
+          "scope": "HTTP family subscription-medical: 137/137 cases on native Django and native Go, 137/137 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run subscription-renew --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run subscription-renew --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/subscription-renew-http-sweep-final-3/results.json",
-          "receipt_sha256": "3dd988ca29387a0e8b28eeb10d01623fbcd8f185646fc85494d70de27848506a",
-          "scope": "HTTP family subscription-renew: 131/131 cases on native Django and native Go, 131/131 on Caddy /api/v1 and /api/v2."
+          "artifact": "quality-reports/go-migration/subscription-renew-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "9f76b583141b186210f28c00c674633c8fe22a029476e7fee1ac51d88b7c28c9",
+          "scope": "HTTP family subscription-renew: 156/156 cases on native Django and native Go, 156/156 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run subscription-sign --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run subscription-sign --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/subscription-sign-http-sweep-final-3/results.json",
-          "receipt_sha256": "37e8d68a6409c69970e2b996bac0fff7ca9446377f74fe692dff490c370a723f",
-          "scope": "HTTP family subscription-sign: 47/47 cases on native Django and native Go, 47/47 on Caddy /api/v1 and /api/v2."
+          "artifact": "quality-reports/go-migration/subscription-sign-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "a55a5fbf04f804e4f1a92f0a1b453975a7ccaa9b3e6391eaac3ce6f2cdd9c77b",
+          "scope": "HTTP family subscription-sign: 48/48 cases on native Django and native Go, 48/48 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run subscription-tags --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run subscription-tags --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/subscription-tags-http-sweep-final-3/results.json",
-          "receipt_sha256": "4773be508ea1bad9ec4951c5549727a792d7f971e41f56ad87c377949857acef",
+          "artifact": "quality-reports/go-migration/subscription-tags-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "ccf8915a7af6aff0637fcf6a4bf9503a6639fc479ef8ea40a4fb6828b5e31e6a",
           "scope": "HTTP family subscription-tags: 79/79 cases on native Django and native Go, 79/79 on Caddy /api/v1 and /api/v2."
         },
         {
-          "command": "python tools/go-migration/family.py run subscription-transfer --versioned --label sweep-final-3",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "command": "python tools/go-migration/family.py run subscription-transfer --versioned --label sweep-certificate-countdown",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/subscription-transfer-http-sweep-final-3/results.json",
-          "receipt_sha256": "7696f70da7f4dd1d5b5b704f6f8ceb5f58dfafb0166efdf71faffc888de00af8",
+          "artifact": "quality-reports/go-migration/subscription-transfer-http-sweep-certificate-countdown/results.json",
+          "receipt_sha256": "e8312ad2386071958810ded45fa6dbcafa0ecd3b52cf032f016b7d6a34d1cf92",
           "scope": "HTTP family subscription-transfer: 33/33 cases on native Django and native Go, 33/33 on Caddy /api/v1 and /api/v2."
         },
         {
           "command": "python -m TESTS.adapters.go.model_hooks_process",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/sweep-final-3/process-model_hooks_process.log",
-          "receipt_sha256": "7e36115b2deeefed9658099a3275f05391855095e71ad0dc76c185913394d4bf",
-          "scope": "Process harness model_hooks_process: {\"success\": true, \"label\": \"6f8968f4-r1\", \"families\": 32, \"passed\": 32, \"required\": 29, \"problems\": []}"
+          "artifact": "quality-reports/go-migration/sweep-certificate-countdown/process-model_hooks_process.log",
+          "receipt_sha256": "08e82512ccd2414c3bea32dc246977b727843477914b8adfe1a9e2b3106b05e9",
+          "scope": "Process harness model_hooks_process: {\"success\": true, \"label\": \"30f30b31-r1\", \"families\": 32, \"passed\": 32, \"required\": 29, \"problems\": []}"
         },
         {
           "command": "python -m TESTS.adapters.go.nightly_subscriptions_worker_process",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/sweep-final-3/process-nightly_subscriptions_worker_process.log",
-          "receipt_sha256": "bb01b67d0c5ed16c2df566f9e081a2edb85b6e7b9c27a0282b1666628f111277",
+          "artifact": "quality-reports/go-migration/sweep-certificate-countdown/process-nightly_subscriptions_worker_process.log",
+          "receipt_sha256": "8533039aabb4b0ab5aa4df871d1d930b59be0e4195684a061dbc90b5b27ecbb1",
           "scope": "Process harness nightly_subscriptions_worker_process: {\"success\": true, \"scope\": \"Native clear_deleted_subscription and auto_archive_subscription workers on actual Django-created current schema.\\n\\nPrivate PostgreSQL and a private MinIO (the S3 default storage of the\\nsignature objects). Each seed is first processed by the actual Django task\\nwith the "
         },
         {
           "command": "python -m TESTS.adapters.go.celery_consumer_import_process",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/sweep-final-3/process-celery_consumer_import_process.log",
-          "receipt_sha256": "f6304b2bf5ca6ee3e7f525487be6ad66fa808266bfbaf214ced2831cac52ba08",
-          "scope": "Process harness celery_consumer_import_process: {\"success\": true, \"minio\": {\"image\": \"ghcr.io/carbogninalberto/minio:RELEASE.2025-04-22T22-12-26Z-assozeta.1@sha256:8d35f39307b12cbc9ba3eedd26587d77ab30c21c3e904aee552df8b17b600389\", \"container\": \"az-instance-logo-minio-98ceab6e7d1f\", \"owned\": true}, \"plan_current\": true, \"binary_sha256\": \"666bdf180"
+          "artifact": "quality-reports/go-migration/sweep-certificate-countdown/process-celery_consumer_import_process.log",
+          "receipt_sha256": "6bebb0578d03d5f900b25453e8b78c31759610caaa65d9214f288af35b1d1816",
+          "scope": "Process harness celery_consumer_import_process: {\"success\": true, \"minio\": {\"image\": \"ghcr.io/carbogninalberto/minio:RELEASE.2025-04-22T22-12-26Z-assozeta.1@sha256:8d35f39307b12cbc9ba3eedd26587d77ab30c21c3e904aee552df8b17b600389\", \"container\": \"az-instance-logo-minio-6b5d2ff2063b\", \"owned\": true}, \"plan_current\": true, \"binary_sha256\": \"33b28918f"
         },
         {
           "command": "python TESTS/adapters/django/accounts.py",
-          "revision": "6f8968f4534f75853e535517e2445f44a7723b3c",
+          "revision": "30f30b31a3d244c8381aafcad48bfa0524335f02",
           "result": "passed",
-          "artifact": "quality-reports/go-migration/ledger-verified-r8/accounts/1-results.json",
+          "artifact": "quality-reports/go-migration/ledger-verified-certificate-countdown/accounts/1-results.json",
           "receipt_sha256": "2db50979fdbda43dc8da86319a1ff5ebd446dbf6c40c1f1a2f71fc8262ea6a7e",
           "scope": "accounts harness: success=True."
         }
@@ -3193,7 +3193,23 @@
         "Implementing evidence: 36 real private-schema Subscription.save calls verify exact fields plus date-change audits/direct indexes for duration modes 0/1/2/3/4/5/99, existing dates, leap-year clamp, custom ends, offset and naive creation timestamps. Invalid calendar validation with existing dates changes no managed rows. Modes 4/5 leave missing dates NULL; custom equality may produce end before creation-based start.",
         "Implementing evidence: Go unit tests additionally verify cancellation and no pointer aliasing. The Go component computes dates only; actual write/audit and lifecycle parity are not established by these calculations.",
         "Implementing evidence: passed: 329 cases (293 ranges, 36 saves) (quality-reports/go-migration/subscription-dates/results.json)",
-        "Implementing evidence: passed: 87 Go tests (render goldens regenerated byte-identical from current Django templates, SMTP transcripts, subscription dates) (quality-reports/go-migration/ledger-refresh-go-tests/results.json)"
+        "Implementing evidence: passed: 87 Go tests (render goldens regenerated byte-identical from current Django templates, SMTP transcripts, subscription dates) (quality-reports/go-migration/ledger-refresh-go-tests/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/celery-routes-a-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/document-render-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/documents-writes-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/router-persona-subscriptions-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/subscription-approve-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/subscription-create-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/subscription-lifecycle-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/subscription-medical-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/subscription-renew-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/subscription-sign-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/subscription-tags-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/subscription-transfer-http-sweep-final-3/results.json)",
+        "Implementing evidence: passed (quality-reports/go-migration/sweep-final-3/process-model_hooks_process.log)",
+        "Implementing evidence: passed (quality-reports/go-migration/sweep-final-3/process-nightly_subscriptions_worker_process.log)",
+        "Implementing evidence: passed (quality-reports/go-migration/sweep-final-3/process-celery_consumer_import_process.log)",
+        "Implementing evidence: passed (quality-reports/go-migration/ledger-verified-r8/accounts/1-results.json)"
       ]
     },
     {

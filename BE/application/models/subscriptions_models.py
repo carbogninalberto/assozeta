@@ -3,7 +3,7 @@ import base64
 import binascii
 import posixpath
 import logging
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 
@@ -284,6 +284,7 @@ class Subscription(GroupModelMixin):
     medical = models.ForeignKey(MedicalCertificate, on_delete=models.SET_NULL, null=True)
     status_flag = models.PositiveSmallIntegerField(choices=STATUS_FLAG, default=1)
     creation_date = models.DateTimeField(default=timezone.now)
+    preregistered_at = models.DateTimeField(null=True, editable=False)
     # default to the creation date
     start_date = models.DateField(null=True)
     # default 1 year from the creation date
@@ -510,21 +511,32 @@ class Subscription(GroupModelMixin):
             current = timezone.make_aware(current, ROME_TIMEZONE)
         return current.astimezone(ROME_TIMEZONE).date()
 
+    def _sixth_birthday(self):
+        born = self.associate.born_date
+        if isinstance(born, str):
+            try:
+                born = date.fromisoformat(born)
+            except ValueError:
+                return None
+        return born + relativedelta(years=6) if born else None
+
     def get_missing_medical_days(self):
         today = self._medical_today()
-        creation_date = self.creation_date
+        creation_date = self.preregistered_at or self.creation_date
         if timezone.is_naive(creation_date):
             creation_date = timezone.make_aware(creation_date, ROME_TIMEZONE)
         enrollment_date = creation_date.astimezone(ROME_TIMEZONE).date()
-        return max((today - enrollment_date).days, 0)
+        required_from = max(enrollment_date, self._sixth_birthday() or enrollment_date)
+        return max((today - required_from).days, 0)
 
     def get_missing_medical_label(self):
         return f"Mancante da {self._days_text(self.get_missing_medical_days())}"
 
     def get_plain_medical_label(self):
         today = self._medical_today()
-        if self.get_age() < 6:
-            remaining_days = self.associate.calculate_days_to_age()
+        birthday = self._sixth_birthday()
+        if birthday is None or today < birthday:
+            remaining_days = (birthday - today).days if birthday else 0
             return f"Esente per {self._days_text(remaining_days)}"
         elif self.medical is None or self.medical.expiration_date is None:
             return self.get_missing_medical_label()
@@ -539,8 +551,9 @@ class Subscription(GroupModelMixin):
         if self.medical is not None and self.medical.competitive_medical_certificate:
             ag_tag = '<span class="badge badge-info ml-1" title="Certificato Medico Agonistico">AG</span>'
 
-        if self.get_age() < 6:
-            remaining_days = self.associate.calculate_days_to_age()
+        birthday = self._sixth_birthday()
+        if birthday is None or today < birthday:
+            remaining_days = (birthday - today).days if birthday else 0
             return f"<span class=\"text-success font-weight-boldest\">Esente per {self._days_text(remaining_days)}</span>{ag_tag}"
         elif self.medical is None or self.medical.expiration_date is None:
             return f'<span class="text-warning font-weight-boldest">{self.get_missing_medical_label()}</span>{ag_tag}'

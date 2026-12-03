@@ -92,7 +92,7 @@ func (t *courseSubscriptionTransaction) associates(ctx context.Context, ids []st
 // manager) with their medical certificate and associate.
 func (t *courseSubscriptionTransaction) People(ctx context.Context, ids []string) (map[string]domain.CourseSubscriptionPerson, error) {
 	rows := []domain.CourseSubscriptionPerson{}
-	if err := t.tx.SelectContext(ctx, &rows, `SELECT s.subscription_id, s.start_date, s.end_date, s.creation_date, s.medical_id,
+	if err := t.tx.SelectContext(ctx, &rows, `SELECT s.subscription_id, s.start_date, s.end_date, s.creation_date, s.preregistered_at, s.medical_id,
  m.expiration_date, m.competitive_medical_certificate, s.associate_id FROM application_subscription s
  LEFT JOIN application_medicalcertificate m ON m.medical_id=s.medical_id WHERE s.subscription_id=ANY($1::uuid[])`, ids); err != nil {
 		return nil, err

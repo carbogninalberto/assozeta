@@ -2724,6 +2724,11 @@
      "kind": "datetime"
     },
     {
+     "key": "preregistered_at",
+     "column": "preregistered_at",
+     "kind": "datetime"
+    },
+    {
      "key": "start_date",
      "column": "start_date",
      "kind": "date"
@@ -2811,7 +2816,7 @@
    "pk": "subscription_id",
    "pk_kind": "uuid",
    "query": {
-    "sql": "SELECT \"application_subscription\".\"subscription_id\", \"application_subscription\".\"sport_association_id\", \"application_subscription\".\"associate_id\", \"application_subscription\".\"supplier_id\", \"application_subscription\".\"instructor_id\", \"application_subscription\".\"custom_data\", \"application_subscription\".\"additional_fields\", \"application_subscription\".\"user_id\", \"application_subscription\".\"type\", \"application_subscription\".\"role\", \"application_subscription\".\"acceptance_date\", \"application_subscription\".\"resignation_date\", \"application_subscription\".\"medical_id\", \"application_subscription\".\"status_flag\", \"application_subscription\".\"creation_date\", \"application_subscription\".\"start_date\", \"application_subscription\".\"end_date\", \"application_subscription\".\"signature_url\", \"application_subscription\".\"signature_storage_key\", \"application_subscription\".\"document_pdf_id\", \"application_subscription\".\"payment_id\", \"application_subscription\".\"archived\", \"application_subscription\".\"draft\", \"application_subscription\".\"trial\", \"application_subscription\".\"meta\", \"application_subscription\".\"subscription_number\", \"application_subscription\".\"subscription_type\", \"application_subscription\".\"group_id\", \"application_subscription\".\"deleted\", \"application_subscription\".\"competitive\", \"application_subscription\".\"notes\" FROM \"application_subscription\" WHERE \"application_subscription\".\"sport_association_id\" = %s",
+    "sql": "SELECT \"application_subscription\".\"subscription_id\", \"application_subscription\".\"sport_association_id\", \"application_subscription\".\"associate_id\", \"application_subscription\".\"supplier_id\", \"application_subscription\".\"instructor_id\", \"application_subscription\".\"custom_data\", \"application_subscription\".\"additional_fields\", \"application_subscription\".\"user_id\", \"application_subscription\".\"type\", \"application_subscription\".\"role\", \"application_subscription\".\"acceptance_date\", \"application_subscription\".\"resignation_date\", \"application_subscription\".\"medical_id\", \"application_subscription\".\"status_flag\", \"application_subscription\".\"creation_date\", \"application_subscription\".\"preregistered_at\", \"application_subscription\".\"start_date\", \"application_subscription\".\"end_date\", \"application_subscription\".\"signature_url\", \"application_subscription\".\"signature_storage_key\", \"application_subscription\".\"document_pdf_id\", \"application_subscription\".\"payment_id\", \"application_subscription\".\"archived\", \"application_subscription\".\"draft\", \"application_subscription\".\"trial\", \"application_subscription\".\"meta\", \"application_subscription\".\"subscription_number\", \"application_subscription\".\"subscription_type\", \"application_subscription\".\"group_id\", \"application_subscription\".\"deleted\", \"application_subscription\".\"competitive\", \"application_subscription\".\"notes\" FROM \"application_subscription\" WHERE \"application_subscription\".\"sport_association_id\" = %s",
     "params": [
      {
       "symbol": "association"
@@ -2834,6 +2839,7 @@
     "medical_id",
     "status_flag",
     "creation_date",
+    "preregistered_at",
     "start_date",
     "end_date",
     "signature_url",
@@ -6522,7 +6528,7 @@
    ]
   },
   "signatures": {
-   "sql": "SELECT \"application_subscription\".\"subscription_id\", \"application_subscription\".\"sport_association_id\", \"application_subscription\".\"associate_id\", \"application_subscription\".\"supplier_id\", \"application_subscription\".\"instructor_id\", \"application_subscription\".\"custom_data\", \"application_subscription\".\"additional_fields\", \"application_subscription\".\"user_id\", \"application_subscription\".\"type\", \"application_subscription\".\"role\", \"application_subscription\".\"acceptance_date\", \"application_subscription\".\"resignation_date\", \"application_subscription\".\"medical_id\", \"application_subscription\".\"status_flag\", \"application_subscription\".\"creation_date\", \"application_subscription\".\"start_date\", \"application_subscription\".\"end_date\", \"application_subscription\".\"signature_url\", \"application_subscription\".\"signature_storage_key\", \"application_subscription\".\"document_pdf_id\", \"application_subscription\".\"payment_id\", \"application_subscription\".\"archived\", \"application_subscription\".\"draft\", \"application_subscription\".\"trial\", \"application_subscription\".\"meta\", \"application_subscription\".\"subscription_number\", \"application_subscription\".\"subscription_type\", \"application_subscription\".\"group_id\", \"application_subscription\".\"deleted\", \"application_subscription\".\"competitive\", \"application_subscription\".\"notes\" FROM \"application_subscription\" WHERE (\"application_subscription\".\"sport_association_id\" = %s AND NOT (\"application_subscription\".\"signature_storage_key\" IS NULL) AND NOT (\"application_subscription\".\"signature_storage_key\" = %s AND \"application_subscription\".\"signature_storage_key\" IS NOT NULL))",
+   "sql": "SELECT \"application_subscription\".\"subscription_id\", \"application_subscription\".\"sport_association_id\", \"application_subscription\".\"associate_id\", \"application_subscription\".\"supplier_id\", \"application_subscription\".\"instructor_id\", \"application_subscription\".\"custom_data\", \"application_subscription\".\"additional_fields\", \"application_subscription\".\"user_id\", \"application_subscription\".\"type\", \"application_subscription\".\"role\", \"application_subscription\".\"acceptance_date\", \"application_subscription\".\"resignation_date\", \"application_subscription\".\"medical_id\", \"application_subscription\".\"status_flag\", \"application_subscription\".\"creation_date\", \"application_subscription\".\"preregistered_at\", \"application_subscription\".\"start_date\", \"application_subscription\".\"end_date\", \"application_subscription\".\"signature_url\", \"application_subscription\".\"signature_storage_key\", \"application_subscription\".\"document_pdf_id\", \"application_subscription\".\"payment_id\", \"application_subscription\".\"archived\", \"application_subscription\".\"draft\", \"application_subscription\".\"trial\", \"application_subscription\".\"meta\", \"application_subscription\".\"subscription_number\", \"application_subscription\".\"subscription_type\", \"application_subscription\".\"group_id\", \"application_subscription\".\"deleted\", \"application_subscription\".\"competitive\", \"application_subscription\".\"notes\" FROM \"application_subscription\" WHERE (\"application_subscription\".\"sport_association_id\" = %s AND NOT (\"application_subscription\".\"signature_storage_key\" IS NULL) AND NOT (\"application_subscription\".\"signature_storage_key\" = %s AND \"application_subscription\".\"signature_storage_key\" IS NOT NULL))",
    "params": [
     {
      "symbol": "association"
@@ -6562,6 +6568,7 @@
    "medical_id",
    "status_flag",
    "creation_date",
+   "preregistered_at",
    "start_date",
    "end_date",
    "signature_url",

@@ -88,6 +88,7 @@ type SubscriptionReadsRow struct {
 	MedicalID           *string    `db:"medical_id"`
 	StatusFlag          int        `db:"status_flag"`
 	CreationDate        time.Time  `db:"creation_date"`
+	PreregisteredAt     *time.Time `db:"preregistered_at"`
 	StartDate           *time.Time `db:"start_date"`
 	EndDate             *time.Time `db:"end_date"`
 	SignatureURL        *string    `db:"signature_url"`
