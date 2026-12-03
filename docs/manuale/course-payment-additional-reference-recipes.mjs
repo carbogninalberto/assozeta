@@ -18,7 +18,7 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "UI/src/components/eventgenerator/EventGenerator.svelte": "ce771bd5b1543d294f59094218cabe6a19ac15571e92de91dd12210eb7738af9",
     "UI/src/components/eventgenerator/RateElement.svelte": "fb5f41fdcd81fa3a2628ba8e5031f895542b21614e7587ada586cf711192f77b",
     "UI/src/routes/profile/sections/Settings.svelte": "179d468f2f29f59162d9b722a0e4ee376cad5a633e6d53cbafd55b84594fac7f",
-    "UI/src/routes/association/course/overview/components/Calendar.svelte": "5cdbdd7e450b7ccbcc87eee2349be0b156e9bdb2b79f79f750da99656fb6224e",
+    "UI/src/routes/association/course/overview/components/Calendar.svelte": "4fdc41529ad44f3acc14e4e5cb45a11aea61b73c754339322a92c24202850fa7",
     "UI/src/routes/association/course/overview/components/modals/EditCalendarEvent.svelte": "9e524c5317b89a1c86c0d5153ba07b9286c9acbb560cef636324d302905819d3",
     "UI/src/routes/accounting/payment/PaymentList.svelte": "af2fa84c061ce9d1432055c00e8e4fd50c1fee04d94e621e50129fa39a034ea1",
     "UI/src/routes/accounting/payment/modals/AddEditModal.svelte": "8fff9e89e120763222c84a080c2ffb34df98f3797747add355a7f026a3da3ba4",

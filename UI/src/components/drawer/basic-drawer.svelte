@@ -8,6 +8,7 @@
     import {X} from 'phosphor-svelte';
     import {onMount, onDestroy, createEventDispatcher} from 'svelte';
     import {fly} from 'svelte/transition';
+    import {closeOnRouteChange} from './drawerRoute.js';
 
     const focusableSelector = [
         'a[href]',
@@ -171,15 +172,22 @@
         isCompactViewport = window.innerWidth < 920;
     }
 
+    let stopRouteWatch;
+
     onMount(() => {
         document.addEventListener('keydown', handleKeydown);
         updateViewportState();
         window.addEventListener('resize', updateViewportState);
+        // Drawers are often mounted outside the routed page: leaving the page closes them.
+        stopRouteWatch = closeOnRouteChange(() => {
+            if (isOpen) close();
+        });
     });
 
     onDestroy(() => {
         document.removeEventListener('keydown', handleKeydown);
         window.removeEventListener('resize', updateViewportState);
+        stopRouteWatch?.();
         releaseScrollLock?.();
     });
 

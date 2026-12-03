@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createUserContextLoader} from './userContext.js';
+import {createUserContextLoader, hasUsableUserContext, readStoredPermissions} from './userContext.js';
 const deferred = () => {let resolve;const promise=new Promise(done=>resolve=done);return {promise,resolve};};
 const store = value => ({value,set(next){this.value=next;}});
 function fixture(accountRole='association') {
@@ -48,4 +48,19 @@ for(const role of ['administrator','athlete'])test(`${role} clears tenant permis
     assert.equal(f.calls().billingCalls,0);
     assert.equal(f.state.role.value,role);
     assert.deepEqual(f.state.permissions.value,[]);
+});
+test('an association identity without permissions is reloaded', () => {
+    const userData = {user_id: 'selected-account'};
+    assert.equal(hasUsableUserContext({userData, role: 'association', permissions: []}), false);
+    assert.equal(hasUsableUserContext({userData, role: 'association', permissions: null}), false);
+    assert.equal(hasUsableUserContext({userData, role: 'association', permissions: ['association.dashboard.read']}), true);
+    assert.equal(hasUsableUserContext({userData, role: 'athlete', permissions: []}), true);
+    assert.equal(hasUsableUserContext({userData: null, role: 'association', permissions: ['x']}), false);
+    assert.equal(hasUsableUserContext({userData, role: null, permissions: ['x']}), false);
+});
+test('stored permissions tolerate missing or malformed values', () => {
+    const storage = value => ({getItem: () => value});
+    assert.deepEqual(readStoredPermissions(storage(null)), []);
+    assert.deepEqual(readStoredPermissions(storage('not json')), []);
+    assert.deepEqual(readStoredPermissions(storage('["a"]')), ['a']);
 });

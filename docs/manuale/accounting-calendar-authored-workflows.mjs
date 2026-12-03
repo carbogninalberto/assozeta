@@ -735,7 +735,7 @@ export const accountingCalendarAuthoredWorkflows = Object.freeze({
       },
       {
         "id": "global-event-edit-title-description-and-fixed-dates",
-        "caption": "Modifica del nome e della descrizione con le date disattivate"
+        "caption": "Modifica del nome e della descrizione con gli orari invariati"
       },
       {
         "id": "updated-global-event-persists-after-reload",
