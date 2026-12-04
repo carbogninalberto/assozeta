@@ -22,7 +22,7 @@ const reviewed = {
   "BE/instance/remote_backups.py": "d930d4ce634f0df806f54e19ac28f162a0a136bdb5dee1eb7f673703b543d46b",
   "UI/src/routes/profile/sections/InstanceBackups.svelte": "e6f9910c9cf0de669923062e1f715adf568fa524f807aca25384a3712fb12e65",
   "UI/src/routes/profile/sections/DataImport.svelte": "2e2728ba41e82651a2bdbfc621ff84689d550b81dab9d443e3004886aa76b205",
-  "UI/src/routes/profile/sections/SelfInstance.svelte": "d1e07d79d3728bb1900854b627da40540c9f7869ecd7dd663cc8ae4cda1255e7",
+  "UI/src/routes/profile/sections/SelfInstance.svelte": "ee796c1019e8c4453713640cbfb9f8fd1e514d66d8ceacbbdf4e822840201576",
   "BE/instance/models.py": "9784f1d47f14425c2423037c2e2ae0a56df3bb9b9c4e7389baefd273b674e207"
 };
 const contracts = [

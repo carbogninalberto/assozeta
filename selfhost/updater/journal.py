@@ -70,6 +70,8 @@ class Journal:
                 keys = ('actor_id', 'enabled')
             elif request.get('kind') == 'runtime_switch':
                 keys = ('actor_id', 'target', 'expected_generation')
+            elif request.get('kind') == 'storage_switch':
+                keys = ('actor_id', 'target')
             else:
                 keys = ('actor_id', 'release_id', 'tag')
             if record.get('kind', 'update') != request.get('kind', 'update') or any(record[key] != request[key] for key in keys):
@@ -131,6 +133,11 @@ class Journal:
         with self.connect() as db:
             return [json.loads(row[0]) for row in db.execute(query + ' ORDER BY rowid DESC', statuses)]
 
+    def find_request(self, request_id):
+        with self.connect() as db:
+            row = db.execute('SELECT record FROM operations WHERE request_id=?', (request_id,)).fetchone()
+        return json.loads(row[0]) if row else None
+
     def interrupt_running(self):
         for record in self.records():
             if record['status'] == 'running' and record.get('kind') == 'backup':
@@ -157,6 +164,13 @@ class Journal:
                 self.update(record['id'], status='failed', stage='failed', interrupted_at=now(),
                             error='La modifica delle attività in background su Go è stata interrotta.',
                             recovery='Se l’app non torna disponibile, esegui ./bin/assozeta restart dal server.')
+            elif record['status'] == 'running' and record.get('kind') == 'storage_switch':
+                # The installed CLI leaves the source authoritative before its
+                # final atomic configuration write. Server startup reconciles
+                # the destination first and uses this fallback only if needed.
+                self.update(record['id'], status='failed', stage='failed', interrupted_at=now(),
+                            error='Il cambio di storage è stato interrotto.',
+                            recovery='Controlla lo storage attivo e riprova il cambio.')
             elif record['status'] == 'running' and record.get('kind') not in ('restart', 'runtime_switch'):
                 self.update(record['id'], status='recovery_required', stage='recovery_required',
                             interrupted_at=now(), failed_stage=record['stage'],

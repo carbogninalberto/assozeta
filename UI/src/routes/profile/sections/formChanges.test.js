@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {parse, compile} from 'svelte/compiler';
+import {nextStorageRequest, operationForRequest, storageFailure, storageSwitchBody} from './storageSwitch.js';
 
 // Run the actual component script and its reactive statements with API/store
 // boundaries mocked. This exercises save outcomes without touching an account.
@@ -297,4 +298,31 @@ test('integration saves disable updates and unsaved integration fields propagate
     f.run("integrationChanges = false; integrationBusy = true; reviewing = {tag: '1.0.4'}; requestId = 'fixture'; request = async () => {throw new Error('Update must not start');}");f.flush();
     await f.run('startUpdate()');
     assert.equal(f.run('starting'), false);
+});
+
+test('storage ambiguity retains the request id and a retry reuses it', async () => {
+    const f = form('InstanceStorage', {
+        uuidv4: () => 'storage-request',
+        nextStorageRequest,
+        operationForRequest,
+        storageFailure,
+        storageSwitchBody,
+    });
+    f.context.requests = [];
+    f.run("request = async (path, options) => {requests.push({path, ...options}); throw new Error('offline');}");
+    f.run("openSwitch('garage'); password = 'owner-password'");
+    await f.run('submit()');
+    assert.equal(f.run('unresolved'), true);
+    assert.equal(f.run('pending.id'), 'storage-request');
+    assert.deepEqual(JSON.parse(f.context.requests[0].body), {
+        request_id: 'storage-request', target: 'garage', password: 'owner-password',
+    });
+
+    f.run("request = async (path, options) => {requests.push({path, ...options}); return {operation: {kind: 'storage_switch', request_id: 'storage-request', target: 'garage'}};}; password = 'owner-password'");
+    await f.run('submit()');
+    assert.equal(f.run('unresolved'), false);
+    assert.equal(f.run('pending'), null);
+    assert.deepEqual(JSON.parse(f.context.requests[1].body), {
+        request_id: 'storage-request', target: 'garage', password: 'owner-password',
+    });
 });

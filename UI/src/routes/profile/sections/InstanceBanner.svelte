@@ -62,7 +62,7 @@
         <div class="si-banner warn" role="alert">
             <span class="si-banner-icon"><WarningCircle size={26} weight="duotone" /></span>
             <div class="si-banner-text">
-                <strong>Ripristino necessario · {kindOf(recovery) === 'runtime_switch' ? operationTitle(recovery) : recovery.target_version}</strong>
+                <strong>Ripristino necessario · {['runtime_switch', 'storage_switch'].includes(kindOf(recovery)) ? operationTitle(recovery) : recovery.target_version}</strong>
                 {#if recovery.recovery}<p>{recovery.recovery}</p>{/if}
             </div>
         </div>

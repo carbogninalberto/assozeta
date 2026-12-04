@@ -7,7 +7,7 @@
     import {apiErrorMessage} from './backupPassword.js';
     import {createCompletionRefresh, mergeRunnerStatus, restartResult} from './updateStatus.js';
     import {v4 as uuidv4} from 'uuid';
-    import {SquaresFour, Archive, ArrowsClockwise, GearSix, IdentificationCard, EnvelopeSimple, Plugs, ListBullets, Robot, LinkSimple, Power, Cpu} from 'phosphor-svelte';
+    import {SquaresFour, Archive, ArrowsClockwise, GearSix, IdentificationCard, EnvelopeSimple, Plugs, ListBullets, Robot, LinkSimple, Power, Cpu, HardDrive} from 'phosphor-svelte';
     import './selfInstance.css';
     import InstanceBanner from './InstanceBanner.svelte';
     import InstanceMenu from './InstanceMenu.svelte';
@@ -21,6 +21,7 @@
     import InstanceIntegration from './InstanceIntegration.svelte';
     import BakneyPairing from './BakneyPairing.svelte';
     import InstanceRuntime from './InstanceRuntime.svelte';
+    import InstanceStorage from './InstanceStorage.svelte';
 
     export let changes = false;
     const endpoint = `${getApiHost()}/instance`;
@@ -28,7 +29,7 @@
     // Top-level tabs; settings has its own sub-sections. The URL keeps the
     // sub-section id (tab=email…) so earlier links keep working.
     const tabs = [['overview', 'Panoramica', SquaresFour], ['backups', 'Backup', Archive], ['updates', 'Aggiornamenti', ArrowsClockwise], ['settings', 'Impostazioni', GearSix]];
-    const settingsSections = [['branding', 'Identità', IdentificationCard], ['email', 'Email', EnvelopeSimple], ['integrations', 'Integrazioni', Plugs], ['audit', 'Registro modifiche', ListBullets], ['ai', 'Bot AI', Robot], ['pairing', 'Bakney', LinkSimple], ['api', 'Runtime', Cpu]];
+    const settingsSections = [['branding', 'Identità', IdentificationCard], ['email', 'Email', EnvelopeSimple], ['integrations', 'Integrazioni', Plugs], ['storage', 'Archiviazione documenti', HardDrive], ['audit', 'Registro modifiche', ListBullets], ['ai', 'Bot AI', Robot], ['pairing', 'Bakney', LinkSimple], ['api', 'Runtime', Cpu]];
     const settingsIds = settingsSections.map(([id]) => id);
     let tab = 'overview';
     let settingsSection = 'branding';
@@ -74,6 +75,8 @@
     let integrationChanges = false;
     let integrationBusy = false;
     let pairingBusy = false;
+    let storageBusy = false;
+    let storageUnresolved = false;
     let retentionBusy = false;
     let retentionMessage = '';
 
@@ -112,11 +115,11 @@
     let simulationTimer;
     const completionRefresh = createCompletionRefresh();
 
-    $: settingsDirty = {branding: logoChanges, email: emailChanges, integrations: integrationChanges, ai: aiChanges, pairing: false, api: false};
+    $: settingsDirty = {branding: logoChanges, email: emailChanges, integrations: integrationChanges, storage: false, ai: aiChanges, pairing: false, api: false};
     $: changes = aiChanges || integrationChanges || emailChanges || logoChanges;
-    $: settingsBusy = logoBusy || emailBusy || aiBusy || integrationBusy || pairingBusy || retentionBusy;
+    $: settingsBusy = logoBusy || emailBusy || aiBusy || integrationBusy || pairingBusy || storageBusy || storageUnresolved || retentionBusy;
     $: active = simulation || runner.active || (restartRequestId ? {kind: 'restart', stage: 'queued'} : null);
-    $: locked = apiUnavailable || !!active || starting;
+    $: locked = apiUnavailable || !!active || starting || storageBusy || storageUnresolved;
     $: restartBlocked = info?.mode !== 'production' ? 'Disponibile solo in produzione.'
         : changes ? 'Salva o annulla prima le modifiche.'
         : active || starting || restartRequestId ? 'C’è già un’operazione in corso.'
@@ -135,7 +138,15 @@
         : simulation || starting || restartRequestId || (runner.active && runner.active.kind !== 'runtime_switch') ? 'C’è già un’operazione in corso.' : '';
     $: backupBlocked = changes ? 'Salva o annulla prima le modifiche nelle impostazioni.'
         : apiUnavailable || !runner.available ? 'Servizio di backup non disponibile.'
+        : settingsBusy ? 'Attendi il completamento dell’operazione.'
         : runner.can_update === false && runner.reason ? runner.reason : '';
+    $: storageBlocked = apiUnavailable ? 'App non raggiungibile.'
+        : !runner.available ? 'Servizio di aggiornamento non raggiungibile.'
+        : changes ? 'Salva o annulla prima le modifiche nelle impostazioni.'
+        : active || starting ? 'C’è già un’operazione in corso.'
+        : logoBusy || emailBusy || aiBusy || integrationBusy || pairingBusy || retentionBusy || diagnosticBusy ? 'Attendi il completamento dell’operazione.'
+        : runner.storage?.can_switch === false ? runner.storage.reason || 'Cambio archivio non disponibile.'
+        : '';
 
     async function request(path, options = {}) {
         const result = await apiFetch(`${endpoint}${path}`, {method: 'GET', skipForbidden: true, ...options});
@@ -469,6 +480,10 @@
                         </div>
                         <div id="instance-settings-panel-integrations" role="tabpanel" aria-labelledby="instance-settings-integrations" hidden={settingsSection !== 'integrations'}>
                             <InstanceIntegrations {request} checks={diagnostics?.integrations || []} bind:changes={integrationChanges} bind:busy={integrationBusy} disabled={locked} onSaved={refreshIntegrations} />
+                        </div>
+                        <div id="instance-settings-panel-storage" role="tabpanel" aria-labelledby="instance-settings-storage" hidden={settingsSection !== 'storage'}>
+                            <InstanceStorage {request} {runner} disabled={locked || !!storageBlocked} blockedReason={storageBlocked}
+                                bind:busy={storageBusy} bind:unresolved={storageUnresolved} onOperation={startOperation} />
                         </div>
                         <div id="instance-settings-panel-audit" role="tabpanel" aria-labelledby="instance-settings-audit" hidden={settingsSection !== 'audit'}>
                             <div class="si-card">

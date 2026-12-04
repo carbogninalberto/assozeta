@@ -33,7 +33,7 @@ export const settingsAdditionalReviewedSources = Object.freeze({
   "UI/src/routes/profile/sections/Stripe.svelte": "75899c0eb6ed827a07b0d2ad47ea102353a25a0c575c941757a828d5c65529be",
   "UI/src/routes/profile/sections/TwoFactor.svelte": "45f92360b4bd393d80d06c7f890ca290f172d7166eb8527eb586aa8802cd2a39",
   "BE/application/views/two_fa_views.py": "51b94979b66fae4afc9f65386b0f619258c061fc608b1dd29d3dc59a071cfdf3",
-  "UI/src/routes/profile/sections/SelfInstance.svelte": "d1e07d79d3728bb1900854b627da40540c9f7869ecd7dd663cc8ae4cda1255e7",
+  "UI/src/routes/profile/sections/SelfInstance.svelte": "ee796c1019e8c4453713640cbfb9f8fd1e514d66d8ceacbbdf4e822840201576",
   "UI/src/routes/profile/sections/InstanceRuntime.svelte": "a9dd0e888538138df3dd06d838086a95b1c922e84c1c74998fc579f573967331",
   "UI/public/maintenance.html": "0e3dfe75f85e652ea693c4c2800fe3ae02e349bd996fd8b050a5802de1bd3dbe",
   "UI/src/routes/profile/sections/WhatsAppFields.svelte": "ac947ef125de6936935b9107d8ed1ee6bf27d1d061421be1ece86ea0ca7c33b6"

@@ -431,3 +431,34 @@ test('maintenance_session_outage', async ({stub}) => {
         response.request().headers().authorization === 'Bearer fixture-member');
     await expect(page.locator('body'), 'A different session must have a public maintenance view during an outage').not.toContainText(operationId);
 });
+
+
+// The storage action must stay usable after a password rejection.
+test('owner switches document storage from instance settings', async ({stub}) => {
+    stub.storageUpdates = {storage: {backend: 'minio', can_switch: true, reason: null}};
+    const {page} = await stub.open({path: '/#/profile?page=self-instance&tab=storage'});
+    const received = [];
+    await page.route('**/instance/admin/storage-switches', async route => {
+        const body = route.request().postDataJSON();
+        received.push(body);
+        if (received.length === 1) return route.fulfill({status: 400, json: {error: 'Password non corretta.'}});
+        const operation = {kind: 'storage_switch', id: operationId, request_id: body.request_id,
+            target: 'garage', status: 'succeeded', stage: 'completed'};
+        stub.storageUpdates = {storage: {backend: 'garage', can_switch: true}, active: null, history: [operation]};
+        return route.fulfill({status: 202, json: {operation}});
+    });
+    await page.getByRole('button', {name: 'Passa a Garage'}).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText('seconda copia');
+    const confirmButton = dialog.getByRole('button', {name: 'Avvia cambio'});
+    await expect(confirmButton).toBeDisabled();
+    await dialog.getByLabel('Conferma la tua password').fill('incorrect');
+    await confirmButton.click();
+    await expect(dialog).toContainText('Password non corretta');
+    await dialog.getByLabel('Conferma la tua password').fill('fixture');
+    await confirmButton.click();
+    await expect(dialog).not.toBeVisible();
+    await expect(page.getByRole('button', {name: 'Passa a MinIO'})).toBeEnabled({timeout: 20000});
+    expect(received).toHaveLength(2);
+    expect(received[1]).toEqual({request_id: received[0].request_id, target: 'garage', password: 'fixture'});
+});

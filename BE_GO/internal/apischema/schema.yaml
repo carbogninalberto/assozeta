@@ -3514,6 +3514,14 @@ paths:
       responses:
         '200':
           description: No response body
+  /instance/admin/storage-switches:
+    post:
+      operationId: instance_admin_storage_switches_create
+      tags:
+      - instance
+      responses:
+        '200':
+          description: No response body
   /instance/admin/updates:
     get:
       operationId: instance_admin_updates_retrieve

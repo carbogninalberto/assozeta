@@ -3,7 +3,8 @@ URL configuration for instance configuration endpoints.
 """
 from django.urls import path
 from .sso.views import PairingAdminView
-from .administration import InstanceAccessView, InstanceAdminView, OwnerLogoView, InstanceReleasesView, InstanceUpdatesView, InstanceRestartsView
+from .administration import (InstanceAccessView, InstanceAdminView, OwnerLogoView, InstanceReleasesView,
+                             InstanceUpdatesView, InstanceRestartsView, InstanceStorageSwitchesView)
 from .runtime import InstanceRuntimeView
 from .backups import (BackupDownloadTokenView, BackupDownloadView, BackupItemView, BackupOverviewView, BackupRestoreView,
                       BackupReclaimSpaceView, BackupScheduleView, BackupUploadView)
@@ -56,6 +57,7 @@ urlpatterns = [
     path('admin/releases', InstanceReleasesView.as_view(), name='instance-releases'),
     path('admin/updates', InstanceUpdatesView.as_view(), name='instance-updates'),
     path('admin/restarts', InstanceRestartsView.as_view(), name='instance-restarts'),
+    path('admin/storage-switches', InstanceStorageSwitchesView.as_view(), name='instance-storage-switches'),
     path('status', InstanceStatusView.as_view(), name='instance-status'),
     path('setup-token/validate', InstanceSetupTokenValidateView.as_view(), name='instance-setup-token-validate'),
     path('config', InstanceConfigView.as_view(), name='instance-config'),

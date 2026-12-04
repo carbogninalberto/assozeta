@@ -2791,10 +2791,10 @@
       "title": "Conformità GDPR e gestione responsabile dei dati",
       "content_sha256": "71f07df4e841c5f1e75e8ae82dd9987de866022f6ad245c38bfc49b41c02c339",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2803,10 +2803,10 @@
       "title": "Infrastruttura di archiviazione affidabile",
       "content_sha256": "cef344b5769150ebe28fc481a7efcee02fd2b890e71637a1426353274f133ccd",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2815,10 +2815,10 @@
       "title": "La sicurezza dei tuoi dati è la nostra priorità",
       "content_sha256": "bb48de90c45aac0fb2fb90bf2bf403a29a0348425daac16c1ca851af4eea7c63",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2827,10 +2827,10 @@
       "title": "Misure di sicurezza avanzate",
       "content_sha256": "b04096952911c10c6d9304e84b519af73c769e2f16cb66026fa2ff4528ff77c5",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2839,10 +2839,10 @@
       "title": "Robusta politica di backup",
       "content_sha256": "f8f29609d0cfadebfc549e82da5cc2eee9828345e07b798b20a25fc674a104d4",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2851,10 +2851,10 @@
       "title": "Come cambiare piano",
       "content_sha256": "46849281a4bca7558f1cb9c1c2ed0a2be6c334d202c9de96b2cd8f86402ef9b1",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2863,10 +2863,10 @@
       "title": "Confronto tra i piani",
       "content_sha256": "264737e971dcd639b41d1ca163a979d95fda8171ab2676c3bc25c85212ff39ac",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2875,10 +2875,10 @@
       "title": "Piani di abbonamento",
       "content_sha256": "c88c45c3fe2dc7f6a490cec7073acfcbf939f46540bad8da40e9bacfcc5df13b",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2887,10 +2887,10 @@
       "title": "Piano Base",
       "content_sha256": "df1d02b06cd13c80f24c29a3bce09badc0b75ca2ed9e2848eac18e2ee5c86912",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2899,10 +2899,10 @@
       "title": "Piano Pro",
       "content_sha256": "3fef6b9d9c39479f06b54772302cb3140e074fe9ff489fdadc4b6f4b258a797f",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -2911,10 +2911,10 @@
       "title": "Piano Teams",
       "content_sha256": "7d63d067bf09b84e0e1ef422cfb1f841f0fac3d1541fbd25eb2270bed8650b28",
       "recipe_module": "docs/manuale/reference-recipes.mjs",
-      "recipe_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+      "recipe_sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
       "recipe_review": {
-        "previous_sha256": "b58a1c4b845bdfd7b4515350dec8e2236188ecdd4ff65f29e5f55bd35f492f43",
-        "sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "previous_sha256": "ea347093b5c03ed4ea2832a08fd17967a5470cdf454c72ebc2288361fd75f813",
+        "sha256": "a9507f620dabf5809dcc5b556d9a32288f4538f6a3b532fe7d28a7c1cdf8d1aa",
         "purpose": "editorial-review-only"
       },
       "content_source": "authored-mdx"
@@ -5023,11 +5023,11 @@
       "title": "Collegare il tuo account Stripe",
       "content_sha256": "b21544bb87be9a0c369fb3c45cca9667523e352edb4a3f2c574b748d94407c1b",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "d569be37c61496c74fcc9b0b7c49bb0dc8e3612dafe8e0a06488655d320dab70",
+      "recipe_sha256": "38465eaa3607a6139710d52e8f2f81a0477fafa81f48b040cdb852ffd437aed2",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "ceb388ad4739c90c90468c8c673548cc22d931675809ebfe630058909f185852",
-        "sha256": "d569be37c61496c74fcc9b0b7c49bb0dc8e3612dafe8e0a06488655d320dab70",
+        "previous_sha256": "d569be37c61496c74fcc9b0b7c49bb0dc8e3612dafe8e0a06488655d320dab70",
+        "sha256": "38465eaa3607a6139710d52e8f2f81a0477fafa81f48b040cdb852ffd437aed2",
         "purpose": "editorial-review-only"
       }
     },
@@ -5155,11 +5155,11 @@
       "title": "Come attivare Stripe",
       "content_sha256": "d255305518a51993005a0d55ceefc47df09ad1ad76a0858fe76a59df2c14b27f",
       "recipe_module": "docs/manuale/course-payment-additional-reference-recipes.mjs",
-      "recipe_sha256": "e6c5c820a84ef2c53ac9cc466a53e342e11d491827b5ee12c2fc20e3fc32bcd5",
+      "recipe_sha256": "8e204f43e184a3396fc9859f259535dbfbf216bc797ce11e5172d28bfae01ae6",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "50a9585aa9bc575a6d276c6f3da0149b050cd1dc9b837e000781465ace8b41e6",
-        "sha256": "e6c5c820a84ef2c53ac9cc466a53e342e11d491827b5ee12c2fc20e3fc32bcd5",
+        "previous_sha256": "e6c5c820a84ef2c53ac9cc466a53e342e11d491827b5ee12c2fc20e3fc32bcd5",
+        "sha256": "8e204f43e184a3396fc9859f259535dbfbf216bc797ce11e5172d28bfae01ae6",
         "purpose": "editorial-review-only"
       }
     },
@@ -5791,11 +5791,11 @@
       "title": "Introduzione",
       "content_sha256": "3c3ae7b9a79a4fea68b13e3d9fa505b30594867f56094250d5d41ad920e68edb",
       "recipe_module": "docs/manuale/settings-additional-reference-recipes.mjs",
-      "recipe_sha256": "6979a09a0d5e5fab1564a755bdeaa3aee2c9e654b84d2c7391f183bad6fa58c4",
+      "recipe_sha256": "c7d8a53a6d8f292a17db5e2de671d4c9928f20ed7864c538a2bb6f39910ab05f",
       "content_source": "authored-mdx",
       "recipe_review": {
-        "previous_sha256": "fc03f8b0516b01c337028712d7b4945510ba1c633c8a5e674636fbdef0f58bda",
-        "sha256": "6979a09a0d5e5fab1564a755bdeaa3aee2c9e654b84d2c7391f183bad6fa58c4",
+        "previous_sha256": "6979a09a0d5e5fab1564a755bdeaa3aee2c9e654b84d2c7391f183bad6fa58c4",
+        "sha256": "c7d8a53a6d8f292a17db5e2de671d4c9928f20ed7864c538a2bb6f39910ab05f",
         "purpose": "editorial-review-only"
       }
     },
