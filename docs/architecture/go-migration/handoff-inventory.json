@@ -2049,7 +2049,9 @@
         "go:ANY /instance/admin/restarts",
         "go:ANY /instance/admin/updates",
         "django:route:BE/instance/urls.py:admin/runtime -> InstanceRuntimeView.as_view()",
-        "go:ANY /instance/admin/runtime"
+        "go:ANY /instance/admin/runtime",
+        "django:route:BE/instance/urls.py:admin/storage-switches -> InstanceStorageSwitchesView.as_view()",
+        "go:ANY /instance/admin/storage-switches"
       ],
       "fixture": [
         "django-default",
