@@ -18,7 +18,7 @@ from .remote_backups import SLOW, relay
 from .serializers import InstanceAdminSerializer, InstanceConfigSerializer
 from .views import InstanceLogoUploadView
 from .release_catalog import ReleaseError, fetch_releases, fetch_release, release_summary, version_tuple
-from .updater_client import call_runner, deployment_mode, UpdaterUnavailable, UpdaterRejected
+from .updater_client import call_runner, deployment_mode, runner_response, UpdaterUnavailable, UpdaterRejected
 
 CATALOG_KEY = 'instance:stable-releases:v1'
 
@@ -160,6 +160,11 @@ class RestartRequestSerializer(serializers.Serializer):
     request_id = serializers.UUIDField()
 
 
+class StorageSwitchRequestSerializer(serializers.Serializer):
+    request_id = serializers.UUIDField()
+    target = serializers.ChoiceField(choices=('garage', 'minio'))
+
+
 class InstanceRestartsView(APIView):
     permission_classes = [IsInstanceOwner]
 
@@ -180,6 +185,37 @@ class InstanceRestartsView(APIView):
             return Response({'error': str(exc)}, status=503)
         except UpdaterRejected as exc:
             return Response({'error': str(exc)}, status=exc.status)
+
+
+class InstanceStorageSwitchesView(APIView):
+    permission_classes = [IsInstanceOwner]
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        response = super().finalize_response(request, response, *args, **kwargs)
+        response['Cache-Control'] = 'no-store'
+        return response
+
+    def post(self, request):
+        data = request.data
+        invalid = Response({'error': 'Richiesta non valida.'}, status=400)
+        if not isinstance(data, dict) or set(data) != {'request_id', 'target', 'password'}:
+            return invalid
+        serializer = StorageSwitchRequestSerializer(data=data)
+        if not serializer.is_valid():
+            return invalid
+        refusal = password_confirmation(request)
+        if refusal:
+            return refusal
+        actor = actor_of(request)
+        try:
+            code, payload = runner_response('POST', '/storage-switches', {
+                'request_id': str(serializer.validated_data['request_id']),
+                'actor_id': str(actor.pk),
+                'target': serializer.validated_data['target'],
+            }, timeout=SLOW)
+            return Response(payload, status=code)
+        except UpdaterUnavailable as exc:
+            return Response({'error': str(exc)}, status=503)
 
 
 class InstanceUpdatesView(APIView):

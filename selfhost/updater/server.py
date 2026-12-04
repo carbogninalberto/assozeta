@@ -26,6 +26,7 @@ from release_catalog import version_tuple
 import notices
 import remote_backups
 import runtime_switch
+import storage_switch
 from remote_backups import RemoteError, Uploader
 from common import read_env, update_eligibility_reason
 from status_access import AccessDenied, OwnershipUnavailable, authenticate_access_token, require_current_owner
@@ -71,6 +72,22 @@ def validate_restart_request(value, env_file):
     return {**value, 'kind': 'restart', 'release_id': None, 'tag': version, 'source_version': version}
 
 
+def runner_status(root, env_file, journal, *, stopped=False):
+    records = journal.records()
+    active = next((item for item in records if item['status'] in ('queued', 'running')), None)
+    recovery_reason = update_blocked_reason(root, env_file, journal)
+    directory = Path(root) / '.updater'
+    return {
+        'available': not stopped, 'protocol': PROTOCOL,
+        'can_restart': not stopped and not journal.requiring_recovery() and not (directory / 'pending-distribution').exists(),
+        'can_update': not recovery_reason and not stopped,
+        'reason': recovery_reason if not active else None,
+        'runner_version': os.environ.get('RUNNER_VERSION', 'development'),
+        'active': active, 'history': [item for item in records if item != active],
+        'storage': storage_switch.status(root, env_file, journal),
+    }
+
+
 def serve(root, env_file, engine_class=Engine):
     root = Path(root).resolve()
     directory = root / '.updater'
@@ -86,6 +103,7 @@ def serve(root, env_file, engine_class=Engine):
     if len(notices_token) < 32 or notices_token == token:
         raise RuntimeError('Independent notices credentials are required')
     journal = Journal(directory / 'operations.sqlite3')
+    storage_switch.recover_interrupted(root, env_file, journal)
     journal.interrupt_running()
     interrupt_reclaim(root)
     runtime_switch.recover(root, env_file, journal, None)
@@ -106,17 +124,7 @@ def serve(root, env_file, engine_class=Engine):
             return None
 
     def status_payload():
-        records = journal.records()
-        active = next((item for item in records if item['status'] in ('queued', 'running')), None)
-        recovery_reason = blocked_reason()
-        return {
-            'available': not stop.is_set(), 'protocol': PROTOCOL,
-            'can_restart': not stop.is_set() and not journal.requiring_recovery() and not (directory / 'pending-distribution').exists(),
-            'can_update': not recovery_reason and not stop.is_set(),
-            'reason': recovery_reason if not active else None,
-            'runner_version': os.environ.get('RUNNER_VERSION', 'development'),
-            'active': active, 'history': [item for item in records if item != active],
-        }
+        return runner_status(root, env_file, journal, stopped=stop.is_set())
 
     def backup_inventory():
         value = remote_backups.merge_inventory(root, inventory(root, env_file))
@@ -312,6 +320,16 @@ def serve(root, env_file, engine_class=Engine):
                 if code == 202:
                     wake.set()
                 return
+            if self.path == '/storage-switches':
+                try:
+                    body = self.read_body()
+                except (ValueError, TypeError):
+                    body = None
+                code, payload = storage_switch.submit(root, env_file, journal, body)
+                self.respond(code, payload)
+                if code == 202:
+                    wake.set()
+                return
             if self.path not in ('/updates', '/restarts', '/go-tasks'):
                 self.respond(404, {'error': 'Unknown endpoint.'})
                 return
@@ -409,6 +427,8 @@ def serve(root, env_file, engine_class=Engine):
                     remote_backups.run_fetch(root, env_file, journal, pending)
                 elif pending.get('kind') == 'runtime_switch':
                     runtime_switch.run(root, env_file, journal, None, pending)
+                elif pending.get('kind') == 'storage_switch':
+                    storage_switch.run(root, env_file, journal, pending)
                 elif pending.get('kind') == 'go_tasks':
                     apply_go_tasks(root, env_file, journal, pending)
                 else:

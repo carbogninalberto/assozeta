@@ -12,7 +12,9 @@ test('titles name the operation in plain words', () => {
     assert.equal(historyTitle({kind: 'backup', origin: 'scheduled'}), 'Backup automatico');
     assert.equal(historyTitle({kind: 'backup', origin: 'manual'}), 'Backup manuale');
     assert.equal(operationTitle({kind: 'go_tasks'}), 'Attività in background su Go');
+    assert.equal(operationTitle({kind: 'storage_switch', target: 'garage'}), 'Cambio archivio documenti · verso Garage');
     assert.equal(historyTitle({kind: 'go_tasks'}), 'Attività su Go');
+    assert.equal(historyTitle({kind: 'storage_switch', target: 'minio'}), 'Archivio documenti → MinIO');
 });
 
 test('progress counts the steps of each kind of operation', () => {
@@ -35,5 +37,7 @@ test('a just-finished operation is reported once, an old one is not', () => {
     assert.equal(recentOutcome([{...fresh, updated_at: new Date(now - 3600000).toISOString()}], now), null);
     const failed = {id: 'b', kind: 'restart', stage: 'failed', error: 'Servizi non pronti.', updated_at: new Date(now).toISOString()};
     assert.deepEqual(recentOutcome([failed], now), {id: 'b', ok: false, title: 'Riavvio non riuscito', detail: 'Servizi non pronti.'});
+    const storage = {id: 'c', kind: 'storage_switch', target: 'garage', stage: 'completed', updated_at: new Date(now).toISOString()};
+    assert.deepEqual(recentOutcome([storage], now), {id: 'c', ok: true, title: 'Archivio documenti spostato su Garage', detail: ''});
     assert.equal(recentOutcome([], now), null);
 });

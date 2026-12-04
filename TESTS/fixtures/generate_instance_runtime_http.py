@@ -95,8 +95,8 @@ def attempts(actor, value, ttl=None):
 
 
 def add(name, actor, status, response, *, method='POST', body=None, raw_body=None, content_type=None, run=None,
-        cache=None, cache_after=None, audit=None):
-    case = {'name': f'instance-runtime-{name}', 'actor': actor, 'method': method, 'path': PATH, 'headers': {},
+        cache=None, cache_after=None, audit=None, path=PATH):
+    case = {'name': f'instance-runtime-{name}', 'actor': actor, 'method': method, 'path': path, 'headers': {},
             'status': status, 'response': response, 'runner': run or {'state': 'up', 'expect': []},
             'cache': cache or {}, 'cache_after': copy.deepcopy(cache_after if cache_after is not None else (cache or {})),
             'password': None, 'rehash': False, 'audit': audit, 'send': None, 'no_store': True}
@@ -176,6 +176,25 @@ UNAVAILABLE = {'error': 'Lo stato del runtime non è leggibile.', 'code': 'autho
 add('authority-unavailable', 'owner', 503, UNAVAILABLE, body=request(),
     run=runner(503, UNAVAILABLE, expect=[call(*SWITCH, relayed())]))
 add('runner-unreachable', 'owner', 503, {'error': UNREACHABLE}, body=request(), run=runner(state='no-socket'))
+
+
+# Document storage uses the same owner password and private maintenance runner.
+storage_path = '/instance/admin/storage-switches'
+storage_request = {'target': 'garage', 'password': PASSWORD, 'request_id': KEY}
+storage_payload = {'request_id': KEY, 'actor_id': OWNER, 'target': 'garage'}
+storage_accepted = {'operation': {'id': OPERATION, 'kind': 'storage_switch', 'target': 'garage', 'status': 'queued'}}
+add('storage-anonymous', 'anonymous', 401, ANON, path=storage_path, body=storage_request)
+add('storage-collaborator', 'full_collaborator', 403, DENIED, path=storage_path, body=storage_request)
+add('storage-method', 'owner', 405, {'detail': 'Method "GET" not allowed.'}, method='GET', path=storage_path)
+add('storage-target', 'owner', 400, INVALID, path=storage_path, body={**storage_request, 'target': 'external'})
+add('storage-owner-password', 'owner', 400, WRONG, path=storage_path,
+    body={**storage_request, 'password': PASSWORD + 'x'}, cache_after=attempts(OWNER, 1, 'fresh'))
+add('storage-accepted', 'owner', 202, storage_accepted, path=storage_path, body=storage_request,
+    run=runner(202, storage_accepted, expect=[call('POST', '/storage-switches', storage_payload)]))
+add('storage-busy', 'owner', 409, {'error': 'Operazione in corso.'}, path=storage_path, body=storage_request,
+    run=runner(409, {'error': 'Operazione in corso.'}, expect=[call('POST', '/storage-switches', storage_payload)]))
+add('storage-unreachable', 'owner', 503, {'error': UNREACHABLE}, path=storage_path, body=storage_request,
+    run=runner(state='no-socket'))
 
 assert len({c['name'] for c in cases}) == len(cases)
 OUTPUT.write_text(json.dumps({'matrix_version': 1, 'scope': 'instance/admin/runtime (phase 1 handoff)', 'ids': IDS,

@@ -30,7 +30,7 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "UI/src/routes/accounting/receipts/modals/ShareModal.svelte": "0c86445d001a0d9141f26b673471a5b8b1ed1b9f15dc22264e125dc34d61bda3",
     "BE/application/views/invoice_views.py": "efaa933dd75f26a644a617ea7a604493936b737cd5ad458bd0239cfb98ce439e",
     "UI/src/routes/profile/sections/Stripe.svelte": "75899c0eb6ed827a07b0d2ad47ea102353a25a0c575c941757a828d5c65529be",
-    "UI/src/routes/profile/sections/SelfInstance.svelte": "d1e07d79d3728bb1900854b627da40540c9f7869ecd7dd663cc8ae4cda1255e7",
+    "UI/src/routes/profile/sections/SelfInstance.svelte": "ee796c1019e8c4453713640cbfb9f8fd1e514d66d8ceacbbdf4e822840201576",
     "UI/src/routes/profile/sections/InstanceIntegrations.svelte": "2b2d007c25f72c6a0e5a57440b8cfda0fd5f248dadb3ab35b701ceb35d1e38b2",
     "UI/src/routes/profile/sections/InstanceIntegration.svelte": "13863685a03cad2e72fb9ff617971857119f44ffba043c6d247625804ceac0a6",
     "BE/instance/integrations.py": "86725e639fa6e6dcf5650f64c85ccb393a13efbfc8206760acdaa7bc3767b650",

@@ -1,7 +1,9 @@
 """Build a probe of the installation's Caddy listener, including its virtual host."""
+import subprocess
+import sys
 from urllib.parse import urlsplit
 
-from common import compose_command, read_env
+from common import compose_command, compose_environment, read_env
 
 
 def probe(root, env_file, execute):
@@ -32,3 +34,18 @@ def probe(root, env_file, execute):
     return (['docker', 'run', '--rm', '--pull=never', '--network', 'container:' + web, '--entrypoint', 'curl', image,
              *curl, '--noproxy', '*', '--connect-to', '::127.0.0.1:' + str(origin.port or 443),
              '--header', 'Host: ' + public.netloc], origin.geturl().rstrip('/'))
+
+
+def check_url(root, env_file, url):
+    environment = compose_environment(root, env_file)
+
+    def execute(command):
+        return subprocess.check_output(command, env=environment, text=True, timeout=10)
+
+    command, origin = probe(root, env_file, execute)
+    return subprocess.run([*command, origin + urlsplit(url).path],
+                          env=environment, timeout=15, check=False).returncode
+
+
+if __name__ == '__main__':
+    sys.exit(check_url(*sys.argv[1:]))

@@ -34539,9 +34539,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 53,
+        "line": 54,
         "symbol": "access -> InstanceAccessView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -34636,9 +34636,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 54,
+        "line": 55,
         "symbol": "admin -> InstanceAdminView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -34737,9 +34737,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 37,
+        "line": 38,
         "symbol": "admin/backups -> BackupOverviewView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -34826,9 +34826,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 49,
+        "line": 50,
         "symbol": "admin/backups/<str:name> -> BackupItemView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -34920,9 +34920,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 39,
+        "line": 40,
         "symbol": "admin/backups/<str:name>/download -> BackupDownloadView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35007,9 +35007,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 43,
+        "line": 44,
         "symbol": "admin/backups/<str:name>/restore -> BackupRestoreView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35100,9 +35100,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 38,
+        "line": 39,
         "symbol": "admin/backups/download-token -> BackupDownloadTokenView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35187,9 +35187,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 40,
+        "line": 41,
         "symbol": "admin/backups/reclaim-space -> BackupReclaimSpaceView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35258,9 +35258,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 44,
+        "line": 45,
         "symbol": "admin/backups/remote -> RemoteBackupSettingsView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35355,9 +35355,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 48,
+        "line": 49,
         "symbol": "admin/backups/remote/fetch -> RemoteBackupFetchView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35449,9 +35449,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 46,
+        "line": 47,
         "symbol": "admin/backups/remote/key -> RemoteBackupKeyView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35542,9 +35542,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 47,
+        "line": 48,
         "symbol": "admin/backups/remote/key/confirm -> RemoteBackupKeyConfirmView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35635,9 +35635,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 45,
+        "line": 46,
         "symbol": "admin/backups/remote/test -> RemoteBackupTestView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35730,9 +35730,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 41,
+        "line": 42,
         "symbol": "admin/backups/schedule -> BackupScheduleView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35823,9 +35823,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 42,
+        "line": 43,
         "symbol": "admin/backups/upload -> BackupUploadView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -35918,9 +35918,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 30,
+        "line": 31,
         "symbol": "admin/bakney-pairing -> PairingAdminView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36007,9 +36007,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 31,
+        "line": 32,
         "symbol": "admin/data-restore -> DataRestoreView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36111,9 +36111,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 34,
+        "line": 35,
         "symbol": "admin/data-restore/<uuid:operation_id>/<str:action> -> DataRestoreActionView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36215,9 +36215,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 33,
+        "line": 34,
         "symbol": "admin/data-restore/<uuid:operation_id>/download -> DataRestoreDownloadView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36318,9 +36318,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 32,
+        "line": 33,
         "symbol": "admin/data-restore/backups -> DataRestoreBackupsView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36421,9 +36421,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 50,
+        "line": 51,
         "symbol": "admin/diagnostics -> DiagnosticsView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36522,9 +36522,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 51,
+        "line": 52,
         "symbol": "admin/email -> EmailSettingsView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36624,9 +36624,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 52,
+        "line": 53,
         "symbol": "admin/email/test -> EmailTestView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36705,9 +36705,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 36,
+        "line": 37,
         "symbol": "admin/integrations/<str:provider> -> IntegrationSettingsView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36807,9 +36807,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 35,
+        "line": 36,
         "symbol": "admin/integrations/<str:provider>/test -> IntegrationTestView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36888,9 +36888,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 55,
+        "line": 56,
         "symbol": "admin/logo -> OwnerLogoView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -36972,9 +36972,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 56,
+        "line": 57,
         "symbol": "admin/releases -> InstanceReleasesView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37054,9 +37054,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 58,
+        "line": 59,
         "symbol": "admin/restarts -> InstanceRestartsView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37134,9 +37134,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 67,
+        "line": 69,
         "symbol": "admin/runtime -> InstanceRuntimeView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37209,13 +37209,80 @@
       ]
     },
     {
+      "id": "route:BE/instance/urls.py:admin/storage-switches -> InstanceStorageSwitchesView.as_view()",
+      "kind": "route",
+      "django": {
+        "file": "BE/instance/urls.py",
+        "line": 60,
+        "symbol": "admin/storage-switches -> InstanceStorageSwitchesView.as_view()",
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
+      },
+      "source_present": true,
+      "declaration": {
+        "path": "admin/storage-switches",
+        "target": "InstanceStorageSwitchesView.as_view()",
+        "syntax": "path"
+      },
+      "status": "verified",
+      "go": [
+        "BE_GO/internal/handler/instance_backup_actions.go",
+        "BE_GO/internal/service/instance_storage_switches.go",
+        "BE_GO/internal/updaterrunner/client.go",
+        "BE_GO/cmd/server/main.go"
+      ],
+      "dependencies": [
+        "Owner password confirmation shared with instance backup actions",
+        "Private updater socket and operations journal"
+      ],
+      "contract": {
+        "methods": [
+          "POST",
+          "OPTIONS"
+        ],
+        "external_paths": [
+          "/api/v1/instance/admin/storage-switches",
+          "/api/v2/instance/admin/storage-switches",
+          "/api/instance/admin/storage-switches"
+        ],
+        "request": "An owner password, UUID request_id, and target garage or minio.",
+        "response": "The HTTP status and JSON of the private updater, including 202 with the admitted or replayed operation.",
+        "errors": "401; 403; 405; 400 {'error': 'Richiesta non valida.'}; password 400/429; 503 updater unreachable.",
+        "authentication": "DRF authentication (JWT/session); administration path, no impersonation.",
+        "permissions": "IsInstanceOwner (authenticated actor) plus owner password confirmation for POST.",
+        "resource_scope": "Local document storage for this installation.",
+        "side_effects": "Checks the owner password and its attempt limit, then submits the actor, target and request ID to the updater.",
+        "transaction": "The updater serializes admission in its SQLite journal and the CLI verifies the copy under the installation lifecycle lease.",
+        "execution_owner": "django"
+      },
+      "tests": [
+        "TESTS/fixtures/instance_runtime_http.json",
+        "TESTS/fixtures/generate_instance_runtime_http.py",
+        "TESTS/contracts/test_instance_runtime_http.py",
+        "TESTS/adapters/django/instance_runtime_http.py",
+        "BE/instance/tests/test_storage_switches.py",
+        "BE_GO/internal/service/instance_storage_switches_test.go",
+        "selfhost/tests/test_storage_switch_jobs.py"
+      ],
+      "evidence": [
+        {
+          "command": "python3 tools/go-migration/family.py run instance-runtime --versioned --label garage-9c326961",
+          "revision": "9c32696109f9ea9c07f098b45e7d6eebcdb1e585",
+          "result": "passed",
+          "artifact": "quality-reports/go-migration/instance-runtime-http-garage-9c326961/results.json",
+          "receipt_sha256": "565be13b02a35bd262c299949b3f1e65a1f7b1580f796011b3c4830ef53a376c",
+          "scope": "37/37 cases on native Django, native Go, Caddy v1 and Caddy v2; includes the storage switch, permissions, credential confirmation, runner conflicts and outages."
+        }
+      ],
+      "notes": []
+    },
+    {
       "id": "route:BE/instance/urls.py:admin/updates -> InstanceUpdatesView.as_view()",
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 57,
+        "line": 58,
         "symbol": "admin/updates -> InstanceUpdatesView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37295,9 +37362,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 61,
+        "line": 63,
         "symbol": "config -> InstanceConfigView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37400,9 +37467,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 62,
+        "line": 64,
         "symbol": "configure -> InstanceSetupView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37484,9 +37551,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 63,
+        "line": 65,
         "symbol": "logo -> InstanceLogoUploadView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37568,9 +37635,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 64,
+        "line": 66,
         "symbol": "logo.png -> InstanceLogoServeView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37688,9 +37755,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 65,
+        "line": 67,
         "symbol": "manifest.json -> InstanceManifestView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37820,9 +37887,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 66,
+        "line": 68,
         "symbol": "reconfigure -> InstanceReconfigureView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37904,9 +37971,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 60,
+        "line": 62,
         "symbol": "setup-token/validate -> InstanceSetupTokenValidateView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {
@@ -37988,9 +38055,9 @@
       "kind": "route",
       "django": {
         "file": "BE/instance/urls.py",
-        "line": 59,
+        "line": 61,
         "symbol": "status -> InstanceStatusView.as_view()",
-        "sha256": "6ff2cc75b83c1aaa79027860f4555c0bd4bdb8d77a4e54fabb840b47541532f8"
+        "sha256": "df48459bc0292e76691c422448a5adf5c309e9a7cc64b42adecc16e3e301ed7e"
       },
       "source_present": true,
       "declaration": {

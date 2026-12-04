@@ -34,7 +34,7 @@ before(async () => {
             load(id) {
                 if (id === '\0test-router') return "import {writable} from 'svelte/store'; export const querystring = writable('page=self-instance');";
                 if (id === '\0test-breakpoint') return "import {writable} from 'svelte/store'; export const isMobile = writable(false);";
-                if (id === '\0test-icons') return "import {create_ssr_component} from 'svelte/internal'; const Icon = create_ssr_component(() => ''); export {Icon as User, Icon as Sliders, Icon as FingerprintSimple, Icon as Password, Icon as StripeLogo, Icon as Plugs, Icon as Database, Icon as GearSix, Icon as UserSwitch};";
+                if (id === '\0test-icons') return "import {create_ssr_component} from 'svelte/internal'; const Icon = create_ssr_component(() => ''); export {Icon as User, Icon as Sliders, Icon as FingerprintSimple, Icon as Password, Icon as StripeLogo, Icon as Plugs, Icon as Database, Icon as GearSix, Icon as UserSwitch, Icon as HardDrive};";
             },
         }, svelte({configFile: false})],
     });
@@ -92,6 +92,29 @@ test('profile navigation renders while user details are still loading', async ()
     cache.set('userData', JSON.stringify({}));
     const {html} = ProfileMenu.render({instanceOwner: true});
     assert.match(html, /href="\/#\/profile\?page=self-instance"/);
+});
+
+test('storage settings show the selected provider and the action, including on old runners', async () => {
+    const {default: InstanceStorage} = await server.ssrLoadModule('/src/routes/profile/sections/InstanceStorage.svelte');
+    const ready = InstanceStorage.render({
+        request: async () => ({}),
+        runner: {
+            available: true,
+            storage: {backend: 'minio', can_switch: true, reason: null},
+            active: null,
+            history: [],
+        },
+    }).html;
+    assert.match(ready, /Archiviazione documenti/);
+    assert.match(ready, /Passa a Garage/);
+    assert.match(ready, /MinIO/);
+
+    const unsupported = InstanceStorage.render({
+        request: async () => ({}),
+        runner: {available: true, active: null, history: []},
+    }).html;
+    assert.match(unsupported, /non fornisce lo stato dell’archivio/);
+    assert.doesNotMatch(unsupported, /Passa a Garage/);
 });
 
 test('the release component renders complete Markdown while neutralizing executable content', async () => {
