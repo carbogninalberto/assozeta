@@ -16,6 +16,7 @@ sys.path[:0] = [str(ROOT / 'selfhost/updater'), str(ROOT / 'BE/instance')]
 from common import update_env
 from journal import Journal
 from server import runner_status
+import proxy_readiness
 import storage_switch
 
 SECRET = 'fixture-private-credential'
@@ -69,6 +70,7 @@ from pathlib import Path
 import sys
 
 assert sys.argv[1:] == ['storage-switch', os.environ['TEST_TARGET']], sys.argv
+assert os.environ['ASSOZETA_STORAGE_SWITCH_FROM_UPDATER'] == '1'
 root = Path(os.environ['ASSOZETA_INSTALL_ROOT'])
 (root / '.events').write_text('called\\n')
 with ExitStack() as stack:
@@ -150,6 +152,18 @@ with ExitStack() as stack:
                          ('succeeded', 'noop', 'completed'))
         self.assertFalse((self.root / '.events').exists())
         self.assertEqual(self.journal.records()[0]['id'], operation['id'])
+
+    def test_runner_readiness_checks_the_web_container_on_a_local_installation(self):
+        update_env(self.env, {'APP_URL': 'http://localhost:5801', 'SITE_ADDRESS': 'http://localhost:5801'})
+        with patch('proxy_readiness.subprocess.run') as run:
+            run.return_value.returncode = 0
+            self.assertEqual(proxy_readiness.check_url(self.root, self.env, 'http://localhost:5801/api/readyz'), 0)
+        command = run.call_args.args[0]
+        self.assertIn('web', command)
+        self.assertEqual(command[command.index('exec'):], [
+            'exec', '-T', 'web', 'wget', '-T', '10', '-q', '-O', '/dev/null',
+            '--header', 'Host: localhost:5801', 'http://127.0.0.1:5801/api/readyz',
+        ])
 
     def test_installed_cli_runs_under_its_own_leases_and_output_is_not_published(self):
         _, operation = self.queue('garage')

@@ -169,7 +169,8 @@ def run(root, env_file, journal, operation):
             return succeed(root, journal, record, 'noop') or record
         # The installed CLI owns both lifecycle leases and waits for the owner
         # request's shared lease to finish. The runner must not hold either.
-        environment = {**os.environ, 'ASSOZETA_INSTALL_ROOT': str(root), 'ASSOZETA_ENV_FILE': str(env_file)}
+        environment = {**os.environ, 'ASSOZETA_INSTALL_ROOT': str(root), 'ASSOZETA_ENV_FILE': str(env_file),
+                       'ASSOZETA_STORAGE_SWITCH_FROM_UPDATER': '1'}
         result = subprocess.run(
             [str(root / 'bin/assozeta'), 'storage-switch', record['target']],
             env=environment, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,

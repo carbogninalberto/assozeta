@@ -984,9 +984,16 @@ wait_url_ready() {
         return 1
     fi
 
+    if [ "${ASSOZETA_STORAGE_SWITCH_FROM_UPDATER:-}" = 1 ]; then
+        # The updater's localhost is private. Check the installation's Caddy listener.
+        set -- python3 /runner/proxy_readiness.py "$SELFHOST_DIR" "$PROD_ENV" "$url"
+    else
+        set -- curl --connect-timeout 5 --max-time 15 --fail --silent --show-error "$url"
+    fi
+
     attempt=1
     while [ "$attempt" -le "$READINESS_ATTEMPTS" ]; do
-        if curl --connect-timeout 5 --max-time 15 --fail --silent --show-error "$url" >/dev/null 2>&1; then
+        if "$@" >/dev/null 2>&1; then
             log "$label readiness check passed"
             return 0
         fi
