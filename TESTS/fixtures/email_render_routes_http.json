@@ -140,7 +140,7 @@
    "creation_date": "2026-02-01T09:00:00Z",
    "membership_fee": "10.10",
    "activity_fee": "0.20",
-   "description": "Quota\r\nannuale & <altro>\nfine",
+   "description": "Quota\r\n<b>annuale</b> &amp; <altro>\nfine",
    "number": 7,
    "archived": false,
    "cancelled": false,
@@ -3699,24 +3699,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "Mario Rossi",
-          "amount": {
-           "float_sum": [
-            "10.10",
-            "0.20"
-           ]
-          },
-          "receipt_number": 7,
-          "payment_date": "05/03/2026",
-          "description": "Quota\r\nannuale & <altro>\nfine",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690012?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "10.30 € · 05/03/2026\n\nQuota\r\nannuale & <altro>\nfine\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690012?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -3758,12 +3741,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -3793,24 +3770,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "Mario Rossi",
-          "amount": {
-           "float_sum": [
-            "NaN",
-            "NaN"
-           ]
-          },
-          "receipt_number": 21,
-          "payment_date": "05/03/2026",
-          "description": "Quota annuale",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000699001?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "nan € · 05/03/2026\n\nQuota annuale\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000699001?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -3852,12 +3812,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -3887,24 +3841,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "$name:owner",
-          "amount": {
-           "float_sum": [
-            "30.00",
-            "20.00"
-           ]
-          },
-          "receipt_number": 8,
-          "payment_date": "31/12/2025",
-          "description": "Quota annuale",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690013?download=true&token=a1000000-0000-4000-8000-000000690004",
-          "association_name": "$denomination:own"
-         }
-        }
+        "50.00 € · 31/12/2025\n\nQuota annuale\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690013?download=true&token=a1000000-0000-4000-8000-000000690004"
        ],
        [
         "from_email",
@@ -3946,12 +3883,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -3981,24 +3912,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "Fornitore \"Uno\" & C.",
-          "amount": {
-           "float_sum": [
-            "0.01",
-            "0.00"
-           ]
-          },
-          "receipt_number": 9,
-          "payment_date": "05/03/2026",
-          "description": "Quota annuale",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690014?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "0.01 € · 05/03/2026\n\nQuota annuale\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690014?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -4040,12 +3954,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -4075,24 +3983,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "$name:athlete",
-          "amount": {
-           "float_sum": [
-            "-5.00",
-            "0.00"
-           ]
-          },
-          "receipt_number": 10,
-          "payment_date": "05/03/2026",
-          "description": "Quota annuale",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690015?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "-5.00 € · 05/03/2026\n\nQuota annuale\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690015?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -4134,12 +4025,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -4169,24 +4054,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "D'Arco <Ünal> & Co",
-          "amount": {
-           "float_sum": [
-            "2.67",
-            "0.00"
-           ]
-          },
-          "receipt_number": null,
-          "payment_date": "05/03/2026",
-          "description": null,
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690017?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "2.67 € · 05/03/2026\n\n\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690017?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -4213,7 +4081,7 @@
           },
           "receipt_number": null,
           "payment_date": "05/03/2026",
-          "description": null,
+          "description": "",
           "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690017?download=true&token=a1000000-0000-4000-8000-000000690002",
           "association_name": "$denomination:own"
          }
@@ -4228,12 +4096,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -4263,24 +4125,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "Mario Rossi",
-          "amount": {
-           "float_sum": [
-            "9999999.99",
-            "9999999.99"
-           ]
-          },
-          "receipt_number": 16,
-          "payment_date": "05/03/2026",
-          "description": "Quota annuale",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690022?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "19999999.98 € · 05/03/2026\n\nQuota annuale\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690022?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -4322,12 +4167,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -4357,24 +4196,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "Mario Rossi",
-          "amount": {
-           "float_sum": [
-            "10.10",
-            "0.20"
-           ]
-          },
-          "receipt_number": 19,
-          "payment_date": "05/03/2026",
-          "description": "Quota annuale",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690025?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "10.30 € · 05/03/2026\n\nQuota annuale\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690025?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -4416,12 +4238,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -4453,24 +4269,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "Mario Rossi",
-          "amount": {
-           "float_sum": [
-            "10.10",
-            "0.20"
-           ]
-          },
-          "receipt_number": 17,
-          "payment_date": "05/03/2026",
-          "description": "Quota annuale",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690023?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "10.30 € · 05/03/2026\n\nQuota annuale\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690023?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -4512,12 +4311,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -4550,24 +4343,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "Mario Rossi",
-          "amount": {
-           "float_sum": [
-            "10.10",
-            "0.20"
-           ]
-          },
-          "receipt_number": 7,
-          "payment_date": "05/03/2026",
-          "description": "Quota\r\nannuale & <altro>\nfine",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690012?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "10.30 € · 05/03/2026\n\nQuota\r\nannuale & <altro>\nfine\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690012?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -4609,12 +4385,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }
@@ -4644,24 +4414,7 @@
        ],
        [
         "message",
-        {
-         "$render": "email/payment/payment_receipt.html",
-         "language": "en",
-         "context": {
-          "recipient_name": "Fornitore \"Uno\" & C.",
-          "amount": {
-           "float_sum": [
-            "0.01",
-            "0.00"
-           ]
-          },
-          "receipt_number": 9,
-          "payment_date": "05/03/2026",
-          "description": "Quota annuale",
-          "download_url": "$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690014?download=true&token=a1000000-0000-4000-8000-000000690002",
-          "association_name": "$denomination:own"
-         }
-        }
+        "0.01 € · 05/03/2026\n\nQuota annuale\n\n$app_url/api/document/retrieve/a1000000-0000-4000-8000-000000690014?download=true&token=a1000000-0000-4000-8000-000000690002"
        ],
        [
         "from_email",
@@ -4703,12 +4456,6 @@
         {
          "uuid": "a1000000-0000-4000-8000-000000701001"
         }
-       ],
-       [
-        "reply_to",
-        [
-         "$email:owner"
-        ]
        ]
       ]
      }

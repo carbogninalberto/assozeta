@@ -41,6 +41,7 @@ send_mail_async(subject=f'{denomination} | Ricevuta di pagamento n. {number} -
 two non-finite cases (a legacy or imported row; the adapter seeds it through
 SQL because DecimalField validates writes). Run with ``python3 -I``.
 """
+from html import unescape
 import json
 from pathlib import Path
 
@@ -90,7 +91,7 @@ def invoice(number, membership='10.10', activity='0.20', **values):
 
 
 INVOICES = {
-    'associate': invoice(7, description='Quota\r\nannuale & <altro>\nfine'),
+    'associate': invoice(7, description='Quota\r\n<b>annuale</b> &amp; <altro>\nfine'),
     'user': invoice(8, '30.00', '20.00', document_pdf=DOCUMENTS['pdf_b']['document_id']),
     'supplier': invoice(9, '0.01', '0.00'),
     'empty_email': invoice(10, '-5.00', '0.00'),
@@ -175,8 +176,8 @@ def render(template, context):
     return {'$render': template, 'language': 'en', 'context': context}
 
 
-def mail(subject, message, from_email, recipients, association, reply_to=None):
-    kwargs = [['subject', subject], ['message', message], ['from_email', from_email], ['recipient_list', recipients],
+def mail(subject, message, from_email, recipients, association, reply_to=None, plain=None):
+    kwargs = [['subject', subject], ['message', message if plain is None else plain], ['from_email', from_email], ['recipient_list', recipients],
               ['html_message', message], ['fail_silently', False], ['sport_association_id', {'uuid': association}]]
     if reply_to is not None:
         kwargs.append(['reply_to', reply_to])
@@ -373,11 +374,14 @@ def sent_receipt(label, payment_label, email, name):
     token = next(d['token'] for d in DOCUMENTS.values() if d['document_id'] == row['document_pdf'])
     url = f"$app_url/api/document/retrieve/{row['invoice_id']}?download=true&token={token}"
     number = row['number']
+    description = unescape((row['description'] or '').replace('<b>', '').replace('</b>', ''))
+    amount = float(row['membership_fee']) + float(row['activity_fee'])
+    plain = f"{amount:.2f} € · {day(pay['payment_date'])}\n\n{description}\n\n{url}"
     message = render(RECEIPT, {'recipient_name': name, 'amount': {'float_sum': [row['membership_fee'], row['activity_fee']]},
-                               'receipt_number': number, 'payment_date': day(pay['payment_date']), 'description': row['description'],
+                               'receipt_number': number, 'payment_date': day(pay['payment_date']), 'description': description,
                                'download_url': url, 'association_name': '$denomination:own'})
     subject = f"$denomination:own | Ricevuta di pagamento n. {number} - {day(pay['payment_date'])}"
-    return {'kind': 'mail', 'celery': [mail(subject, message, '$team_email', [email], OWN, ['$email:owner'])]}
+    return {'kind': 'mail', 'celery': [mail(subject, message, '$team_email', [email], OWN, plain=plain)]}
 
 
 add('send-associate', 'owner', send('associate'), 200, SENT, effect=sent_receipt('associate', 'i_associate', 'mario.rossi@example.test', 'Mario Rossi'))

@@ -547,7 +547,7 @@ def assert_effect(case, before, after, source, context):
         message = (mail['message'].replace('$app_url', settings.APP_URL).replace('$document', doc_id).replace('$token', token))
         published.append({'task': 'core.tasks.send_mail_async', 'args': [], 'kwargs': [
             ['subject', mail['subject']], ['message', message], ['from_email', settings.DEFAULT_TEAM_EMAIL],
-            ['reply_to', [settings.DEFAULT_SUPPORT_EMAIL]], ['recipient_list', [mail['recipient']]], ['html_message', None],
+            ['recipient_list', [mail['recipient']]], ['html_message', None],
             ['fail_silently', False]]})
     harness.celery_published(contract, fixture, published, since=context['prepared']['started'], until=time.time())
 
