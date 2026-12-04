@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"math"
 	"strconv"
 	"strings"
@@ -89,8 +90,12 @@ func (s *EmailRenderRoutes) render(ctx context.Context, name string, context map
 // sendMail publishes send_mail_async.apply_async(kwargs={...}) in the views'
 // key order; replyTo nil leaves the key out (collaborators_add).
 func (s *EmailRenderRoutes) sendMail(ctx context.Context, subject, message, from string, recipients []any, association string, replyTo []any) error {
+	return s.sendMailParts(ctx, subject, message, message, from, recipients, association, replyTo)
+}
+
+func (s *EmailRenderRoutes) sendMailParts(ctx context.Context, subject, plain, message, from string, recipients []any, association string, replyTo []any) error {
 	kwargs := celery.Dict{
-		{Key: "subject", Value: subject}, {Key: "message", Value: message}, {Key: "from_email", Value: from},
+		{Key: "subject", Value: subject}, {Key: "message", Value: plain}, {Key: "from_email", Value: from},
 		{Key: "recipient_list", Value: recipients}, {Key: "html_message", Value: message}, {Key: "fail_silently", Value: false},
 		{Key: "sport_association_id", Value: uuid.MustParse(association)},
 	}
@@ -503,12 +508,16 @@ func (s *EmailRenderRoutes) SendInvoice(ctx context.Context, identity domain.Res
 		number, numberText = *invoice.Number, strconv.FormatInt(*invoice.Number, 10)
 	}
 	downloadURL := s.settings.AppURL + "/api/document/retrieve/" + invoice.ID + "?download=true&token=" + *invoice.DocumentToken
+	description := ""
+	if invoice.Description != nil {
+		description = html.UnescapeString(strings.NewReplacer("<b>", "", "</b>", "").Replace(*invoice.Description))
+	}
 	message, err := s.render(ctx, emailrender.PaymentReceipt, map[string]any{
 		"recipient_name":   name,
 		"amount":           membership + activity,
 		"receipt_number":   number,
 		"payment_date":     day,
-		"description":      optionalValue(invoice.Description),
+		"description":      description,
 		"download_url":     downloadURL,
 		"association_name": optionalValue(association.Denomination),
 	}, language)
@@ -516,6 +525,10 @@ func (s *EmailRenderRoutes) SendInvoice(ctx context.Context, identity domain.Res
 		return err
 	}
 	subject := optionalText(association.Denomination) + " | Ricevuta di pagamento n. " + numberText + " - " + day
-	return s.sendMail(ctx, subject, message, s.settings.DefaultTeamEmail, []any{email}, association.ID,
-		[]any{optionalValue(association.OwnerEmail)})
+	amountText, err := emailrender.FloatFormat(membership+activity, int64(2), language)
+	if err != nil {
+		return err
+	}
+	plain := fmt.Sprintf("%s € · %s\n\n%s\n\n%s", amountText, day, description, downloadURL)
+	return s.sendMailParts(ctx, subject, plain, message, s.settings.DefaultTeamEmail, []any{email}, association.ID, nil)
 }

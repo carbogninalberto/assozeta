@@ -186,6 +186,7 @@ class CustomerPaymentReceiptTests(BaseAPITestCase):
                     self.payment.invoice.refresh_from_db()
                     payload = email_task.call_args.kwargs['kwargs']
                     self.assertEqual(payload['recipient_list'], [associate.email])
+                    self.assertNotIn('reply_to', payload)
                     self.assertIn(f'Gentile {associate.get_full_name()}', payload['message'])
                     self.assertIn(str(self.payment.invoice.document_pdf_id), payload['message'])
                 else:

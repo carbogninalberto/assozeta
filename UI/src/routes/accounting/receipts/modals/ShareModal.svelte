@@ -8,6 +8,7 @@
     import {toast} from 'svelte-sonner';
     import {createEventDispatcher, onDestroy, onMount} from 'svelte';
     import {hideModal} from 'shim/modal.js';
+    import {resolvePublicUrl} from 'utils/publicUrl.js';
 
     const dispatch = createEventDispatcher();
 
@@ -16,13 +17,15 @@
     export let id;
     export let row;
     export let pdfLink;
+    $: publicPdfLink = resolvePublicUrl(pdfLink);
     export let title = 'Condividi link ricevuta';
-    export let whatsappMessage = `Ciao 👋\nQuesto è il link per scaricare la tua ricevuta di *${parseFloat(
+    export let whatsappMessage;
+    $: message = whatsappMessage ?? `Ciao 👋\nQuesto è il link per scaricare la tua ricevuta di *${parseFloat(
         parseFloat(row.membership_fee) + parseFloat(row.activity_fee)
     ).toLocaleString('it-IT', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
-    })} €*:\n\n${pdfLink}
+    })} €*:\n\n${publicPdfLink}
         \n\nCordiali saluti,\n${$userData.sport_association.denomination}`;
     export let sendClientEmailCallback = async () => {
         window.open(
@@ -37,7 +40,7 @@
                 ).toLocaleString('it-IT', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
-                })}€:\n\n${pdfLink}\n\n
+                })}€:\n\n${publicPdfLink}\n\n
             \n\nCordiali saluti,\n${$userData.sport_association.denomination}`)
         );
     };
@@ -97,7 +100,7 @@
                         <div class="input-group link-share-group">
                             <!-- svelte-ignore missing-declaration -->
                             <Clipboard
-                                text={pdfLink}
+                                text={publicPdfLink}
                                 let:copy
                                 on:copy={() => {
                                     copied = true;
@@ -110,7 +113,7 @@
                                     type="text"
                                     class="form-control {copied ? 'bg-light-success' : ''}"
                                     style="pointer-events: none;"
-                                    value={pdfLink} />
+                                    value={publicPdfLink} />
                                 <div class="input-group-append">
                                     <!-- svelte-ignore a11y-click-events-have-key-events -->
                                     <!-- svelte-ignore a11y-missing-attribute -->
@@ -133,7 +136,7 @@
                                 class="btn btn-teal-themed font-weight-bold d-flex align-items-center"
                                 on:click={() => {
                                     window.open(
-                                        `https://api.whatsapp.com/send/?text=` + encodeURIComponent(whatsappMessage)
+                                        `https://api.whatsapp.com/send/?text=` + encodeURIComponent(message)
                                     );
                                 }}
                                 ><WhatsappLogo size="20" weight="fill" class="mr-0 mr-md-2" />

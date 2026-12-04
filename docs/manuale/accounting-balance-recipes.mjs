@@ -36,7 +36,7 @@ const reviewed = {
   "UI/src/components/invoice/InvoiceForm.svelte": "2038f91a400229decbec387a661cdc95336afea0c2c2c565253826db67955b30",
   "UI/src/routes/accounting/suppliersInvoice/SuppliersInvoiceList.svelte": "51388308f6e7efe1d9ca68edfbfdf4adeb154e91e9477784350d20d3f5f531d3",
   "UI/src/routes/accounting/suppliersInvoice/modals/EditModal.svelte": "edaee3b087e7bc1d36b324e8328cb337979af4c2ac9ccea2bc4959ba0f86a6f6",
-  "BE/application/views/invoice_views.py": "efaa933dd75f26a644a617ea7a604493936b737cd5ad458bd0239cfb98ce439e",
+  "BE/application/views/invoice_views.py": "fc2bb18595a9bd42f342f012fb3a67a98b3ed14ecd0fdcebd841c3d9f19e0478",
   "BE/application/serializers/invoice_serializers.py": "ad677c34483dfa07b2bbe9b8f17c3283600b0ab58620f0d784dde4051da52aed",
   "BE/application/models/invoices_models.py": "5848c1bcdbafdd6d644f5dd70e82979095d1bdbe85c989075784e54418fc1af6"
 };
