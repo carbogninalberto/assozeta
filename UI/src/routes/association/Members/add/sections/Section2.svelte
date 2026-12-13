@@ -7,6 +7,7 @@
     import Datepicker from 'components/formBuilder/preview-blocks/datepicker-input.svelte';
     import {updateIsMinor} from 'utils/Functions.js';
     import {initSelectpicker, refreshSelectpicker} from 'shim/select.js';
+    import {NO_TAX_CODE_LABEL, isItalianTaxCodeFormat} from 'utils/taxCodeValidation.js';
 
     export let isModal = false;
     export let configuration = {};
@@ -30,9 +31,13 @@
     });
 
     function checkTaxCodeValidty(taxCode) {
-        return /^(?:[A-Z][AEIOU][AEIOUX]|[AEIOU]X{2}|[B-DF-HJ-NP-TV-Z]{2}[A-Z]){2}(?:[\dLMNP-V]{2}(?:[A-EHLMPR-T](?:[04LQ][1-9MNP-V]|[15MR][\dLMNP-V]|[26NS][0-8LMNP-U])|[DHPS][37PT][0L]|[ACELMRT][37PT][01LM]|[AC-EHLMPR-T][26NS][9V])|(?:[02468LNQSU][048LQU]|[13579MPRTV][26NS])B[26NS][9V])(?:[A-MZ][1-9MNP-V][\dLMNP-V]{2}|[A-M][0L](?:[1-9MNP-V][\dLMNP-V]|[0L][1-9MNP-V]))[A-Z]$/i.test(
-            taxCode
-        );
+        return isItalianTaxCodeFormat(taxCode);
+    }
+
+    function toggleNoTaxCode(event) {
+        $newAssociate.no_tax_code = event.target.checked;
+        if ($newAssociate.no_tax_code) $newAssociate.associate_data.tax_code = '';
+        newAssociate.set($newAssociate);
     }
 
     function checkTaxCode() {
@@ -129,21 +134,32 @@
         <div class="col-12 col-xl-6">
             <div class="form-group">
                 <!-- svelte-ignore a11y-label-has-associated-control -->
-                <label>Codice Fiscale <b>*</b></label>
+                <label>Codice Fiscale {#if !$newAssociate.no_tax_code}<b>*</b>{/if}</label>
                 <div class="d-flex align-items-center justify-content-between">
                     <input
                         bind:value={$newAssociate.associate_data.tax_code}
                         name="taxCodeAssociate"
                         maxlength="16"
                         type="text"
+                        disabled={$newAssociate.no_tax_code === true}
                         class="form-control form-control-solid form-control-lg m-0"
-                        placeholder="Codice fiscale"
+                        placeholder={$newAssociate.no_tax_code ? 'Non richiesto' : 'Codice fiscale'}
                         style="text-transform:uppercase" />
 
                     <GenerateTaxCodeButton
+                        hidden={$newAssociate.no_tax_code === true}
                         bind:data={$newAssociate.associate_data}
                         on:codice={e => ($newAssociate.associate_data.tax_code = e.detail)} />
                 </div>
+                <label class="checkbox checkbox-sm mt-3 mb-0">
+                    <input
+                        type="checkbox"
+                        name="noTaxCodeAssociate"
+                        checked={$newAssociate.no_tax_code === true}
+                        on:change={toggleNoTaxCode} />
+                    <span />
+                    {NO_TAX_CODE_LABEL}
+                </label>
                 <!-- <span class="form-text text-muted">Per favore inserisci il codice fiscale.</span> -->
             </div>
         </div>
@@ -230,7 +246,7 @@
         <div class="col-12 col-xl-6">
             <div class="form-group">
                 <!-- svelte-ignore a11y-label-has-associated-control -->
-                <label>Cap <b>*</b></label>
+                <label>Cap {#if $newAssociate.no_tax_code}(opzionale){:else}<b>*</b>{/if}</label>
                 <input
                     bind:value={$newAssociate.associate_data.address_cap}
                     name="capAssociate"

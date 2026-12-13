@@ -124,7 +124,9 @@ func (r *OAuthAccounts) DeletePartial(ctx context.Context, email string, at time
 	return tx.Commit()
 }
 
-const oauthResetColumns = `SELECT user_id::text AS user_id,first_name,last_name,username,email FROM bakney_user`
+const oauthResetColumns = `SELECT user_id::text AS user_id,first_name,last_name,username,email,
+ COALESCE((SELECT recovery_generation::text FROM account_email_change WHERE user_id=bakney_user.user_id),'') AS recovery_generation
+ FROM bakney_user`
 
 // ResetUsers is User.objects.filter(email__iexact=email).order_by('user_id').
 func (r *OAuthAccounts) ResetUsers(ctx context.Context, email string) ([]domain.OAuthResetUser, error) {
@@ -148,15 +150,29 @@ func (r *OAuthAccounts) ResetUser(ctx context.Context, id string) (*domain.OAuth
 
 // SetPassword is set_password + save(): auditlog excludes the password, so
 // the unchanged fields produce no entry.
-func (r *OAuthAccounts) SetPassword(ctx context.Context, id, hash string) error {
-	result, err := r.db.ExecContext(ctx, `UPDATE bakney_user SET password=$2 WHERE user_id=$1`, id, hash)
+func (r *OAuthAccounts) SetPassword(ctx context.Context, id, hash, generation string) error {
+	tx, err := r.begin(ctx)
 	if err != nil {
 		return err
 	}
-	if n, err := result.RowsAffected(); err == nil && n != 1 {
-		return domain.ErrAccountNotFound
+	defer tx.Rollback()
+	// Serialize with email confirmation. Read the generation after acquiring
+	// the lock so an outstanding reset cannot cross a committed change.
+	var locked string
+	if err = tx.tx.GetContext(ctx, &locked, `SELECT user_id::text FROM bakney_user WHERE user_id=$1 AND NOT deleted FOR UPDATE`, id); err != nil {
+		return err
 	}
-	return err
+	var current string
+	if err = tx.tx.GetContext(ctx, &current, `SELECT COALESCE((SELECT recovery_generation::text FROM account_email_change WHERE user_id=$1),'')`, id); err != nil {
+		return err
+	}
+	if current != generation {
+		return domain.ErrCredentialConflict
+	}
+	if _, err = tx.tx.ExecContext(ctx, `UPDATE bakney_user SET password=$2 WHERE user_id=$1`, id, hash); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 // ScheduleDeletion is user.delete_on = date; user.save(): an update entry only

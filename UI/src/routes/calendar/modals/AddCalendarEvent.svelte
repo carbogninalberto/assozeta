@@ -9,6 +9,7 @@
     import {BellRinging, BellSlash} from 'phosphor-svelte';
     import {canPerformAction} from 'utils/Permissions';
     import {showModal, hideModal} from 'shim/modal.js';
+    import {validateEventSlot} from 'utils/calendarEventMove.js';
 
     const dispatch = createEventDispatcher();
 
@@ -120,6 +121,19 @@
         // get data from the form form_add_calendar_event
         let data = getDataFromForm(e);
         data.id = row.id;
+        const slotError = validateEventSlot(data.event_start, data.event_end, {allDay: row.allDay});
+        if (slotError) {
+            swal.fire({
+                text: slotError,
+                icon: 'error',
+                buttonsStyling: false,
+                confirmButtonText: 'Ok, capito!',
+                customClass: {
+                    confirmButton: 'btn font-weight-bold btn-light-primary',
+                },
+            });
+            return;
+        }
         try {
             data.course = JSON.parse(data.course)?.value;
         } catch (e) {
@@ -237,18 +251,20 @@
                             <!-- svelte-ignore a11y-label-has-associated-control -->
                             <div class="row">
                                 <div class="form-group col-12 col-md-auto">
-                                    <label>Inizio*</label>
+                                    <label for="event_start">Inizio*</label>
                                     <input
-                                        disabled={edit}
+                                        id="event_start"
+                                        disabled={edit && !canSaveEvent}
                                         name="event_start"
                                         value={moment(row.start || '').format('YYYY-MM-DDTHH:mm')}
                                         type="datetime-local"
                                         class="form-control form-control-solid w-auto form-control-lg margin-tb-0" />
                                 </div>
                                 <div class="form-group col-12 col-md-auto">
-                                    <label>Fine</label>
+                                    <label for="event_end">Fine</label>
                                     <input
-                                        disabled={row.allDay || edit}
+                                        id="event_end"
+                                        disabled={row.allDay || (edit && !canSaveEvent)}
                                         style={row.allDay ? 'opacity: 0.5' : ''}
                                         value={moment(row.end || '').format('YYYY-MM-DDTHH:mm')}
                                         name="event_end"

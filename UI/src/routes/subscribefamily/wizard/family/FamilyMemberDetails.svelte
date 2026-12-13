@@ -2,6 +2,7 @@
 	import { CheckCircle as LucideCheckCircle, X } from 'lucide-svelte';
     import moment from 'moment';
     import GenerateTaxCodeButton from 'components/buttons/GenerateTaxCodeButton.svelte';
+    import {NO_TAX_CODE_HINT, NO_TAX_CODE_LABEL, taxCodeError} from 'utils/taxCodeValidation.js';
     import {TextInput, SmartSelect, Datepicker} from 'components/formBuilder/preview-blocks/index.js';
     import AdditionalFields from '../partials/additional-fields.svelte';
     import SmoothSignature from 'components/signature/SmoothSignature.svelte';
@@ -15,6 +16,15 @@
     export let wizardData = {};
     export let availablePlans = [];
     export let availableMembershipPlans = [];
+
+    // shown once the code is complete, so typing is not flagged on every key
+    $: taxCodeIssue =
+        String(athlete?.associate_data?.tax_code ?? '').trim().length >= 16 ? taxCodeError(athlete.associate_data.tax_code) : null;
+
+    function toggleNoTaxCode(event) {
+        athlete.no_tax_code = event.target.checked;
+        if (athlete.no_tax_code) athlete.associate_data.tax_code = '';
+    }
 
     const uploadMedicalCertificateUrl = __bakney.env.API.DOCUMENT.MEDICAL_CERTIFICATE;
     let uploadingMedicalCertificate = false;
@@ -410,31 +420,44 @@
             style: 'text-transform:capitalize',
         }} />
 
-    <div class="col-12 col-xl-6 mb-0">
-        <div class="d-flex align-items-center">
-            <TextInput
-                customClasses={'flex-grow-1 mr-2 mb-4'}
-                editable={false}
-                active={false}
-                on:change={e => {
-                    athlete.associate_data.tax_code = e.detail;
-                }}
-                props={{
-                    id: 'tax_code',
-                    name: 'tax_code',
-                    label: 'Codice Fiscale',
-                    placeholder: 'Inserisci il codice fiscale',
-                    required: true,
-                    maxlength: 16,
-                    value: athlete?.associate_data?.tax_code,
-                    style: 'text-transform:uppercase',
-                }} />
-            <div class="mt-5">
-                <GenerateTaxCodeButton
-                    bind:data={athlete.associate_data}
-                    on:codice={e => (athlete.associate_data.tax_code = e.detail)} />
+    <div class="col-12 col-xl-6 mb-4">
+        {#if !athlete.no_tax_code}
+            <div class="d-flex align-items-center">
+                <TextInput
+                    customClasses={'flex-grow-1 mr-2 mb-0'}
+                    editable={false}
+                    active={false}
+                    on:change={e => {
+                        athlete.associate_data.tax_code = e.detail;
+                    }}
+                    props={{
+                        id: 'tax_code',
+                        name: 'tax_code',
+                        label: 'Codice Fiscale',
+                        placeholder: 'Inserisci il codice fiscale',
+                        required: true,
+                        maxlength: 16,
+                        value: athlete?.associate_data?.tax_code,
+                        style: 'text-transform:uppercase',
+                    }} />
+                <div class="mt-5">
+                    <GenerateTaxCodeButton
+                        bind:data={athlete.associate_data}
+                        on:codice={e => (athlete.associate_data.tax_code = e.detail)} />
+                </div>
             </div>
-        </div>
+            {#if taxCodeIssue}
+                <div class="text-danger font-size-sm mt-1">{taxCodeIssue}</div>
+            {/if}
+        {/if}
+        <label class="checkbox checkbox-sm mt-3 mb-0">
+            <input type="checkbox" checked={athlete.no_tax_code === true} on:change={toggleNoTaxCode} />
+            <span />
+            {NO_TAX_CODE_LABEL}
+        </label>
+        {#if athlete.no_tax_code}
+            <span class="form-text text-muted">{NO_TAX_CODE_HINT}</span>
+        {/if}
     </div>
 
     <TextInput
@@ -483,7 +506,7 @@
             name: 'address_cap',
             label: 'CAP',
             placeholder: 'Inserisci il CAP',
-            required: true,
+            required: !athlete.no_tax_code,
             value: athlete?.associate_data?.address_cap,
         }} />
 

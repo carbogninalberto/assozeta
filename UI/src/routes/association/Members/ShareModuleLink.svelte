@@ -28,7 +28,11 @@
             </div>
             <div class="alert-text font-weight-boldest rounded-lg">
                 Condividi il seguente link con i tuoi soci per farli iscriversi online. <br />
-                Possono anche creare un account e scaricare le ricevute.
+                Possono anche creare un account e scaricare le ricevute. <br />
+                <span class="font-weight-bold">
+                    I corsi non si scelgono nel modulo: dopo la domanda, chi ha un account si iscrive ai corsi dalla bacheca
+                    (pulsante Iscriviti), gli altri li iscrivi tu dalla scheda del socio.
+                </span>
             </div>
             <div class="alert-close">
                 <button type="button" class="close" data-dismiss="alert" aria-label="Close">

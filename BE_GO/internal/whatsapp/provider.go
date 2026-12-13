@@ -154,9 +154,21 @@ func (p *CloudAPI) SendText(ctx context.Context, recipient, body, reference stri
 	return p.send(ctx, recipient, "text", Object{"body": body}, reference)
 }
 func (p *CloudAPI) SendTemplate(ctx context.Context, recipient, name, language, parameter, reference string) (string, error) {
-	content := Object{"name": name, "language": Object{"code": language}}
+	var values []string
 	if parameter != "" {
-		content["components"] = []Object{{"type": "body", "parameters": []Object{{"type": "text", "text": parameter}}}}
+		values = []string{parameter}
+	}
+	return p.sendTemplateValues(ctx, recipient, name, language, values, reference)
+}
+
+func (p *CloudAPI) sendTemplateValues(ctx context.Context, recipient, name, language string, values []string, reference string) (string, error) {
+	content := Object{"name": name, "language": Object{"code": language}}
+	if len(values) != 0 {
+		params := make([]Object, len(values))
+		for i, value := range values {
+			params[i] = Object{"type": "text", "text": value}
+		}
+		content["components"] = []Object{{"type": "body", "parameters": params}}
 	}
 	return p.send(ctx, recipient, "template", content, reference)
 }
@@ -167,8 +179,15 @@ func (p *CloudAPI) RegisterTemplateDocument(ctx context.Context, definition doma
 }
 
 func (p *CloudAPI) ListTemplateDocuments(ctx context.Context) ([]any, error) {
+	return p.templateDocuments(ctx, true)
+}
+
+func (p *CloudAPI) templateDocuments(ctx context.Context, approvedOnly bool) ([]any, error) {
 	rows := []any{}
-	query := url.Values{"status": {`["APPROVED"]`}, "fields": {"id,name,language,status,components"}}
+	query := url.Values{"fields": {"id,name,language,status,components"}}
+	if approvedOnly {
+		query.Set("status", `["APPROVED"]`)
+	}
 	seen := map[string]bool{}
 	for {
 		page, err := p.request(ctx, http.MethodGet, p.config.AccountID, "message_templates", query, nil)
@@ -180,8 +199,8 @@ func (p *CloudAPI) ListTemplateDocuments(ctx context.Context) ([]any, error) {
 			return nil, &ProviderError{"invalid_response", "Missing WhatsApp template list", false}
 		}
 		for _, item := range data {
-			template, _ := item.(domain.RequestObject)
-			if stringField(template, "status") == "APPROVED" {
+			template, valid := item.(domain.RequestObject)
+			if valid && (!approvedOnly || stringField(template, "status") == "APPROVED") {
 				rows = append(rows, template)
 			}
 		}
@@ -235,6 +254,11 @@ func (p *CloudAPI) RegisterTemplate(ctx context.Context, definition Object) (Obj
 
 func (p *CloudAPI) ListTemplates(ctx context.Context) ([]Object, error) {
 	return templateMaps[[]Object](p.ListTemplateDocuments(ctx))
+}
+
+// ReviewTemplates also includes translations awaiting review or rejected by Meta.
+func (p *CloudAPI) ReviewTemplates(ctx context.Context) ([]Object, error) {
+	return templateMaps[[]Object](p.templateDocuments(ctx, false))
 }
 
 func (p *CloudAPI) GetTemplate(ctx context.Context, name, language string) (Object, error) {

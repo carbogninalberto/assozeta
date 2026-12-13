@@ -39,40 +39,45 @@ func courseSubscriptionDaysText(days int) string {
 	return strconv.Itoa(days) + " giorni"
 }
 
-// CourseSubscriptionMedicalLabel is Subscription.get_medical_label(): the age
-// from date.today() (Django's TIME_ZONE, UTC), the certificate dates against
-// today in Europe/Rome.
-func CourseSubscriptionMedicalLabel(person domain.CourseSubscriptionPerson, now time.Time) string {
-	today := courseSubscriptionDay(now.UTC())
-	rome := courseSubscriptionDay(now.In(courseSubscriptionRome))
-	tag := ""
-	if person.MedicalID != nil && person.MedicalCompetitive != nil && *person.MedicalCompetitive {
-		tag = `<span class="badge badge-info ml-1" title="Certificato Medico Agonistico">AG</span>`
+// medicalLabel returns the text and styling shared by the plain and HTML labels.
+func medicalLabel(born *time.Time, created time.Time, preregistered *time.Time, medicalID *string, expiration *time.Time, now time.Time) (text, color string, icon bool) {
+	today := courseSubscriptionDay(now.In(courseSubscriptionRome))
+	if born == nil {
+		return "Esente per 0 giorni", "success", false
 	}
-	born := person.Associate.BornDate
-	age, days := 0, 0
-	if born != nil {
-		days = courseSubscriptionDays(today, *born)
-		age = int(float64(days) / 365.25)
+	// Clamp a leap-day birthday to the final day of February, as relativedelta does.
+	lastDay := time.Date(born.Year()+6, born.Month()+1, 0, 0, 0, 0, 0, time.UTC).Day()
+	birthday := time.Date(born.Year()+6, born.Month(), min(born.Day(), lastDay), 0, 0, 0, 0, time.UTC)
+	if today.Before(birthday) {
+		return "Esente per " + courseSubscriptionDaysText(courseSubscriptionDays(birthday, today)), "success", false
 	}
-	if age < 6 {
-		remaining := 0
-		if born != nil {
-			remaining = int(6*365.25 - float64(days))
+	if medicalID == nil || expiration == nil {
+		if preregistered != nil {
+			created = *preregistered
 		}
-		return `<span class="text-success font-weight-boldest">Esente per ` + courseSubscriptionDaysText(remaining) + `</span>` + tag
+		since := courseSubscriptionDay(created.In(courseSubscriptionRome))
+		if birthday.After(since) {
+			since = birthday
+		}
+		return "Mancante da " + courseSubscriptionDaysText(max(courseSubscriptionDays(today, since), 0)), "warning", false
 	}
-	if person.MedicalID == nil || person.MedicalExpiration == nil {
-		missing := max(courseSubscriptionDays(rome, person.CreationDate.In(courseSubscriptionRome)), 0)
-		return `<span class="text-warning font-weight-boldest">Mancante da ` + courseSubscriptionDaysText(missing) + `</span>` + tag
+	days := courseSubscriptionDays(*expiration, today)
+	if days < 0 {
+		return "Scaduto da " + courseSubscriptionDaysText(-days), "danger", true
 	}
-	expiration := courseSubscriptionDay(*person.MedicalExpiration)
-	if expiration.Before(rome) {
-		return `<span class="text-danger font-weight-boldest"><i class="ph-bold ph-first-aid-kit"></i>Scaduto da ` +
-			courseSubscriptionDaysText(courseSubscriptionDays(rome, expiration)) + `</span>` + tag
+	return courseSubscriptionDaysText(days) + " rimanenti", "success", true
+}
+
+func CourseSubscriptionMedicalLabel(person domain.CourseSubscriptionPerson, now time.Time) string {
+	label, color, icon := medicalLabel(person.Associate.BornDate, person.CreationDate, person.PreregisteredAt, person.MedicalID, person.MedicalExpiration, now)
+	if icon {
+		label = `<i class="ph-bold ph-first-aid-kit"></i>` + label
 	}
-	return `<span class="text-success font-weight-boldest"><i class="ph-bold ph-first-aid-kit"></i>` +
-		courseSubscriptionDaysText(courseSubscriptionDays(expiration, rome)) + ` rimanenti</span>` + tag
+	label = `<span class="text-` + color + ` font-weight-boldest">` + label + "</span>"
+	if person.MedicalID != nil && person.MedicalCompetitive != nil && *person.MedicalCompetitive {
+		label += `<span class="badge badge-info ml-1" title="Certificato Medico Agonistico">AG</span>`
+	}
+	return label
 }
 
 func courseSubscriptionTime(value *time.Time) any {

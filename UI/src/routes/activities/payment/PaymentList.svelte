@@ -8,6 +8,7 @@
     import {push} from 'svelte-spa-router';
     import ContentLoader from 'svelte-content-loader';
     import {EURcurrency} from 'utils/Functions.js';
+    import {CART_STORAGE_KEY, payableGroups} from 'utils/cartPayments.js';
 
     let paymentsList = [];
 
@@ -26,7 +27,6 @@
         true: 'success',
     };
 
-    let paymentGroups = {};
     let loading = true;
 
     export let params;
@@ -39,15 +39,6 @@
 
         if (!res.error) {
             paymentsList = Object.values(res.response.data) || [];
-
-            for (let i = 0; i < paymentsList.length; i++) {
-                if (!paymentGroups[paymentsList[i].sport_association_denomination]) {
-                    paymentGroups[paymentsList[i].sport_association_denomination] = [];
-                }
-                if (paymentsList[i].online_pay_available && !paymentsList[i].paid) {
-                    paymentGroups[paymentsList[i].sport_association_denomination].push(paymentsList[i]);
-                }
-            }
         }
         loading = false;
     }
@@ -64,31 +55,36 @@
         {#if !loading}
             <div class="row mx-0 mb-4 px-0">
                 <div class="col-12 col-md-10 m-0 p-0">
-                    {#each Object.keys(paymentGroups) as group, id}
-                        <!-- svelte-ignore a11y-missing-attribute -->
-                        <!-- svelte-ignore a11y-click-events-have-key-events -->
-                        <a
+                    {#each payableGroups(paymentsList) as group (group.key)}
+                        <button
+                            type="button"
                             class="btn btn-primary font-weight-bolder m-2 m-md-0 mr-md-2"
-                            class:d-none={paymentGroups[group].length == 0}
                             on:click={() => {
-                                sessionStorage.setItem('cartPayments', JSON.stringify(paymentGroups[group]));
+                                sessionStorage.setItem(
+                                    CART_STORAGE_KEY,
+                                    JSON.stringify(group.payments.map(payment => payment.payment_id))
+                                );
                                 push('/stripe/cart-pay');
-                            }}><LockSimple size={16} color="#fff" weight="duotone" /> Paga tutto a {group}</a>
+                            }}>
+                            <LockSimple size={16} color="#fff" weight="duotone" />
+                            Paga tutto{group.name ? ` a ${group.name}` : ''}
+                            ({group.payments.length}
+                            {group.payments.length == 1 ? 'voce' : 'voci'} · {EURcurrency.format(group.total)})
+                        </button>
                     {/each}
                 </div>
                 <div class="col-12 col-md-2 text-right p-0">
                     {#if params?.id}
-                        <a
+                        <button
+                            type="button"
                             class="btn btn-success font-weight-bolder m-2 m-md-0"
                             on:click={() => {
-                                // window.location = '/#/payment/list';
-                                // window.location.reload();
                                 push('/payment/list');
                                 params = {};
                                 fetchUpdate();
                             }}>
                             <X size={16} color="#fff" weight="bold" /> Annulla filtro
-                        </a>
+                        </button>
                     {/if}
                 </div>
             </div>

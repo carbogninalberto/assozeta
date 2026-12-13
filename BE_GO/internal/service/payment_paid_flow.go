@@ -104,12 +104,12 @@ func paymentPaidFlowSentGroup(header string) (stored, sent *string, err error) {
 }
 
 // paymentPaidFlowMessage is the notification text both views build:
-// 'Pagamento di € <amount with a comma>', 'per <description>' (no space) when
+// 'Pagamento di € <amount with a comma>', ' per <description>' when
 // there is one, '.', then the associate's or the user's full name.
 func paymentPaidFlowMessage(amount, description string, people domain.PaymentPaidFlowPeople) string {
 	message := "Pagamento di € " + strings.ReplaceAll(amount, ".", ",")
 	if description != "" {
-		message += "per " + description
+		message += " per " + description
 	}
 	message += "."
 	if people.AssociateFound {
@@ -275,11 +275,12 @@ func paymentPaidFlowCourses(ctx context.Context, tx domain.PaymentPaidFlowTransa
 	return "carnet " + pythonOptional(carnet.Title), nil
 }
 
-// paymentPaidFlowPublish is print_document_invoice.delay(str(invoice_id), token) (a tuple of args).
+// paymentPaidFlowPublish is print_document_invoice.delay(str(invoice_id), token, True) (a tuple of args):
+// send_receipt_email is on, so the payer of a Stripe payment gets the receipt by email.
 func paymentPaidFlowPublish(ctx context.Context, publisher celery.Publisher, invoice string, token any) error {
 	publish, cancel := context.WithTimeout(context.WithoutCancel(ctx), invoicePublishTimeout)
 	defer cancel()
-	if _, err := publisher.Publish(publish, celery.Task{Name: "print_document_invoice", Args: []any{invoice, token}}); err != nil {
+	if _, err := publisher.Publish(publish, celery.Task{Name: "print_document_invoice", Args: []any{invoice, token, true}}); err != nil {
 		return fmt.Errorf("print_document_invoice: %w", err)
 	}
 	return nil

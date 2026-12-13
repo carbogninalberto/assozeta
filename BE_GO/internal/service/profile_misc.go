@@ -127,36 +127,20 @@ func (s *ProfileMisc) CourseAssociates(ctx context.Context, identity domain.Reso
 	if !found || association == nil || owner == nil {
 		return nil, ErrProfileMiscServer // None.sport_association / None.user
 	}
-	associates, err := s.reader.Associates(ctx, []string{user, *owner}, false, scope)
+	associates, err := s.reader.CourseAssociates(ctx, course, user, *association, []string{user, *owner}, scope)
 	if err != nil {
 		return nil, err
-	}
-	ids := profileMiscIDs(associates)
-	subscribed, err := s.reader.CourseSubscribed(ctx, course, ids, scope)
-	if err != nil {
-		return nil, err
-	}
-	subscriptions, err := s.reader.UserSubscriptions(ctx, user, *association, ids, scope)
-	if err != nil {
-		return nil, err
-	}
-	in := map[string]bool{}
-	for _, id := range subscribed {
-		in[id] = true
 	}
 	yes, no := []map[string]any{}, []map[string]any{}
 	for _, row := range associates {
-		if in[row.ID] {
-			yes = append(yes, profileAssociateEntry(row))
+		if row.Subscribed {
+			yes = append(yes, profileAssociateEntry(row.ProfileAssociate))
 			continue
 		}
-		for _, item := range subscriptions {
-			if item.AssociateID == row.ID {
-				entry := profileAssociateEntry(row)
-				entry["subscription_id"] = item.SubscriptionID
-				no = append(no, entry)
-				break
-			}
+		if row.SubscriptionID != nil {
+			entry := profileAssociateEntry(row.ProfileAssociate)
+			entry["subscription_id"] = *row.SubscriptionID
+			no = append(no, entry)
 		}
 	}
 	return map[string]any{"associates_subscribed": yes, "associates_unsubscribed": no, "full": len(no) == 0}, nil

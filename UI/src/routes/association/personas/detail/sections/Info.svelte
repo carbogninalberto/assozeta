@@ -50,7 +50,7 @@
 </script>
 
 {#if associate}
-    {#if canPerformAction('association.communication.messages.create')}
+    {#if canPerformAction('association.communication.messages.create') && canPerformAction('association.personas.read')}
         <div class="d-flex justify-content-end px-4 pt-4">
             <button type="button" class="btn btn-light-primary font-weight-bold" on:click={() => composeMessage = true}>
                 Invia messaggio

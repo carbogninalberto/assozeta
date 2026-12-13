@@ -6,6 +6,8 @@
     import * as easing from 'svelte/easing';
     import {createEventDispatcher, onMount} from 'svelte';
     import {getDataFromForm} from 'utils/Functions';
+    import {optionalDisplayDateForApi} from 'utils/dateValues.js';
+    import {apiErrorFields, apiFieldErrorLines} from 'utils/apiFieldErrors.js';
     import {apiFetch} from 'utils/ApiMiddleware';
     import {toast} from 'svelte-sonner';
     import BackButton from 'components/buttons/BackButton.svelte';
@@ -19,6 +21,46 @@
 
     let instructorForm;
 
+    function clearServerErrors() {
+        document
+            .querySelectorAll('#instructor_form .is-invalid[data-server-error]')
+            .forEach(input => {
+                input.classList.remove('is-invalid');
+                input.removeAttribute('data-server-error');
+                input.removeAttribute('aria-invalid');
+            });
+    }
+
+    // Highlights the inputs the server rejected and returns a message element that
+    // lists them by their form label, or null when the body has no field errors.
+    function showServerErrors(body) {
+        const labels = {};
+        for (const field of apiErrorFields(body)) {
+            const input = document.querySelector(`#instructor_form [name="${CSS.escape(field)}"]`);
+            if (input) {
+                input.classList.add('is-invalid');
+                input.setAttribute('data-server-error', '');
+                input.setAttribute('aria-invalid', 'true');
+            }
+            const label = document.querySelector(`#instructor_form label[for="${CSS.escape(field)}"]`);
+            if (label) labels[field] = label.textContent.trim();
+        }
+        const lines = apiFieldErrorLines(body, labels);
+        if (!lines.length) return null;
+        const container = document.createElement('div');
+        const intro = document.createElement('p');
+        intro.textContent = 'Controlla questi campi e riprova:';
+        const list = document.createElement('ul');
+        list.className = 'text-left mb-0';
+        for (const line of lines) {
+            const item = document.createElement('li');
+            item.textContent = line;
+            list.appendChild(item);
+        }
+        container.append(intro, list);
+        return container;
+    }
+
     async function createInstructor(data) {
         UiApp.blockPage({
             overlayColor: '#000000',
@@ -27,9 +69,11 @@
         });
 
         const url = __bakney.env.API.INSTRUCTOR.ADD;
-        if (data.born_date) data.born_date = moment(data.born_date).format('DD/MM/YYYY');
-        else data.born_date = null;
-        data.stipulated_contract_in = moment(data.stipulated_contract_in).format('DD/MM/YYYY');
+        // Both dates are optional: an empty (or disabled, for volunteers) input must be
+        // sent as null, not as moment's "Invalid date" or today's date.
+        data.born_date = optionalDisplayDateForApi(data.born_date);
+        data.stipulated_contract_in = optionalDisplayDateForApi(data.stipulated_contract_in);
+        clearServerErrors();
 
         const res = await apiFetch(url, {
             method: 'POST',
@@ -46,8 +90,10 @@
                 push('/course/instructor/list');
             }
         } else {
+            const details = showServerErrors(res.response);
             swal.fire({
-                text: 'Scusa, ho individuato degli errori, riprova.',
+                text: details ? undefined : 'Scusa, ho individuato degli errori, riprova.',
+                html: details || undefined,
                 icon: 'error',
                 buttonsStyling: false,
                 confirmButtonText: 'Ok, capito!',

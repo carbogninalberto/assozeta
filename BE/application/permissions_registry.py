@@ -433,6 +433,7 @@ PERMISSIONS_REGISTRY = {
 EXCLUDED_ENDPOINTS = [
     'calendar/events/update',  # mutate_events checks create/update/delete permissions per action.
     'profile/info',  # Every signed-in identity needs its own profile to initialize the UI.
+    'profile/email',  # Account verification always uses the authenticated person.
     # Authentication (public)
     'oauth2/login',
     'oauth2/signup',

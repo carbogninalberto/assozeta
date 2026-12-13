@@ -152,6 +152,24 @@ func (h *InstanceBackupActionsHandler) serializerWrite(c echo.Context, actor *do
 	})
 }
 
+// StorageSwitches is InstanceStorageSwitchesView (POST).
+func (h *InstanceBackupActionsHandler) StorageSwitches(c echo.Context) error {
+	c.Response().Header().Set("Cache-Control", "no-store")
+	actor, err := h.backupActionsBegin(c, "POST, OPTIONS", "instance_storage_switches")
+	if actor == nil {
+		return err
+	}
+	switch c.Request().Method {
+	case http.MethodOptions:
+		return supplierOptions(c, "Instance Storage Switches", "")
+	case http.MethodPost:
+		return h.serializerWrite(c, actor, func(request service.BackupActionsRequest, body any) (*service.BackupActionsReply, error) {
+			return h.actions.StorageSwitch(c.Request().Context(), request, body)
+		})
+	}
+	return h.notAllowed(c)
+}
+
 func (h *InstanceBackupActionsHandler) ReclaimSpace(c echo.Context) error {
 	actor, err := h.backupActionsBegin(c, "POST, DELETE, OPTIONS", "instance_backup_reclaim_space")
 	if actor == nil {

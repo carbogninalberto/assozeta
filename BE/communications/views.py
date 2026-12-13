@@ -137,6 +137,7 @@ def configuration_send_email(request):
         subject=serializer.data['subject'],
         body=serializer.data['message'],
         recipient_list=emails,
+        hide_recipients=True,
     )
 
     if result:

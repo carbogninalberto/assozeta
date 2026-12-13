@@ -66,6 +66,14 @@ func TestIdentifierEmailSelectionAndDisclosure(t *testing.T) {
 	}
 }
 
+func TestEmailChangeLookupDoesNotRevealNewAddressViaOldUsername(t *testing.T) {
+	finder := &identifierFinder{username: &domain.IdentifierAccount{Email: "new@example.test"}}
+	result, err := NewIdentifierAvailability(finder).CheckEmail(context.Background(), "old@example.test", true)
+	if err != nil || !result.Available || result.User != nil || len(finder.calls) != 1 {
+		t.Fatal("email-shaped username fallback disclosed a changed account")
+	}
+}
+
 func TestIdentifierLengthsUseCharactersWithoutTrimming(t *testing.T) {
 	for _, email := range []bool{true, false} {
 		limit := 150

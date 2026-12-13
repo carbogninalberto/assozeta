@@ -50,26 +50,14 @@ func ManualResponseEncoding() echo.MiddlewareFunc {
 					header.Add("Vary", "Accept-Encoding")
 				}
 				if manualAcceptsGzip.MatchString(c.Request().Header.Get("Accept-Encoding")) {
-					var compressed bytes.Buffer
-					writer, err := gzip.NewWriterLevel(&compressed, 6)
-					if err != nil {
-						return err
+					compressed, _ := c.Get(manualPrecompressedKey).([]byte)
+					if compressed == nil {
+						if compressed, err = manualGzip(body); err != nil {
+							return err
+						}
 					}
-					// Django randomizes the gzip filename to mitigate compression
-					// side channels; retain that property without fixed fixture bytes.
-					padding, err := rand.Int(rand.Reader, big.NewInt(100))
-					if err != nil {
-						return err
-					}
-					writer.Name = strings.Repeat("a", int(padding.Int64()))
-					if _, err = writer.Write(body); err != nil {
-						return err
-					}
-					if err = writer.Close(); err != nil {
-						return err
-					}
-					if streamingAsset || compressed.Len() < len(body) {
-						body = compressed.Bytes()
+					if streamingAsset || len(compressed) < len(body) {
+						body = compressed
 						header.Set("Content-Encoding", "gzip")
 						if streamingAsset {
 							header.Del("Content-Length")
@@ -94,6 +82,32 @@ func ManualResponseEncoding() echo.MiddlewareFunc {
 			return err
 		}
 	}
+}
+
+// manualPrecompressedKey lets a handler hand over the gzip form of exactly the
+// body it writes, so a cached response is not recompressed on every request.
+const manualPrecompressedKey = "manual.precompressed"
+
+func manualGzip(body []byte) ([]byte, error) {
+	var compressed bytes.Buffer
+	writer, err := gzip.NewWriterLevel(&compressed, 6)
+	if err != nil {
+		return nil, err
+	}
+	// Django randomizes the gzip filename to mitigate compression
+	// side channels; retain that property without fixed fixture bytes.
+	padding, err := rand.Int(rand.Reader, big.NewInt(100))
+	if err != nil {
+		return nil, err
+	}
+	writer.Name = strings.Repeat("a", int(padding.Int64()))
+	if _, err = writer.Write(body); err != nil {
+		return nil, err
+	}
+	if err = writer.Close(); err != nil {
+		return nil, err
+	}
+	return compressed.Bytes(), nil
 }
 
 type manualEncodingWriter struct {

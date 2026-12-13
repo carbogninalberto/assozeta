@@ -677,7 +677,7 @@ def profile_settings(request):
             user.subscription_end_month = settings.validated_data['subscription_end_month']
             user.default_payment_category = settings.validated_data['default_payment_category']
             user.default_payment_category_courses = settings.validated_data['default_payment_category_courses']
-            user.save()
+            user.save(update_fields=UserSettingsSerializer.Meta.fields)
         # get membership card configuration
         membership_card_configuration = SportAssociationMembershipCardConfiguration.objects.filter(sport_association=user.sport_association).first()
         if membership_card_configuration is None:

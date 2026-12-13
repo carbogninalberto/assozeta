@@ -7,10 +7,11 @@ The shared http_family checks apply to every case. In addition:
 - medical labels count days from the request date: '{since:D}' and
   '{until:D}' are the days between D and today in Europe/Rome,
   '{missing:T}' the days since the Rome date of T (at least 0) and
-  '{toage:D}' int(6 * 365.25 - days since D) in UTC (Django's TIME_ZONE);
+  '{toage:D}' the days until the sixth birthday in Rome;
 - '$default_category' / '$default_category_name' are the first 'entrate e
   proventi da attività tipiche' category by key, bound by the runner.
 """
+from calendar import monthrange
 from datetime import date, datetime, timezone
 import json
 from pathlib import Path
@@ -69,7 +70,7 @@ def materialized(value, bindings, now):
         return value
     if value in bindings:
         return bindings[value]
-    rome, utc = now.astimezone(ROME).date(), now.astimezone(timezone.utc).date()
+    rome = now.astimezone(ROME).date()
 
     def fill(match):
         kind, text = match.groups()
@@ -80,7 +81,10 @@ def materialized(value, bindings, now):
         if kind == 'missing':
             created = datetime.fromisoformat(text.replace('Z', '+00:00')).astimezone(ROME).date()
             return days_text(max((rome - created).days, 0))
-        return days_text(int(6 * 365.25 - (utc - date.fromisoformat(text)).days))
+        born = date.fromisoformat(text)
+        year = born.year + 6
+        birthday = date(year, born.month, min(born.day, monthrange(year, born.month)[1]))
+        return days_text((birthday - rome).days)
     return TOKEN.sub(fill, value)
 
 

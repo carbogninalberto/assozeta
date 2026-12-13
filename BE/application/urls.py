@@ -33,6 +33,7 @@ from .views.modules_views import modules_list, modules_check_link, modules_add, 
     modules_response_add_attachment, modules_response_export, modules_update, modules_duplicate
 from .views.onboarding_views import onboarding_update
 from .views.personas_views import AssociateViewSet, AssociateSubscriptionViewSet
+from .views.profile_email import profile_email
 from .views.printing_views import printing_generate
 from .views.supplier_views import supplier_delete, supplier_list, supplier_add, supplier_update, supplier_bulk_delete, \
     supplier_info
@@ -166,6 +167,7 @@ urlpatterns = [
     path(r'sport-associations/list', sport_association_list),
     path(r'sport-associations/<uid>/admin-update', sport_association_admin_update),
     path(r'profile/info', profile_info),
+    path('profile/email', profile_email, name='profile-email'),
     path(r'profile/settings', profile_settings),
     path(r'profile/integrations', profile_integrations),
     path(r'profile/settings/tables', profile_settings_tables),

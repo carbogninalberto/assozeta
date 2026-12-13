@@ -17,6 +17,7 @@
     import ConnectTutorModal from './connect-tutor-modal.svelte';
     import {apiFetch, replaceUID} from 'utils/ApiMiddleware';
     import TipTapEditor from 'components/inputs/TipTapEditor.svelte';
+    import {capValidators, isForeignResidence, taxCodeValidators} from 'utils/taxCodeValidation.js';
 
     const dispatch = createEventDispatcher();
 
@@ -49,17 +50,12 @@
                     },
                 },
             },
+            // Optional for people living abroad, like in the enrollment forms.
             taxCode: {
-                validators: {
-                    notEmpty: {
-                        message: 'Il codice fiscale è obbligatorio.',
-                    },
-                    regexp: {
-                        regexp: '^[a-zA-Z]{6}[0-9]{2}[abcdehlmprstABCDEHLMPRST]{1}[0-9]{2}([a-zA-Z]{1}[0-9]{3})[a-zA-Z]{1}$',
-                        flags: 'ig',
-                        message: 'Il codice fiscale non è in un formato valido',
-                    },
-                },
+                validators: taxCodeValidators(() => isForeignResidence(associate.nationality_residence), {
+                    requiredMessage:
+                        'Il codice fiscale è obbligatorio per chi risiede in Italia. Per un residente all’estero indica il paese di residenza.',
+                }),
             },
             bornDate: {
                 validators: {
@@ -94,15 +90,7 @@
                 },
             },
             addressCap: {
-                validators: {
-                    notEmpty: {
-                        message: 'Il CAP è obbligatorio.',
-                    },
-                    regexp: {
-                        regexp: '^[0-9]{5}$',
-                        message: 'Il CAP non è in un formato valido',
-                    },
-                },
+                validators: capValidators(() => isForeignResidence(associate.nationality_residence)),
             },
             nationality: {
                 validators: {
@@ -415,7 +403,7 @@
                     name: 'taxCode',
                     id: 'taxCode',
                     value: associate.tax_code,
-                    required: true,
+                    required: !isForeignResidence(associate.nationality_residence),
                     placeholder: 'Inserisci il codice fiscale',
                     style: 'text-transform:uppercase',
                 }}
@@ -467,7 +455,7 @@
                     name: 'addressCap',
                     id: 'addressCap',
                     value: associate.address_cap,
-                    required: true,
+                    required: !isForeignResidence(associate.nationality_residence),
                     placeholder: 'Inserisci il CAP',
                     maxLength: 5,
                     type: 'number',

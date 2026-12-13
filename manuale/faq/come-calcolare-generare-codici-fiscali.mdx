@@ -15,7 +15,7 @@ Il risultato viene riportato nel campo: controllalo prima di proseguire e salva 
 
 Il calcolo richiede **nome**, **cognome**, **sesso**, **data di nascita** e **città di nascita**. Il servizio accetta per il calcolo i valori di sesso **M** e **F**. Per nome e cognome usa la grafia dei documenti; per la nascita controlla la data completa e il luogo effettivo, distinto dalla residenza.
 
-Se uno di questi dati è vuoto, il servizio può rispondere **alcuni dati sono mancanti.**. Se il luogo non viene riconosciuto, mostra **Città non mappata.**; altri dati non utilizzabili possono produrre **alcuni dati non sono validi.**.
+Se uno di questi dati è vuoto, il pulsante non avvia il calcolo e indica quali dati compilare, per esempio **Per generare il codice fiscale compila: data di nascita.**. Se il luogo non viene riconosciuto, il servizio mostra **Città non mappata.**; altri dati non utilizzabili possono produrre **alcuni dati non sono validi.**.
 
 <Tip>Prima di riprovare, controlla ciascun campo. Aggiungere la residenza non corregge un luogo di nascita sbagliato: i due campi hanno funzioni diverse.</Tip>
 
@@ -40,9 +40,11 @@ Se uno di questi dati è vuoto, il servizio può rispondere **alcuni dati sono m
 
 # Validazione del codice fiscale
 
-I moduli controllati richiedono un codice fiscale nel formato previsto per **16 caratteri**, con lettere e cifre nelle posizioni attese. Durante l'inserimento, un codice che corrisponde a quel formato può anche essere usato per ricavare sesso, luogo e data di nascita quando disponibili.
+I moduli di iscrizione, l'inserimento di un nuovo socio e l'**Anagrafica** controllano che il codice fiscale abbia **16 caratteri**, con lettere e cifre nelle posizioni attese, e che l'ultimo carattere corrisponda agli altri. Sono accettate anche le lettere che sostituiscono le cifre in caso di omocodia. Se il codice non va bene, sotto il campo compare un messaggio che spiega il problema, per esempio quanti caratteri mancano. Durante l'inserimento, un codice nel formato corretto può anche essere usato per ricavare sesso, luogo e data di nascita quando disponibili.
 
-Questo controllo di formato è distinto dal pulsante **Genera codice fiscale**. Non risulta una correzione automatica garantita del carattere finale di un codice digitato né una verifica del suo titolare presso un servizio fiscale esterno.
+Chi non ha un codice fiscale italiano, per esempio perché risiede all'estero, seleziona **Non ho un codice fiscale italiano (es. residente all’estero)** sotto il campo: il codice resta vuoto e il **CAP** diventa facoltativo. Nell'**Anagrafica** il codice fiscale e il CAP sono facoltativi quando il **Paese di Residenza** non è l'Italia. Un CAP compilato deve comunque avere 5 cifre.
+
+Questo controllo è distinto dal pulsante **Genera codice fiscale**. Non corregge automaticamente un codice digitato e non verifica il titolare presso un servizio fiscale esterno.
 
 <Warning>Un controllo di formato superato non garantisce l'esattezza del dato. Ricontrolla i campi eventualmente ricavati dal codice, soprattutto la data di nascita e il luogo; non sovrascrivere un valore del documento solo per far coincidere il calcolo.</Warning>
 

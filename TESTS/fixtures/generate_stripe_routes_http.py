@@ -32,7 +32,7 @@ already linked nothing else happens; without one it creates one (numbered from
 the association's invoices created in the current balance year), saves the
 payment again with it, marks the course subscription or installment paid,
 publishes print_document_invoice on commit (the request's Authorization,
-DOCUMENT_BYPASS_TOKEN from the webhook) and notifies payment.user (see the paid
+DOCUMENT_BYPASS_TOKEN from the webhook; send_receipt_email True) and notifies payment.user (see the paid
 flow section).
 Every outbound Stripe request is pinned (method, path, form body and the SDK's
 headers) against the run's private Stripe stub, whose authored replies are
@@ -563,24 +563,31 @@ add('multiple-pay-wrong-method', 'anonymous', MULTI, 405, method('GET'), method=
 add('multiple-pay-missing', 'anonymous', MULTI, 400, NO_PAYMENTS, body={})
 add('multiple-pay-empty', 'anonymous', MULTI, 400, NO_PAYMENTS, body={'payments': []})
 add('multiple-pay-empty-object', 'anonymous', MULTI, 400, NO_PAYMENTS, body={'payments': {}})
-add('multiple-pay-null-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': None})
-add('multiple-pay-number-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': 3})
-add('multiple-pay-string-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': 'abc'})
-add('multiple-pay-list-body-server-error', 'anonymous', MULTI, 500, SERVER, body=[P('mp_ids_a')])
-add('multiple-pay-form-server-error', 'anonymous', MULTI, 500, SERVER, raw_body='payments=' + P('mp_ids_a'),
+# multiple_pay_ids checks the request first: each malformed one answers 400 with its reason.
+NOT_OBJECT = {'data': {'msg': 'the request body must be an object.'}}
+NOT_LIST = {'data': {'msg': 'payments must be a list of payment ids.'}}
+BAD_ID = {'data': {'msg': 'invalid payment id.'}}
+NOT_FOUND = {'data': {'msg': 'no payments found.'}}
+add('multiple-pay-null', 'anonymous', MULTI, 400, NO_PAYMENTS, body={'payments': None})
+add('multiple-pay-zero', 'anonymous', MULTI, 400, NO_PAYMENTS, body={'payments': 0})
+add('multiple-pay-number', 'anonymous', MULTI, 400, NOT_LIST, body={'payments': 3})
+add('multiple-pay-string', 'anonymous', MULTI, 400, NOT_LIST, body={'payments': 'abc'})
+add('multiple-pay-object', 'anonymous', MULTI, 400, NOT_LIST, body={'payments': {'payment_id': P('mp_ids_a')}})
+add('multiple-pay-list-body', 'anonymous', MULTI, 400, NOT_OBJECT, body=[P('mp_ids_a')])
+add('multiple-pay-form', 'anonymous', MULTI, 400, NOT_LIST, raw_body='payments=' + P('mp_ids_a'),
     content_type='application/x-www-form-urlencoded')
-add('multiple-pay-unknown-ids-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': [IDS['missing']]})
-add('multiple-pay-malformed-id-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': ['not-a-uuid']})
-add('multiple-pay-object-without-id-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': [{'sport_association': OWN}]})
-add('multiple-pay-object-with-unknown-id-server-error', 'anonymous', MULTI, 500, SERVER,
+add('multiple-pay-unknown-ids', 'anonymous', MULTI, 400, NOT_FOUND, body={'payments': [IDS['missing']]})
+add('multiple-pay-malformed-id', 'anonymous', MULTI, 400, BAD_ID, body={'payments': ['not-a-uuid']})
+add('multiple-pay-object-without-id', 'anonymous', MULTI, 400, BAD_ID, body={'payments': [{'sport_association': OWN}]})
+add('multiple-pay-object-with-unknown-id', 'anonymous', MULTI, 400, NOT_FOUND,
     body={'payments': [{'payment_id': IDS['missing'], 'sport_association': OWN}]})
-add('multiple-pay-object-with-null-id-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': [{'payment_id': None}]})
-add('multiple-pay-object-list-item-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': [{'payment_id': P('mp_dict')}, 5]})
+add('multiple-pay-object-with-null-id', 'anonymous', MULTI, 400, NO_PAYMENTS, body={'payments': [{'payment_id': None}]})
+add('multiple-pay-object-list-item', 'anonymous', MULTI, 400, BAD_ID, body={'payments': [{'payment_id': P('mp_dict')}, 5]})
 add('multiple-pay-offline-conflict', 'anonymous', MULTI, 409, OFFLINE_ANSWER,
     body={'payments': [{'payment_id': P('mp_offline'), 'sport_association': OFFLINE['association']}]})
 add('multiple-pay-no-associate-server-error', 'anonymous', MULTI, 500, SERVER,
     body={'payments': [{'payment_id': P('mp_no_associate'), 'sport_association': OWN}]})
-add('multiple-pay-other-group-server-error', 'anonymous', MULTI, 500, SERVER,
+add('multiple-pay-other-group-not-found', 'anonymous', MULTI, 400, NOT_FOUND,
     body={'payments': [{'payment_id': P('mp_group'), 'sport_association': OWN}]}, headers=OTHER_GROUP)
 
 serialized = [payment_item('mp_ids_a'), payment_item('mp_ids_b')]
@@ -667,12 +674,12 @@ add('multiple-pay-object-integer-and-valid-ids', 'anonymous', MULTI, 200,
     stripe=[create(params, intent('pi_stub_multi_int', params['amount']))],
     effect=effect(payments={'mp_int_valid': {'intent': 'pi_stub_multi_int'}},
                   audit=[set_intent('mp_int_valid', 'pi_stub_multi_int', 'anonymous')]))
-# UUIDField.to_python rejects a float, a dict where an id is expected and a negative integer: the 500 page before any request.
-add('multiple-pay-object-float-id-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': [{'payment_id': 1.5}]})
-add('multiple-pay-string-then-float-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': [P('mp_reject'), 1.5]})
-add('multiple-pay-string-then-object-server-error', 'anonymous', MULTI, 500, SERVER,
+# UUIDField.to_python rejects a float, a dict where an id is expected and a negative integer: a 400 before any request.
+add('multiple-pay-object-float-id', 'anonymous', MULTI, 400, BAD_ID, body={'payments': [{'payment_id': 1.5}]})
+add('multiple-pay-string-then-float', 'anonymous', MULTI, 400, BAD_ID, body={'payments': [P('mp_reject'), 1.5]})
+add('multiple-pay-string-then-object', 'anonymous', MULTI, 400, BAD_ID,
     body={'payments': [P('mp_reject'), {'payment_id': P('mp_reject')}]})
-add('multiple-pay-object-negative-id-server-error', 'anonymous', MULTI, 500, SERVER, body={'payments': [{'payment_id': -1}]})
+add('multiple-pay-object-negative-id', 'anonymous', MULTI, 400, BAD_ID, body={'payments': [{'payment_id': -1}]})
 
 # --- stripe/webhook --------------------------------------------------------------
 
@@ -845,7 +852,7 @@ def paid_flow(label, actor, *, description, notified, token, course=None, instal
         index = [OWN, 'actor.sport_association'] if actor == 'owner' else None
         audit += [{'model': model, 'label': '$' + model, 'action': 0, 'changes': '$created', 'actor': actor, 'index': index}
                   for model in ('notificationsbroadcast', 'usernotificationsbroadcast')]
-    msg = f"Pagamento di € {row['amount'].replace('.', ',')}" + (f"per {notified}" if notified else '') + '.'
+    msg = f"Pagamento di € {row['amount'].replace('.', ',')}" + (f" per {notified}" if notified else '') + '.'
     msg += f" Pagamento dell'associato {ASSOCIATE['first']} {ASSOCIATE['last']}."
     stored = {'sport_association_id': association, 'creation_date': '$now', 'membership_fee': membership, 'activity_fee': activity,
               'meta_payment_categories': meta, 'description': description, 'number': number, 'group_id': IDS[group] if group else None}
@@ -858,7 +865,7 @@ def paid_flow(label, actor, *, description, notified, token, course=None, instal
         row['description'] = defaults['description'][1]
     result = effect(payments={label: changed}, audit=audit)
     result.update(invoice=stored, course_subscriptions_paid=[course] if course else [], installments_paid=[installment] if installment else [],
-                  celery=[{'task': 'print_document_invoice', 'args': ['$invoice', token], 'kwargs': [],
+                  celery=[{'task': 'print_document_invoice', 'args': ['$invoice', token, True], 'kwargs': [],
                            'committed': {'invoice': True, 'paid': True, 'type': 'stripe'}}],
                   notification={'user': 'owner', 'msg': msg, 'association': association})
     return result

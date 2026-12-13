@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/carbogninalberto/assozeta/BE_GO/internal/celery"
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/domain"
 )
 
@@ -13,7 +14,7 @@ func paymentPaidFlowText(value string) *string { return &value }
 func TestPaymentPaidFlowMessage(t *testing.T) {
 	people := domain.PaymentPaidFlowPeople{AssociateFound: true, AssociateFirst: paymentPaidFlowText("Mario"),
 		AssociateLast: paymentPaidFlowText("Rossi"), UserFound: true, UserFirst: paymentPaidFlowText("Message")}
-	if got := paymentPaidFlowMessage("15.00", "Quota", people); got != "Pagamento di € 15,00per Quota. Pagamento dell'associato Mario Rossi." {
+	if got := paymentPaidFlowMessage("15.00", "Quota", people); got != "Pagamento di € 15,00 per Quota. Pagamento dell'associato Mario Rossi." {
 		t.Fatalf("associate message: %q", got)
 	}
 	people.AssociateFound = false
@@ -69,5 +70,22 @@ func TestPaymentPaidFlowStripeFeesStoredJSONDepth(t *testing.T) {
 	}
 	if pair.activity.memory != "4.5" || pair.membership.memory != "25.5" {
 		t.Fatalf("stored depth: %+v", pair)
+	}
+}
+
+// TestPaymentPaidFlowPublishSendsReceipt keeps the Stripe paid flow asking the
+// print task to email the receipt to the payer (send_receipt_email True).
+func TestPaymentPaidFlowPublishSendsReceipt(t *testing.T) {
+	recorder := &celery.Recorder{}
+	if err := paymentPaidFlowPublish(context.Background(), recorder, "invoice-1", "bypass"); err != nil {
+		t.Fatal(err)
+	}
+	if len(recorder.Tasks) != 1 {
+		t.Fatalf("tasks %+v", recorder.Tasks)
+	}
+	task := recorder.Tasks[0]
+	if task.Name != "print_document_invoice" || task.ArgsList || len(task.Args) != 3 || task.Args[0] != "invoice-1" ||
+		task.Args[1] != "bypass" || task.Args[2] != true {
+		t.Fatalf("task %+v", task)
 	}
 }

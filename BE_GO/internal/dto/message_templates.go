@@ -1,6 +1,7 @@
 package dto
 
 import (
+	"maps"
 	"net/url"
 	"regexp"
 	"strings"
@@ -94,11 +95,16 @@ func OutgoingMessageText(data domain.RequestObject, channel string, required boo
 	return MessageText{Subject: subject, Body: body}, err
 }
 
+func MessageTemplateLink(data domain.RequestObject) (string, error) {
+	return messageTextField(data, "whatsapp_template", 600, false)
+}
+
 func ValidateMessageTemplate(data domain.RequestObject, current domain.MessageTemplate) (domain.MessageTemplate, error) {
 	fields := domain.RequestObject{
 		{Name: "channel", Value: current.Channel}, {Name: "locale", Value: current.Locale},
 		{Name: "name", Value: current.Name}, {Name: "subject", Value: current.Subject}, {Name: "body", Value: current.Body},
 		{Name: "enabled", Value: current.Enabled}, {Name: "is_default", Value: current.IsDefault},
+		{Name: "whatsapp_template", Value: current.WhatsAppTemplate},
 	}
 	// RequestObject.Lookup returns the first matching field.
 	data = append(append(domain.RequestObject{}, data...), fields...)
@@ -120,6 +126,13 @@ func ValidateMessageTemplate(data domain.RequestObject, current domain.MessageTe
 	}
 	current.Channel, current.Locale, current.Name = channel, locale, strings.TrimSpace(name)
 	current.Subject, current.Body = content.Subject, content.Body
+	current.WhatsAppTemplate = ""
+	if channel == "whatsapp" {
+		current.WhatsAppTemplate, err = MessageTemplateLink(data)
+		if err != nil {
+			return current, err
+		}
+	}
 	for _, field := range []struct {
 		name   string
 		output *bool
@@ -137,6 +150,10 @@ func ValidateMessageTemplate(data domain.RequestObject, current domain.MessageTe
 
 func SampleMessageTemplate(template domain.MessageTemplate) (MessageText, error) {
 	return RenderMessageTemplate(template, messageSample)
+}
+
+func SampleMessageValues() map[string]string {
+	return maps.Clone(messageSample)
 }
 
 func RenderMessageTemplate(template domain.MessageTemplate, values map[string]string) (MessageText, error) {
