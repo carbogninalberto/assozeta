@@ -1,7 +1,7 @@
 // An unavailable controller cannot authoritatively clear a durable operation.
 export function mergeRunnerStatus(previous, incoming) {
     if (incoming.available) return incoming;
-    return {...incoming, active: previous.active, history: previous.history};
+    return {...previous, ...incoming, active: previous.active, history: previous.history};
 }
 
 export function restartResult(status, requestId, startedAt, now = Date.now()) {

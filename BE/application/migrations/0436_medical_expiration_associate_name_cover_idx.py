@@ -7,7 +7,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('application', '0432_moduleresponses_attachment_token_hash'),
+        ('application', '0435_accountemailchange'),
     ]
 
     # The statistics join a few subscriptions to their certificate and

@@ -25,6 +25,10 @@ def probe(name, payload):
     from django.core.cache import cache
     from django.db import connection
 
+    if name == 'integration_whatsapp' and 'encrypted_token' in payload:
+        from .integration_configuration import decrypt_secret
+        from .integration_probe import verify_whatsapp_sender
+        return verify_whatsapp_sender(payload['phone_number_id'], decrypt_secret(payload['encrypted_token']))
     if name.startswith('integration_'):
         from .integration_probe import verify_integration
         return verify_integration(name.removeprefix('integration_'), payload.get('revision'))
@@ -121,15 +125,16 @@ def main():
     from .probe_runner import PROBE_IDS
     if name not in PROBE_IDS:
         raise ValueError('Unknown probe')
-    payload = json.loads(sys.stdin.read(4096) or '{}')
+    payload = json.loads(sys.stdin.read(16384 if name == 'integration_whatsapp' else 4096) or '{}')
     try:
         # Startup libraries must not contaminate the small, sanitized result channel.
         with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink):
             # Service probes need settings and their client libraries, not the
             # application's model registry/task imports. Booting the whole app
             # four times in parallel exhausts the deadline on small servers.
-            # Email and integration probes read persisted instance settings.
-            if name.startswith(('email', 'integration_')):
+            # The WhatsApp probe receives the already revision-checked sender.
+            saved_sender = name == 'integration_whatsapp' and 'encrypted_token' in payload
+            if name.startswith(('email', 'integration_')) and not saved_sender:
                 import django
                 django.setup()
             value = probe(name, payload)

@@ -13,11 +13,34 @@ from django.utils import timezone
 
 from .message_templates import international_phone
 from .models import WhatsAppDelivery, WhatsAppReceipt
-from .whatsapp_provider import ProviderError
+from .whatsapp_provider import ProviderError, valid_parameter
 
 logger = logging.getLogger(__name__)
-STATUS_ORDER = ('queued', 'sent', 'failed', 'delivered', 'read')
+STATUS_ORDER = ('queued', 'unknown', 'sent', 'failed', 'delivered', 'read')
 TEMPLATE_ROUTE = re.compile(r'([a-z0-9_]+)/([A-Za-z0-9_]+)(/message)?')
+
+
+def delivery_parameters(row, provider):
+    """Only explicit sends carry a bound sender and optionally a positional list.
+
+    Leave existing event routes untouched, including notification text that happens
+    to look like JSON. An administrator may have switched senders since preview.
+    """
+    kind = row.event_type.split(':', 1)[0]
+    if kind not in ('composer', 'test') or ':' not in row.event_type:
+        return row.body
+    expected = f"{kind}:{provider.config['phone_number_id']}:{provider.config['business_account_id']}"
+    if row.event_type == expected:
+        return row.body
+    if row.event_type != expected + ':multi':
+        raise ProviderError('sender_changed', 'Il mittente è cambiato. Crea una nuova anteprima.')
+    try:
+        values = json.loads(row.body)
+    except ValueError:
+        values = None
+    if not isinstance(values, list) or not 2 <= len(values) <= 10 or not all(map(valid_parameter, values)):
+        raise ProviderError('invalid_parameters', 'Parametri del modello non validi.')
+    return values
 
 
 def queue_notifications(user, messages):
@@ -92,9 +115,10 @@ def deliver_one(provider):
             return False
     row.attempts += 1
     try:
+        parameter = delivery_parameters(row, provider)
         if row.template_name:
             row.provider_message_id = provider.send_template(row.recipient, row.template_name, row.template_language,
-                                                             row.body, row.id)
+                                                             parameter, row.id)
         else:
             row.provider_message_id = provider.send_text(row.recipient, row.body, row.id)
         if managed:
@@ -117,7 +141,11 @@ def deliver_one(provider):
                     cursor.execute("SELECT public.assozeta_outbox_reconcile('whatsapp',%s,'not_sent',%s)",
                                    [str(row.pk), consumer])
         row.error_code, row.error_message = error.code, str(error)
-        if error.transient and row.attempts < 3:
+        # A transport failure may hide a successful send. Explicit sends must
+        # wait for a signed receipt, including in an unmanaged deployment.
+        if error.code in ('network', 'invalid_response') and row.event_type.startswith(('composer:', 'test:')):
+            row.status = 'unknown'
+        elif error.transient and row.attempts < 3:
             row.next_attempt_at = timezone.now() + timedelta(seconds=30 * 2 ** (row.attempts - 1))
         else:
             row.status = 'failed'
@@ -138,7 +166,7 @@ def record_status(event):
     else:
         query = Q(pk=reference)
     row = WhatsAppDelivery.objects.select_for_update().filter(query).first()
-    if row is None:
+    if row is None or (row.provider_message_id is not None and row.provider_message_id != message_id):
         return
     if outbox.installed():
         with connection.cursor() as cursor:

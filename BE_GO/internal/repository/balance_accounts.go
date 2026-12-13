@@ -30,9 +30,12 @@ func (r *BalanceAccounts) Accounts(ctx context.Context, association string, grou
 }
 
 // balanceAccountsQuery is CustomAccountSerializer's balance and deletable for
-// the association's accounts ($3 restricts it to one account).
+// the association's accounts ($3 restricts it to one account). The payments
+// CTE is NOT MATERIALIZED: each use is inlined and reads only the account's
+// payments through the custom_accounts_id index, instead of materializing
+// every live payment first.
 func balanceAccountsQuery(ordered, one bool) string {
-	query := `WITH payments AS (SELECT custom_accounts_id, paid, expense, amount FROM application_payment
+	query := `WITH payments AS NOT MATERIALIZED (SELECT custom_accounts_id, paid, expense, amount FROM application_payment
   WHERE NOT deleted AND ($2::uuid IS NULL OR group_id=$2::uuid))
  SELECT a.custom_account_id, a.enabled, a.name, a.initial_balance::text AS initial_balance, a.account_type, a.account_code,
   a.sport_association_id, a.editable,

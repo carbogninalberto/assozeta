@@ -1080,10 +1080,12 @@ func (s *SubscriptionCreates) createSubscription(ctx context.Context, tx domain.
 	// for yesterday..tomorrow (a preregistration: its own dates), then Subscription.save()'s dates.
 	from, to := subscriptionCreateDay(calendarTime(today).AddDate(0, 0, -1)), subscriptionCreateDay(calendarTime(today).AddDate(0, 0, 1))
 	createdAt := s.now().UTC()
+	var preregisteredAt *time.Time
 	given := domain.SubscriptionDates{}
 	if preregistration {
 		// creation_date is date_from; start_date and end_date the user's next season.
 		from, to = subscriptionCreateDay(memberSeason.Start), subscriptionCreateDay(memberSeason.End)
+		preregisteredAt = &now
 		createdAt = season.Start
 		given = domain.SubscriptionDates{Start: &from, End: &to}
 	}
@@ -1108,7 +1110,7 @@ func (s *SubscriptionCreates) createSubscription(ctx context.Context, tx domain.
 	row := domain.SubscriptionCreateRow{ID: subscriptionID, AssociationID: association, AssociateID: saved.ID, UserID: memberID,
 		Type: subscriptionType, Role: role, Status: status, MedicalID: medical, PaymentID: paymentID, CustomData: customData,
 		AdditionalFields: additionalFields, Meta: meta, Number: number.String(), SubscriptionType: settings.DefaultMembershipType,
-		Created: createdAt, Start: dates.Start, End: dates.End, Renewal: renewal, RenewedUser: renewedUser}
+		Created: createdAt, PreregisteredAt: preregisteredAt, Start: dates.Start, End: dates.End, Renewal: renewal, RenewedUser: renewedUser}
 	if request.GroupInvalid {
 		// Subscription.objects.create through the manager fails on the raw header.
 		return nil, server

@@ -484,6 +484,9 @@ def check_rows(case, effect, before, after, ids, since, until, binding):
         if 'creation_date' in expected and 'creation_date' not in columns:
             contract.require(in_window(row['creation_date'], since, until), 'state.created:' + label)
             expected['creation_date'] = row['creation_date']
+        if label == LABELS['subscription'] and columns.get('creation_date') == '$next_season_created':
+            contract.require(in_window(row['preregistered_at'], since, until), 'state.preregistered_at')
+            expected['preregistered_at'] = row['preregistered_at']
         contract.require(row == expected, 'state.row:' + label + json.dumps(
             {k: [expected.get(k), row.get(k)] for k in set(row) | set(expected) if expected.get(k) != row.get(k)}, default=str))
 

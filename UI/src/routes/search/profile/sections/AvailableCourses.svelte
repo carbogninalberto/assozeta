@@ -2,11 +2,28 @@
     import { scale, slide } from 'svelte/transition';
     import AddToCourse from '../../modals/AddToCourse.svelte';
     import TagFilterView from '../../../../components/filters/TagFilterView.svelte';
-    import {PencilSimple, PushPin, Sparkle} from 'phosphor-svelte';
+    import {CheckCircle, PencilSimple, PushPin, Sparkle} from 'phosphor-svelte';
+    import {onMount} from 'svelte';
+    import {role} from 'store/stores.js';
+    import {apiFetch} from 'utils/ApiMiddleware.js';
+    import {enrolledCourseIds} from 'utils/athleteApp.js';
     export let searchData;
     export let loadProfile;
 
     let activeTags = [];
+
+    // Courses every member of the signed-in athlete is already on: they show
+    // "Iscritto" instead of an "Iscriviti" that would have nothing to offer.
+    let enrolledCourses = new Set();
+    onMount(async () => {
+        if ($role !== 'athlete') return;
+        try {
+            const res = await apiFetch(__bakney.env.API.SUBSCRIPTION.LIST, {method: 'GET'});
+            if (!res.error) enrolledCourses = enrolledCourseIds(Object.values(res.response?.data || {}));
+        } catch {
+            // Without the list every course keeps its "Iscriviti" button.
+        }
+    });
 
     // Where the "Iscriviti" dialog sends a user who has no membership yet.
     $: subscribeUrl = searchData?.user?.username ? `#/subscribe/${String(searchData.user.username).toLowerCase()}` : '';
@@ -79,14 +96,24 @@
                                 {course_pinned.total_subscriptions} iscritti
                             </span>
                         {/if}
-                        <button
-                            data-toggle="modal"
-                            data-target="#subscription-course-{course_pinned.course_id}"
-                            class="btn btn-sm btn-primary font-size-lg font-weight-bolder px-4 d-flex align-items-center mb-0"
-                            on:click={course_pinned.modal.reset}>
-                            <PencilSimple size={18} weight="duotone" class="mr-2" />
-                            Iscriviti
-                        </button>
+                        {#if enrolledCourses.has(course_pinned.course_id)}
+                            <a
+                                href="/#/subscription/list"
+                                class="btn btn-sm btn-light-success font-size-lg font-weight-bolder px-4 d-flex align-items-center mb-0"
+                                aria-label="Iscritto a {course_pinned.title}: vai alle tue iscrizioni">
+                                <CheckCircle size={18} weight="duotone" class="mr-2" aria-hidden="true" />
+                                Iscritto
+                            </a>
+                        {:else}
+                            <button
+                                data-toggle="modal"
+                                data-target="#subscription-course-{course_pinned.course_id}"
+                                class="btn btn-sm btn-primary font-size-lg font-weight-bolder px-4 d-flex align-items-center mb-0"
+                                on:click={course_pinned.modal.reset}>
+                                <PencilSimple size={18} weight="duotone" class="mr-2" />
+                                Iscriviti
+                            </button>
+                        {/if}
                     </div>
                     <!--end::Footer-->
                 </div>
@@ -242,14 +269,24 @@
                                     {course.total_subscriptions} iscritti
                                 </span>
                             {/if}
-                            <button
-                                data-toggle="modal"
-                                data-target="#subscription-course-{course.course_id}"
-                                class="btn btn-sm btn-primary font-size-lg font-weight-bolder px-4 d-flex align-items-center mb-0"
-                                on:click={course.modal.reset}>
-                                <PencilSimple size={18} weight="duotone" class="mr-2" />
-                                Iscriviti
-                            </button>
+                            {#if enrolledCourses.has(course.course_id)}
+                                <a
+                                    href="/#/subscription/list"
+                                    class="btn btn-sm btn-light-success font-size-lg font-weight-bolder px-4 d-flex align-items-center mb-0"
+                                    aria-label="Iscritto a {course.title}: vai alle tue iscrizioni">
+                                    <CheckCircle size={18} weight="duotone" class="mr-2" aria-hidden="true" />
+                                    Iscritto
+                                </a>
+                            {:else}
+                                <button
+                                    data-toggle="modal"
+                                    data-target="#subscription-course-{course.course_id}"
+                                    class="btn btn-sm btn-primary font-size-lg font-weight-bolder px-4 d-flex align-items-center mb-0"
+                                    on:click={course.modal.reset}>
+                                    <PencilSimple size={18} weight="duotone" class="mr-2" />
+                                    Iscriviti
+                                </button>
+                            {/if}
                         </div>
                         <!--end::Footer-->
                     </div>

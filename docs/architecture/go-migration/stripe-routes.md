@@ -98,8 +98,9 @@ Stripe settings are `effective_integration('stripe')`: the self-hosted instance 
   4. subject 2: the first live course subscription (`paid=True`, entry through `course.sport_association`), else the first
      live group-aware installment (`paid=True` on the installment, entry through
      `course_subscription.course.sport_association`), else the first carnet subscription (its save changes nothing);
-  5. `transaction.on_commit(print_document_invoice.delay(str(invoice), token))` (args as a tuple): the request's
-     `Authorization` (pay and multiple-pay; None when anonymous) or `DOCUMENT_BYPASS_TOKEN` (webhook, request None). Go
+  5. `transaction.on_commit(print_document_invoice.delay(str(invoice), token, True))` (args as a tuple): the request's
+     `Authorization` (pay and multiple-pay; None when anonymous) or `DOCUMENT_BYPASS_TOKEN` (webhook, request None), and
+     `send_receipt_email=True` so the payment's associate gets the receipt by email once it is printed. Go
      returns it with the notification and publishes it after the commit, after the notification;
   6. the notification text (`rata del corso <title>` for an installment, `il corso "<title>"`, `carnet <title>` or
      `carnet` when no carnet title resolves, the subscription text, else the saved description) and

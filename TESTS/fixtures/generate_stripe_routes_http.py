@@ -32,7 +32,7 @@ already linked nothing else happens; without one it creates one (numbered from
 the association's invoices created in the current balance year), saves the
 payment again with it, marks the course subscription or installment paid,
 publishes print_document_invoice on commit (the request's Authorization,
-DOCUMENT_BYPASS_TOKEN from the webhook) and notifies payment.user (see the paid
+DOCUMENT_BYPASS_TOKEN from the webhook; send_receipt_email True) and notifies payment.user (see the paid
 flow section).
 Every outbound Stripe request is pinned (method, path, form body and the SDK's
 headers) against the run's private Stripe stub, whose authored replies are
@@ -852,7 +852,7 @@ def paid_flow(label, actor, *, description, notified, token, course=None, instal
         index = [OWN, 'actor.sport_association'] if actor == 'owner' else None
         audit += [{'model': model, 'label': '$' + model, 'action': 0, 'changes': '$created', 'actor': actor, 'index': index}
                   for model in ('notificationsbroadcast', 'usernotificationsbroadcast')]
-    msg = f"Pagamento di € {row['amount'].replace('.', ',')}" + (f"per {notified}" if notified else '') + '.'
+    msg = f"Pagamento di € {row['amount'].replace('.', ',')}" + (f" per {notified}" if notified else '') + '.'
     msg += f" Pagamento dell'associato {ASSOCIATE['first']} {ASSOCIATE['last']}."
     stored = {'sport_association_id': association, 'creation_date': '$now', 'membership_fee': membership, 'activity_fee': activity,
               'meta_payment_categories': meta, 'description': description, 'number': number, 'group_id': IDS[group] if group else None}
@@ -865,7 +865,7 @@ def paid_flow(label, actor, *, description, notified, token, course=None, instal
         row['description'] = defaults['description'][1]
     result = effect(payments={label: changed}, audit=audit)
     result.update(invoice=stored, course_subscriptions_paid=[course] if course else [], installments_paid=[installment] if installment else [],
-                  celery=[{'task': 'print_document_invoice', 'args': ['$invoice', token], 'kwargs': [],
+                  celery=[{'task': 'print_document_invoice', 'args': ['$invoice', token, True], 'kwargs': [],
                            'committed': {'invoice': True, 'paid': True, 'type': 'stripe'}}],
                   notification={'user': 'owner', 'msg': msg, 'association': association})
     return result

@@ -332,7 +332,6 @@ def document_invoice(request, uid):
                         "subject": subject,
                         "message": message,
                         "from_email": settings.DEFAULT_TEAM_EMAIL,
-                        "reply_to": [settings.DEFAULT_SUPPORT_EMAIL],
                         "recipient_list": [p.associate.email],
                         "html_message": None,
                         "fail_silently": False

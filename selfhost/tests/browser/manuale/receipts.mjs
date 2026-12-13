@@ -107,7 +107,8 @@ await scenario({id: 'receipts-approve-download', actions: async ({page, api, ope
     await expect(share).toBeVisible();
     const linkInput = share.locator('input[type="text"]');
     const downloadUrl = await linkInput.inputValue();
-    const parsedDownload = new URL(downloadUrl, input.origin);
+    const parsedDownload = new URL(downloadUrl);
+    expect(parsedDownload.origin).toBe(input.origin);
     expect(parsedDownload.pathname).toBe('/api/document/retrieve/' + receipt.document_pdf);
     expect(parsedDownload.searchParams.get('download')).toBe('true');
     await share.locator('a[data-clipboard="true"]').click();

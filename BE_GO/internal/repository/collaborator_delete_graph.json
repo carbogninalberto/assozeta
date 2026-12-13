@@ -1,5 +1,21 @@
 {
  "models": {
+  "application.AccountEmailChange": {
+   "additional_data": null,
+   "app_label": "application",
+   "audit": null,
+   "auto_created": false,
+   "fast_root": true,
+   "model_name": "accountemailchange",
+   "object_name": "AccountEmailChange",
+   "pk": "user_id",
+   "pk_type": "UUIDField",
+   "post_delete": [],
+   "pre_delete": [],
+   "relations": [],
+   "str": null,
+   "table": "account_email_change"
+  },
   "application.Associate": {
    "additional_data": null,
    "app_label": "application",
@@ -6622,6 +6638,12 @@
       "null": true
      },
      {
+      "column": "preregistered_at",
+      "kind": "datetime",
+      "name": "preregistered_at",
+      "null": true
+     },
+     {
       "column": "resignation_date",
       "kind": "value",
       "name": "resignation_date",
@@ -7982,6 +8004,16 @@
     },
     {
      "column": "user_id",
+     "fast": true,
+     "field": "user",
+     "model": "application.AccountEmailChange",
+     "null": false,
+     "on_delete": "CASCADE",
+     "table": "account_email_change",
+     "target_column": "user_id"
+    },
+    {
+     "column": "user_id",
      "fast": false,
      "field": "user",
      "model": "application.BillingSubscription",
@@ -8805,6 +8837,7 @@
   "communications.AutomationWorkflow",
   "communications.MessageTemplate",
   "communications.OutgoingMessage",
+  "application.AccountEmailChange",
   "application.MedicalCertificate",
   "application.Signature",
   "notifications.UserNotificationsBroadcast",

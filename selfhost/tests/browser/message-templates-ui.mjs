@@ -4,25 +4,31 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {chromium, expect as playwrightExpect} from '@playwright/test';
 
-const {MESSAGE_TEST_ORIGIN: origin, MESSAGE_TEST_USER: username, MESSAGE_TEST_PASSWORD: password,
+const origins = {django: process.env.MESSAGE_TEST_DJANGO_ORIGIN, go: process.env.MESSAGE_TEST_GO_ORIGIN};
+const {MESSAGE_TEST_USER: username, MESSAGE_TEST_PASSWORD: password,
     MESSAGE_TEST_OUTPUT: output, MESSAGE_TEST_RECIPIENT_ID: recipientId,
     MESSAGE_TEST_COLLABORATOR: collaborator} = process.env;
-assert.ok(origin && username && password && recipientId, 'Set the disposable instance and owner fixture environment.');
+// Each origin must route /api to the named process. The UI no longer selects a runtime.
+assert.ok(origins.django && origins.go && origins.django !== origins.go && username && password && recipientId, 'Set the disposable instance and owner fixture environment.');
 if (output) await fs.mkdir(output, {recursive: true});
 
 const settingsPath = '/communications/settings/message-templates';
 const recipientPath = `/communications/outgoing/recipients/${recipientId}`;
 const browser = await chromium.launch({headless: true});
 const expect = playwrightExpect.configure({timeout: 15000});
-const roles = {django: 'v1', go: 'v2'};
+
 const sessions = {};
+const fixtures = process.env.MESSAGE_TEST_FIXTURES === '1';
+const fixtureMail = async () => (await (await fetch('http://127.0.0.1:19810/fixture')).json()).mail;
 
 async function login(backend) {
-    const context = await browser.newContext({viewport: {width: 1280, height: 950}});
+    const origin = new URL(origins[backend]).origin;
+    if (fixtures) assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(origin).hostname));
+    const context = await browser.newContext({serviceWorkers: 'block', viewport: {width: 1280, height: 950}});
     // Keep all requests local and prevent the WhatsApp link from contacting a real recipient.
     await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     const page = await context.newPage();
-    await page.goto(`${origin}/?api=${roles[backend]}#/login`);
+    await page.goto(`${origin}/#/login`);
     await page.locator('input[name="username_login"]').fill(username);
     await page.locator('input[name="password_login"]').fill(password);
     const response = page.waitForResponse(result => new URL(result.url()).pathname.endsWith('/oauth2/login'));
@@ -31,15 +37,19 @@ async function login(backend) {
     await expect.poll(() => page.evaluate(() => Boolean(localStorage.getItem('sessionToken')))).toBe(true);
     await page.waitForURL(url => !url.hash.startsWith('#/login'));
     const token = await page.evaluate(() => JSON.parse(localStorage.getItem('sessionToken')));
-    const prefix = backend === 'go' ? '/api/v2' : '/api';
+    const prefix = '/api';
     const request = (method, endpoint, data, headers) => context.request.fetch(`${origin}${prefix}${endpoint}`, {
         method, data, headers: {Authorization: `Bearer ${token}`, ...headers},
     });
-    return {page, request, prefix};
+    const probe = await request('GET', '/healthz');
+    assert.equal(probe.status(), 200);
+    // Direct API probes distinguish the default Django and Go health handlers.
+    assert.equal(probe.headers().vary.toLowerCase().includes('accept-language'), backend === 'django');
+    return {page, request, prefix, origin};
 }
 
 async function settings(page) {
-    await page.goto(`${origin}/#/communication/configuration?page=templates`);
+    await page.goto(new URL('/#/communication/configuration?page=templates', page.url()).href);
     await expect(page.getByRole('heading', {name: 'Modelli di messaggio'})).toBeVisible();
     await expect(page.getByRole('row', {name: /Messaggio di saluto.*WhatsApp/})).toBeVisible();
 }
@@ -55,7 +65,7 @@ async function createTemplate(page, name, channel, body) {
 }
 
 async function openComposer(page) {
-    await page.goto(`${origin}/#/personas/list`);
+    await page.goto(new URL('/#/personas/list', page.url()).href);
     await page.getByText('Rossi Giulia', {exact: true}).click();
     await page.getByRole('button', {name: 'Invia messaggio'}).click();
     await expect(page.getByRole('dialog', {name: 'Nuovo messaggio da modello'})).toBeVisible();
@@ -73,10 +83,16 @@ async function startPreview(page, channel) {
 }
 
 try {
-    for (const backend of Object.keys(roles)) sessions[backend] = await login(backend);
+    for (const backend of Object.keys(origins)) sessions[backend] = await login(backend);
     const django = sessions.django;
+    const before = fixtures ? (await fixtureMail()).filter(row => row.to === 'giulia@example.org').length : 0;
     const go = sessions.go;
 
+    if (fixtures) {
+        const {verifyAccountEmail, verifyWhatsApp} = await import('./message-settings.mjs');
+        await verifyAccountEmail(sessions, {username, password, output});
+        await verifyWhatsApp(sessions, {recipientId, output, settings});
+    }
     await settings(django.page);
     await createTemplate(django.page, 'Invito allenamento', 'email', '{{bad}}');
     await django.page.getByRole('button', {name: 'Mostra esempio'}).click();
@@ -170,14 +186,24 @@ try {
     assert.deepEqual(concurrent.map(response => response.status()), [200, 200]);
     assert.equal((await (await go.request('POST', attemptPath, action)).json()).data.status, 'submitted');
 
+    if (fixtures) {
+        const sent = (await fixtureMail()).filter(row => row.to === 'giulia@example.org').slice(before);
+        assert.equal(sent.length, 3);
+        assert.deepEqual(sent.map(row => row.text), [
+            '  Conferma django & grazie!\nA presto.  ', '  Conferma go & grazie!\nA presto.  ', action.body,
+        ]);
+    }
+
     if (collaborator) {
-        for (const {page, prefix} of Object.values(sessions)) {
+        for (const {page, prefix, origin} of Object.values(sessions)) {
             const response = await page.request.post(`${origin}${prefix}/oauth2/login`, {
                 data: {username: collaborator, password},
             });
             assert.equal(response.status(), 200);
             const {access_token: token} = await response.json();
             const headers = {Authorization: `Bearer ${token}`};
+            assert.equal((await page.request.get(origin + prefix + '/instance/admin/whatsapp', {headers})).status(), 403);
+            assert.equal((await page.request.get(origin + prefix + '/profile/email', {headers})).status(), 200);
             assert.equal((await page.request.get(`${origin}${prefix}${settingsPath}`, {headers})).status(), 200);
             assert.equal((await page.request.post(`${origin}${prefix}${settingsPath}`, {headers, data: {}})).status(), 403);
             assert.equal((await page.request.get(`${origin}${prefix}${recipientPath}`, {headers})).status(), 403);

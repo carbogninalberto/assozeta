@@ -17,9 +17,8 @@ func NewIdentifierAvailability(accounts IdentifierAccounts) *IdentifierAvailabil
 	return &IdentifierAvailability{accounts: accounts}
 }
 
-// These public checks preserve the existing disclosure policy. get_user is a
-// query-presence flag, and username fallback is allowed only after no email hit.
-// No normalization, email syntax validation or active-account exclusion is added.
+// get_user is a query-presence flag. As in login, an email-shaped legacy
+// username cannot resolve to the holder's replacement address.
 func (s *IdentifierAvailability) CheckEmail(ctx context.Context, value string, details bool) (domain.IdentifierAvailability, error) {
 	empty := domain.IdentifierAvailability{}
 	if err := ctx.Err(); err != nil {
@@ -35,7 +34,7 @@ func (s *IdentifierAvailability) CheckEmail(ctx context.Context, value string, d
 	if err := ctx.Err(); err != nil {
 		return empty, err
 	}
-	if user == nil && details {
+	if user == nil && details && !loginEmailPattern.MatchString(value) {
 		user, err = s.accounts.FirstMatchingIdentifier(ctx, false, value)
 		if err != nil {
 			return empty, err

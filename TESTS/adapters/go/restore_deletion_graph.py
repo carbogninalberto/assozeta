@@ -72,7 +72,7 @@ def describe():
         additional = base._defined(model, 'get_additional_data')
         models[meta.label] = {
             'app_label': meta.app_label, 'model_name': meta.model_name, 'object_name': meta.object_name,
-            'table': meta.db_table, 'pk': meta.pk.column, 'pk_type': meta.pk.get_internal_type(),
+            'table': meta.db_table, 'pk': meta.pk.column, 'pk_type': base.primary_key_type(meta.pk),
             'auto_created': bool(meta.auto_created), 'pre_delete': pre, 'post_delete': post,
             'fast_root': collector.can_fast_delete(model),
             'relations': relations,
@@ -95,7 +95,7 @@ def describe():
             if other._meta.auto_created:
                 continue
             entry = {'model': other._meta.label, 'name': other.__name__, 'table': other._meta.db_table,
-                     'pk': other._meta.pk.column, 'pk_type': other._meta.pk.get_internal_type(),
+                     'pk': other._meta.pk.column, 'pk_type': base.primary_key_type(other._meta.pk),
                      'many_to_many': bool(relation.many_to_many)}
             if relation.many_to_many:
                 through = relation.field.remote_field.through._meta
