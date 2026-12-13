@@ -9,7 +9,7 @@
    "model_name": "accountemailchange",
    "object_name": "AccountEmailChange",
    "pk": "user_id",
-   "pk_type": "OneToOneField",
+   "pk_type": "UUIDField",
    "post_delete": [],
    "pre_delete": [],
    "relations": [],

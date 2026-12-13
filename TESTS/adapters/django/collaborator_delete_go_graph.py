@@ -48,6 +48,16 @@ def _source_hash(function):
     return hashlib.sha256(inspect.getsource(function).encode()).hexdigest()
 
 
+def primary_key_type(field):
+    """Return the scalar type used to order keys and bind PostgreSQL arrays."""
+    from django.db.models import ForeignKey
+    # OneToOneField can share the parent record's primary key, as in
+    # AccountEmailChange.user. Its column stores the referenced field's value.
+    while isinstance(field, ForeignKey):
+        field = field.target_field
+    return field.get_internal_type()
+
+
 def _defined(model, name):
     from django.db import models
     for klass in model.__mro__:
@@ -146,7 +156,7 @@ def describe():
         additional = _defined(model, 'get_additional_data')
         models[meta.label] = {
             'app_label': meta.app_label, 'model_name': meta.model_name, 'object_name': meta.object_name,
-            'table': meta.db_table, 'pk': meta.pk.column, 'pk_type': meta.pk.get_internal_type(),
+            'table': meta.db_table, 'pk': meta.pk.column, 'pk_type': primary_key_type(meta.pk),
             'auto_created': bool(meta.auto_created), 'pre_delete': pre, 'post_delete': post,
             'fast_root': collector.can_fast_delete(model),
             'relations': relations,
