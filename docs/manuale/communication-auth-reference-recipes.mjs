@@ -28,12 +28,12 @@ export const communicationAuthReviewedSources = Object.freeze({
     "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
     "UI/src/components/inputs/email-builder/EmailBuilder.svelte": "96085ea1094e0a8ef3c48e38b9ad17b31f9a1d2eb35447a42d10ed5b5de3352d",
     "UI/src/routes/profile/ProfileMenu.svelte": "b6094be6c25c3549dad9f5e420851c5315c0b6b5bb6e939a6e8fa946f7891626",
-    "UI/src/routes/profile/sections/TwoFactor.svelte": "45f92360b4bd393d80d06c7f890ca290f172d7166eb8527eb586aa8802cd2a39",
+    "UI/src/routes/profile/sections/TwoFactor.svelte": "8d736a8e170d79c8ebfc27f7ef0b349c9bb013dca8b100467d0418da6656c4f9",
     "BE/application/views/two_fa_views.py": "51b94979b66fae4afc9f65386b0f619258c061fc608b1dd29d3dc59a071cfdf3",
     "BE/application/views/auth_views.py": "75223620f4e4dc0369bbd67a49bc17d2c5dd1652658ee421d7bd2508022db23f",
-    "UI/src/routes/login/Login.svelte": "8c5e4b3552f09734d9ca60d256ee6e6a6e008e0f6792e519faac770c106889a1",
-    "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
-    "UI/src/components/Sidebar.svelte": "4973b8aa108d6cd3ac921ac23771fafa783f64cbba5a1d3f36948c79b2b1a9fd",
+    "UI/src/routes/login/Login.svelte": "2b33d1cab2167ac8b526200ac3932bc612fc946498c5fec44d19298bd6e79d36",
+    "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
+    "UI/src/components/Sidebar.svelte": "3c24f0a6205fb5357968596fc99ada3c18063c85b4a0eaec6a470e7c4ebd2049",
     "UI/src/components/inputs/email-builder/emailbuilder.js": "1e96505ab77517ff72f491223a91992d80d33ad8b79a42d13868c844ab331f07"
 });
 
@@ -285,7 +285,7 @@ export const communicationAuthSourceContracts = Object.freeze([
     ],
     [
         "UI/src/routes/profile/sections/TwoFactor.svelte",
-        "Scannerizza il codice QR con un'applicazione",
+        "Scansiona il codice QR con un'applicazione",
         3
     ],
     [

@@ -177,7 +177,7 @@
                         </div>
                         <div class="alert-text font-weight-bold">
                             In questa sezione puoi attivare l'autenticazione a due fattori per proteggere meglio il tuo
-                            account. Scannerizza il codice QR con un'applicazione come <b>Miscrosoft Authenticator</b> o
+                            account. Scansiona il codice QR con un'applicazione come <b>Microsoft Authenticator</b> o
                             <b>Google Authenticator</b> e inserisci il codice OTP per confermare.
                         </div>
                         <div class="alert-close">
@@ -229,7 +229,7 @@
                             <!-- svelte-ignore a11y-label-has-associated-control -->
                             <label class="col-12 col-form-label text-left">Istruzioni di Configurazione</label>
                             <p class="col-12 col-form-label text-left">
-                                Scannerizza con un'app come <b>Microsoft Authenticator</b> o <b>Google Authenticator</b>
+                                Scansiona con un'app come <b>Microsoft Authenticator</b> o <b>Google Authenticator</b>
                                 il codice QR sottostante o inserisci la Chiave Segreta manualmente. Infine, compila il campo
                                 <b>Codice OTP</b>
                                 qui sopra con il valore generato dall'applicazione e premi <b>Salva</b>.

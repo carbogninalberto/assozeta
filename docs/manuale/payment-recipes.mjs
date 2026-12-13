@@ -4,11 +4,11 @@
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "4973b8aa108d6cd3ac921ac23771fafa783f64cbba5a1d3f36948c79b2b1a9fd",
-  "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
+  "UI/src/components/Sidebar.svelte": "3c24f0a6205fb5357968596fc99ada3c18063c85b4a0eaec6a470e7c4ebd2049",
+  "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/routes/accounting/payment/modals/AddEditModal.svelte": "8fff9e89e120763222c84a080c2ffb34df98f3797747add355a7f026a3da3ba4",
-  "UI/src/routes/accounting/payment/PaymentList.svelte": "af2fa84c061ce9d1432055c00e8e4fd50c1fee04d94e621e50129fa39a034ea1",
+  "UI/src/routes/accounting/payment/PaymentList.svelte": "ec5e686343ece3dbe5ca94857cdb8a879451f911bb08c3c691cf16d4b57eb8e4",
   "BE/application/views/payment_views.py": "bf8d28bfdd997efd54c7db8f65e6125ce1ff389f3d712c0e509fa659b1cff4fe",
   "BE/application/serializers/payment_serializers.py": "7381f90ea6fdec4ac99e8198deb8fe107cd0ad54fbce3625932a13035f2d179b",
   "BE/application/models/user_models.py": "b66f01baed352b18dc100d0c9b9a9f0310e2899ca3abfb68a920b3301e13219d",
@@ -18,8 +18,8 @@ const reviewed = {
   "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
   "UI/src/routes/accounting/receipts/ReceiptList.svelte": "69b7c0c6188590a5be6db126e497cc1e7aa9dabf5ef91e2e07f05499928b7e51",
   "UI/src/routes/accounting/receipts/invoiceActionState.js": "6c1c7673e6dd2e227bdd8f50ea6bea439662b15ebd414b4bd011d39b22432289",
-  "UI/src/components/modals/InvoicePreviewModal.svelte": "63b8f566bb271f1e70e132f70617470981863ff02dcf5c18aad655633d7ada1a",
-  "UI/src/routes/accounting/receipts/modals/ShareModal.svelte": "811cc8fec3b5e2e7181644d73a7a5276d53fd7fc53cfff0600f6de62a575325c",
+  "UI/src/components/modals/InvoicePreviewModal.svelte": "d84a1b1b5f6d0b481145b3ee81d9f1acde30708bd7fcbb5180897bd730f40059",
+  "UI/src/routes/accounting/receipts/modals/ShareModal.svelte": "053c7fdf1220793d1d1f6099b918d0762be4906d62fa3ea0852da7ccb38bcfb5",
   "BE/application/views/invoice_views.py": "fc2bb18595a9bd42f342f012fb3a67a98b3ed14ecd0fdcebd841c3d9f19e0478",
   "BE/application/printing_tasks.py": "9364fb65623461e7ea6f326b76e040039e95044328ab94b35328728d5de51488",
   "BE/docmanager/views/printing_views.py": "f26db3133dbb66124bbe9d792cf768bf34bbbf7f63b30efb094cf70c49dedf43",
@@ -31,7 +31,7 @@ const reviewed = {
   "BE/docmanager/tasks.py": "d659eb584a5e2475575d835a9eb8809f2c169738aa562385b5fe1de2c3d4b0e5",
   "UI/src/components/filters/FilterSelect.svelte": "556100c1c9aecd36f7aad7a3de0ad389ecd908517a8e8934586474ff111c35e5",
   "UI/src/routes/accounting/receipts/modals/EditModal.svelte": "33f23e11f3b2d8e8abc3ec748c8190915d6114f5128cadc7664d8824304f5873",
-  "UI/src/routes/profile/sections/Settings.svelte": "179d468f2f29f59162d9b722a0e4ee376cad5a633e6d53cbafd55b84594fac7f",
+  "UI/src/routes/profile/sections/Settings.svelte": "b9bda9cafb34189f5d5d61058442b2ac87e91e736ff3de493e27007f205165ac",
   "BE/application/views/profile_views.py": "8a630a0887cfca3223a190d12d3d339fe34828118b332b6aa40e65d8693122ef"
 };
 const contracts = [

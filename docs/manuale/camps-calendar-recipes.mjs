@@ -1,11 +1,11 @@
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "4973b8aa108d6cd3ac921ac23771fafa783f64cbba5a1d3f36948c79b2b1a9fd",
-  "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
+  "UI/src/components/Sidebar.svelte": "3c24f0a6205fb5357968596fc99ada3c18063c85b4a0eaec6a470e7c4ebd2049",
+  "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/utils/Functions.js": "50e3f8e013a338c60114d623b66875a204d34bc6e7c685cd886ae83177159dec",
-  "UI/src/routes/association/course/campsAndRetreats/CampsAndRetreatsList.svelte": "22150f2bff9e259b3c9ac25e30f3727d3bfa41fb70d5cacf2cfca4ec3bc626f6",
+  "UI/src/routes/association/course/campsAndRetreats/CampsAndRetreatsList.svelte": "5b68bdc2416532c8e08cd2aff48d5e18cecb0c62129bd3bc267988a39af31208",
   "UI/src/routes/association/course/campsAndRetreats/modals/AddModal.svelte": "061914f717490b6266becc60010d682806eb14e1e1a101df51a3ba5549f1427d",
   "UI/src/routes/association/course/campsAndRetreats/overview/CampsAndRetreatsOverview.svelte": "4c2acaf4a470d6f58d978075cc48ec9385ecc90d42efa689516432fa0777cb33",
   "UI/src/routes/association/course/campsAndRetreats/overview/CampsAndRetreatsPeriodOverview.svelte": "547f651a018373db48da0397d21185fc7f3bb0a160cfa996dc5c75935ed98563",

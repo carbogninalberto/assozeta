@@ -6,6 +6,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
     import Portal from 'svelte-portal';
     import {getDataFromForm} from 'utils/Functions';
     import Select from 'svelte-select';
+    import {selectAria} from 'utils/selectAria.js';
     import {toast} from 'svelte-sonner';
     import DateInput from 'components/inputs/DateInput.svelte';
     import {hideModal} from 'shim/modal.js';
@@ -206,7 +207,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                                 <label>Fornitore<b>*</b></label>
                                 <!-- class="form-control selectpicker form-control-solid form-control-lg" -->
                                 <span style="opacity:.5;">
-                                    <Select
+                                    <Select {...selectAria}
                                         hideEmptyState={true}
                                         id="supplier"
                                         disabled={true}
@@ -223,7 +224,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                             <div class="form-group col-12 col-md-4">
                                 <!-- svelte-ignore a11y-label-has-associated-control -->
                                 <label>Pagata<b>*</b></label>
-                                <Select
+                                <Select {...selectAria}
                                     hideEmptyState={true}
                                     items={[
                                         {value: false, label: 'Non pagata'},

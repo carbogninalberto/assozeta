@@ -91,7 +91,7 @@ await scenario({id: 'organization-settings', actions: async ({page, api, context
         await page.locator('#balance-sheet-start-month').selectOption('10');
         await page.locator('#balance-sheet-start-day').selectOption('15');
         await expect(page.locator('#balance-sheet').locator('xpath=ancestor::div[contains(@class,"form-group")][1]'))
-            .toContainText(/15\s+Ottobre/);
+            .toContainText(/15\s+ottobre/);
         await take('custom-fiscal-year-starts-october-fifteen');
         await page.locator('#season-start-month').selectOption('9');
         await page.locator('#season-start-day').selectOption('1');

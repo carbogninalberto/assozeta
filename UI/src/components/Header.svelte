@@ -170,22 +170,22 @@
     class="header header-fixed"
     collapsed={$sidebarCollapsed}
     style="padding-top: env(safe-area-inset-top);">
-    <!-- svelte-ignore a11y-click-events-have-key-events -->
-    <!-- svelte-ignore a11y-no-static-element-interactions -->
-    <!-- svelte-ignore a11y-missing-attribute -->
-    <a
+    <button
+        type="button"
         class="btn btn-white btn-sm btn-icon font-weight-boldest border text-dark-25 text-hover-dark d-none d-md-flex"
         style="margin: auto; left: -15px !important; display: flex; position: relative;"
+        aria-label={$sidebarCollapsed ? 'Espandi menu laterale' : 'Riduci menu laterale'}
+        aria-expanded={!$sidebarCollapsed}
         on:click={() => {
             // apply to .aside the collapsed="true" or collapsed="false" attribute
             $sidebarCollapsed = !$sidebarCollapsed;
         }}>
         {#if $sidebarCollapsed}
-            <CaretDoubleRight size={18} weight="bold" />
+            <CaretDoubleRight size={18} weight="bold" aria-hidden="true" />
         {:else}
-            <CaretDoubleLeft size={18} weight="bold" />
+            <CaretDoubleLeft size={18} weight="bold" aria-hidden="true" />
         {/if}
-    </a>
+    </button>
     <!--begin::Container-->
     <div class="container-fluid d-flex align-items-stretch justify-content-between">
         <!--begin::Header Menu Wrapper-->
@@ -230,11 +230,12 @@
 
             {#if $oemConfig?.displaySettings?.navbar?.showNotifications && canPerformAction('other.notifications.read')}
                 <!--begin::Notifications-->
-                <!-- svelte-ignore a11y-click-events-have-key-events -->
-                <!-- svelte-ignore a11y-no-static-element-interactions -->
-                <div
-                    class="topbar-item mr-1"
-                    style="cursor: pointer;"
+                <button
+                    type="button"
+                    class="topbar-item mr-1 btn-unstyled"
+                    aria-label={$unreadNotificationsCounter > 0
+                        ? `Notifiche (${$unreadNotificationsCounter} non lette)`
+                        : 'Notifiche'}
                     on:click={() => ($isNotificationsPanelOpen = true)}
                     data-offset="10px,0px">
                     <div class="btn btn-icon btn-clean btn-dropdown btn-lg pulse pulse-primary">
@@ -255,14 +256,16 @@
                             <span class="pulse-ring" />
                         {/if}
                     </div>
-                </div>
+                </button>
                 <!--end::Notifications-->
             {/if}
 
             <!--begin::User-->
-            <!-- svelte-ignore a11y-click-events-have-key-events -->
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="ml-4 my-auto" on:click={() => ($isUserPanelOpen = true)} style="cursor: pointer;">
+            <button
+                type="button"
+                class="ml-4 my-auto btn-unstyled"
+                aria-label="Apri profilo"
+                on:click={() => ($isUserPanelOpen = true)}>
                 <!--begin::Toggle-->
                 <div class="topbar-item">
                     <div class="btn btn-icon btn-light-primary h-40px w-40px p-0 profile-container">
@@ -283,7 +286,7 @@
                 </div>
 
                 <!--end::Toggle-->
-            </div>
+            </button>
 
             <!--end::User-->
         </div>
@@ -431,8 +434,8 @@
             <!--begin::Item-->
             <span class="navi-item mt-2">
                 <span class="navi-link">
-                    <!-- svelte-ignore a11y-missing-attribute -->
-                    <a on:click={signOut} class="btn btn-sm btn-primary font-weight-bolder py-3 px-6">Esci</a>
+                    <button type="button" on:click={signOut} class="btn btn-sm btn-primary font-weight-bolder py-3 px-6"
+                        >Esci</button>
                 </span>
             </span>
             <!--end:Item-->

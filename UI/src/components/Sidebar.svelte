@@ -561,10 +561,12 @@
                             </a>
                         </div>
                     {/if}
-                    <div class="menu-section">
-                        <h4 class="menu-text">Contabilità</h4>
-                        <Ellipsis class="menu-icon" size={18} />
-                    </div>
+                    {#if canPerformAction('bookeeping.payments.read') || canPerformAction('bookeeping.documents.invoices.read') || canPerformAction('bookeeping.management.balancesheet.read') || canPerformAction('bookeeping.management.suppliers.read') || canPerformAction('bookeeping.management.accounts.read') || canPerformAction('bookeeping.management.accountstransfer.read')}
+                        <div class="menu-section">
+                            <h4 class="menu-text">Contabilità</h4>
+                            <Ellipsis class="menu-icon" size={18} />
+                        </div>
+                    {/if}
                     <!-- svelte-ignore a11y-click-events-have-key-events -->
                     {#if canPerformAction('bookeeping.payments.read')}
                         <!-- svelte-ignore a11y-no-noninteractive-element-interactions -->
@@ -615,7 +617,7 @@
                                                 data-menu-toggle="hover">
                                                 <!-- svelte-ignore a11y-missing-attribute -->
                                                 <!-- svelte-ignore a11y-no-static-element-interactions -->
-                                                <a class="menu-link" on:click={collapseSidebar}>
+                                                <a href="/#/invoice/list" class="menu-link" on:click={collapseSidebar}>
                                                     <span class="menu-icon">
                                                         <FileText size={24} weight="duotone" />
                                                     </span>
@@ -644,7 +646,7 @@
                                                 data-menu-toggle="hover">
                                                 <!-- svelte-ignore a11y-missing-attribute -->
                                                 <!-- svelte-ignore a11y-no-static-element-interactions -->
-                                                <a class="menu-link" on:click={collapseSidebar}>
+                                                <a href="/#/customers-invoice/list" class="menu-link" on:click={collapseSidebar}>
                                                     <span class="menu-icon">
                                                         <File size={24} weight="duotone" />
                                                     </span>
@@ -668,7 +670,7 @@
                                                 data-menu-toggle="hover">
                                                 <!-- svelte-ignore a11y-missing-attribute -->
                                                 <!-- svelte-ignore a11y-no-static-element-interactions -->
-                                                <a class="menu-link" on:click={collapseSidebar}>
+                                                <a href="/#/suppliers-invoice/list" class="menu-link" on:click={collapseSidebar}>
                                                     <span class="menu-icon">
                                                         <File size={24} weight="duotone" />
                                                     </span>
@@ -723,7 +725,7 @@
                                                 data-menu-toggle="hover">
                                                 <!-- svelte-ignore a11y-missing-attribute -->
                                                 <!-- svelte-ignore a11y-no-static-element-interactions -->
-                                                <a class="menu-link" on:click={collapseSidebar}>
+                                                <a href="/#/suppliers-and-customers/list" class="menu-link" on:click={collapseSidebar}>
                                                     <span class="menu-icon">
                                                         <AddressBook size={24} weight="duotone" />
                                                     </span>
@@ -743,7 +745,7 @@
                                                 data-menu-toggle="hover">
                                                 <!-- svelte-ignore a11y-missing-attribute -->
                                                 <!-- svelte-ignore a11y-no-static-element-interactions -->
-                                                <a class="menu-link" on:click={collapseSidebar}>
+                                                <a href="/#/accounting/list" class="menu-link" on:click={collapseSidebar}>
                                                     <span class="menu-icon">
                                                         <Bank size={24} weight="duotone" />
                                                     </span>
@@ -765,7 +767,7 @@
                                                 data-menu-toggle="hover">
                                                 <!-- svelte-ignore a11y-missing-attribute -->
                                                 <!-- svelte-ignore a11y-no-static-element-interactions -->
-                                                <a class="menu-link" on:click={collapseSidebar}>
+                                                <a href="/#/accounting-transfer/list" class="menu-link" on:click={collapseSidebar}>
                                                     <span class="menu-icon">
                                                         <Coins size={24} weight="duotone" />
                                                     </span>
@@ -781,7 +783,7 @@
                                     on:click={() => replace('/balance-sheet/list')}
                                     aria-haspopup="true"
                                     data-menu-toggle="hover">
-                                    <a class="menu-link" on:click={collapseSidebar}>
+                                    <a href="/#/balance-sheet/list" class="menu-link" on:click={collapseSidebar}>
                                         <span class="menu-icon">
                                             <TrendUp size={24} weight="duotone" />
                                         </span>
@@ -800,7 +802,7 @@
                                                 aria-haspopup="true"
                                                 data-menu-toggle="hover">
                                                 <!-- svelte-ignore a11y-missing-attribute -->
-                                                <a class="menu-link" on:click={collapseSidebar}>
+                                                <a href="/#/balance-sheet/list" class="menu-link" on:click={collapseSidebar}>
                                                     <span class="menu-icon">
                                                         <ChartBar size={24} weight="duotone" />
                                                     </span>
@@ -953,7 +955,7 @@
                         <span class="menu-icon">
                             <FileText size={24} weight="duotone" />
                         </span>
-                        <span class="menu-text">LICENZE</span>
+                        <span class="menu-text">Licenze</span>
                     </a>
                 </div>
                 <!-- {#if $role != 'athlete' && $userData?.sport_association?.imported_from_associami === true}

@@ -387,7 +387,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                     <h3 class="card-label font-size-h2">
                         Giroconti
                         <span class="d-block text-muted pt-2 font-size-sm"
-                            >Contiene una lista di transanzioni tra un conto ed un altro.</span>
+                            >Contiene una lista di transazioni tra un conto e un altro.</span>
                     </h3>
                 </div>
                 <div class="card-toolbar">
