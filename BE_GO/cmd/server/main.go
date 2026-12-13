@@ -297,6 +297,9 @@ func run() (runErr error) {
 	if err != nil {
 		return err
 	}
+	profileEmail := handler.NewProfileEmailHandler(service.NewProfileEmail(repository.NewProfileEmail(db),
+		passwordcrypto.NewPasswordVerifier(passwordcrypto.DefaultPasswordLimits()), instanceOutboundHandler, cfg.SessionSecret, time.Now),
+		service.NewActorAuthentication(accounts, tokens), identities, middleware.SessionAuditContext, paymentCategoryOperations)
 	dataRestoreHandler, err := composeDataRestore(cfg, db, cache, tasks, instanceAdminHandler)
 	if err != nil {
 		return err
@@ -872,7 +875,7 @@ func run() (runErr error) {
 	e.Any("/communications/settings/smtp/update", communicationSMTPHandler.Update, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/communications/settings/smtp/verify", communicationSMTPHandler.Verify, middleware.DjangoSessionAudit(sessionAuthentication))
 	registerCommunicationDelivery(e, cfg, db, tasks, service.NewActorAuthentication(accounts, tokens), identities,
-		middleware.DjangoSessionAudit(sessionAuthentication), paymentCategoryOperations)
+		middleware.DjangoSessionAudit(sessionAuthentication), paymentCategoryOperations, instanceAdminService)
 	e.Any("/communications/staff-board/list", staffBoardHandler.List, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/communications/staff-board/add", staffBoardHandler.Add, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/communications/staff-board/:staff_board_message_id/update", staffBoardHandler.Update, middleware.DjangoSessionAudit(sessionAuthentication))
@@ -906,6 +909,7 @@ func run() (runErr error) {
 	e.Any("/instance/admin/email", instanceAdminHandler.Email, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/instance/admin/integrations/:provider", instanceAdminHandler.Integration, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/instance/admin/integrations/:provider/test", instanceOutboundHandler.IntegrationTest, middleware.DjangoSessionAudit(sessionAuthentication))
+	e.Any("/instance/admin/whatsapp", instanceOutboundHandler.WhatsApp, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/instance/admin/email/test", instanceOutboundHandler.EmailTest, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/instance/admin/releases", instanceOutboundHandler.Releases, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/instance/admin/backups", instanceBackupsHandler.Overview, middleware.DjangoSessionAudit(sessionAuthentication))
@@ -944,6 +948,7 @@ func run() (runErr error) {
 	e.Any("/manuale/sections", manualHandler.Sections, handler.ManualResponseEncoding(), middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/manuale/assets/*", manualHandler.Asset, handler.ManualResponseEncoding(), middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/profile/info", profileHandler.Info, middleware.DjangoSessionAudit(sessionAuthentication))
+	e.Any("/profile/email", profileEmail.Handle, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/profile/update/password", profilePasswordHandler.Update, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/profile/update/subscription/template", profileTemplateHandler.Update, middleware.DjangoSessionAudit(sessionAuthentication))
 	e.Any("/profile/update", profileUpdateHandler.Update, middleware.DjangoSessionAudit(sessionAuthentication))

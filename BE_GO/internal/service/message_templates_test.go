@@ -35,6 +35,10 @@ func (*outgoingTestTx) Recipient(context.Context, string, string, *string) (doma
 	return domain.MessageRecipient{Phone: "+393331234567"}, nil
 }
 
+func (*outgoingTestTx) LatestWhatsApp(context.Context, string, string, string, string, string) (*domain.MessageDeliveryStatus, error) {
+	return nil, nil
+}
+
 func (t *outgoingTestTx) LockOutgoingMessage(context.Context, string, string, string) (domain.OutgoingMessage, error) {
 	return t.store.row, nil
 }

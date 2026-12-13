@@ -422,7 +422,11 @@ toast.success('Eliminato!');
                             >In questa sezione sono presenti tutte le comunicazioni inviate ai tuoi atleti.</span>
                     </h3>
                 </div>
-                <div class="card-toolbar">
+                <div class="card-toolbar flex-wrap">
+                    {#if canPerformAction('association.communication.settings.read')}
+                        <a class="btn btn-sm btn-light-primary font-weight-bolder m-2"
+                            href="/#/communication/configuration?page=templates">Modelli di messaggio</a>
+                    {/if}
                     {#if canPerformAction('association.communication.messages.create')}
                         <span
                             data-toggle="modal"

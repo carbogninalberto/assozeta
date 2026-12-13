@@ -48,8 +48,59 @@ function form(name, boundaries = {}) {
     return {run, flush, context, mount: () => mounts.forEach(fn => fn()), update: () => afterUpdates.forEach(fn => fn())};
 }
 
+test('email verification keeps the current identity until confirmation and clears secrets', async () => {
+    let updated = null;
+    const calls = [];
+    const state = {email: 'owner@example.test', has_password: true, two_fa: true, pending_email: ''};
+    const f = form('ProfileEmail', {
+        __bakney: {env: {API: {PROFILE: {EMAIL: '/profile/email'}}}},
+        readImpersonation: () => null, tick: async () => {}, changes: false,
+        userData: {useLocalStorage() {}, set(value) { updated = value; }},
+        apiFetch: async (url, options) => {
+            assert.equal(url, '/profile/email');
+            const data = options.body ? JSON.parse(options.body) : null;
+            calls.push(data);
+            if (data?.action === 'request') {
+                state.pending_email = data.email;
+                state.expires_at = Math.ceil(Date.now() / 1000) + 60;
+            }
+            if (data?.action === 'confirm') {
+                state.email = state.pending_email;
+                state.pending_email = '';
+            }
+            return {response: {...state}, error: false};
+        },
+    });
+    await f.run('show()');
+    f.flush();
+    await f.run("email = ' new@example.test '; password='test'; otp='123456'; submit()");
+    f.flush();
+    assert.deepEqual(calls[1], {action: 'request', email: 'new@example.test', current_password: 'test', otp: '123456'});
+    assert.equal(f.run('password + otp'), '');
+    assert.equal(f.run('pending'), 'new@example.test');
+    assert.equal(updated, null);
+    await f.run("code='00123456'; submit()");
+    assert.deepEqual(calls[2], {action: 'confirm', code: '00123456'});
+    assert.equal(f.run('code'), '');
+    assert.equal(f.run('open'), false);
+    assert.equal(updated.email, 'new@example.test');
+    assert.equal(updated.username, 'owner');
+});
+
+test('email form does not load or submit account details while impersonating', async () => {
+    let sent = false;
+    const f = form('ProfileEmail', {
+        readImpersonation: () => ({session_id: 'test'}),
+        apiFetch: async () => { sent = true; },
+    });
+    f.mount();
+    await f.run("request({action: 'cancel'})");
+    assert.equal(sent, false);
+});
+
 test('account fields, nested settings and file selection enable save; reverting clears changes', () => {
     const f = form('Account');
+    assert.equal(f.run("'email' in profileData"), false);
     assert.equal(f.flush(), false);
     f.run("profileData.first_name = 'Edited'");
     assert.equal(f.flush(), true);
@@ -325,4 +376,29 @@ test('storage ambiguity retains the request id and a retry reuses it', async () 
     assert.deepEqual(JSON.parse(f.context.requests[1].body), {
         request_id: 'storage-request', target: 'garage', password: 'owner-password',
     });
+});
+
+test('email verification and TOTP retain digit counts in the rendered form', () => {
+    const source = fs.readFileSync(new URL('./ProfileEmail.svelte', import.meta.url), 'utf8');
+    const {ast} = compile(source, {generate: 'dom'});
+    // Svelte treats unescaped braces in a quoted attribute as interpolation.
+    const patterns = [];
+    function collect(node) {
+        const rule = node.attributes?.find(attribute => attribute.name === 'pattern');
+        if (rule) {
+            assert.equal(rule.value.length, 1);
+            const literal = rule.value[0].expression?.value || rule.value[0].data;
+            patterns.push(new RegExp('^' + literal + '$'));
+        }
+        for (const child of node.children || []) collect(child);
+        if (node.else) collect(node.else);
+    }
+    collect(ast.html);
+    assert.equal(patterns.length, 2);
+    for (const value of ['123456', '01234567']) {
+        assert.equal(patterns.filter(pattern => pattern.test(value)).length, 1);
+    }
+    for (const value of ['18', '16', '1234567', '1234567a']) {
+        assert.ok(patterns.every(pattern => !pattern.test(value)));
+    }
 });

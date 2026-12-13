@@ -1,7 +1,7 @@
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
+  "UI/src/components/Sidebar.svelte": "4973b8aa108d6cd3ac921ac23771fafa783f64cbba5a1d3f36948c79b2b1a9fd",
   "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/utils/Functions.js": "50e3f8e013a338c60114d623b66875a204d34bc6e7c685cd886ae83177159dec",
@@ -23,7 +23,7 @@ const reviewed = {
   "BE/application/serializers/camps_and_retreats_serializers.py": "43b1860dbf0edbeb0ff3463a35ad4e07ee99e2bbde6d72694d34b3659c24a273",
   "BE/application/utils/camps_and_retreats_utils.py": "2e1cbaf150b0fcf4a87c60ff8b41e0bf43f999f2159960d6c4e8eb6e6391db61",
   "BE/application/models/courses_models.py": "58b9f15cc8b2a946469685305b924aa5db38043ba6197c894bd25c9006819671",
-  "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
+  "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
   "UI/src/routes/calendar/Calendar.svelte": "22ef59f16e2d898e254c29c044d6a79838c537442750628370058b1147afe991",
   "UI/src/routes/calendar/modals/AddCalendarEvent.svelte": "af9b6082a1b79a0efaea7ccad5a106da0269367a2c7d9a410d0bd8d72819172a",
   "UI/src/routes/association/course/overview/OverviewCourse.svelte": "5aed27d46e9ce99c75452e3cd766db412daaaeca7ac2084a20581358195c06ce",
@@ -34,7 +34,7 @@ const reviewed = {
   "BE/application/models/attendee_models.py": "5f7e748de06d17bd2d8eb1bbfa4c9d69eb9d3af6d6ec63bfd0e919b3af5f58f4",
   "UI/src/routes/profile/sections/Integrations.svelte": "939a23d1aa9a1e73f98387275cee630504a8c863fa2e901d5ad683fe470ad6ae",
   "BE/application/views/google_views.py": "a5caee899a34f44ec77f9ffaaca0960d68dd11f4bfb23745907d26f16b5c2ae9",
-  "BE/application/urls.py": "b475e7ed8c26a891854c4021d7308aefb192d2a26df8b3ee916a33f88e7cc359"
+  "BE/application/urls.py": "d9633041f603058e20d53887b787c83a2239406a21e6dcd87acc30a59a63838c"
 };
 const contracts = [
   ["UI/src/components/Sidebar.svelte","href=\"/#/course/camps-and-retreats/list\"",28],

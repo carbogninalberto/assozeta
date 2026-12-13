@@ -14,7 +14,7 @@ func paymentPaidFlowText(value string) *string { return &value }
 func TestPaymentPaidFlowMessage(t *testing.T) {
 	people := domain.PaymentPaidFlowPeople{AssociateFound: true, AssociateFirst: paymentPaidFlowText("Mario"),
 		AssociateLast: paymentPaidFlowText("Rossi"), UserFound: true, UserFirst: paymentPaidFlowText("Message")}
-	if got := paymentPaidFlowMessage("15.00", "Quota", people); got != "Pagamento di € 15,00per Quota. Pagamento dell'associato Mario Rossi." {
+	if got := paymentPaidFlowMessage("15.00", "Quota", people); got != "Pagamento di € 15,00 per Quota. Pagamento dell'associato Mario Rossi." {
 		t.Fatalf("associate message: %q", got)
 	}
 	people.AssociateFound = false

@@ -141,7 +141,7 @@
                             </span>
                         </span>
                         <span class="navi-text text-muted font-weight-bolder" style="text-wrap: break-word;"
-                            >{$userData.username}</span>
+                            >{$userData.email || $userData.username}</span>
                     </span>
                 </div>
                 <div class="navi mt-1">

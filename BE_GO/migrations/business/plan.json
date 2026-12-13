@@ -1955,6 +1955,11 @@
     "sql": "000240_application_0434_subscription_preregistered_at.up.sql"
   },
   {
+    "app": "application",
+    "name": "0435_accountemailchange",
+    "sql": "000241_application_0435_accountemailchange.up.sql"
+  },
+  {
     "app": "auditlog",
     "name": "0016_logentry_remote_port",
     "sql": "000156_auditlog_0016_logentry_remote_port.up.sql"
@@ -2043,6 +2048,11 @@
     "app": "communications",
     "name": "0016_whatsapp_delivery",
     "sql": "000173_communications_0016_whatsapp_delivery.up.sql"
+  },
+  {
+    "app": "communications",
+    "name": "0017_messagetemplate_whatsapp_template_and_more",
+    "sql": "000242_communications_0017_messagetemplate_whatsapp_template_and_more.up.sql"
   },
   {
     "app": "django_celery_beat",

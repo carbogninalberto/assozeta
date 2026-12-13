@@ -8,6 +8,7 @@ from rest_framework.exceptions import ValidationError
 
 from application.audit_context import atomic_audit_mutation
 
+from . import composer_whatsapp
 from .models import MessageTemplate
 
 CHANNELS = ('email', 'whatsapp', 'sms')
@@ -79,6 +80,7 @@ def validate_template(data):
         'channel': channel,
         'locale': locale_code(data),
         'name': text(data, 'name', 100, required=True).strip(),
+        'whatsapp_template': text(data, 'whatsapp_template', 600) if channel == 'whatsapp' else '',
     }
     for field, default in (('enabled', True), ('is_default', False)):
         value = data.get(field, default)
@@ -107,17 +109,22 @@ def message_context(data):
 
 
 def template_data(template):
-    return {'id': str(template.pk), **{field: getattr(template, field) for field in TEMPLATE_FIELDS}}
+    data = {'id': str(template.pk), **{field: getattr(template, field) for field in TEMPLATE_FIELDS}}
+    if template.whatsapp_template:
+        data['whatsapp_template'] = template.whatsapp_template
+    return data
 
 
 def template_audit_values(template):
-    return {field: str(getattr(template, field)) for field in (*TEMPLATE_FIELDS, 'archived')}
+    return {field: str(getattr(template, field)) for field in (*TEMPLATE_FIELDS, 'archived', 'whatsapp_template')}
 
 
 def audit_template(template, before, actor):
     after = template_audit_values(template)
     changes = {field: [before.get(field, 'None'), value] for field, value in after.items()
                if before.get(field) != value}
+    if not before and not after['whatsapp_template']:
+        changes.pop('whatsapp_template')
     if changes:
         LogEntry.objects.log_create(
             template, changes=changes, actor=actor, actor_email=actor.email,
@@ -153,7 +160,19 @@ def association_templates(association):
     return templates.filter(archived=False)
 
 
+def sample_template(values, translation=None):
+    sample = rendered_message(values, SAMPLE)
+    if values['whatsapp_template']:
+        if not translation:
+            composer_whatsapp.invalid(composer_whatsapp.MISSING)
+        sample['body'], _ = composer_whatsapp.render_translation(translation, values['body'], SAMPLE, sample['body'])
+    return sample
+
+
 def save_template(association, actor, data, template_id=None):
+    # Do not hold association locks while waiting for the provider.
+    key = text(data, 'whatsapp_template', 600)
+    translation = composer_whatsapp.selected(association, key)[0] if key else None
     with atomic_audit_mutation():
         type(association).objects.select_for_update().get(pk=association.pk)
         templates = association_templates(association)
@@ -161,7 +180,12 @@ def save_template(association, actor, data, template_id=None):
         if template_id and current is None:
             return None
         values = validate_template({**(template_data(current) if current else {}), **data})
-        rendered_message(values, SAMPLE)
+        if current and current.whatsapp_template and 'whatsapp_template' not in data:
+            if current.body != values['body'] and values['whatsapp_template']:
+                composer_whatsapp.invalid(composer_whatsapp.MISSING)
+            rendered_message(values, SAMPLE)
+        else:
+            sample_template(values, translation)
         now = timezone.now()
         if values['is_default']:
             defaults = templates.filter(channel=values['channel'], locale=values['locale'], is_default=True).exclude(

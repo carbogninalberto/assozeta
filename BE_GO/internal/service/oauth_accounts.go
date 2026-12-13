@@ -240,7 +240,13 @@ func (s *OAuthAccounts) Reset(ctx context.Context, body any, language string) (O
 				return OAuthAnswer{}, err
 			}
 			token := hex.EncodeToString(raw[:])
-			if err = s.resetTokens.Set(ctx, token, user.ID, time.Hour); err != nil {
+			// Until the first verified change the original Redis value (just
+			// the account ID) remains compatible with Django and old links.
+			resetID := user.ID
+			if user.RecoveryGeneration != "" {
+				resetID += "|" + user.RecoveryGeneration
+			}
+			if err = s.resetTokens.Set(ctx, token, resetID, time.Hour); err != nil {
 				return OAuthAnswer{}, err
 			}
 			message, err := s.render(ctx, emailrender.AccountReset, s.brandContext(map[string]any{"first_name": user.FirstName,
@@ -277,7 +283,8 @@ func (s *OAuthAccounts) Reset(ctx context.Context, body any, language string) (O
 	if oauthPasswordUnencodable(password) {
 		return OAuthAnswer{}, ErrOAuthServer // make_password: UnicodeEncodeError
 	}
-	id, err := paymentInfoParseUUID(*stored)
+	userID, generation, _ := strings.Cut(*stored, "|")
+	id, err := paymentInfoParseUUID(userID)
 	if err != nil {
 		return OAuthAnswer{}, ErrOAuthServer // UUIDField.to_python: ValidationError
 	}
@@ -288,11 +295,16 @@ func (s *OAuthAccounts) Reset(ctx context.Context, body any, language string) (O
 	if user == nil {
 		return OAuthAnswer{}, ErrOAuthServer // User.DoesNotExist
 	}
+	if user.RecoveryGeneration != generation {
+		return OAuthAnswer{400, oauthInvalid}, nil
+	}
 	hash, err := s.hashes.Encode(ctx, password)
 	if err != nil {
 		return OAuthAnswer{}, err
 	}
-	if err = s.store.SetPassword(ctx, user.ID, hash); err != nil {
+	if err = s.store.SetPassword(ctx, user.ID, hash, generation); errors.Is(err, domain.ErrCredentialConflict) {
+		return OAuthAnswer{400, oauthInvalid}, nil
+	} else if err != nil {
 		return OAuthAnswer{}, err
 	}
 	if err = s.resetTokens.Delete(ctx, key); err != nil {

@@ -104,12 +104,12 @@ func paymentPaidFlowSentGroup(header string) (stored, sent *string, err error) {
 }
 
 // paymentPaidFlowMessage is the notification text both views build:
-// 'Pagamento di € <amount with a comma>', 'per <description>' (no space) when
+// 'Pagamento di € <amount with a comma>', ' per <description>' when
 // there is one, '.', then the associate's or the user's full name.
 func paymentPaidFlowMessage(amount, description string, people domain.PaymentPaidFlowPeople) string {
 	message := "Pagamento di € " + strings.ReplaceAll(amount, ".", ",")
 	if description != "" {
-		message += "per " + description
+		message += " per " + description
 	}
 	message += "."
 	if people.AssociateFound {

@@ -14,13 +14,14 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 import pyotp
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
+from django.db.models import OuterRef, Subquery
 from django.template.loader import render_to_string
 
 from application.models.subscriptions_models import SubscriptionTransfer
 from application.serializers.auth_serializers import UserSerializer, SportAssociationSerializer, \
     UserSerializerSignup
-from application.models.user_models import User, UserPartial, CollaborationInvites
+from application.models.user_models import AccountEmailChange, User, UserPartial, CollaborationInvites
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -37,6 +38,7 @@ from core.settings import WHITELABEL_NAME
 from core.tasks import send_mail_async
 
 logger = logging.getLogger(__name__)
+_LOGIN_EMAIL = re.compile(r"[^@]+@[^@]+\.[^@]+")
 
 
 def _login_ip_key(group, request):
@@ -82,7 +84,7 @@ def oauth2_login(request):
 
     # Email is not unique in legacy data, so defer account selection until credentials are checked.
     login_identifier = str(data['username']).strip()
-    if re.match(r"[^@]+@[^@]+\.[^@]+", login_identifier):
+    if _LOGIN_EMAIL.match(login_identifier):
         candidates = list(User.objects.filter(email__iexact=login_identifier).order_by('user_id'))
     else:
         candidates = list(User.objects.filter(username__iexact=login_identifier).order_by('user_id'))
@@ -189,7 +191,9 @@ def oauth2_login(request):
     user.last_login = timezone.now()
     if user.delete_on is not None and user.delete_on >= timezone.now().date():
         user.delete_on = None
-    user.save()
+    # A sign-in that overlapped email verification must not write back a
+    # stale address or any other stale credentials.
+    user.save(update_fields=['last_login', 'delete_on'])
 
     # Create response
     drf_response = Response(content, status=status.HTTP_200_OK)
@@ -242,7 +246,7 @@ def oauth2_delete_account(request):
         pass
 
     user.delete_on = timezone.now().date() + datetime.timedelta(days=30)
-    user.save()
+    user.save(update_fields=['delete_on'])
 
     # send confirmation email
     send_email_text.delay(
@@ -507,7 +511,12 @@ def oauth2_reset_password(request):
         # Legacy data may contain multiple accounts with the same email. Issue a
         # distinct link for each one rather than resetting an arbitrary first row.
         email = str(data['email']).strip()
-        users = list(User.objects.filter(email__iexact=email).order_by('user_id'))
+        # Snapshot the delivery address and its recovery generation together.
+        # Legacy tokens contain just the account ID until the first change.
+        generation = AccountEmailChange.objects.filter(user_id=OuterRef('pk')).values('recovery_generation')
+        users = list(User.objects.filter(email__iexact=email).annotate(
+            recovery_generation=Subquery(generation),
+        ).order_by('user_id'))
         if not users:
             logger.warning("Password reset requested for non-existent email", extra={'email': email})
             return Response({'msg': 'Email sent to the user if the email exists.'}, status=status.HTTP_200_OK)
@@ -525,7 +534,10 @@ def oauth2_reset_password(request):
             for user in users:
                 logger.info("Generating password reset token", extra={'user_id': str(user.user_id)})
                 token = str(secrets.token_hex(16))
-                r.set(name=token, value=str(user.user_id), ex=3600)
+                key = str(user.pk)
+                if user.recovery_generation:
+                    key += '|' + str(user.recovery_generation)
+                r.set(name=token, value=key, ex=3600)
                 logger.info("Sending password reset email", extra={'user_id': str(user.user_id), 'email': user.email})
                 AuthUtils.send_reset_email(user, token)
         finally:
@@ -544,28 +556,26 @@ def oauth2_reset_password(request):
             ssl_certfile=settings.REDIS_SSLCERT,
             db=2
         )
-        user_id = r.get(data['token'])
-
-        password_pattern = re.compile(r"^(?=.*[A-Z])(?=.*[!@#$&\.\-\_*])(?=.*[0-9]).{10,}$")
-        password_validated = re.search(password_pattern, data['password'])
-
-        # user_id is not none means that the token is correct and not expired
-        if user_id is not None and password_validated:
-            user = User.objects.get(user_id=user_id.decode())
-            logger.info("Resetting password", extra={'user_id': str(user.user_id)})
-            user.set_password(data['password'])
-            user.save()
-            # delete temporary token from Redis
-            r.delete(data['token'])
+        try:
+            stored = r.get(data['token'])
+            password_pattern = re.compile(r"^(?=.*[A-Z])(?=.*[!@#$&\.\-\_*])(?=.*[0-9]).{10,}$")
+            if not stored or not password_pattern.search(data['password']):
+                return Response({"msg": "Invalid request."}, status=status.HTTP_400_BAD_REQUEST)
+            user_id, _, expected = stored.decode().partition('|')
+            # Serialize with email confirmation. Read the generation after
+            # acquiring the lock, so a reset in flight cannot cross a change.
+            with transaction.atomic():
+                user = User.objects.select_for_update().get(user_id=user_id)
+                current = AccountEmailChange.objects.filter(user=user).values_list('recovery_generation', flat=True).first()
+                if expected != str(current or ''):
+                    return Response({"msg": "Invalid request."}, status=status.HTTP_400_BAD_REQUEST)
+                user.set_password(data['password'])
+                user.save(update_fields=['password'])
+                r.delete(data['token'])
+        finally:
             r.close()
-            # send confirmation email
-            logger.info("Sending password reset confirmation email", extra={'user_id': str(user.user_id)})
-            AuthUtils.send_confirm_reset_email(user)
-            logger.info("Password reset completed successfully", extra={'user_id': str(user.user_id)})
-            return Response({'msg': 'Password reset.'}, status=status.HTTP_200_OK)
-        else:
-            r.close()
-            return Response({"msg": "Invalid request."}, status=status.HTTP_400_BAD_REQUEST)
+        AuthUtils.send_confirm_reset_email(user)
+        return Response({'msg': 'Password reset.'}, status=status.HTTP_200_OK)
 
     else:
         return Response({"msg": "Invalid request."}, status=status.HTTP_400_BAD_REQUEST)
@@ -625,9 +635,9 @@ def oauth2_check_email(request):
         get_user = True
 
     user = User.objects.filter(email__iexact=data['email']).first()
-    if get_user and user is None:
-        # we should refactor this, maybe using another endpoint specifically for getting user data
-        # NOTE: this is a temporary solution, used for getting user data in the frontend when transfering subscriptions
+    # Keep subscription transfer lookup aligned with login. An email-shaped
+    # legacy username must never reveal the holder's replacement address.
+    if get_user and user is None and not _LOGIN_EMAIL.match(data['email']):
         user = User.objects.filter(username__iexact=data['email']).first()
     data = {"valid": False, "exception": "email already taken."}
     if get_user and user is not None:

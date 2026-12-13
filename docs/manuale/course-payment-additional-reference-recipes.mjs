@@ -22,7 +22,7 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "UI/src/routes/association/course/overview/components/modals/EditCalendarEvent.svelte": "9e524c5317b89a1c86c0d5153ba07b9286c9acbb560cef636324d302905819d3",
     "UI/src/routes/accounting/payment/PaymentList.svelte": "af2fa84c061ce9d1432055c00e8e4fd50c1fee04d94e621e50129fa39a034ea1",
     "UI/src/routes/accounting/payment/modals/AddEditModal.svelte": "8fff9e89e120763222c84a080c2ffb34df98f3797747add355a7f026a3da3ba4",
-    "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
+    "BE/application/views/payment_views.py": "bf8d28bfdd997efd54c7db8f65e6125ce1ff389f3d712c0e509fa659b1cff4fe",
     "BE/application/models/payment_models.py": "30d4c9c5bf5b21d78a0fdda78edb45edc9266e9c0fc42e2ff83a3c9e3fcf0a4b",
     "BE/application/serializers/payment_serializers.py": "7381f90ea6fdec4ac99e8198deb8fe107cd0ad54fbce3625932a13035f2d179b",
     "UI/src/routes/accounting/payment/category/Categories.svelte": "e358b8768d55f757cada0af4dabd2443e2168248057f5442f428a6bed58ad768",
@@ -32,14 +32,14 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "UI/src/routes/profile/sections/Stripe.svelte": "75899c0eb6ed827a07b0d2ad47ea102353a25a0c575c941757a828d5c65529be",
     "UI/src/routes/profile/sections/SelfInstance.svelte": "ee796c1019e8c4453713640cbfb9f8fd1e514d66d8ceacbbdf4e822840201576",
     "UI/src/routes/profile/sections/InstanceIntegrations.svelte": "2b2d007c25f72c6a0e5a57440b8cfda0fd5f248dadb3ab35b701ceb35d1e38b2",
-    "UI/src/routes/profile/sections/InstanceIntegration.svelte": "13863685a03cad2e72fb9ff617971857119f44ffba043c6d247625804ceac0a6",
-    "BE/instance/integrations.py": "86725e639fa6e6dcf5650f64c85ccb393a13efbfc8206760acdaa7bc3767b650",
+    "UI/src/routes/profile/sections/InstanceIntegration.svelte": "d4c564fddcbcec3d3fdd47b2fa9cacf39aeafcb45337c5808916bcb7b748d1bf",
+    "BE/instance/integrations.py": "2897686e2594d9d99cf5a6c1b3a4c277241295689dc122313bcea584e817554b",
     "BE/instance/permissions.py": "ce413a53cb3dcf3cca2478c4df656078cd105f6faff868b53a4073e973885f58",
     "BE/application/utils/stripe_utils.py": "5eb9238ba059bd0e2247235dc33cbd2502c38d8cb1e81f793583b34e270b9bab",
-    "BE/application/views/stripe_views.py": "92c7bd4cf51a71bef588f4fc08202489cf3ac94fbc9cf8a4423a818482da13a9",
+    "BE/application/views/stripe_views.py": "d5c0fafc362fce6cf60326966d37d782301286655a44b61ddcda9fb0bd3dbc8d",
     "UI/src/routes/activities/payment/PaymentList.svelte": "8482ff0f33a94b316893e574dc3b2a75befb9b2852142ab81025eab63ad54dfe",
     "UI/src/routes/stripe/Checkout.svelte": "dd31ade170174a7ebac76d07389e425650bf83d2c83cdf52ea7f69d38992413a",
-    "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b"
+    "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9"
 });
 
 const sourceKeys = Object.freeze(["course_types", "course_fee", "course_quotes", "course_membership", "course_model", "course_navigation", "course_list", "course_delete_ui", "course_overview", "course_update", "course_status", "course_delete", "group_mixin", "course_subscription_model", "course_subscription_delete", "course_subscription_scope", "course_subscription_update", "course_explicit_rates", "course_select_rates", "course_select_quote", "course_subscription_submit", "course_bulk_operations", "course_operations_menu", "course_remove_ui", "course_bulk_update", "course_renew", "course_initial_membership", "course_cascade", "installment_delete", "installment_generator", "installment_row", "full_plan", "calendar_series", "calendar_series_start", "calendar_save", "calendar_edit", "calendar_delete_ui", "calendar_delete_warning", "calendar_share", "payment_methods", "payment_fields", "payment_ui_delete", "payment_delete", "payment_bulk_delete", "payment_add", "payment_model", "payment_serializer", "payment_export_ui", "payment_export_current", "payment_export_menu", "payment_export", "payment_columns", "payment_columns_load", "payment_reminder_ui", "payment_reminder", "payment_future_window", "payment_stripe_stats", "category_form", "category_update", "category_model", "receipt_share", "receipt_send", "profile_stripe", "profile_settings_online", "instance_sections", "instance_integrations", "instance_stripe_ui", "instance_stripe_save", "instance_stripe_verify", "instance_stripe_controls", "instance_stripe_backend", "instance_stripe_tests", "instance_permissions", "stripe_availability", "stripe_connect_disabled", "stripe_payment", "stripe_methods", "stripe_webhook", "athlete_pay", "stripe_checkout", "course_permissions", "payment_permissions", "receipt_permissions", "payment_filters_ui", "payment_method_filter_ui", "payment_state_filter_ui", "payment_filters_backend", "payment_athlete_course_subscription"]);
