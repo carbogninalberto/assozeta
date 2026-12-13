@@ -99,9 +99,11 @@ try {
     let imageReferences = 0;
     const requestedWorkers = Number(process.env.MANUALE_READER_WORKERS || 4);
     const workerCount = Math.min(8, Math.max(1, Number.isFinite(requestedWorkers) ? Math.floor(requestedWorkers) : 4));
-    async function select(targetPage, section) {
-        const navigation = targetPage.getByRole('navigation', {name: 'Sezioni del manuale'});
-        await navigation.locator(`a[href="/#/manuale?page=${encodeURIComponent(section.page)}"]`).click();
+    async function select(targetPage, section, openChapter = true) {
+        if (openChapter) {
+            const navigation = targetPage.getByRole('navigation', {name: 'Sezioni del manuale'});
+            await navigation.locator(`a[href="/#/manuale?page=${encodeURIComponent(section.page)}"]`).click();
+        }
         const article = targetPage.getByRole('article', {name: section.page_title, exact: true});
         await expect(article).toBeVisible();
         await article.getByRole('link', {name: 'Apri sezione: ' + section.title, exact: true}).click();
@@ -124,12 +126,16 @@ try {
                 await workerPage.goto(input.origin + '/#/manuale');
                 await expect(workerPage.getByRole('heading', {name: 'Come possiamo aiutarti?', exact: true})).toBeVisible();
             }
-            for (const [index, candidate] of publicSections.entries()) {
-                if (index % workerCount !== worker) continue;
+            // Opening a chapter fetches every screenshot in it. Check all of its
+            // sections in the same tab before navigating away.
+            const chapters = publicPages.filter((_, index) => index % workerCount === worker);
+            const sections = chapters.flatMap(chapter => publicSections.filter(item => item.page === chapter));
+            for (const candidate of sections) {
+                const openChapter = section?.page !== candidate.page;
                 section = candidate;
                 currentBlock = undefined;
                 progress = {phase: 'reader-sections', section: section.id, worker};
-                const article = await select(workerPage, section);
+                const article = await select(workerPage, section, openChapter);
                 await expect(article.getByRole('heading', {name: section.title, exact: true, level: 2})).toBeVisible();
                 const blocks = section.reader || [{title: '', text: section.text, screenshots: section.screenshots.map(image => image.path)}];
                 const renderedBlocks = article.locator('.manual-step');

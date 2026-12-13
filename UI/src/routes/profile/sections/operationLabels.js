@@ -1,4 +1,4 @@
-// Plain Italian labels for runner operations (updates, restarts, backups, restores, runtime switches).
+// Plain Italian labels for runner operations (updates, restarts, backups, restores, runtime and storage switches).
 const STEPS = {
     update: ['checking', 'backup', 'downloading', 'migrating', 'restarting', 'health_check'],
     restart: ['checking', 'restarting', 'health_check'],
@@ -25,6 +25,7 @@ export const RUNTIME_STAGES = {
 const RUNTIME_STEPS = Object.keys(RUNTIME_STAGES).slice(1, -1);
 
 export const runtimeName = runtime => ({django: 'Django', go: 'Go'})[runtime] || '—';
+export const storageName = backend => ({minio: 'MinIO', garage: 'Garage'})[backend] || 'archivio non rilevato';
 
 // The status has no "last completed" step: before a failure point, the
 // controller confirmed the step that precedes it.
@@ -43,6 +44,7 @@ export function operationTitle(operation) {
     if (kind === 'fetch') return 'Recupero dalla copia remota';
     if (kind === 'go_tasks') return 'Attività in background su Go';
     if (kind === 'runtime_switch') return `Cambio runtime · ${runtimeName(operation.previous_runtime)} → ${runtimeName(operation.requested_runtime)}`;
+    if (kind === 'storage_switch') return `Cambio archivio documenti · verso ${storageName(operation.target)}`;
     return `Aggiornamento a ${operation.target_version}`;
 }
 
@@ -55,6 +57,10 @@ export function stageLabel(operation) {
 export function operationProgress(operation) {
     if (kindOf(operation) === 'runtime_switch') {
         const total = operation.progress?.total || RUNTIME_STEPS.length;
+        return {label: stageLabel(operation), step: Math.min(Math.max(operation.progress?.index || 0, 0), total), total};
+    }
+    if (kindOf(operation) === 'storage_switch') {
+        const total = operation.progress?.total || 0;
         return {label: stageLabel(operation), step: Math.min(Math.max(operation.progress?.index || 0, 0), total), total};
     }
     const steps = STEPS[kindOf(operation)] || STEPS.update;
@@ -71,6 +77,7 @@ export function historyTitle(operation) {
     if (kind === 'fetch') return 'Recupero da remoto';
     if (kind === 'go_tasks') return 'Attività su Go';
     if (kind === 'runtime_switch') return `Runtime ${runtimeName(operation.previous_runtime)} → ${runtimeName(operation.requested_runtime)}`;
+    if (kind === 'storage_switch') return `Archivio documenti → ${storageName(operation.target)}`;
     return operation.source_version ? `${operation.source_version} → ${operation.target_version}` : `Aggiornamento a ${operation.target_version}`;
 }
 
@@ -97,6 +104,7 @@ export function recentOutcome(history = [], now = Date.now()) {
         fetch: ok ? 'Backup recuperato sul server' : 'Recupero non riuscito',
         go_tasks: ok ? 'Attività su Go aggiornate' : 'Attività su Go non riuscite',
         runtime_switch: ok ? `Runtime cambiato · ${runtimeName(latest.requested_runtime)}` : 'Cambio runtime non riuscito',
+        storage_switch: ok ? `Archivio documenti spostato su ${storageName(latest.target)}` : 'Cambio archivio documenti non riuscito',
     };
     return {id: latest.id, ok, title: titles[kind] || titles.update, detail: ok ? '' : latest.error || ''};
 }

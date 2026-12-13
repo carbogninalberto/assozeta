@@ -190,11 +190,19 @@ class IntegrationTestView(IntegrationSettingsView):
         current = effective_integration(provider, config, decrypt=False)
         if current['revision'] != revision:
             return Response({'error': 'Configurazione cambiata. Ricarica prima di verificare.'}, status=409)
-        if not current['enabled']:
+        if not current['enabled'] and provider != 'whatsapp':
             return Response({'error': 'Abilita e salva l’integrazione prima di verificarla.'}, status=400)
         if not claim_operation('integration_' + provider, 20):
             return Response({'error': 'Verifica già in corso o appena terminata. Attendi fino a 20 secondi.'}, status=429, headers={'Retry-After': '20'})
-        result = run_probe('integration_' + provider, {'revision': revision})
+        payload = {'revision': revision}
+        if provider == 'whatsapp':
+            # The isolated probe has a ten-second deadline. Give it only the
+            # saved sender and encrypted token over stdin, so starting Django
+            # and reloading the same settings cannot consume that deadline.
+            token = current['access_token']
+            payload.update(phone_number_id=current['phone_number_id'],
+                           encrypted_token=token if current['source'] == 'instance' else encrypt_secret(token))
+        result = run_probe('integration_' + provider, payload)
         with transaction.atomic():
             config = InstanceConfiguration.objects.select_for_update().first()
             if effective_integration(provider, config, decrypt=False)['revision'] != revision:

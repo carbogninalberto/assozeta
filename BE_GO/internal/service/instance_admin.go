@@ -44,6 +44,8 @@ type InstanceAdmin struct {
 }
 
 type InstanceAdminStore interface {
+	WhatsAppActivity(context.Context, string) ([]domain.WhatsAppActivity, *time.Time, error)
+	QueueWhatsAppTest(context.Context, domain.WhatsAppTest, func(*domain.InstanceAdminRow, *domain.WhatsAppTest) (*domain.InstanceAdminUpdate, error)) error
 	Read(context.Context) (*domain.InstanceAdminRow, error)
 	Locked(context.Context, func(*domain.InstanceAdminRow) (*domain.InstanceAdminUpdate, error)) error
 	UpdateBranding(context.Context, map[string]string, time.Time) error
@@ -847,6 +849,11 @@ func (s *InstanceAdmin) WhatsAppSettings(ctx context.Context) (config.WhatsAppSe
 	if err != nil || !current.instance {
 		return w, err
 	}
+	return s.whatsAppConfig(current), nil
+}
+
+func (s *InstanceAdmin) whatsAppConfig(current *effectiveIntegration) config.WhatsAppSettings {
+	w := s.env.WhatsApp
 	value := current.value
 	w.Disabled = value["enabled"] != true
 	w.FromInstance = true
@@ -856,7 +863,7 @@ func (s *InstanceAdmin) WhatsAppSettings(ctx context.Context) (config.WhatsAppSe
 	w.VerifyToken, _ = value["webhook_verify_token"].(string)
 	w.AppSecret, _ = value["app_secret"].(string)
 	w.Routes, _ = value["notification_routes"].(string)
-	return w, nil
+	return w
 }
 
 // publicIntegration is integration_configuration.public_integration.

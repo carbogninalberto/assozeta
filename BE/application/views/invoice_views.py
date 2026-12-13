@@ -6,11 +6,13 @@ import base64
 import csv
 import logging
 from datetime import date
+from html import unescape
 from io import StringIO
 
 import datetime
 
 from django.db.models import Q, Prefetch
+from django.template.defaultfilters import floatformat
 from django.template.loader import render_to_string
 from django.utils import timezone
 
@@ -337,26 +339,29 @@ def invoice_send(request, uid):
 
     if invoice.payment and email is not None:
         download_url = f"{APP_URL}/api/document/retrieve/{invoice.invoice_id}?download=true&token={invoice.document_pdf.token}"
+        # Stored descriptions wrap generated fields in bold; the mail template escapes their text.
+        description = unescape((invoice.description or '').replace('<b>', '').replace('</b>', ''))
+        amount = float(invoice.membership_fee) + float(invoice.activity_fee)
+        payment_date = invoice.payment.payment_date.strftime('%d/%m/%Y')
         email_html = render_to_string('email/payment/payment_receipt.html', {
             'recipient_name': name,
-            'amount': float(invoice.membership_fee) + float(invoice.activity_fee),
+            'amount': amount,
             'receipt_number': invoice.number,
-            'payment_date': invoice.payment.payment_date.strftime('%d/%m/%Y'),
-            'description': invoice.description,
+            'payment_date': payment_date,
+            'description': description,
             'download_url': download_url,
             'association_name': sport_association.denomination,
         })
 
         send_mail_async.apply_async(
             kwargs={
-                "subject": f"{sport_association.denomination} | Ricevuta di pagamento n. {invoice.number} - {invoice.payment.payment_date.strftime('%d/%m/%Y')}",
-                "message": email_html,
+                "subject": f"{sport_association.denomination} | Ricevuta di pagamento n. {invoice.number} - {payment_date}",
+                "message": f"{floatformat(amount, 2)} € · {payment_date}\n\n{description}\n\n{download_url}",
                 "from_email": settings.DEFAULT_TEAM_EMAIL,
                 "recipient_list": [email],
                 "html_message": email_html,
                 "fail_silently": False,
                 "sport_association_id": sport_association.sport_association_id,
-                "reply_to": [sport_association.user.email],
             }
         )
         logger.info("Invoice email sent successfully", extra={'invoice_id': uid, 'recipient': email})

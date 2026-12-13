@@ -21,6 +21,28 @@ func NewInstanceOutboundHandler(admin *InstanceAdminHandler, outbound *service.I
 	return &InstanceOutboundHandler{InstanceAdminHandler: admin, outbound: outbound}
 }
 
+// WhatsApp serves the sender's private activity and explicit provider actions.
+func (h *InstanceOutboundHandler) WhatsApp(c echo.Context) error {
+	if ok, err := h.begin(c, "GET, POST, HEAD, OPTIONS", "instance_whatsapp", true); !ok {
+		return err
+	}
+	switch c.Request().Method {
+	case http.MethodOptions:
+		return supplierOptions(c, "WhatsApp Operations", "")
+	case http.MethodGet, http.MethodHead:
+		body, err := h.outbound.WhatsAppActivity(c.Request().Context())
+		return h.answer(c, body, err)
+	case http.MethodPost:
+		return h.body(c, func(any) (any, error) {
+			return nil, &restInputError{Status: 415, Detail: "Invia un oggetto JSON."}
+		}, func(data any) error {
+			body, err := h.outbound.WhatsAppOperation(c.Request().Context(), data)
+			return h.answer(c, body, err)
+		})
+	}
+	return h.notAllowed(c)
+}
+
 // Diagnostics is DiagnosticsView: GET is the stored snapshot, POST claims the
 // lease and runs the probes; both 200s carry Cache-Control: no-store.
 func (h *InstanceOutboundHandler) Diagnostics(c echo.Context) error {

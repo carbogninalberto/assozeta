@@ -349,11 +349,11 @@ func (t *subscriptionCreateTransaction) InsertSubscription(ctx context.Context, 
 	_, err := t.tx.ExecContext(ctx, `INSERT INTO application_subscription (subscription_id, sport_association_id, associate_id, supplier_id,
  instructor_id, custom_data, additional_fields, user_id, type, role, acceptance_date, resignation_date, medical_id, status_flag, creation_date,
  start_date, end_date, signature_url, signature_storage_key, document_pdf_id, payment_id, deleted, archived, draft, trial, meta,
- subscription_number, subscription_type, group_id, competitive, notes)
+ subscription_number, subscription_type, group_id, competitive, notes, preregistered_at)
  VALUES ($1,$2,$3,NULL,NULL,$4::jsonb,$5::jsonb,$6,$7,$8,NULL,NULL,$9,$10,$11,$12::date,$13::date,NULL,NULL,NULL,$14,false,false,true,false,
- $15::jsonb,$16,$17,$18,false,NULL)`, row.ID, row.AssociationID, row.AssociateID, row.CustomData, row.AdditionalFields, user, row.Type,
+ $15::jsonb,$16,$17,$18,false,NULL,$19)`, row.ID, row.AssociationID, row.AssociateID, row.CustomData, row.AdditionalFields, user, row.Type,
 		row.Role, row.MedicalID, row.Status, row.Created, calendarValue(row.Start), calendarValue(row.End), row.PaymentID, row.Meta,
-		row.Number, row.SubscriptionType, t.group)
+		row.Number, row.SubscriptionType, t.group, row.PreregisteredAt)
 	return err
 }
 

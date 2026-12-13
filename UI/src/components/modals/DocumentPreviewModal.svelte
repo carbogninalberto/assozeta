@@ -21,6 +21,7 @@
     import {showModal} from 'shim/modal.js';
     import DocumentButton from 'components/buttons/DocumentButton.svelte';
     import ShareModal from 'routes/accounting/receipts/modals/ShareModal.svelte';
+    import {resolvePublicUrl} from 'utils/publicUrl.js';
 
     export let id;
     export let title = 'Anteprima Ricevuta';
@@ -118,20 +119,21 @@
                 <button
                     class="btn btn-sm btn-light-primary font-weight-bolder align-items-center"
                     on:click={() => {
+                        const publicPdfLink = resolvePublicUrl(pdfLink);
                         let shareModal = new ShareModal({
                             target: document.getElementById(`frame-preview-${id}`),
                             intro: true,
                             props: {
                                 id: id,
                                 row: row,
-                                pdfLink: pdfLink,
+                                pdfLink: publicPdfLink,
                                 title: 'Condividi documento',
                                 showSendEmailButton: false,
-                                whatsappMessage: `Ciao 👋\nQuesto è il link per scaricare il tuo documento:\n\n${pdfLink}\n\nCordiali saluti,\n${$userData.sport_association.denomination}`,
+                                whatsappMessage: `Ciao 👋\nQuesto è il link per scaricare il tuo documento:\n\n${publicPdfLink}\n\nCordiali saluti,\n${$userData.sport_association.denomination}`,
                                 sendClientEmailCallback: async () => {
                                     window.open(
                                         `mailto:?subject=Documento da ${$userData.sport_association.denomination}&body=` +
-                                            encodeURIComponent(`Ciao,\nQuesto è il link per scaricare il tuo documento:\n\n${pdfLink}
+                                            encodeURIComponent(`Ciao,\nQuesto è il link per scaricare il tuo documento:\n\n${publicPdfLink}
                                             \n\nCordiali saluti,\n${$userData.sport_association.denomination}`)
                                     );
                                 },

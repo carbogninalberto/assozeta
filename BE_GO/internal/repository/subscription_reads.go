@@ -292,7 +292,7 @@ func (r *SubscriptionReads) Subscriptions(ctx context.Context, filter domain.Sub
 
 const subscriptionReadsRowColumns = `s.subscription_id, s.sport_association_id, s.associate_id, s.supplier_id, s.instructor_id,
  s.custom_data::text AS custom_data, s.additional_fields::text AS additional_fields, s.user_id, s.type, s.role, s.acceptance_date,
- s.resignation_date, s.medical_id, s.status_flag, s.creation_date, s.start_date, s.end_date, s.signature_url, s.signature_storage_key,
+ s.resignation_date, s.medical_id, s.status_flag, s.creation_date, s.preregistered_at, s.start_date, s.end_date, s.signature_url, s.signature_storage_key,
  s.document_pdf_id, s.payment_id, s.archived, s.draft, s.trial, s.meta::text AS meta, s.subscription_number, s.subscription_type, s.group_id,
  s.deleted, s.competitive, s.notes,
  u.username AS user_username, u.email AS user_email, u.first_name AS user_first_name, u.last_name AS user_last_name, u.phone AS user_phone,

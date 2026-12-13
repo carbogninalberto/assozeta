@@ -536,7 +536,7 @@ func (s *DocumentRender) invoiceJob(ctx context.Context, identity domain.Resolve
 			defer cancel()
 			_, err := s.publisher.Publish(publish, celery.Task{Name: sendMailTask, Kwargs: celery.Dict{
 				{Key: "subject", Value: "Ricevuta di pagamento " + short}, {Key: "message", Value: message},
-				{Key: "from_email", Value: s.settings.TeamEmail}, {Key: "reply_to", Value: []any{s.settings.SupportEmail}},
+				{Key: "from_email", Value: s.settings.TeamEmail},
 				{Key: "recipient_list", Value: []any{*payment.AssociateEmail}}, {Key: "html_message", Value: nil},
 				{Key: "fail_silently", Value: false},
 			}})

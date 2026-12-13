@@ -2,6 +2,7 @@
 import copy
 import uuid
 
+from django.utils import timezone
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import RefreshToken
 
@@ -107,7 +108,13 @@ class PreregistrationOwnershipTests(BaseAPITestCase):
             response = self.anonymous().post('/subscription/add', payload(
                 self.user.username, preregistration=preregistration, tax_code=tax_code), format='json')
             self.assertEqual(response.status_code, 200, response.data)
-            owners[preregistration] = self.created(tax_code).user
+            subscription = self.created(tax_code)
+            owners[preregistration] = subscription.user
+            if preregistration:
+                self.assertLessEqual(subscription.preregistered_at, timezone.now())
+                self.assertGreater(subscription.creation_date, subscription.preregistered_at)
+            else:
+                self.assertIsNone(subscription.preregistered_at)
         self.assertEqual(owners[True], owners[False])
 
     def test_logged_in_member_owns_its_preregistration(self):

@@ -1919,7 +1919,7 @@ def payment_approve(request, uid):
 
             notification_description = f"Pagamento di € {str(payment.amount).replace('.', ',')}"
             if description:
-                notification_description += f"per {description}"
+                notification_description += f" per {description}"
             notification_description += "."
 
             # check if there is an associate

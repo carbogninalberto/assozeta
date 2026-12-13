@@ -115,7 +115,7 @@ func (s *IdentityResolver) Resolve(ctx context.Context, actor *domain.Account, r
 		result.ScopeUser = &owner
 	}
 	manual := request.Method == "GET" && (path == "manuale/sections" || strings.HasPrefix(path, "manuale/assets/"))
-	allowed := path == "profile/info" || path == "sport-associations/list" || manual || adminUpdatePath.MatchString(path) || strings.HasPrefix(path, "association/export/") || strings.HasPrefix(path, "oauth2/") || strings.HasPrefix(path, "notifications/")
+	allowed := path == "profile/info" || path == "profile/email" || path == "sport-associations/list" || manual || adminUpdatePath.MatchString(path) || strings.HasPrefix(path, "association/export/") || strings.HasPrefix(path, "oauth2/") || strings.HasPrefix(path, "notifications/")
 	if activeAdministrator(actor) && !result.Impersonating && !administration && !allowed {
 		return empty, denial("Seleziona un utente da impersonificare per accedere a questa sezione.")
 	}

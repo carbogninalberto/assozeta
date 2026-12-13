@@ -291,6 +291,7 @@ var collaboratorRules = []permissionRule{
 var collaboratorExclusions = []string{
 	"calendar/events/update",
 	"profile/info",
+	"profile/email",
 	"oauth2/login",
 	"oauth2/signup",
 	"oauth2/refresh-token",
