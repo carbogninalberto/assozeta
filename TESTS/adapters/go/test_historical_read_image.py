@@ -53,7 +53,7 @@ def acceptance(first='django'):
                                    'final_login_projection_verified', 'import_worker_quiescent_before_baseline')}
     oracle.update(first_backend=first, versioned=True, go_import_supported=False,
                   whole_read_family_verified=False, historical_population={'exact': True},
-                  schema={'mode': 'full-migration-history', 'remaining_plan': 0, 'applied_migrations': 559},
+                  schema={'mode': 'full-migration-history', 'remaining_plan': 0, 'applied_migrations': 560},
                   **{'import': {'success': True, 'skipped_records': image.oracle.SKIPS, 'warnings': []}},
                   configuration={'success': True}, workloads=workloads, logins=logins,
                   workload_counts=image.oracle.assert_workload_receipts(workloads, specifications),
@@ -166,7 +166,7 @@ class HistoricalImageControls(unittest.TestCase):
     def test_each_order_requires_exact_pinned_migration_history(self):
         for first in ('django', 'go'):
             self.assertIs(image.assert_acceptance(acceptance(first))['success'], True)
-            for count in (1, 558, 560, 0, -1, True, 559.0, '559', None):
+            for count in (1, 559, 561, 0, -1, True, 560.0, '560', None):
                 report = acceptance(first)
                 report['oracle']['schema']['applied_migrations'] = count
                 with self.subTest(first=first, count=count), self.assertRaises(AssertionError):
@@ -177,8 +177,8 @@ class HistoricalImageControls(unittest.TestCase):
                 image.assert_acceptance(report)
 
     def test_both_orders_reject_inconsistent_or_equally_unpinned_migration_histories(self):
-        for counts in ((1, 558), (558, 1), (559, 558), (558, 559),
-                       (559, 560), (560, 559), (558, 558), (560, 560)):
+        for counts in ((1, 559), (559, 1), (560, 559), (559, 560),
+                       (560, 561), (561, 560), (559, 559), (561, 561)):
             reports = [acceptance('django'), acceptance('go')]
             for report, count in zip(reports, counts):
                 report['oracle']['schema']['applied_migrations'] = count
@@ -334,7 +334,7 @@ class HistoricalImageControls(unittest.TestCase):
                     report.update(acceptance('go')['oracle'])
                     report['service_cleanup'] = {name: 'stopped' for name in image.oracle.SERVICES}
                     if fault == 'migrations':
-                        report['schema']['applied_migrations'] = 558
+                        report['schema']['applied_migrations'] = 559
                     if fault == 'receipt':
                         build_path.write_text('{}')
 

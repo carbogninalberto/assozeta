@@ -1960,6 +1960,11 @@
     "sql": "000241_application_0435_accountemailchange.up.sql"
   },
   {
+    "app": "application",
+    "name": "0436_medical_expiration_associate_name_cover_idx",
+    "sql": "000243_application_0436_medical_expiration_associate_name_cover_idx.up.sql"
+  },
+  {
     "app": "auditlog",
     "name": "0016_logentry_remote_port",
     "sql": "000156_auditlog_0016_logentry_remote_port.up.sql"
