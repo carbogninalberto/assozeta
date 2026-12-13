@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / 'BE'), str(ROOT)]
 DATABASE = 'assozeta_contract_profile_browser'
 SELECTED_ROUTES = ('instance/status', 'instance/config', 'instance/access', 'oauth2/login',
-                   'oauth2/refresh-token', 'oauth2/check/username', 'profile/info', 'profile/update')
+                   'oauth2/refresh-token', 'oauth2/check/username', 'profile/info', 'profile/email', 'profile/update')
 COEXISTENCE_ROUTES = ('instance/manifest.json', 'instance/logo.png', 'association/export/active')
 WORKFLOW_SOURCES = (
     'src/App.svelte', 'src/routes/login/Login.svelte', 'src/routes/profile/Profile.svelte',

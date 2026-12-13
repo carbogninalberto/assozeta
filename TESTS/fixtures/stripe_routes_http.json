@@ -6975,7 +6975,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 25,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 25,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -7165,7 +7165,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 30,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 30,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -7355,7 +7355,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 12,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 12,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -7548,7 +7548,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 60,00per il corso \"Corso Stripe\". Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 60,00 per il corso \"Corso Stripe\". Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -7741,7 +7741,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 20,00per rata del corso Corso Stripe. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 20,00 per rata del corso Corso Stripe. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -7916,7 +7916,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 33,00per carnet Carnet Stripe. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 33,00 per carnet Carnet Stripe. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -8091,7 +8091,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 14,00per carnet. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 14,00 per carnet. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -8315,7 +8315,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 16,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 16,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -8575,7 +8575,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 17,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 17,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -8792,7 +8792,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 18,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 18,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -8969,7 +8969,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 18,50per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 18,50 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -9148,7 +9148,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 10,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 10,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -9323,7 +9323,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 26,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 26,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -9498,7 +9498,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 27,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 27,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -9683,7 +9683,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 22,00per entrate e proventi da attività tipiche. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 22,00 per entrate e proventi da attività tipiche. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -9854,7 +9854,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 19,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 19,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },
@@ -10029,7 +10029,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 21,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 21,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000001520008"
     }
    },

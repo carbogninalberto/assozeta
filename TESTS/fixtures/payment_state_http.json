@@ -4028,7 +4028,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 15,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 15,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -4261,7 +4261,7 @@
     "celery": [],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 20,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 20,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -4550,7 +4550,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 30,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 30,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -4815,7 +4815,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 50,00per il corso \"Corso pagamenti\". Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 50,00 per il corso \"Corso pagamenti\". Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -5077,7 +5077,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 18,00per il corso \"Corso pagamenti\". Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 18,00 per il corso \"Corso pagamenti\". Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -5339,7 +5339,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 35,00per carnet Carnet pagamenti. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 35,00 per carnet Carnet pagamenti. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -5584,7 +5584,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 11,00per il corso. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 11,00 per il corso. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -5860,7 +5860,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 12,00per Quota. Pagamento dell'utente Message Fixture.",
+     "msg": "Pagamento di € 12,00 per Quota. Pagamento dell'utente Message Fixture.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -5979,7 +5979,7 @@
     "celery": [],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 40,00per Quota.",
+     "msg": "Pagamento di € 40,00 per Quota.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -6224,7 +6224,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 16,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 16,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -6472,7 +6472,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 17,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 17,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -6719,7 +6719,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 19,00per il corso. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 19,00 per il corso. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -6964,7 +6964,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 21,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 21,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -7240,7 +7240,7 @@
     ],
     "notification": {
      "user": "flag_owner",
-     "msg": "Pagamento di € 26,00per Quota flag. Pagamento dell'associato Giulia Verdi.",
+     "msg": "Pagamento di € 26,00 per Quota flag. Pagamento dell'associato Giulia Verdi.",
      "association": "a1000000-0000-4000-8000-000000985102"
     }
    },
@@ -7508,7 +7508,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 22,00per il corso \"Corso pagamenti\". Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 22,00 per il corso \"Corso pagamenti\". Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -7759,7 +7759,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 19,50per il corso. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 19,50 per il corso. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -8023,7 +8023,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 10,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 10,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -8276,7 +8276,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 26,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 26,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -8536,7 +8536,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 27,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 27,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -8791,7 +8791,7 @@
     ],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 28,00per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 28,00 per l'iscrizione all'associazione sportiva. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -9032,7 +9032,7 @@
     "celery": [],
     "notification": {
      "user": "owner",
-     "msg": "Pagamento di € 16,00per Quota. Pagamento dell'associato Mario Rossi.",
+     "msg": "Pagamento di € 16,00 per Quota. Pagamento dell'associato Mario Rossi.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
@@ -9299,7 +9299,7 @@
     ],
     "notification": {
      "user": "imported",
-     "msg": "Pagamento di € 31,00per Quota importata. Pagamento dell'associato Elena Importata.",
+     "msg": "Pagamento di € 31,00 per Quota importata. Pagamento dell'associato Elena Importata.",
      "association": null
     }
    },
@@ -9532,7 +9532,7 @@
     "celery": [],
     "notification": {
      "user": "imported",
-     "msg": "Pagamento di € 33,00per Quota importata due. Pagamento dell'associato Elena Importata.",
+     "msg": "Pagamento di € 33,00 per Quota importata due. Pagamento dell'associato Elena Importata.",
      "association": null
     }
    },
@@ -9808,7 +9808,7 @@
     ],
     "notification": {
      "user": "collab_owner",
-     "msg": "Pagamento di € 34,00per Quota collaboratore. Pagamento dell'associato Elena Importata.",
+     "msg": "Pagamento di € 34,00 per Quota collaboratore. Pagamento dell'associato Elena Importata.",
      "association": "a1000000-0000-4000-8000-000000701001"
     }
    },
