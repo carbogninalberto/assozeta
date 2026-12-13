@@ -211,6 +211,9 @@ def measure(work, log, fixture, backend, observed, tool_env, manifest_versioned=
                     effective={**base_settings,**setup.get('settings',{})}
                     environment={**tool_env,'DBTYPE':'POSTGRES','DBNAME':'assozeta_contract_bootstrap','DBUSER':'contracts','DBPASSWORD':'test-only',
                         'DBHOST':str(work),'DBPORT':'5432','REDIS_HOST':'127.0.0.1','REDIS_PORT':str(cache_port),'REDIS_PASSWORD':'fixture-bootstrap-cache',
+                        # The PostgreSQL log covers every connection. Keep background outbox
+                        # polling out of the request counts, as in the manifest image fixture.
+                        'ASSOZETA_GO_WHATSAPP_OUTBOX':'0',
                         'SECRET_KEY':settings.SECRET_KEY,'JWT_SECRET_KEY':settings.JWT_SECRET_KEY,'JWT_PUBLIC_KEY':settings.JWT_PUBLIC_KEY,
                         'DEBUG':'False','RATELIMIT_ENABLE':'False','CORS_ALLOWED_ORIGINS':','.join(effective['CORS_ALLOWED_ORIGINS']),
                         'SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET':'','DATA_RESTORE_LOCK_PATH':settings.DATA_RESTORE_LOCK_PATH,
