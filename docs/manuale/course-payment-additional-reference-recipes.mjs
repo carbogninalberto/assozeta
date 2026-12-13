@@ -36,7 +36,7 @@ export const coursePaymentAdditionalReviewedSources = Object.freeze({
     "BE/instance/integrations.py": "2897686e2594d9d99cf5a6c1b3a4c277241295689dc122313bcea584e817554b",
     "BE/instance/permissions.py": "ce413a53cb3dcf3cca2478c4df656078cd105f6faff868b53a4073e973885f58",
     "BE/application/utils/stripe_utils.py": "5eb9238ba059bd0e2247235dc33cbd2502c38d8cb1e81f793583b34e270b9bab",
-    "BE/application/views/stripe_views.py": "d5c0fafc362fce6cf60326966d37d782301286655a44b61ddcda9fb0bd3dbc8d",
+    "BE/application/views/stripe_views.py": "bbf342d3146694f09f0d1fa7f9b6b9eb107b438400a17f943912ae6f22b24f1f",
     "UI/src/routes/activities/payment/PaymentList.svelte": "8482ff0f33a94b316893e574dc3b2a75befb9b2852142ab81025eab63ad54dfe",
     "UI/src/routes/stripe/Checkout.svelte": "dd31ade170174a7ebac76d07389e425650bf83d2c83cdf52ea7f69d38992413a",
     "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9"
