@@ -2,13 +2,21 @@
     import {getBornCity, getBornDate, getSex} from 'utils/TaxCode';
     import Step1minor from './Step1minor.svelte';
     import {ArrowLeft, ArrowRight} from 'phosphor-svelte';
-    import {onMount} from 'svelte';
+    import {onMount, tick} from 'svelte';
     import DateInput from 'components/inputs/DateInput.svelte';
     import {initSelectpicker, refreshSelectpicker} from 'shim/select.js';
     import GenerateTaxCodeButton from 'components/buttons/GenerateTaxCodeButton.svelte';
     import FederationSocietyData from './partials/federation-society-data.svelte';
     import FederationAthleteData from './partials/federation-athlete-data.svelte';
     import AdditionalFields from './partials/additional-fields.svelte';
+    import {
+        NO_TAX_CODE_HINT,
+        NO_TAX_CODE_LABEL,
+        capValidators,
+        isItalianTaxCodeFormat,
+        taxCodeValidators,
+    } from 'utils/taxCodeValidation.js';
+    import {showInvalidFieldsDialog} from 'utils/validationErrors.js';
 
     export let wizardData;
     let checkingOn = true;
@@ -105,16 +113,7 @@
                         },
                     },
                     taxCodeAssociate: {
-                        validators: {
-                            notEmpty: {
-                                message: 'Il codice fiscale è obbligatorio.',
-                            },
-                            regexp: {
-                                regexp: '^[a-zA-Z]{6}[0-9]{2}[abcdehlmprstABCDEHLMPRST]{1}[0-9]{2}([a-zA-Z]{1}[0-9]{3})[a-zA-Z]{1}$',
-                                flags: 'ig',
-                                message: 'Il codice fiscale non è in un formato valido',
-                            },
-                        },
+                        validators: taxCodeValidators(() => wizardData.formData.no_tax_code === true),
                     },
                     bornDateAssociate: {
                         validators: {
@@ -145,11 +144,7 @@
                         },
                     },
                     capAssociate: {
-                        validators: {
-                            notEmpty: {
-                                message: 'Il cap della città di Residenza è obbligatorio.',
-                            },
-                        },
+                        validators: capValidators(() => wizardData.formData.no_tax_code === true),
                     },
                     firstNameAssociateTutor: {
                         validators: {
@@ -225,9 +220,19 @@
     });
 
     function checkTaxCodeValidty(taxCode) {
-        return /^(?:[A-Z][AEIOU][AEIOUX]|[AEIOU]X{2}|[B-DF-HJ-NP-TV-Z]{2}[A-Z]){2}(?:[\dLMNP-V]{2}(?:[A-EHLMPR-T](?:[04LQ][1-9MNP-V]|[15MR][\dLMNP-V]|[26NS][0-8LMNP-U])|[DHPS][37PT][0L]|[ACELMRT][37PT][01LM]|[AC-EHLMPR-T][26NS][9V])|(?:[02468LNQSU][048LQU]|[13579MPRTV][26NS])B[26NS][9V])(?:[A-MZ][1-9MNP-V][\dLMNP-V]{2}|[A-M][0L](?:[1-9MNP-V][\dLMNP-V]|[0L][1-9MNP-V]))[A-Z]$/i.test(
-            taxCode
-        );
+        return isItalianTaxCodeFormat(taxCode);
+    }
+
+    async function toggleNoTaxCode(event) {
+        wizardData.formData.no_tax_code = event.target.checked;
+        if (!wizardData.formData.no_tax_code) return;
+        wizardData.formData.associate_data.tax_code = '';
+        // once the input is disabled, revalidating clears its error state
+        await tick();
+        formValidator?.revalidateField?.('taxCodeAssociate');
+        if (formValidator?.getInvalidFields?.().some(item => item.field === 'capAssociate')) {
+            formValidator.revalidateField('capAssociate');
+        }
     }
 
     function checkTaxCode() {
@@ -295,15 +300,7 @@
             if (status == 'Valid') {
                 wizardData.nextStep();
             } else {
-                Swal.fire({
-                    text: 'Ops, sembra ci siano degli errori, riprova per favore.',
-                    icon: 'error',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ok, capito!',
-                    customClass: {
-                        confirmButton: 'btn font-weight-bold btn-light',
-                    },
-                });
+                showInvalidFieldsDialog(formValidator);
             }
         });
     }
@@ -348,7 +345,7 @@
     <div class="col-12 col-xl-6">
         <div class="form-group">
             <!-- svelte-ignore a11y-label-has-associated-control -->
-            <label>Codice Fiscale <b>*</b></label>
+            <label>Codice Fiscale {#if !wizardData.formData.no_tax_code}<b>*</b>{/if}</label>
 
             <div class="d-flex align-items-center justify-content-between">
                 <input
@@ -356,14 +353,28 @@
                     name="taxCodeAssociate"
                     maxlength="16"
                     type="text"
+                    disabled={wizardData.formData.no_tax_code}
                     class="form-control form-control-solid form-control-lg mb-0"
-                    placeholder="Codice fiscale"
+                    placeholder={wizardData.formData.no_tax_code ? 'Non richiesto' : 'Codice fiscale'}
                     style="text-transform:uppercase" />
 
                 <GenerateTaxCodeButton
+                    hidden={wizardData.formData.no_tax_code}
                     bind:data={wizardData.formData.associate_data}
                     on:codice={e => (wizardData.formData.associate_data.tax_code = e.detail)} />
             </div>
+            <label class="checkbox checkbox-sm mt-3 mb-0">
+                <input
+                    type="checkbox"
+                    name="noTaxCodeAssociate"
+                    checked={wizardData.formData.no_tax_code === true}
+                    on:change={toggleNoTaxCode} />
+                <span />
+                {NO_TAX_CODE_LABEL}
+            </label>
+            {#if wizardData.formData.no_tax_code}
+                <span class="form-text text-muted">{NO_TAX_CODE_HINT}</span>
+            {/if}
             <!-- <span class="form-text text-muted">Per favore inserisci il codice fiscale.</span> -->
         </div>
     </div>
@@ -442,7 +453,7 @@
     <div class="col-12 col-xl-6">
         <div class="form-group">
             <!-- svelte-ignore a11y-label-has-associated-control -->
-            <label>Cap <b>*</b></label>
+            <label>Cap {#if wizardData.formData.no_tax_code}(opzionale){:else}<b>*</b>{/if}</label>
             <input
                 bind:value={wizardData.formData.associate_data.address_cap}
                 name="capAssociate"

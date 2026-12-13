@@ -13,6 +13,13 @@ type ProfileAssociate struct {
 	IsMinor   bool    `db:"is_minor"`
 }
 
+// ProfileCourseAssociate is one profile/associates/course row.
+type ProfileCourseAssociate struct {
+	ProfileAssociate
+	Subscribed     bool    `db:"subscribed"`
+	SubscriptionID *string `db:"subscription_id"`
+}
+
 type ProfileAssociateSubscription struct {
 	SubscriptionID string `db:"subscription_id"`
 	AssociateID    string `db:"associate_id"`
@@ -35,10 +42,10 @@ type ProfileAssociatesReader interface {
 	CourseAssociation(ctx context.Context, course string, scope ProfileAssociateScope) (bool, *string, *string, error)
 	// Associates of the given users (Associate.objects), optionally only enabled ones.
 	Associates(ctx context.Context, users []string, enabledOnly bool, scope ProfileAssociateScope) ([]ProfileAssociate, error)
-	// CourseSubscribed are the associate ids with a non-deleted course subscription.
-	CourseSubscribed(ctx context.Context, course string, associates []string, scope ProfileAssociateScope) ([]string, error)
-	// UserSubscriptions are Subscription.objects rows of user in association.
-	UserSubscriptions(ctx context.Context, user, association string, associates []string, scope ProfileAssociateScope) ([]ProfileAssociateSubscription, error)
+	// CourseAssociates are the Associates of users (unordered), each
+	// with whether it has a non-deleted subscription to course and the first
+	// of user's Subscription.objects rows for it in association (nil: none).
+	CourseAssociates(ctx context.Context, course, user, association string, users []string, scope ProfileAssociateScope) ([]ProfileCourseAssociate, error)
 	// SeasonSubscriptions are the lowest-id subscription of each associate in
 	// association created in [from, to].
 	SeasonSubscriptions(ctx context.Context, association string, associates []string, from, to time.Time, scope ProfileAssociateScope) ([]ProfileAssociateSubscription, error)

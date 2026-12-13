@@ -84,8 +84,11 @@ func (h *StripeRoutesHandler) failure(c echo.Context, err error) error {
 		return c.JSON(http.StatusNotFound, map[string]string{"detail": "payment not found"})
 	case errors.Is(err, service.ErrStripeOffline):
 		return c.JSON(http.StatusConflict, map[string]string{"error": "Online payments are not configured."})
-	case errors.Is(err, service.ErrStripeNoPayments):
-		return c.JSON(http.StatusBadRequest, map[string]any{"data": map[string]string{"msg": "no payments provided."}})
+	case errors.Is(err, service.ErrStripeNoPayments), errors.Is(err, service.ErrStripePaymentsBody),
+		errors.Is(err, service.ErrStripePaymentsNotList), errors.Is(err, service.ErrStripeInvalidPaymentID),
+		errors.Is(err, service.ErrStripeNoPaymentsFound):
+		// multiple-pay's 400 {'data': {'msg': '<reason>.'}}.
+		return c.JSON(http.StatusBadRequest, map[string]any{"data": map[string]string{"msg": err.Error() + "."}})
 	case errors.Is(err, service.ErrStripeWebhookUnconfigured):
 		return c.JSON(http.StatusServiceUnavailable, map[string]string{"error": "Stripe webhook is not configured."})
 	case errors.Is(err, service.ErrStripeWebhookRejected):

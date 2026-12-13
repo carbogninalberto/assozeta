@@ -4,11 +4,27 @@ Django and Go subscribe to the same user notification flow. A successful payment
 
 ## Enable from the app
 
-Sign in as the self-hosted instance owner. In **Profilo → Istanza → Impostazioni → Integrazioni**, open **WhatsApp Business**. Turn it on, enter the sender phone number ID, the WhatsApp Business account ID, access token, Meta app secret and webhook verification token. The form encrypts saved credentials with the instance secret key. On subsequent edits it shows whether each credential is present.
+1. As the self-hosted instance owner, open **Profilo → Istanza → Impostazioni → Integrazioni → WhatsApp Business**. Leave delivery off. Enter the two resource IDs and the three credentials below. **Salva WhatsApp Business** encrypts saved credentials with the instance secret key. Reloading shows which secrets are present. Leave a field blank to keep its value or choose its removal switch to clear it. If someone else has changed the settings, reload before editing again.
+2. **Verifica WhatsApp Business** checks sender access. **Aggiorna modelli Meta** reads translations from the configured WABA. Neither operation sends a message. If the first check succeeds but the list fails, check the WABA ID and the token’s management permission. Renew expired tokens. A connected sender can have both events set to **Nessun invio**.
+3. Copy the webhook URL and register the verification token in Meta. Subscribe to `messages`. The app secret authenticates receipt signatures. A successful sender check alone cannot establish that Meta can reach the callback.
+4. To submit a utility template, open **Proponi un modello a Meta**, enter its name, exact locale, text and synthetic examples. Review with **Controlla proposta** and confirm with **Invia a Meta**. Refresh the list after review. Only approved translations with a text body and zero to ten consecutive positional parameters are selectable. Other components, named variables and unsupported formats are explained in the list. [Meta template reference](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates/)
+5. Enable and save the sender. For an explicit test, select an approved translation, fill in a controlled test number with its country code and review the values under **Prepara prova**. Confirm with **Invia prova**. Refresh the results with **Aggiorna consegne**. The test recipient is masked. Confirm callback delivery separately using the test receipt time.
+6. Only opt in to an event when its actual recipient has agreed to receive the notification. A static translation sends its fixed text. A single parameter receives the notification body. Free text requires the recipient’s active service window. Otherwise use an approved translation. [WhatsApp Business Messaging Policy](https://business.whatsapp.com/policy)
 
-Choose a delivery format separately for **Pagamenti** and **Abbonamenti**. For an approved template, enter its exact Meta name and language and select whether it takes the notification text as its body parameter. **Nessun invio** skips that event. Save the settings and choose **Verifica WhatsApp Business** to check that Meta accepts the token for the sender ID. Register the displayed callback URL in the Meta app to receive delivery receipts.
+| Event | Number used |
+| --- | --- |
+| Manual payment approval | Account recording the payment, even if the description names an associate |
+| Online payment notification | User attached to the payment |
+| Subscription or renewal | User receiving the subscription notification. A quick renewal notifies the account recording it. A transfer notifies the account receiving the subscription. |
+| Personal message | International number on the selected associate’s record, reviewed by the operator |
 
-Saving takes effect for the next notification and worker send in either backend. Turning the integration off pauses queued sends. Signed status updates can still arrive for previously sent messages. **Ripristina valori del server** restores the deployment settings. The Graph API version and base URL always come from the deployment.
+Turning off the integration pauses queued sends. Signed callbacks can still arrive. **Ripristina valori del server** replaces instance overrides with deployment defaults after confirmation. Check those defaults before resetting, since they may enable delivery. Graph API version and base URL always come from the deployment.
+
+## Personal messages
+
+For the primary association, open **Comunicazioni → Configurazioni → Modelli di messaggio**. The instance owner controls the sender. Operators need the respective configuration, messaging and contact permissions. Choose WhatsApp and link a local template to an approved translation. Fixed text stays fixed. With one position, the rendered local text fills that position. With multiple positions, map each to a variable, for example `customer_name`, `date` and `time`. Preview an example, save, then choose **Usa** and select an associate. The same composer opens from **Invia messaggio** in the associate’s details.
+
+Review the destination and final values before **Invia ora**. **Verifica esito** checks the same submission. If a number, translation or sender changed, discard the preview and review a new one. With an unavailable connector, **Prepara WhatsApp** creates a link. The operator must open WhatsApp and send there. This action records no provider delivery.
 
 ## Find the values in Meta
 
@@ -20,9 +36,9 @@ Select the app and the WhatsApp use case in the [Meta App Dashboard](https://dev
 | Access token | Use the temporary API Setup token for a first test. For automation, assign the app and WABA to a system user, generate a token for that app with `whatsapp_business_messaging` and `whatsapp_business_management`, and plan for its expiry. [Business Settings](https://business.facebook.com/latest/settings) |
 | Meta app secret | Open the same app’s **App settings → Basic** and reveal its app secret. [Meta app secret guide](https://developers.facebook.com/docs/graph-api/guides/secure-requests/) |
 | Webhook verification token | Generate a private value. Save it here and enter the identical value with the displayed public HTTPS callback URL in Meta’s WhatsApp webhook configuration. Subscribe to the `messages` field and ensure the app is subscribed to the sender’s WABA. [WABA subscriptions](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/subscribed_apps/) |
-| Template name and language | In WhatsApp Manager’s message templates, open an approved translation for the same WABA. Copy its name and locale. The template commands below also list approved translations. |
+| Template name and language | In WhatsApp Manager’s message templates, open an approved translation for the same WABA. Refresh the catalog in the app to select it with its exact locale. |
 
-The Italian walkthrough is in the user manual under **Impostazioni → Introduzione**. For a recipient-side check, trigger a payment on a test account with the verified recipient number and open the sender’s chat on that device. The provider message ID marks acceptance. The delivered and read callbacks record subsequent progress when available.
+The Italian walkthrough is in the user manual under **Impostazioni → Introduzione**. For a recipient-side check, use the explicit test send and open the chat on the test device. The provider message ID marks acceptance. The delivered and read callbacks record subsequent progress when available.
 
 ## Deployment settings
 
@@ -50,7 +66,7 @@ A route of `text` sends the existing notification body inside the customer servi
 | Operation | Contract |
 | --- | --- |
 | SendText(recipient, body, reference) | POST a text message to the configured phone ID. Return the provider message ID |
-| SendTemplate(recipient, name, language, bodyParameter, reference) | POST a template with the exact locale and optional body parameter. Meta enforces approval and parameter compatibility. Return the provider message ID |
+| Template send | POST a template with the exact locale and ordered text parameters. Meta enforces approval and parameter compatibility. Return the provider message ID |
 | RegisterTemplate(definition) | Submit a Meta template definition to the WABA for review. Return Meta's registration result |
 | ListTemplates() / GetTemplate(name, language) | Read approved templates across cursor pages. Get returns one exact approved translation or a not-found error |
 | VerifyWebhook(mode, token, challenge) | Return the challenge as plain text only for a matching subscribe request |
@@ -60,11 +76,11 @@ Subscribe the Meta app to the WABA's messages webhooks at the public backend rou
 
 ## Operations
 
-Run the Django migrations first. Django Beat schedules an outbox check every ten seconds. The wake-up task expires after ten seconds, and any queued delivery remains available for the next check. The Go API drains the same PostgreSQL queue in the background when its sender is configured. Each Go API process uses at most one dedicated connection for this worker, identified in PostgreSQL as `assozeta-go-whatsapp-outbox`. Row locks with SKIP LOCKED coordinate concurrent consumers. Network errors, HTTP 429 and 5xx are retried with delays of 30 and 60 seconds, up to three attempts. Permanent errors and exhausted attempts are visible immediately. If Meta accepts a message and its response is lost, a retry can produce a second provider message ID for the same local reference.
+Install the schema upgrade before switching runtime. Django Beat schedules a check every ten seconds. The Go worker polls the same PostgreSQL queue. The active runtime owns delivery. Database locks and the recorded delivery attempt protect queued work during a handoff. HTTP 429 and server errors can retry after 30 and 60 seconds, up to three attempts. A network timeout or invalid acknowledgement can mean the provider already accepted the message. Explicit sends show an uncertain result. Check signed receipts and reconcile ambiguous work before trying again.
 
 Use `python manage.py whatsapp_templates list`, `get NAME LANGUAGE`, or `register < definition.json` in the Django API container. In the Go image use `/app/whatsapp-templates` with the same arguments. The Go command reads the saved instance settings when `DBHOST` is configured, and otherwise uses the environment sender. Register accepts a JSON object with name, language, category and components. List includes only approved translations, so pending registrations become selectable after Meta approves them. [Meta template reference](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates/)
 
-Both deployments expose delivery history to operators through the same SQL queries.
+Use the instance screen for recent event and test status. For database diagnostics, these queries include private contact data. Keep results local and redact them before sharing.
 
 ```sql
 SELECT id, event_type, recipient, template_name, template_language, provider_message_id,
@@ -79,18 +95,10 @@ The delivery moves from queued to sent when Meta accepts the request. Signed cal
 
 ## Local QA
 
-Run `make dev-config` and `make dev`. Open the UI on port **5001** (Django API port **8000**). Use the instance owner settings above, or set the deployment defaults in `selfhost/.env.dev` before startup. The packaged Go backend can share the development database and Redis on port 8001.
+Use a disposable installation with synthetic users. See [runtime selection](../selfhost/RUNTIME.md) for a packaged installation. Browser query parameters cannot select a backend. The integration checks use separate local origins with a shared schema and one outbox owner. [Fixture instructions and results](verification/whatsapp-message-email.md) cover the local Meta and SMTP doubles.
 
 ```sh
-docker build -t assozeta-whatsapp-go BE_GO
-docker run --rm --network assozeta-dev_dev --env-file selfhost/.env.dev \
-  -p 127.0.0.1:8001:8000 assozeta-whatsapp-go
-```
-
-Select a payment route and configure a test sender. Sign in with an account that has an international phone number and mark an unpaid payment as paid. The existing manual payment flow notifies the signed-in account. Inspect the delivery query above for the normalized recipient, provider ID, and attempt count. Open the message on the recipient device and check the signed callback receipts. The automated checks use a local provider stand-in.
-
-```sh
-./run_tests.sh --no-coverage communications/tests/test_whatsapp.py
+./run_tests.sh --no-coverage instance/tests/test_whatsapp_operations.py communications/tests/test_whatsapp.py communications/tests/test_composer_whatsapp.py
 cd BE_GO
 go test ./internal/whatsapp
 # Point ASSOZETA_WHATSAPP_TEST_DSN at a disposable, Django-migrated PostgreSQL database.

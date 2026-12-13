@@ -1,6 +1,12 @@
 <script>
-    import {onMount} from 'svelte';
+    import {onMount, onDestroy} from 'svelte';
     import SvelteMarkdown from 'svelte-markdown';
+
+    // <svelte:head> sets document.title but never restores it; give the tab back its app title.
+    const previousTitle = document.title;
+    onDestroy(() => {
+        document.title = previousTitle;
+    });
 
     let loading = true;
     let error = '';

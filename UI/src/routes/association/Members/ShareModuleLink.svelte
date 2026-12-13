@@ -28,7 +28,11 @@
             </div>
             <div class="alert-text font-weight-boldest rounded-lg">
                 Condividi il seguente link con i tuoi soci per farli iscriversi online. <br />
-                Possono anche creare un account e scaricare le ricevute.
+                Possono anche creare un account e scaricare le ricevute. <br />
+                <span class="font-weight-bold">
+                    I corsi non si scelgono nel modulo: dopo la domanda, chi ha un account si iscrive ai corsi dalla bacheca
+                    (pulsante Iscriviti), gli altri li iscrivi tu dalla scheda del socio.
+                </span>
             </div>
             <div class="alert-close">
                 <button type="button" class="close" data-dismiss="alert" aria-label="Close">
@@ -63,6 +67,8 @@
                     }}>
                     <input
                         type="text"
+                        readonly
+                        aria-label="Link iscrizioni"
                         class="form-control {copied ? 'bg-light-success' : ''}"
                         style="pointer-events: none;border-radius: .75rem 0 0 .75rem !important;"
                         value="{__bakney.env.DOMAIN}/#/subscribe/{String($userData.username).toLowerCase()}" />
@@ -70,19 +76,22 @@
                         <!-- svelte-ignore a11y-click-events-have-key-events -->
                         <!-- svelte-ignore a11y-missing-attribute -->
                         <!-- svelte-ignore a11y-no-static-element-interactions -->
-                        <a
+                        <button
+                            type="button"
+                            aria-label="Copia link iscrizioni"
                             on:click={copy}
                             class="btn btn-primary"
                             style="border-radius: 0 .55rem .55rem 0;"
                             data-clipboard="true"
                             data-clipboard-target="#bkn_clipboard_1">
-                            <Copy size={16} weight="duotone" />
-                        </a>
+                            <Copy size={16} weight="duotone" aria-hidden="true" />
+                        </button>
                     </div>
                 </Clipboard>
 
                 <button
                     type="button"
+                    aria-label="Apri il modulo di iscrizione"
                     class="btn btn-dark btn-icon font-weight-boldest d-flex align-items-center ml-2 mb-0"
                     on:click={() => {
                         window.open(

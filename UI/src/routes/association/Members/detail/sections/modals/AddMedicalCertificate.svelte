@@ -1,5 +1,4 @@
 <script>
-    import moment from 'moment';
     import BasicModal from 'components/modals/BasicModal.svelte';
     import {createEventDispatcher, tick, onDestroy} from 'svelte';
     import {apiFetch, replaceUID} from 'utils/ApiMiddleware.js';
@@ -7,7 +6,7 @@
     import {Datepicker} from 'components/formBuilder/preview-blocks/index.js';
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import {createDropzone} from 'shim/dropzone.js';
-    import {uploadCertificate, expirationFromResponse} from './medicalCertificateUpload.js';
+    import {uploadCertificate, expirationFromResponse, checkExpiration} from './medicalCertificateUpload.js';
     import {Warning} from 'phosphor-svelte';
 
     const dispatch = createEventDispatcher();
@@ -17,7 +16,9 @@
     export let data = {};
     export let mode = 'all'; // 'all' or 'only-date'
 
-    let certificate_expiring_date = moment().format('DD/MM/YYYY');
+    // A new certificate has no expiration date until the user enters it.
+    let certificate_expiring_date = '';
+    let showDateError = false;
     let uploadedFile = false;
     let aiSuggestion = false;
     let uploading = false;
@@ -34,8 +35,9 @@
     async function handleSubmit(e) {
         e.preventDefault();
         if (saving || uploading) return;
-        if (!expirationFromResponse(certificate_expiring_date)) {
-            toast.error('Inserisci una data di scadenza valida.');
+        if (!expirationCheck.valid) {
+            showDateError = true;
+            toast.error(expirationCheck.error);
             return;
         }
         saving = true;
@@ -130,7 +132,8 @@
             }
             return;
         }
-        certificate_expiring_date = expirationFromResponse(data.medical_expiration_date) || moment().format('DD/MM/YYYY');
+        certificate_expiring_date = expirationFromResponse(data.medical_expiration_date);
+        showDateError = false;
         if (uploadMode !== 'all') return;
         await tick();
         if (disposed || !show || generation !== initialization) return;
@@ -143,6 +146,7 @@
     }
 
     $: initializeDropzone(show, mode, id);
+    $: expirationCheck = checkExpiration(certificate_expiring_date);
     $: if (dropzone?._input) dropzone._input.disabled = uploading || saving;
 
     onDestroy(() => {
@@ -166,7 +170,7 @@
     scrollable={false}
     hideOnClickOutside={false}
     bodyClass={'py-2 px-0'}>
-    <form on:submit|preventDefault={handleSubmit}>
+    <form novalidate on:submit|preventDefault={handleSubmit}>
         <div class="text-left px-5">
             {#if mode === 'all'}
                 <div bind:this={uploadElement} class="dropzone dropzone-default" id="bkn_dropzone_medical" aria-busy={uploading}>
@@ -184,7 +188,7 @@
                         <p role="alert" class="text-danger font-weight-bold mb-0">{uploadError}</p>
                     {:else if uploadedFile}
                         <p class="text-success font-weight-bold mb-1">Documento caricato: {uploadedFilename}</p>
-                        <p class="text-muted font-size-sm mb-0">Il file è già allegato all'iscrizione. Premi Salva per applicare la data di scadenza.</p>
+                        <p class="text-muted font-size-sm mb-0">Il documento è allegato all'iscrizione. Inserisci la data di scadenza e premi Salva.</p>
                     {/if}
                 </div>
             {/if}
@@ -204,8 +208,19 @@
                     required: true,
                     format: 'DD/MM/YYYY',
                     value: certificate_expiring_date,
-                    min: moment().format('YYYY-MM-DD'),
                 }} />
+
+            {#if showDateError && !expirationCheck.valid}
+                <p role="alert" class="text-danger font-weight-bold mx-2 mb-2">{expirationCheck.error}</p>
+            {:else if expirationCheck.warning}
+                <div
+                    role="status"
+                    class="d-flex align-items-center text-bold text-warning bg-light-warning p-4 mb-4 mx-2"
+                    style="border-radius: 0.35rem;">
+                    <Warning size={18} weight="duotone" class="mr-2" />
+                    {expirationCheck.warning}
+                </div>
+            {/if}
 
             {#if aiSuggestion}
                 <div

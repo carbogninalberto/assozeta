@@ -22,6 +22,7 @@
 	import { CheckCircle as LucideCheckCircle, Info, Search, X } from 'lucide-svelte';
     import PrintingModal from 'components/modals/PrintingModal.svelte';
     import CertificateButton from 'components/buttons/CertificateButton.svelte';
+    import {certificateStatus, certificateStatusText} from 'utils/medicalCertificateStatus.js';
     import {
         sessionToken,
         userData,
@@ -315,13 +316,10 @@
             width: 150,
             fireClick: true,
             responsive: {
-                visible: 'xl',
-                hidden: 'lg',
+                visible: 'lg',
+                hidden: 'md',
             },
             template: function (row) {
-                const currentDate = new Date();
-                const expirationDate = new Date(row.medical_expiration_date);
-                let daysLeft = Math.max(Math.floor((expirationDate - currentDate) / (1000 * 60 * 60 * 24)), 0);
                 // calculate age from row.associate.born_date with moment.js
                 // alert(moment(row.associate.born_date));
                 let age_in_years = moment().diff(moment(row.associate?.born_date), 'years');
@@ -333,13 +331,8 @@
                 let medicalCertificateKey = 'not_present';
 
                 if (row.medical != null) {
-                    if (daysLeft <= 0) {
-                        medicalCertificateKey = 'expired';
-                    } else if (daysLeft <= 30) {
-                        medicalCertificateKey = 'expiring';
-                    } else {
-                        medicalCertificateKey = 'valid';
-                    }
+                    const status = certificateStatus(row.medical_expiration_date);
+                    if (status !== 'missing') medicalCertificateKey = status;
                 }
 
                 if (age_in_years < 6 && __bakney.OEM_CONFIG?.showMinorExemption) {
@@ -582,7 +575,8 @@
                             intro: true,
                             props: {
                                 disabled: false,
-                                popover_text: `Scarica certificato medico di ${row.associate.first_name} ${row.associate.last_name}`,
+                                status: certificateStatus(row.medical_expiration_date),
+                                popover_text: `Scarica certificato medico di ${row.associate.first_name} ${row.associate.last_name} (${certificateStatusText(row.medical_expiration_date).toLowerCase()})`,
                             },
                         });
 

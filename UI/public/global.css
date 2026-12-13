@@ -1984,6 +1984,36 @@ th.datatable-cell, td.datatable-cell, th.datatable-cell-check, .datatable.datata
 		right: 0;
 		z-index: 999;
 	}
+	/* The profile sections are a labelled tab row above the form, not a fixed
+	   icon bar that covers (and steals taps from) the fields below it. */
+	#bkn_profile_aside .card.card-custom.card-settings {
+		position: static;
+		width: auto;
+		margin-bottom: 1rem !important;
+		z-index: auto;
+	}
+	#bkn_profile_aside .navi-settings {
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: .25rem;
+	}
+	#bkn_profile_aside .navi-settings .navi-item {
+		flex: 1 1 7rem;
+		min-width: 0;
+		margin-bottom: 0 !important;
+	}
+	#bkn_profile_aside .navi-settings .navi-link {
+		flex-direction: column;
+		justify-content: center;
+		height: 100%;
+		text-align: center;
+	}
+	#bkn_profile_aside .navi-settings .navi-text {
+		font-size: .75rem !important;
+		line-height: 1.2;
+		margin-top: .25rem;
+		overflow-wrap: anywhere;
+	}
 	.datatable-pager-nav, .datatable-pager-info {
 		width: 100% !important;
 	}
@@ -2204,4 +2234,22 @@ html.android-native .header-mobile-fixed .wrapper {
 .mobile-filter-drawer .svelte-select input:focus-visible {
     outline: none !important;
     box-shadow: none !important;
+}
+
+/* Native <button> that keeps the look of the element it wraps (icon toggles, avatar). */
+.btn-unstyled {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn-unstyled:focus-visible {
+    outline: 2px solid var(--primary, #3699ff);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
 }

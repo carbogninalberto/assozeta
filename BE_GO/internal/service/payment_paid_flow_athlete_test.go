@@ -407,7 +407,7 @@ func TestPaymentPaidFlowAthleteOwnerApproves(t *testing.T) {
 		}
 		stored := store.lists["broadcast_athlete-1"]
 		if !strings.Contains(stored, `"association_id": null`) || !strings.Contains(stored,
-			`"msg": "Pagamento di \u20ac 31,00per Quota importata. Pagamento dell'associato Mario Rossi."`) {
+			`"msg": "Pagamento di \u20ac 31,00 per Quota importata. Pagamento dell'associato Mario Rossi."`) {
 			t.Errorf("%s: stored notification %s", name, stored)
 		}
 		if len(layer.messages) != 1 {
@@ -415,7 +415,7 @@ func TestPaymentPaidFlowAthleteOwnerApproves(t *testing.T) {
 		}
 		pushed := paidFlowDict(layer.messages[0], "notification")
 		if paidFlowDict(pushed, "association_id") != nil || paidFlowDict(pushed, "msg") !=
-			"Pagamento di € 31,00per Quota importata. Pagamento dell'associato Mario Rossi." {
+			"Pagamento di € 31,00 per Quota importata. Pagamento dell'associato Mario Rossi." {
 			t.Errorf("%s: pushed notification %#v", name, pushed)
 		}
 		payment, _ := data["payment"].(map[string]any)

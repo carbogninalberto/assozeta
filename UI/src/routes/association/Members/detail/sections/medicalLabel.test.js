@@ -27,3 +27,9 @@ test('shows the missing-certificate countdown prominently before the image', () 
     );
     assert.match(section, /Certificato medico[\s\S]*info\.plain_medical_label/);
 });
+
+test('counts the remaining days with the shared certificate rule', () => {
+    assert.match(source, /certificateDaysLeft\(info\?\.medical_expiration_date\)/);
+    assert.doesNotMatch(source, /Math\.floor\(\(expirationDate - currentDate\)/);
+    assert.match(source, /scaduto il/);
+});

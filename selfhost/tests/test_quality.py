@@ -229,6 +229,18 @@ elif name == 'docker' and args[:2] == ['image', 'inspect']:
             with self.subTest(source=source, target=target, revision=revision), self.assertRaises(ValueError):
                 select_rehearsal.select(source, target, revision)
 
+    def test_published_rehearsal_runs_each_backend_supported_by_the_source(self):
+        source = {'compose.yml', 'config/compose.garage.yml'}
+        self.assertEqual(select_rehearsal.select_backends('v1.0.2', source), ('minio', 'garage'))
+        for backend in ('minio', 'garage'):
+            self.assertEqual(select_rehearsal.select_backends('v1.0.2', source, backend), (backend,))
+
+    def test_legacy_source_still_runs_minio_and_rejects_an_explicit_garage_run(self):
+        source = {'compose.yml'}
+        self.assertEqual(select_rehearsal.select_backends('v1.0.1', source), ('minio',))
+        with self.assertRaisesRegex(ValueError, 'does not support Garage'):
+            select_rehearsal.select_backends('v1.0.1', source, 'garage')
+
     def test_automatic_selection_binds_commit_and_requires_source_bundle(self):
         commit = 'a' * 40
         releases = [dict(id=i, tag=f'v1.0.{i}', artifacts_ready=i > 2) for i in (4, 3, 2, 1)]

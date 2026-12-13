@@ -17,10 +17,11 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'selfhost/updater'), str(ROOT / 'BE/instance')]
-from common import atomic_write, read_env, update_env
+from common import atomic_write, compose_command, compose_environment, read_env, update_env
 from distribution import digest, download, resolve_tag, unpack, validate_manifest, go_backend_reference
 from release_catalog import RELEASES_URL, image_version, read_json, version_tuple
 from quality_support import docker_host, write_evidence, assert_project_removed
+from select_rehearsal import select_backends
 
 
 def free_port():
@@ -29,7 +30,7 @@ def free_port():
         return sock.getsockname()[1]
 
 
-def rehearse(source, target, revision, browser=False):
+def rehearse(source, target, revision, browser=False, storage=None):
     if version_tuple(source) is None or version_tuple(target) is None or version_tuple(source) >= version_tuple(target):
         raise ValueError('Source and target must be exact stable versions in ascending order')
     if len(revision) != 40 or any(char not in '0123456789abcdef' for char in revision):
@@ -41,22 +42,19 @@ def rehearse(source, target, revision, browser=False):
     files = unpack(bundle)
     if digest(bundle) != manifest['bundle_sha256'] or {name: digest(value[0]) for name, value in files.items()} != manifest['files']:
         raise ValueError('The published bundle does not match its manifest')
-    source_bundle = download(f'{RELEASES_URL}/download/{source_tag}/assozeta-selfhost-{source_tag}.tar.gz')
+    source_files = unpack(download(f'{RELEASES_URL}/download/{source_tag}/assozeta-selfhost-{source_tag}.tar.gz'))
+    for backend in select_backends(source_tag, source_files, storage):
+        rehearse_installation(source_tag, target_tag, revision, source_files, manifest, files['bin/update'][0], backend, browser)
+
+
+def rehearse_installation(source, target, revision, source_files, manifest, update_script, storage, browser):
+    report_suffix = '' if storage == 'minio' else f'-{storage}'
     directory = Path(tempfile.mkdtemp(prefix='assozeta-release-quality-')).resolve()
     installation = directory / 'selfhost'
     installation.mkdir()
     project = f'assozeta-release-quality-{uuid4().hex[:10]}'
     env_file = installation / '.env'
-    environment = {
-        **os.environ,
-        'ASSOZETA_ENV_FILE': str(env_file),
-        'ASSOZETA_SELFHOST_DIR': str(installation),
-        # The updater Compose file declares these as required external-volume
-        # variables. The lifecycle CLI normally exports them; this rehearsal
-        # invokes Compose directly for its image-identity assertion and cleanup.
-        'ASSOZETA_UPDATER_API_VOLUME': f'{project}_updater_api',
-        'ASSOZETA_UPDATER_STATUS_VOLUME': f'{project}_updater_status',
-    }
+    environment = None
     log = directory / 'execution.log'
     log.touch(mode=0o600)
     host, port = docker_host(), free_port()
@@ -67,12 +65,12 @@ def rehearse(source, target, revision, browser=False):
             result = subprocess.run(args, env=environment, check=True, stdout=subprocess.PIPE if capture else output, stderr=output, text=True)
             return result.stdout.strip() if capture else None
 
-    def compose(*args):
-        return ['docker', 'compose', '--env-file', str(env_file), '-f', str(installation / 'compose.yml'), *args]
+    def compose(*args, updater=False):
+        return [*compose_command(installation, env_file, updater=updater), *args]
 
     evidence = None
     try:
-        for name, (content, mode) in unpack(source_bundle).items():
+        for name, (content, mode) in source_files.items():
             atomic_write(installation / name, content, mode)
         # Pull exactly the verified public image digests, and bind the rehearsal
         # to the source commit recorded by the image publishing workflow.
@@ -84,10 +82,16 @@ def rehearse(source, target, revision, browser=False):
             if metadata['Config'].get('Labels', {}).get('org.opencontainers.image.revision') != revision:
                 raise ValueError(f'The published {name} image does not match the expected commit')
             image_ids[name] = metadata['Id']
-        cli = str(installation / 'bin/assozeta')
-        command([cli, 'configure', '--domain', origin, '--email', 'quality@example.invalid', '--version', image_version(source)])
+        cli = ['env', f'ASSOZETA_INSTALL_ROOT={installation}', f'ASSOZETA_ENV_FILE={env_file}',
+               str(installation / 'bin/assozeta')]
+        storage_args = ['--storage', 'garage'] if storage == 'garage' else []
+        command([*cli, 'configure', '--domain', origin, '--email', 'quality@example.invalid', '--version', image_version(source), *storage_args])
         update_env(env_file, {'COMPOSE_PROJECT_NAME': project, 'HTTPS_PORT': str(free_port()), 'QUALITY_SENTINEL': 'preserve-me'})
-        print('Installing the real source release in a disposable project.', flush=True)
+        # Install and cleanup need updater volume names derived from the final project name in .env.
+        environment = compose_environment(installation, env_file)
+        if environment['ASSOZETA_STORAGE_BACKEND'] != storage:
+            raise ValueError(f'The source installation did not select {storage}')
+        print(f'Installing {source} with {storage} for the upgrade to {target}.', flush=True)
         # Historical CLIs unconditionally repull immutable dependencies. Allow
         # the fork-built pinned storage already prepared by CI to remain in
         # cache without changing the released distribution or image references.
@@ -104,12 +108,12 @@ def rehearse(source, target, revision, browser=False):
             original_path = environment['PATH']
             environment['PATH'] = str(adapter) + os.pathsep + original_path
             try:
-                command([cli, 'install'])
+                command([*cli, 'install'])
             finally:
                 environment['PATH'] = original_path
                 environment.pop('ASSOZETA_REHEARSAL_DOCKER', None)
         else:
-            command([cli, 'install'])
+            command([*cli, 'install'])
         seed = '''
 from django.db import connection
 from django.core.files.base import ContentFile
@@ -120,6 +124,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 user = User.objects.create_user(username='release-quality-owner', role=User.ASSOCIATION)
 association = SportAssociation.objects.create(user=user, denomination='Release Quality Sentinel')
 logo = default_storage.save('instance/quality-logo.png', ContentFile(__import__('base64').b64decode('iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGMwVJ0CQQxwFgA0mgV9TDUSVgAAAABJRU5ErkJggg==')))
+default_storage.save('quality/render.html', ContentFile(b'<html>Release quality</html>'))
 InstanceConfiguration.objects.create(domain='quality.invalid', name='Release Quality Sentinel', primary_association=association, logo_path=logo, setup_provenance='import')
 with connection.cursor() as cursor:
     cursor.execute('CREATE TABLE release_quality_sentinel (value text)')
@@ -132,9 +137,10 @@ print('QUALITY_REFRESH=' + str(refresh))
         token = next(line.removeprefix('QUALITY_TOKEN=') for line in seeded.splitlines() if line.startswith('QUALITY_TOKEN='))
         refresh_token = next(line.removeprefix('QUALITY_REFRESH=') for line in seeded.splitlines() if line.startswith('QUALITY_REFRESH='))
         before = read_env(env_file)
-        volumes = command(['docker', 'volume', 'inspect', f'{project}_postgres_data', f'{project}_minio_data'], capture=True)
+        inspect_volumes = ['docker', 'volume', 'inspect', f'{project}_postgres_data', f'{project}_{storage}_data']
+        volumes = command(inspect_volumes, capture=True)
         bootstrap = directory / 'update'
-        atomic_write(bootstrap, files['bin/update'][0], 0o700)
+        atomic_write(bootstrap, update_script, 0o700)
         print('Running the published bootstrap with production download and verification paths.', flush=True)
         command([str(bootstrap), '--directory', str(installation), '--version', image_version(target)])
         installed = json.loads((installation / '.updater/target-manifest.json').read_text())
@@ -144,9 +150,15 @@ print('QUALITY_REFRESH=' + str(refresh))
         for key, value in before.items():
             if key not in {'ASSOZETA_VERSION', 'ASSOZETA_BACKEND_REF', 'ASSOZETA_WEB_REF', 'ASSOZETA_RENDERER_REF', 'ASSOZETA_UPDATER_REF', 'ASSOZETA_BACKEND_GO_REF'} and after.get(key) != value:
                 raise ValueError(f'Configuration was not preserved: {key}')
-        if command(['docker', 'volume', 'inspect', f'{project}_postgres_data', f'{project}_minio_data'], capture=True) != volumes:
+        if command(inspect_volumes, capture=True) != volumes:
             raise ValueError('Existing data volumes were replaced')
+        container = command(compose('ps', '-q', storage), capture=True)
+        if command(['docker', 'inspect', '--format', '{{.State.Health.Status}}', container], capture=True) != 'healthy':
+            raise ValueError(f'{storage} is not healthy after the upgrade')
         command(compose('exec', '-T', 'api', 'python', 'manage.py', 'shell', '-c', '''
+import os
+from urllib.parse import urlsplit
+import requests
 from django.db import connection
 from django.core.files.storage import default_storage
 from instance.models import InstanceConfiguration
@@ -157,6 +169,13 @@ instance = InstanceConfiguration.objects.get()
 assert instance.name == 'Release Quality Sentinel'
 with default_storage.open(instance.logo_path, 'rb') as logo:
     assert logo.read() == __import__('base64').b64decode('iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGMwVJ0CQQxwFgA0mgV9TDUSVgAAAABJRU5ErkJggg==')
+# Fetching stored HTML directly exercises the renderer's storage-host allowlist
+# independently of the application's document print path.
+render_url = default_storage.url('quality/render.html')
+assert urlsplit(render_url).hostname == os.environ.get('ASSOZETA_STORAGE_BACKEND', 'minio')
+pdf = requests.post('http://renderer:3000/render', json={'type': 'pdf', 'url': render_url}, timeout=65)
+pdf.raise_for_status()
+assert pdf.content.startswith(b'%PDF-')
 '''))
         # A dual-API release always runs the Go API; an exclusive release (runtime
         # profiles) runs it only in Go mode and starts upgraded instances in Django mode.
@@ -167,8 +186,7 @@ with default_storage.open(instance.logo_path, 'rb') as logo:
                 continue
             if command(['docker', 'inspect', '--format', '{{.Image}}', container], capture=True) != image_ids[image]:
                 raise ValueError(f'{service} is not running the verified release image')
-        updater = command(['docker', 'compose', '--env-file', str(env_file), '-f', str(installation / 'compose.updater.yml'),
-            '--project-name', project + '-updater', 'ps', '-q', 'updater'], capture=True)
+        updater = command(compose('ps', '-q', 'updater', updater=True), capture=True)
         if command(['docker', 'inspect', '--format', '{{.Image}}', updater], capture=True) != image_ids['updater']:
             raise ValueError('The updater is not running the verified release image')
         for prefix in ('/api', '/api/v1', '/api/v2'):
@@ -189,7 +207,7 @@ with default_storage.open(instance.logo_path, 'rb') as logo:
             if endpoint == 'admin/updates' and not (payload.get('available') and payload.get('can_update')):
                 raise ValueError('The provisioned updater is not ready')
         if browser:
-            report_dir = Path(os.environ['ASSOZETA_QUALITY_REPORT_DIR']).resolve() / 'published-browser'
+            report_dir = Path(os.environ['ASSOZETA_QUALITY_REPORT_DIR']).resolve() / f'published-browser{report_suffix}'
             report_dir.mkdir(parents=True, exist_ok=True)
             browser_input = directory / 'browser.json'
             atomic_write(browser_input, json.dumps({'origin': origin, 'host': f'{host}:{port}', 'token': token,
@@ -197,23 +215,27 @@ with default_storage.open(instance.logo_path, 'rb') as logo:
             with log.open('a') as output:
                 subprocess.run(['npm', 'test', '--prefix', str(ROOT / 'selfhost/tests/browser')], check=True, stdout=output, stderr=output,
                     env={**environment, 'ASSOZETA_BROWSER_INPUT': str(browser_input), 'ASSOZETA_BROWSER_PHASE': 'readiness', 'ASSOZETA_BROWSER_OUTPUT': str(report_dir)})
-        evidence = {'source': source_tag, 'target': target_tag, 'release_commit': revision,
+        evidence = {'source': source, 'target': target, 'release_commit': revision, 'storage_backend': storage,
             'bundle_sha256': manifest['bundle_sha256'], 'images': release_images, 'image_ids': image_ids, 'browser': browser}
-        print('PASS: real release bootstrap, immutable images, commit identity, data preservation and updater readiness.', flush=True)
+        print(f'PASS: {storage} upgrade, release identity, health, preserved data, PDF render and updater readiness.', flush=True)
     finally:
         # Never upload raw logs, backups, .env, browser credentials or updater state.
         # Failure diagnostics stay private until this disposable runner is removed.
-        if env_file.exists():
+        if environment is not None and env_file.exists():
             with log.open('a') as output:
+                # Scope cleanup to the original project even if an upgrade damaged its .env.
                 for filename, name in (('compose.updater.yml', f'{project}-updater'), ('compose.yml', project)):
                     if (installation / filename).exists():
-                        # Every profile: an exclusive release keeps its runtime services in profiles.
-                        subprocess.run(['docker', 'compose', '--env-file', str(env_file), '-f', str(installation / filename),
-                            '--project-name', name, '--profile', '*', 'down', '--volumes', '--remove-orphans'], env=environment, stdout=output, stderr=output)
-                subprocess.run(['docker', 'volume', 'rm', f'{project}_updater_api', f'{project}_updater_status'], stdout=output, stderr=output)
+                        compose_files = ['-f', str(installation / filename)]
+                        if filename == 'compose.yml' and storage == 'garage':
+                            compose_files += ['-f', str(installation / 'config/compose.garage.yml')]
+                        subprocess.run(['docker', 'compose', '--env-file', str(env_file), *compose_files,
+                            '--project-name', name, '--profile', '*', 'down', '--volumes', '--remove-orphans'],
+                            env=environment, stdout=output, stderr=output)
+                subprocess.run(['docker', 'volume', 'rm', f'{project}_updater_api', f'{project}_updater_status', f'{project}_updater_notices'], stdout=output, stderr=output)
         assert_project_removed(project)
         if evidence is not None:
-            write_evidence('published-release', evidence)
+            write_evidence(f'published-release{report_suffix}', evidence)
         shutil.rmtree(directory)
 
 
@@ -223,5 +245,6 @@ if __name__ == '__main__':
     parser.add_argument('--target', required=True)
     parser.add_argument('--commit', required=True)
     parser.add_argument('--browser', action='store_true')
+    parser.add_argument('--storage', choices=('minio', 'garage'), help='Rehearse only this store (default: all stores supported by the source release)')
     arguments = parser.parse_args()
-    rehearse(arguments.source, arguments.target, arguments.commit, arguments.browser)
+    rehearse(arguments.source, arguments.target, arguments.commit, arguments.browser, arguments.storage)

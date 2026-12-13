@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"reflect"
 	"strings"
@@ -74,6 +75,16 @@ func TestManualReaderPreviewAvoidsInstanceLookup(t *testing.T) {
 	response, err := NewManualReader(features, source).Sections(context.Background(), manualIdentity(), "")
 	if err != nil || response.Status != "development_preview" || features.calls != 0 || !reflect.DeepEqual(source.calls, []string{"preview"}) {
 		t.Fatal("preview precedence", response, err)
+	}
+}
+func TestManualReaderCacheKeyStaysOutOfJSON(t *testing.T) {
+	source := &manualSourceFixture{preview: map[string]any{"status": "verified", "results": []any{}, "message": "", manual.SectionsCacheKeyField: "corpus"}}
+	response, err := NewManualReader(&manualFeatureFixture{}, source).Sections(context.Background(), manualIdentity(), "")
+	if err != nil || response.CacheKey != "corpus" {
+		t.Fatal("cache key", response, err)
+	}
+	if body, _ := json.Marshal(response); string(body) != `{"status":"verified","results":[],"message":""}` {
+		t.Fatal("cache key leaked", string(body))
 	}
 }
 func TestManualReaderLivePublicFeaturesAndSafeUnavailable(t *testing.T) {

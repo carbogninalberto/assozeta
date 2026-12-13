@@ -8,33 +8,39 @@
 // Reviewed: the Istanza Runtime tab, the owner switch for Django or Go, its password dialog,
 // the operation progress and the recovery instructions, and the maintenance page that shows them.
 // Reviewed the WhatsApp sender, secret and event route fields in the owner integration form.
+// Public form Anagrafica re-reviewed: mandatory email/phone settings apply unchanged; only
+// tax code validation and the "no Italian tax code" option changed.
 export const settingsAdditionalReviewedSources = Object.freeze({
+  "UI/src/routes/profile/sections/WhatsAppTools.svelte": "454169a4f7220a69dc057d0875a6e839ea8f1a58e7a30beaa475679500a8a9b9",
+  "BE/instance/whatsapp.py": "686ca36ebac8c0dc74286271173c43d123875db0eb8a42c4becdb4d7da1eb323",
+  "UI/src/routes/profile/sections/ProfileEmail.svelte": "0c7281b69a6cbd25fd7c0c01ae6e677f26dff4110821effa3d13d165d34055db",
+  "BE/application/views/profile_email.py": "6cabef13b0af83f0ea6e1d23e3827ebab6242a569d57536596c10f386dd52739",
   "BE/application/audit_context.py": "8609c865f5b2d5c4f818cd6b4fe6620ec9504fae2d5a2368fccb5745cbce25ff",
   "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
-  "UI/src/routes/profile/ProfileMenu.svelte": "5bb6b5afa551d786105d4ccea32a42358182e8cff50ddc6662bddb6e79c73e13",
-  "UI/src/routes/profile/sections/Settings.svelte": "179d468f2f29f59162d9b722a0e4ee376cad5a633e6d53cbafd55b84594fac7f",
-  "UI/src/routes/profile/sections/Account.svelte": "d1ca0c771a8044a47daaad294ba07ead7618e8cda9c1123ea6dd9c3a9791c200",
-  "BE/application/views/profile_views.py": "adea11d45c4364fe508860db111f574d1e99a752bb5e792309d1a74ae6200c09",
-  "BE/application/models/user_models.py": "4800cd1f7a757e9e7d5203d1ea086d58e92ac4592e43c7fa7758103071336c96",
-  "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
+  "UI/src/routes/profile/ProfileMenu.svelte": "b6094be6c25c3549dad9f5e420851c5315c0b6b5bb6e939a6e8fa946f7891626",
+  "UI/src/routes/profile/sections/Settings.svelte": "b9bda9cafb34189f5d5d61058442b2ac87e91e736ff3de493e27007f205165ac",
+  "UI/src/routes/profile/sections/Account.svelte": "428d51561358e7ee632bbd2ba5429345d0904a3a91668ff317d283efde6d4229",
+  "BE/application/views/profile_views.py": "8a630a0887cfca3223a190d12d3d339fe34828118b332b6aa40e65d8693122ef",
+  "BE/application/models/user_models.py": "b66f01baed352b18dc100d0c9b9a9f0310e2899ca3abfb68a920b3301e13219d",
+  "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
   "BE/application/services/invoice_service.py": "98ba3acf0950b310fb5e47abbd8ba57cc9737b757fa461e5c2989ab18af95519",
-  "BE/docmanager/views/printing_views.py": "2986b9d21dbbc85f46d779880e692f700f421136d597a41f16d9cf6f64343e26",
-  "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
-  "UI/src/routes/subscribe/wizard/Step1.svelte": "50bbcd39de0d80293f59f6a0953a2498efd488ebf062582ae6b964c4b9a4c4f5",
+  "BE/docmanager/views/printing_views.py": "f26db3133dbb66124bbe9d792cf768bf34bbbf7f63b30efb094cf70c49dedf43",
+  "BE/application/views/payment_views.py": "bf8d28bfdd997efd54c7db8f65e6125ce1ff389f3d712c0e509fa659b1cff4fe",
+  "UI/src/routes/subscribe/wizard/Step1.svelte": "3b1666dd0e77fa22ca90c468a0fc57f2882f9c4c534ec42bae1149d141dfc8b4",
   "UI/src/routes/subscribe/wizard/Step2.svelte": "871d4ff3b52672efd93b0348c3b587d355aeaa31edd60696d777e1b5db35a128",
-  "UI/src/routes/subscribe/wizard/Step0.svelte": "6219f8340109f6637059137a679d7e73d272b95a61893a0e2aa2f58d071064a9",
+  "UI/src/routes/subscribe/wizard/Step0.svelte": "3cb9c45233ac5871888df664ea6e6d3d060929aa76dcdaf225b0fef1c722c627",
   "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
   "BE/core/celery.py": "df2fc7b696fed1f9939c3d1bd1799ad07ec9e75442c9b7c5f7ee28531a59277d",
   "BE/application/serializers/courses_serializers.py": "6b5ed962bb1aaf588e04ecffba1f6bcedd26f8a5d55c8e9a0d97430c893a1481",
   "BE/application/views/course_views.py": "28ce719b7f6897bccde939737866533899649def382f68a47def300a5dbc1c66",
-  "BE/application/utils/subscriptions_utils.py": "734ec0bd6402e80294908f7180eb2c17cadcf168a65fa3c635a9d704b29cfa7b",
+  "BE/application/utils/subscriptions_utils.py": "65d4740fe4b505f7f3cc58a2bc094c4b3ea49131854f16d04d5d119d6cbb03fa",
   "UI/src/routes/profile/sections/Stripe.svelte": "75899c0eb6ed827a07b0d2ad47ea102353a25a0c575c941757a828d5c65529be",
-  "UI/src/routes/profile/sections/TwoFactor.svelte": "45f92360b4bd393d80d06c7f890ca290f172d7166eb8527eb586aa8802cd2a39",
+  "UI/src/routes/profile/sections/TwoFactor.svelte": "8d736a8e170d79c8ebfc27f7ef0b349c9bb013dca8b100467d0418da6656c4f9",
   "BE/application/views/two_fa_views.py": "51b94979b66fae4afc9f65386b0f619258c061fc608b1dd29d3dc59a071cfdf3",
-  "UI/src/routes/profile/sections/SelfInstance.svelte": "d1e07d79d3728bb1900854b627da40540c9f7869ecd7dd663cc8ae4cda1255e7",
+  "UI/src/routes/profile/sections/SelfInstance.svelte": "ee796c1019e8c4453713640cbfb9f8fd1e514d66d8ceacbbdf4e822840201576",
   "UI/src/routes/profile/sections/InstanceRuntime.svelte": "a9dd0e888538138df3dd06d838086a95b1c922e84c1c74998fc579f573967331",
   "UI/public/maintenance.html": "0e3dfe75f85e652ea693c4c2800fe3ae02e349bd996fd8b050a5802de1bd3dbe",
-  "UI/src/routes/profile/sections/WhatsAppFields.svelte": "ac947ef125de6936935b9107d8ed1ee6bf27d1d061421be1ece86ea0ca7c33b6"
+  "UI/src/routes/profile/sections/WhatsAppFields.svelte": "b0a903f6c2fe524d56ce577d3f218aa63e66f70f78ed2de261f90dda11d52ee5"
 });
 const contracts = {
   "atomic_audit_context": ["BE/application/audit_context.py", "_strict_audit_indexes = ContextVar(", 20],
@@ -239,6 +245,10 @@ const contracts = {
     "const settingsSections = [",
     2
   ],
+  "whatsapp_tools": ["UI/src/routes/profile/sections/WhatsAppTools.svelte", "<section class=\"wa-tools\">", 100],
+  "whatsapp_actions": ["BE/instance/whatsapp.py", "def register(provider, data):", 64],
+  "account_email_form": ["UI/src/routes/profile/sections/ProfileEmail.svelte", "<InstanceDialog title=\"Cambia email\"", 70],
+  "account_email_verification": ["BE/application/views/profile_email.py", "def _issue(user, change, data, now):", 120],
   "whatsapp_settings": [
     "UI/src/routes/profile/sections/WhatsAppFields.svelte",
     "<label>ID numero di telefono",
@@ -284,7 +294,11 @@ const sections = [
             "runtime_confirm",
             "runtime_recovery",
             "runtime_maintenance_page",
-            "whatsapp_settings"
+            "whatsapp_settings",
+            "whatsapp_tools",
+            "whatsapp_actions",
+            "account_email_form",
+            "account_email_verification"
         ]
     },
     {

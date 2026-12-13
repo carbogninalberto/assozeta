@@ -7,6 +7,7 @@
     import {WhatsappLogo, PaperPlaneRight, Printer, Copy, PaperPlaneTilt, EnvelopeSimple} from 'phosphor-svelte';
     import {createEventDispatcher, onDestroy, onMount} from 'svelte';
     import {toast} from 'svelte-sonner';
+    import {resolvePublicUrl} from 'utils/publicUrl.js';
 
     const dispatch = createEventDispatcher();
 
@@ -17,6 +18,7 @@
     export let dataHeight = 'auto';
     export let fullHeight = true;
     export let pdfLink;
+    $: publicPdfLink = resolvePublicUrl(pdfLink);
     export let row;
     export let target = null;
     let show = true;
@@ -78,7 +80,7 @@
     <div class="input-group link-share-group mt-1">
         <!-- svelte-ignore missing-declaration -->
         <Clipboard
-            text={pdfLink}
+            text={publicPdfLink}
             let:copy
             on:copy={() => {
                 copied = true;
@@ -91,18 +93,20 @@
                 type="text"
                 class="form-control {copied ? 'bg-light-success' : ''}"
                 style="pointer-events: none;"
-                value={pdfLink} />
+                value={publicPdfLink} />
             <div class="input-group-append">
                 <!-- svelte-ignore a11y-click-events-have-key-events -->
                 <!-- svelte-ignore a11y-missing-attribute -->
-                <a
+                <button
+                    type="button"
+                    aria-label="Copia link"
                     on:click={copy}
                     class="btn btn-primary"
                     style="border-radius: 0 .55rem .55rem 0;"
                     data-clipboard="true"
                     data-clipboard-target="#bkn_clipboard_1">
-                    <Copy size={16} weight="duotone" />
-                </a>
+                    <Copy size={16} weight="duotone" aria-hidden="true" />
+                </button>
             </div>
         </Clipboard>
     </div>
@@ -120,7 +124,7 @@
                                 ).toLocaleString('it-IT', {
                                     minimumFractionDigits: 2,
                                     maximumFractionDigits: 2,
-                                })} €*:\n\n${pdfLink}
+                                })} €*:\n\n${publicPdfLink}
                                 \n\nCordiali saluti,\n${$userData.sport_association.denomination}`
                             )
                     );
@@ -145,7 +149,7 @@
                                 ).toLocaleString('it-IT', {
                                     minimumFractionDigits: 2,
                                     maximumFractionDigits: 2,
-                                })}€:\n\n${pdfLink}\n\n
+                                })}€:\n\n${publicPdfLink}\n\n
                                 \n\nCordiali saluti,\n${$userData.sport_association.denomination}`
                             )
                     );

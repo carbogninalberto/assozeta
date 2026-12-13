@@ -1,12 +1,13 @@
 <script>
     import {Plus, PencilSimple, Trash, CheckCircle, XCircle, ArrowLeft, ArrowRight, UserList} from 'phosphor-svelte';
     import MemberDrawer from '../MemberDrawer.svelte';
+    import {memberDataIssues} from 'utils/taxCodeValidation.js';
     export let wizardData;
 
     export let creatingSubscription = false;
 
-    function openDrawer(index) {
-        let athlete = wizardData.multipleEntryFormData[index];
+    // The drawer edits a copy of the member: the list changes only on "Salva".
+    function openMemberDrawer(athlete, onSave) {
         let drawer = new MemberDrawer({
             target: document.getElementById('portal-elements'),
             props: {
@@ -15,10 +16,20 @@
                 wizardData: {...wizardData},
             },
         });
+        // Let the closing transition finish, then release the drawer.
+        const release = () => setTimeout(() => drawer.$destroy(), 400);
 
-        drawer.$on('close', e => {
+        drawer.$on('save', e => {
             e.detail.valid = checkValidity(e.detail);
-            wizardData.multipleEntryFormData[index] = e.detail;
+            onSave(e.detail);
+            release();
+        });
+        drawer.$on('cancel', release);
+    }
+
+    function openDrawer(index) {
+        openMemberDrawer(wizardData.multipleEntryFormData[index], athlete => {
+            wizardData.multipleEntryFormData[index] = athlete;
             wizardData.multipleEntryFormData = [...wizardData.multipleEntryFormData];
         });
     }
@@ -30,40 +41,8 @@
 
     function checkValidity(athlete) {
         let valid = true;
-        // check if all required fields are filled
-        if (
-            !athlete.associate_data.first_name ||
-            !athlete.associate_data.last_name ||
-            !athlete.associate_data.tax_code ||
-            !athlete.associate_data.born_date ||
-            !athlete.associate_data.born_city ||
-            !athlete.associate_data.address ||
-            !athlete.associate_data.address_city ||
-            !athlete.associate_data.address_cap
-        ) {
-            valid = false;
-        }
-
-        // check if the tax code is valid
-        if (!athlete.associate_data.tax_code.match(/^[A-Z]{6}[0-9]{2}[A-Z][0-9]{2}[A-Z][0-9]{3}[A-Z]$/)) {
-            valid = false;
-        }
-
-        // check if the email is valid if it is present
-        if (athlete.associate_data.email && !athlete.associate_data.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-            valid = false;
-        }
-
-        // check if the phone is valid if it is present
-        if (athlete.associate_data.phone && !athlete.associate_data.phone.match(/^[0-9]{10}$/)) {
-            valid = false;
-        }
-
-        // check if the born date is valid
-        if (
-            athlete.associate_data.born_date &&
-            !athlete.associate_data.born_date.match(/^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/)
-        ) {
+        // required fields, tax code (optional without an Italian one), CAP, email, phone and birth date
+        if (memberDataIssues(athlete.associate_data, {withoutTaxCode: athlete.no_tax_code === true}).length) {
             valid = false;
         }
 
@@ -110,7 +89,7 @@
                 last_name: '',
                 sex: 'F',
                 tax_code: '',
-                born_date: '01/01/2000',
+                born_date: '',
                 born_city: '',
                 address: '',
                 address_city: '',
@@ -154,20 +133,8 @@
             },
         };
 
-        let drawer = new MemberDrawer({
-            target: document.getElementById('portal-elements'),
-            props: {
-                athlete: athlete,
-                title: 'Anagrafica',
-                wizardData: {...wizardData},
-            },
-        });
-
-        drawer.$on('close', e => {
-            let valid = checkValidity(e.detail);
-            e.detail.valid = valid;
-            // push the new athlete to the array
-            wizardData.multipleEntryFormData = [...wizardData.multipleEntryFormData, {...e.detail}];
+        openMemberDrawer(athlete, saved => {
+            wizardData.multipleEntryFormData = [...wizardData.multipleEntryFormData, saved];
         });
     }
 </script>
@@ -197,7 +164,7 @@
             {#each wizardData.multipleEntryFormData as entry, index}
                 <div
                     class="mb-3 py-2 px-4 d-flex border-secondary rounded-xl border justify-content-between align-items-center">
-                    <div class="d-flex align-items-center font-weight-bolder" style="gap: .5rem;">
+                    <div class="d-flex flex-wrap align-items-center font-weight-bolder" style="gap: .5rem;">
                         {#if entry.valid}
                             <CheckCircle size={18} weight="duotone" class="text-success" />
                             <span class="text-success">Dati validi</span>
@@ -209,6 +176,11 @@
                             {entry.associate_data?.first_name || '-'}
                             {entry.associate_data?.last_name || '-'}
                         </div>
+                        {#if !entry.valid}
+                            <div class="w-100 text-dark-50 font-weight-normal font-size-sm">
+                                {memberDataIssues(entry.associate_data, {withoutTaxCode: entry.no_tax_code === true})[0] || ''}
+                            </div>
+                        {/if}
                     </div>
                     <div class="d-flex">
                         <button

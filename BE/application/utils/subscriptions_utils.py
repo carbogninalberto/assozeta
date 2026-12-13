@@ -1209,7 +1209,8 @@ def _create_subscription_impl(data, user, auth_token, is_athlete_request=False, 
     }
 
     if preregistration:
-        subscription_data['creation_date'] = date_from # the actual start date
+        subscription_data['preregistered_at'] = timezone.now()
+        subscription_data['creation_date'] = date_from  # Used for the subscription season.
         subscription_data['start_date'] = current_date_from
         subscription_data['end_date'] = current_date_to
         if renewal:

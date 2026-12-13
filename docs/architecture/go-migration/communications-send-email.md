@@ -24,13 +24,16 @@
   per comma-separated recipient (not audited). Every create autocommits: a recipient over 255 characters is a 500 after the
   message (and earlier transactions) exist.
 - `CommunicationConfiguration.objects.filter(sport_association=...).first()`. None is a 500 after the writes. Then
-  `send_email(subject, body, recipient_list)`:
+  `send_email(subject, body, recipient_list, hide_recipients=True)`. With more than one recipient no message lists the
+  other recipients:
   - balance at or over the limit: `200 {'msg': 'Daily email limit reached', 'result': false}`;
   - without host, port, user and password, or when `verify_smtp(send_email=False)` fails (connect, STARTTLS for `TLS`,
     login; that connection is closed without QUIT): `send_mail_async.apply_async(kwargs=...)` (`core.tasks.send_mail_async`:
     subject, message, `DEFAULT_FROM_EMAIL` with `WHITELABEL_NAME` replaced by the denomination, recipient list,
-    `fail_silently=False`, the association UUID, `reply_to=None`, `skip_association_check=True`);
-  - otherwise the `MIMEMultipart` with a base64 `text/plain` part is sent on a second connection (`smtpsend`), then
+    `fail_silently=False`, the association UUID, `reply_to=None`, `skip_association_check=True`), one publish per recipient
+    with a one-address recipient list;
+  - otherwise the `MIMEMultipart` with a base64 `text/plain` part is sent on a second connection (`smtpsend`; more than one
+    recipient: `To: undisclosed-recipients:;` and the recipients in the envelope only), then
     `daily_email_balance += 1` and `save()` of the loaded row (audited update of the balance, indexed `direct`, actor and
     impersonation data of the request).
   - An exception inside `send_email` (all recipients refused, a broker failure) returns `(False, exception)`, which DRF cannot

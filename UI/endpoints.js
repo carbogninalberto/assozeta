@@ -438,6 +438,7 @@ export const buildConfig = function(config={
                         INTEGRATIONS: `${apiHost}/profile/integrations`,
                         TABLES: `${apiHost}/profile/settings/tables`,
                         INFO: `${apiHost}/profile/info`,
+                        EMAIL: `${apiHost}/profile/email`,
                         UPDATE: `${apiHost}/profile/update`,
                         UPDATE_PASSWORD: `${apiHost}/profile/update/password`,
                         UPDATE_SUBSCRIPTION_TEMPLATE: `${apiHost}/profile/update/subscription/template`,

@@ -5,6 +5,7 @@
     import {getDataFromForm} from 'utils/Functions';
     import {onMount} from 'svelte';
     import Select from 'svelte-select';
+    import {selectAria} from 'utils/selectAria.js';
     import {toast} from 'svelte-sonner';
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -119,7 +120,7 @@
                             <div class="form-group">
                                 <!-- svelte-ignore a11y-label-has-associated-control -->
                                 <label>Associa carnet a</label>
-                                <Select
+                                <Select {...selectAria}
                                     hideEmptyState={true}
                                     bind:items={subscriptions}
                                     placeholder="Seleziona l'associato"

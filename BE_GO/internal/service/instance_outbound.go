@@ -159,7 +159,11 @@ func pythonFloatJSON(f float64) json.Number {
 
 // claim is claim_operation(name, seconds).
 func (s *InstanceOutbound) claim(ctx context.Context, name string, seconds int64) (bool, error) {
-	return s.leases.ClaimLease(ctx, func(raw json.RawMessage) (json.RawMessage, error) {
+	return s.leases.ClaimLease(ctx, s.lease(name, seconds))
+}
+
+func (s *InstanceOutbound) lease(name string, seconds int64) func(json.RawMessage) (json.RawMessage, error) {
+	return func(raw json.RawMessage) (json.RawMessage, error) {
 		value, err := instanceAdminDecode(raw)
 		if err != nil {
 			return nil, err
@@ -192,7 +196,7 @@ func (s *InstanceOutbound) claim(ctx context.Context, name string, seconds int64
 		leases[name] = pythonFloatJSON(now + float64(seconds))
 		results["operation_leases"] = leases
 		return instanceAdminMarshal(results)
-	})
+	}
 }
 
 // probeResult is run_probe's answer: the probe result and checked_at.
@@ -484,7 +488,11 @@ func (s *InstanceOutbound) integrationPlan(provider string, row *domain.Instance
 	if !present {
 		return nil, &instanceprobe.Generic, nil
 	}
-	if !instanceTruthy(enabled) {
+	if provider == "whatsapp" && (!instanceTruthy(current.value["phone_number_id"]) || !instanceTruthy(current.value["access_token"])) {
+		return nil, &instanceprobe.Result{Status: "not_configured", Level: "configuration",
+			Message: "Inserisci e salva ID numero e token di accesso."}, nil
+	}
+	if !instanceTruthy(enabled) && provider != "whatsapp" {
 		return nil, &instanceprobe.Result{Status: "not_applicable", Level: "configuration",
 			Message: "Integrazione disattivata. Abilitala e salva prima di verificarla."}, nil
 	}
@@ -517,7 +525,7 @@ func (s *InstanceOutbound) IntegrationTest(ctx context.Context, provider string,
 	if !present {
 		return nil, unexpected("integration settings without enabled")
 	}
-	if !instanceTruthy(enabled) {
+	if !instanceTruthy(enabled) && provider != "whatsapp" {
 		return nil, instanceAdminError("Abilita e salva l’integrazione prima di verificarla.", 400)
 	}
 	// Inputs this port does not send are refused before the lease.

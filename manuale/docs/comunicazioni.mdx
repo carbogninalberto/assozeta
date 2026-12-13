@@ -3,7 +3,7 @@ title: "Comunicazioni"
 description: "Post, email e automazioni: destinatari, salvataggio e controlli prima dell'invio."
 ---
 
-Le comunicazioni dell’associazione comprendono **post**, **email** e **automazioni**. I post pubblicano avvisi nell’area degli atleti; le email usano una lista di indirizzi; le automazioni collegano un evento a una sequenza di azioni.
+Puoi pubblicare **post** per gli atleti, inviare **email** a una lista o preparare **messaggi personalizzati** per un associato. Le **automazioni** collegano un evento a una sequenza di azioni.
 
 La **Bacheca interna** è uno spazio separato per amministratori e collaboratori. Il tipo di messaggio e i suoi destinatari vanno quindi scelti in base alle persone a cui vuoi rivolgerti.
 
@@ -17,6 +17,7 @@ Da **Comunicazioni** nel menu dell’associazione trovi **Messaggi**, **Automazi
 | --- | --- | --- |
 | Registrare un avviso per gli atleti | **Messaggi → Post** | Contenuto del post e nuova riga nell’elenco |
 | Conservare un testo email prima dell’invio | **Messaggi → Messaggio** | **Email**, oggetto, contenuto e pulsante **Salva** |
+| Scrivere a un singolo associato | **Modelli di messaggio → Usa** | Destinatario, canale e anteprima |
 | Collegare un’email a un evento | **Automazioni** | Evento, destinatari, contenuto e stato della regola |
 | Gestire il servizio email | **Configurazioni** | Mittente e dati SMTP; lo storico è una voce separata |
 
@@ -140,6 +141,25 @@ Nel modulo di un nuovo **Messaggio**, attivando **Inviare subito ad una lista em
 </Steps>
 
 <Warning>La procedura termina con il messaggio conservato e le richieste di invio chiuse. Non verifica SMTP, invio o consegna. Per richiedere l’invio e controllarne l’esito consulta [Come inviare una comunicazione SMS/email?](#come-inviare-una-comunicazione-sms-email).</Warning>
+
+**Modelli di messaggio e invii personali**
+
+Da **Messaggi** apri **Modelli di messaggio** oppure vai in **Comunicazioni → Configurazioni → Modelli di messaggio**. Qui prepari testi riutilizzabili per un singolo associato. Per modificare i modelli servono i permessi di configurazione. Per inviare servono anche l’accesso alle anagrafiche e il permesso di creare messaggi.
+
+1. Premi **Nuovo modello**, assegna un nome e scegli canale e lingua. Per le email aggiungi l’oggetto. Per SMS puoi preparare e copiare il testo. L’invio SMS da questa anteprima non è disponibile.
+2. Inserisci le variabili con i pulsanti dell’editor. Per esempio, scrivi `Ciao {{customer_name}}, ti aspettiamo il {{date}} alle {{time}}.` e premi **Mostra esempio**. Controlla il risultato e salva. Puoi indicare un solo modello predefinito per canale e lingua. Disattiva un modello per toglierlo dalle nuove scelte senza perderne il testo.
+3. Premi **Usa**, scegli il destinatario e continua. Puoi anche aprire la scheda dell’associato e premere **Invia messaggio**. Controlla la lingua proposta e il modello effettivamente scelto. Compila i valori mancanti, ad esempio data e ora, e premi **Mostra anteprima**.
+4. Verifica nome, recapito e testo. Le modifiche nell’anteprima riguardano il singolo invio. Premi **Invia ora** per confermare oppure **Scarta anteprima** per annullare. Se il recapito è cambiato, riparti dalla scheda aggiornata.
+
+**WhatsApp Business o apertura manuale**
+
+Il modello locale appartiene all’associazione. Per l’invio diretto dall’associazione principale serve anche una traduzione approvata da Meta sul [mittente dell’istanza](/docs/impostazioni). Chiedi al proprietario di configurarlo se il collegamento non è disponibile.
+
+Nel modello locale scegli **WhatsApp** e una **Traduzione approvata da Meta**. Controlla lingua e testo. Se il testo è fisso non puoi modificarlo. Se compare solo `{{1}}`, il testo personalizzato occupa quella posizione. Se ci sono più posizioni, seleziona la variabile per ciascuna. Per il promemoria dell’esempio abbina nome, data e ora nell’ordine previsto da Meta.
+
+Nell’anteprima per il destinatario puoi correggere i parametri, ad esempio l’ora, mantenendo la parte fissa. Dopo **Invia ora**, premi **Verifica esito** per controllare la consegna. L’accettazione da parte di Meta precede la conferma del telefono. Se l’esito è incerto, verifica prima di ripetere l’invio.
+
+Per un testo libero o se il mittente è disattivato, scegli l’apertura manuale. **Prepara WhatsApp** genera il collegamento al numero mostrato. Premi **Apri in WhatsApp**, ricontrolla la conversazione e invia dall’app. La sola apertura del collegamento non conferma alcuna consegna.
 
 ### Come inviare una comunicazione SMS/email?
 

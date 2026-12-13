@@ -12,6 +12,7 @@ from rest_framework.decorators import api_view, permission_classes
 from application.serializers.payment_serializers import PaymentSerializer
 from core.middleware import IsAuthenticated
 from rest_framework.exceptions import ValidationError, NotFound
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils import timezone
 from datetime import datetime
 
@@ -82,24 +83,57 @@ def stripe_on_boarding(request):
     return stripe_connect_disabled_response()
 
 
+def multiple_pay_ids(data):
+    """
+    The payment ids a multiple-pay request names, as (ids, None), or (None, reason) for a
+    request that names none or is malformed (answered 400 with the reason).
+
+    payments is a list of ids, or of objects whose payment_id is the id (nothing else of an
+    object is read: the rows are loaded and the association and amounts come from them).
+    A null id is skipped, like payment_id__in does.
+    """
+    if not isinstance(data, dict):
+        return None, 'the request body must be an object.'
+    payments = data.get('payments')
+    if not payments:
+        return None, 'no payments provided.'
+    if not isinstance(payments, list):
+        return None, 'payments must be a list of payment ids.'
+    ids_only = isinstance(payments[0], str)
+    id_field = Payment._meta.get_field('payment_id')
+    payment_ids = []
+    for item in payments:
+        if not ids_only:
+            if not isinstance(item, dict) or 'payment_id' not in item:
+                return None, 'invalid payment id.'
+            item = item['payment_id']
+        if item is None:
+            continue
+        try:
+            payment_ids.append(id_field.to_python(item))
+        except DjangoValidationError:
+            return None, 'invalid payment id.'
+    if not payment_ids:
+        return None, 'no payments provided.'
+    return payment_ids, None
+
+
 @api_view(['POST'])
 def stripe_multiple_pay(request):
-    logger.info("Processing multiple Stripe payments", extra={'payment_count': len(request.data.get("payments", []))})
-    payments = request.data.get("payments", [])
+    payment_ids, reason = multiple_pay_ids(request.data)
+    if reason is not None:
+        return Response({"data": {"msg": reason}}, status=status.HTTP_400_BAD_REQUEST)
+    logger.info("Processing multiple Stripe payments", extra={'payment_count': len(payment_ids)})
+    payments = PaymentSerializer(
+        scoped_queryset(request, Payment.objects).filter(payment_id__in=payment_ids), many=True
+    ).data
+    if not payments:
+        return Response({"data": {"msg": "no payments found."}}, status=status.HTTP_400_BAD_REQUEST)
 
     payments_groups = {}
 
-    if payments and len(payments) > 0:
+    if payments:
         checkout_info = ''
-        # check if payments is a list of strings or objects
-        if isinstance(payments, list) and len(payments) > 0:
-            # check if first element is a string (payment ID) or object
-            # payments sent as objects are only a list of ids: the rows are loaded here and
-            # the association and amounts come from them, not from the request
-            payment_ids = payments if isinstance(payments[0], str) else [item['payment_id'] for item in payments]
-            payments = scoped_queryset(request, Payment.objects).filter(payment_id__in=payment_ids)
-            # serialize payments
-            payments = PaymentSerializer(payments, many=True).data
 
         for payment in payments:
             if payment['sport_association'] not in payments_groups.keys():
@@ -372,6 +406,13 @@ def mark_payment_as_paid(request, payment, response=True):
                     if membership_fee > 0:
                         membership_fee = float(membership_fee) - activity_fee
 
+                # The webhook, the payment page and the paid check mark a cart's
+                # payments in separate transactions: take the numbering lock every
+                # other path takes, so the maximum below sees their committed numbers.
+                # Imported here: application.services imports application.tasks, which imports this module.
+                from application.services.invoice_service import InvoiceService
+                InvoiceService._acquire_invoice_lock(payment.sport_association.sport_association_id)
+
                 date_from, date_to = BalanceSheetData.get_range_from_year_and_starting_date(
                     date=datetime.now(),
                     starting_day=payment.sport_association.user.balance_sheet_start_day,
@@ -443,9 +484,11 @@ def mark_payment_as_paid(request, payment, response=True):
                 # printing_response = requests.get(CURRENT_HOST + "/document/invoice/" + str(invoice.invoice_id),
                 #                                  headers=headers)
                 # Print only after commit so the worker sees the paid payment and its type.
+                # The payer gets the receipt by email: nobody in the association is
+                # there to tick "send receipt" for an online payment.
                 token = request.headers.get('authorization') if request is not None else settings.DOCUMENT_BYPASS_TOKEN
                 invoice_id = str(invoice.invoice_id)
-                transaction.on_commit(lambda: print_document_invoice.delay(invoice_id, token))
+                transaction.on_commit(lambda: print_document_invoice.delay(invoice_id, token, True))
 
                 description = ""
                 if is_carnet:
@@ -466,7 +509,7 @@ def mark_payment_as_paid(request, payment, response=True):
 
                 notification_description = f"Pagamento di € {str(payment.amount).replace('.', ',')}"
                 if description:
-                    notification_description += f"per {description}"
+                    notification_description += f" per {description}"
                 notification_description += "."
 
                 # check if there is an associate

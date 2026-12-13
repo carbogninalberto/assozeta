@@ -57,3 +57,27 @@ test('native date fields validate ISO values while text dates retain their confi
         validation.destroy();
     } finally {delete globalThis.window; delete globalThis.document;}
 });
+
+test('callback messages reach the field and the invalid field list', async () => {
+    globalThis.window = {};
+    globalThis.document = {createElement() {return {dataset: {}, appendChild(child) {this.child = child;}};}};
+    try {
+        const {field, form} = formField('ABC');
+        const appended = [];
+        field.parentElement = {appendChild(node) {appended.push(node);}, querySelectorAll() {return [];}};
+        const validation = FormValidation.formValidation(form, {fields: {taxCode: {validators: {callback: {
+            message: 'Campo non valido.',
+            callback: input => (input.value.length === 16 ? {valid: true} : {valid: false, message: 'Servono 16 caratteri.'}),
+        }}}}});
+        assert.equal(await validation.validate(), 'Invalid');
+        assert.deepEqual(validation.getInvalidFields().map(({field, message}) => ({field, message})),
+            [{field: 'taxCode', message: 'Servono 16 caratteri.'}]);
+        assert.equal(appended[0].child.textContent, 'Servono 16 caratteri.');
+        // Shown even when the message is not a sibling of the invalid input.
+        assert.match(appended[0].className, /\bd-block\b/);
+        field.value = 'RSSMRA80A01H501U';
+        assert.equal(await validation.validate(), 'Valid');
+        assert.deepEqual(validation.getInvalidFields(), []);
+        validation.destroy();
+    } finally {delete globalThis.window; delete globalThis.document;}
+});

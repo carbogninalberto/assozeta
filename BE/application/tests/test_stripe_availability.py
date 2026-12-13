@@ -233,9 +233,9 @@ class StripeAvailabilityTests(TestCase):
         }
         printed = []
 
-        def print_invoice(invoice_id, _token):
+        def print_invoice(invoice_id, _token, send_receipt_email=False):
             payment = Payment.objects.get(invoice_id=invoice_id)
-            printed.append((payment.paid, payment.get_type_in_lang()))
+            printed.append((payment.paid, payment.get_type_in_lang(), send_receipt_email))
 
         with patch('application.views.stripe_views.print_document_invoice.delay', side_effect=print_invoice), \
                 self.captureOnCommitCallbacks(execute=True):
@@ -247,7 +247,8 @@ class StripeAvailabilityTests(TestCase):
             )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(printed, [(True, 'Stripe')])
+        # The payer is emailed the receipt once it is printed.
+        self.assertEqual(printed, [(True, 'Stripe', True)])
         self.payment.refresh_from_db()
         self.assertEqual(self.payment.type, Payment.STRIPE)
 

@@ -15,7 +15,8 @@ import (
 )
 
 func registerCommunicationDelivery(e *echo.Echo, cfg config.Config, db *sqlx.DB, tasks celery.Publisher, actors *service.ActorAuthentication,
-	identities *service.IdentityResolver, sessionAudit echo.MiddlewareFunc, operations *paymentcategorylifecycle.Lifecycle) {
+	identities *service.IdentityResolver, sessionAudit echo.MiddlewareFunc, operations *paymentcategorylifecycle.Lifecycle,
+	instanceAdmin *service.InstanceAdmin) {
 	email := service.NewCommunicationSendEmail(repository.NewCommunicationSendEmail(db), tasks,
 		service.CommunicationSendEmailSettings{DefaultFromEmail: cfg.DefaultFromEmail, WhitelabelName: cfg.WhitelabelName}, time.Now)
 	e.Any("/communications/send/email", handler.NewCommunicationSendEmailHandler(email, actors, identities,
@@ -24,5 +25,6 @@ func registerCommunicationDelivery(e *echo.Echo, cfg config.Config, db *sqlx.DB,
 	templates := service.NewMessageTemplates(repository.NewMessageTemplates(db), map[string]service.MessageDelivery{
 		"email": email.DeliverTemplate,
 	}, time.Now)
+	templates.SetWhatsApp(instanceAdmin.WhatsAppSettings)
 	handler.NewMessageTemplatesHandler(templates, actors, identities, middleware.SessionAuditContext, operations).Register(e, sessionAudit)
 }

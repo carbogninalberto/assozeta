@@ -188,7 +188,8 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
             field: 'payment_date',
             title: 'Pagato',
             checked: true,
-            width: 80,
+            width: 85,
+            wrap: false,
             responsive: {
                 visible: 'lg',
                 hidden: 'md',

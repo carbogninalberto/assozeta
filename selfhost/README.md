@@ -107,9 +107,12 @@ requires Docker Compose 2.24.0 or newer. Both stores use private buckets.
 Application endpoints serve documents and signatures. The renderer can retrieve
 signed URLs on the selected store's private Docker network.
 
-On an existing installation, run the switch command from the installation host.
-Allow space for a second copy of the bucket, and pause any external programs
-that write directly to it for the duration of the command.
+On an existing installation, the instance owner can open **Impostazioni istanza**
+and select **Impostazioni → Archiviazione documenti**. Choose Garage or MinIO
+and confirm with the owner's password. The maintenance service performs the
+same verified migration as the CLI. Allow space for a second copy of the
+bucket, and pause external programs that write directly to it until the
+switch completes. To start the switch from the installation host instead, run
 
 ```sh
 ./selfhost/bin/assozeta storage-switch garage
@@ -134,7 +137,9 @@ on Garage also reach MinIO. Use this command for existing data each time you
 change stores. Editing the backend selector alone bypasses synchronization.
 
 `upgrade VERSION` keeps the selected store and includes its documents in
-the pre-upgrade backup. `backup` and `restore ARCHIVE` also operate on that store. An
+the pre-upgrade backup. The first signed Garage upgrade is rehearsed from the
+release that introduces Garage to the following release.
+`backup` and `restore ARCHIVE` also operate on that store. An
 archive from either backend can be restored to the other with the same
 `AWS_LOCATION`. For a disposable end-to-end rehearsal using release images,
 run `selfhost/tests/storage-roundtrip.sh VERSION` on a Docker host. It starts

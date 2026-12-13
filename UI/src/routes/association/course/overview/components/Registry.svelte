@@ -17,7 +17,7 @@
         CheckCircle,
         Placeholder,
     } from 'phosphor-svelte';
-    import ContentLoader from 'svelte-content-loader';
+    import FluidContentLoader from 'components/loading/FluidContentLoader.svelte';
     import {canPerformAction} from 'utils/Permissions';
     import {toast} from 'svelte-sonner';
 	import { UiApp } from 'shim/ui.js';
@@ -36,6 +36,12 @@
     // $: {
     //     updateFilteredEvents();
     // }
+
+    let courseSubscriptionsLoaded = false;
+
+    function formatEventDate(date) {
+        return moment(date).format('DD/MM/YYYY');
+    }
 
     function updateFilteredEvents() {
         if (searchKey === '') {
@@ -104,6 +110,7 @@
                     return subscription;
                 }),
             ];
+            courseSubscriptionsLoaded = true;
         } else {
             toast.error('Qualcosa è andato storto.');
         }
@@ -130,14 +137,14 @@
                             </span>
                         </div>
                         <span class="text-muted font-weight-bold font-size-lg ml-4"
-                            >Aggiungi un evento a calendario per inserire una evento nel registro.</span>
+                            >Aggiungi un evento al calendario per iniziare a registrare le presenze.</span>
                     </div>
                 {:else if loadRegistry}
                     <div class="d-flex flex-column align-items-center py-10 w-full">
                         <div class="w-full">
-                            <ContentLoader height="50" width="100%">
+                            <FluidContentLoader height={50}>
                                 <rect x="0" y="0" rx="3" ry="3" width="100%" height="50" />
-                            </ContentLoader>
+                            </FluidContentLoader>
                         </div>
                         <span class="text-muted font-weight-bold font-size-lg mt-10">Caricamento in corso...</span>
                     </div>
@@ -150,6 +157,7 @@
                                 on:keyup={updateFilteredEvents}
                                 type="text"
                                 class="form-control"
+                                aria-label="Cerca per data o nome lezione"
                                 placeholder="Data o nome lezione..." />
                             <span><Search size={16} class="icon-md" /></span>
                         </div>
@@ -235,23 +243,25 @@
                                     {/if}
                                 </div>
 
-                                <!-- svelte-ignore a11y-click-events-have-key-events -->
-                                <!-- svelte-ignore a11y-missing-attribute -->
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <a
+                                    <button
+                                        type="button"
                                         class="btn btn-icon btn-light-primary btn-xs p-0"
+                                        aria-label="Gestisci presenze del {formatEventDate(event.date)}"
+                                        title="Gestisci presenze"
                                         data-toggle="modal"
                                         data-target="#attendance-day-{event.attendance_day_id}">
-                                        <ListChecks size="18" weight="duotone" />
-                                        <!-- <span class="navi-text"></span> -->
-                                    </a>
+                                        <ListChecks size="18" weight="duotone" aria-hidden="true" />
+                                    </button>
                                     {#if canPerformAction('association.courses.attendance.update')}
-                                        <!-- svelte-ignore a11y-no-static-element-interactions -->
-                                        <a
+                                        <button
+                                            type="button"
                                             class="btn btn-icon btn-light-danger btn-xs ml-2 p-0"
+                                            aria-label="Elimina dal registro la lezione del {formatEventDate(event.date)}"
+                                            title="Elimina dal registro"
                                             on:click={() => deleteData(event)}>
-                                            <TrashSimple size={18} weight="duotone" />
-                                        </a>
+                                            <TrashSimple size={18} weight="duotone" aria-hidden="true" />
+                                        </button>
                                     {/if}
                                 </div>
                             </div>
@@ -264,6 +274,7 @@
                             bind:events
                             bind:courseId
                             {courseSubscriptions}
+                            subscriptionsLoaded={courseSubscriptionsLoaded}
                             id={event.attendance_day_id}
                             on:refresh={async () => {
                                 await fetchRegistryData();

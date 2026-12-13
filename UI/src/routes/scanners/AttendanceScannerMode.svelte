@@ -6,6 +6,7 @@
     import {writable} from 'svelte/store';
     import SettingsModal from './modals/SettingsModal.svelte';
     import {Camera} from '@capacitor/camera';
+    import {Capacitor} from '@capacitor/core';
     import {onMount} from 'svelte';
     import {oemConfig} from 'store/instanceStore.js';
     import {getWebSocketUrl} from 'utils/websocketUrl.js';
@@ -116,7 +117,9 @@
     }
 
     onMount(() => {
-        checkAndRequestCameraPermissions();
+        // The Capacitor camera plugin only exists in the native app ("Not implemented on web");
+        // in a browser the scanner asks for the camera itself through getUserMedia.
+        if (Capacitor.isNativePlatform()) checkAndRequestCameraPermissions();
     });
 </script>
 
@@ -151,11 +154,16 @@
                     <Gear weight="bold" size={24} />
                 </button> -->
             {/if}
-            <button class="btn btn-icon btn-clean btn-sm font-weight-bolder mb-0" on:click={toggleFullScreen}>
+            <button
+                type="button"
+                class="btn btn-icon btn-clean btn-sm font-weight-bolder mb-0"
+                aria-label={isFullScreen ? 'Esci da schermo intero' : 'Schermo intero'}
+                title={isFullScreen ? 'Esci da schermo intero' : 'Schermo intero'}
+                on:click={toggleFullScreen}>
                 {#if isFullScreen}
                     Esci
                 {:else}
-                    <FrameCorners weight="bold" size={24} class="text-success" />
+                    <FrameCorners weight="bold" size={24} class="text-success" aria-hidden="true" />
                 {/if}
             </button>
             {#if !isFullScreen}
@@ -172,9 +180,9 @@
             {#if $settings.showScanner}
                 <div
                     class="d-flex flex-column justify-content-between align-items-center col-12 col-md-{size}"
-                    style="height: 500px;">
+                    style="min-height: 500px;">
                     <h1 class="font-weight-boldest font-size-h1 text-center mb-4">
-                        Mostra il tuo QR code della tua tessera
+                        Mostra il QR code della tua tessera
                     </h1>
                     <AttendanceScanner bind:fullScreen={isFullScreen} />
                 </div>
@@ -206,8 +214,10 @@
             {/if}
         {/if}
     </div>
-    <div class="mt-24 text-center">
-        <h2 class="font-weight-boldest">Effettua il check-in, in uno dei modi sopra indicati.</h2>
+    <div class="mt-12 text-center">
+        <h2 class="font-weight-boldest">
+            Inquadra il QR code della tessera oppure cerca l'atleta nel check-in manuale.
+        </h2>
     </div>
 </div>
 

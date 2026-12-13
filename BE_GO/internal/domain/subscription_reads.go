@@ -88,6 +88,7 @@ type SubscriptionReadsRow struct {
 	MedicalID           *string    `db:"medical_id"`
 	StatusFlag          int        `db:"status_flag"`
 	CreationDate        time.Time  `db:"creation_date"`
+	PreregisteredAt     *time.Time `db:"preregistered_at"`
 	StartDate           *time.Time `db:"start_date"`
 	EndDate             *time.Time `db:"end_date"`
 	SignatureURL        *string    `db:"signature_url"`
@@ -166,10 +167,12 @@ type SubscriptionReadsCard struct {
 	CustomizedTemplate *string `db:"customized_template"`
 }
 
-// SubscriptionReadsRegistry is one attendance registry with its course title.
+// SubscriptionReadsRegistry is one attendance registry with its course title
+// and the course's locations (a JSON array of {title, address}, by title).
 type SubscriptionReadsRegistry struct {
-	Events      *string `db:"events"`
-	CourseTitle *string `db:"course_title"`
+	Events          *string `db:"events"`
+	CourseTitle     *string `db:"course_title"`
+	CourseLocations string  `db:"course_locations"`
 }
 
 // SubscriptionReadsStore is the data access of the five views.

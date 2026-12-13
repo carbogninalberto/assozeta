@@ -8,6 +8,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'BE/instance'))
 from release_catalog import API, fetch_releases, read_json, version_tuple
 
 
+def select_backends(source, files, requested=None):
+    if 'config/compose.garage.yml' in files:
+        return (requested,) if requested else ('minio', 'garage')
+    if requested == 'garage':
+        raise ValueError(f'{source} does not support Garage installations')
+    if requested is None:
+        print(f'Skipping Garage: source release {source} predates Garage support.', flush=True)
+    return ('minio',)
+
+
 def select(source, target, commit):
     if not re.fullmatch(r'[a-f0-9]{40}', commit or ''):
         raise ValueError('Expected a full release commit SHA')

@@ -23,6 +23,14 @@ var (
 	ErrStripeOffline = errors.New("online payments are not configured")
 	// ErrStripeNoPayments is multiple-pay's 400 {'data': {'msg': 'no payments provided.'}}.
 	ErrStripeNoPayments = errors.New("no payments provided")
+	// ErrStripePaymentsBody is multiple-pay's 400 for a body that is not an object.
+	ErrStripePaymentsBody = errors.New("the request body must be an object")
+	// ErrStripePaymentsNotList is multiple-pay's 400 for a payments value that is not a list.
+	ErrStripePaymentsNotList = errors.New("payments must be a list of payment ids")
+	// ErrStripeInvalidPaymentID is multiple-pay's 400 for an item that names no payment id.
+	ErrStripeInvalidPaymentID = errors.New("invalid payment id")
+	// ErrStripeNoPaymentsFound is multiple-pay's 400 when none of the listed payments exists.
+	ErrStripeNoPaymentsFound = errors.New("no payments found")
 	// ErrStripeWebhookUnconfigured is the webhook's 503.
 	ErrStripeWebhookUnconfigured = errors.New("stripe webhook is not configured")
 	// ErrStripeWebhookRejected is the webhook's empty 400.
@@ -720,46 +728,43 @@ func (s *StripeRoutes) Pay(ctx context.Context, identity domain.ResolvedIdentity
 
 // paymentIDLookup is UUIDField.to_python for one payment_id__in value: a str
 // through uuid.UUID(hex=...), an int or bool through uuid.UUID(int=...)
-// (dto.DjangoUUIDLookup); a float, list or dict is the lookup's ValidationError.
+// (dto.DjangoUUIDLookup); a float, list or dict is not a payment id (400).
 func paymentIDLookup(value any) (string, error) {
 	if text, ok := value.(string); ok {
 		id, err := paymentInfoParseUUID(text)
 		if err != nil {
-			return "", domain.ErrStripeServer
+			return "", ErrStripeInvalidPaymentID
 		}
 		return id.String(), nil
 	}
 	id, ok := dto.DjangoUUIDLookup(value)
 	if !ok {
-		return "", domain.ErrStripeServer
+		return "", ErrStripeInvalidPaymentID
 	}
 	return id, nil
 }
 
-// MultiplePay follows stripe_multiple_pay.
+// MultiplePay follows stripe_multiple_pay. The request is checked first
+// (multiple_pay_ids): a body that is not an object, a payments value that is
+// not a list, an item without a valid payment id and a list naming no stored
+// payment each answer 400 with their reason.
 func (s *StripeRoutes) MultiplePay(ctx context.Context, identity domain.ResolvedIdentity, request StripeRequest, body any) (map[string]any, error) {
 	ctx = withPaymentJSONEdges(ctx, stripeMultiplePayJSONEdges)
 	data, ok := body.(domain.RequestObject)
 	if !ok {
-		return nil, domain.ErrStripeServer
+		return nil, ErrStripePaymentsBody
 	}
-	var payments any = []any{}
+	var payments any
 	if value, present := data.Lookup("payments"); present {
 		payments = value
 	}
-	// len(request.data.get("payments", [])) in the log line.
-	switch payments.(type) {
-	case string, []any, domain.RequestObject:
-	default:
-		return nil, domain.ErrStripeServer
-	}
+	// Missing, null, empty or another falsy value: no payment named.
 	if !dto.PythonTruthy(payments) {
 		return nil, ErrStripeNoPayments
 	}
 	list, ok := payments.([]any)
 	if !ok {
-		// A string or a dict is iterated (characters, keys) and indexed with a str.
-		return nil, domain.ErrStripeServer
+		return nil, ErrStripePaymentsNotList
 	}
 	group := supplierGroup(request.GroupHeader)
 	query := stripeQuery(identity, group)
@@ -772,11 +777,11 @@ func (s *StripeRoutes) MultiplePay(ctx context.Context, identity domain.Resolved
 		if !idsOnly {
 			object, ok := item.(domain.RequestObject)
 			if !ok {
-				return nil, domain.ErrStripeServer
+				return nil, ErrStripeInvalidPaymentID
 			}
 			value, present := object.Lookup("payment_id")
 			if !present {
-				return nil, domain.ErrStripeServer
+				return nil, ErrStripeInvalidPaymentID
 			}
 			raw = value
 		}
@@ -791,12 +796,15 @@ func (s *StripeRoutes) MultiplePay(ctx context.Context, identity domain.Resolved
 		values = append(values, text)
 	}
 	if len(values) == 0 {
-		// payments[0] on an empty queryset.
-		return nil, domain.ErrStripeServer
+		// Only nulls: nothing named.
+		return nil, ErrStripeNoPayments
 	}
 	found, err := s.store.PaymentIDs(ctx, values, false, query)
 	if err != nil {
 		return nil, err
+	}
+	if len(found) == 0 {
+		return nil, ErrStripeNoPaymentsFound
 	}
 	rendered := make([]any, 0, len(found))
 	tx, err := s.store.BeginStripe(ctx)

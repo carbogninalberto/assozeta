@@ -1,11 +1,11 @@
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
-  "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
+  "UI/src/components/Sidebar.svelte": "3c24f0a6205fb5357968596fc99ada3c18063c85b4a0eaec6a470e7c4ebd2049",
+  "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/utils/Functions.js": "50e3f8e013a338c60114d623b66875a204d34bc6e7c685cd886ae83177159dec",
-  "UI/src/routes/association/course/campsAndRetreats/CampsAndRetreatsList.svelte": "22150f2bff9e259b3c9ac25e30f3727d3bfa41fb70d5cacf2cfca4ec3bc626f6",
+  "UI/src/routes/association/course/campsAndRetreats/CampsAndRetreatsList.svelte": "5b68bdc2416532c8e08cd2aff48d5e18cecb0c62129bd3bc267988a39af31208",
   "UI/src/routes/association/course/campsAndRetreats/modals/AddModal.svelte": "061914f717490b6266becc60010d682806eb14e1e1a101df51a3ba5549f1427d",
   "UI/src/routes/association/course/campsAndRetreats/overview/CampsAndRetreatsOverview.svelte": "4c2acaf4a470d6f58d978075cc48ec9385ecc90d42efa689516432fa0777cb33",
   "UI/src/routes/association/course/campsAndRetreats/overview/CampsAndRetreatsPeriodOverview.svelte": "547f651a018373db48da0397d21185fc7f3bb0a160cfa996dc5c75935ed98563",
@@ -23,18 +23,18 @@ const reviewed = {
   "BE/application/serializers/camps_and_retreats_serializers.py": "43b1860dbf0edbeb0ff3463a35ad4e07ee99e2bbde6d72694d34b3659c24a273",
   "BE/application/utils/camps_and_retreats_utils.py": "2e1cbaf150b0fcf4a87c60ff8b41e0bf43f999f2159960d6c4e8eb6e6391db61",
   "BE/application/models/courses_models.py": "58b9f15cc8b2a946469685305b924aa5db38043ba6197c894bd25c9006819671",
-  "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
-  "UI/src/routes/calendar/Calendar.svelte": "4ba491bb4384adef00abe3c50996f8eac3302a43e64ad07df8d3c3977ebba63e",
-  "UI/src/routes/calendar/modals/AddCalendarEvent.svelte": "764483c367969b378edbbf2b0348e6d6fe5626d53de98782fbfd79a1b9b5db6f",
+  "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
+  "UI/src/routes/calendar/Calendar.svelte": "22ef59f16e2d898e254c29c044d6a79838c537442750628370058b1147afe991",
+  "UI/src/routes/calendar/modals/AddCalendarEvent.svelte": "af9b6082a1b79a0efaea7ccad5a106da0269367a2c7d9a410d0bd8d72819172a",
   "UI/src/routes/association/course/overview/OverviewCourse.svelte": "e04fef0db03c00a6318b5aa73f2157c5e50c3e9e805d799189fdfbf7cb062f7f",
-  "UI/src/routes/association/course/overview/components/Calendar.svelte": "5cdbdd7e450b7ccbcc87eee2349be0b156e9bdb2b79f79f750da99656fb6224e",
+  "UI/src/routes/association/course/overview/components/Calendar.svelte": "4fdc41529ad44f3acc14e4e5cb45a11aea61b73c754339322a92c24202850fa7",
   "UI/src/routes/calendar/SharedCalendar.svelte": "e227f0c66c62b3fe02e546509939453fc7bd8dbe5e4e5cd07fb99affdc0e5a42",
-  "BE/application/views/attendee_views.py": "42339322645259eb8fdaaa60d209fc62f277f4b770e112a628dbfa4e5e868d54",
+  "BE/application/views/attendee_views.py": "75804b2a5c230a6dcbba7bfb5b8f012c398e7727ca1c7550be883849bfc2e050",
   "BE/application/utils/global_calendar.py": "eac4ba8a31d10419af31d18fd36d972ba85a6d3f7251193a56aeda97ec717b47",
   "BE/application/models/attendee_models.py": "5f7e748de06d17bd2d8eb1bbfa4c9d69eb9d3af6d6ec63bfd0e919b3af5f58f4",
   "UI/src/routes/profile/sections/Integrations.svelte": "939a23d1aa9a1e73f98387275cee630504a8c863fa2e901d5ad683fe470ad6ae",
   "BE/application/views/google_views.py": "a5caee899a34f44ec77f9ffaaca0960d68dd11f4bfb23745907d26f16b5c2ae9",
-  "BE/application/urls.py": "b475e7ed8c26a891854c4021d7308aefb192d2a26df8b3ee916a33f88e7cc359"
+  "BE/application/urls.py": "d9633041f603058e20d53887b787c83a2239406a21e6dcd87acc30a59a63838c"
 };
 const contracts = [
   ["UI/src/components/Sidebar.svelte","href=\"/#/course/camps-and-retreats/list\"",28],

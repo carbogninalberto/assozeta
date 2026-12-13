@@ -871,6 +871,23 @@ class SentEmails(models.Model):
         return f"{self.date} - {self.number_of_emails}"
 
 
+class AccountEmailChange(models.Model):
+    """One challenge per account. Keep the recovery generation after confirmation."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True, related_name='+')
+    pending_email = models.EmailField(blank=True)
+    digest = models.CharField(max_length=64, blank=True)
+    expires_at = models.DateTimeField(null=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    last_sent_at = models.DateTimeField(null=True)
+    window_started_at = models.DateTimeField(null=True)
+    request_count = models.PositiveSmallIntegerField(default=0)
+    recovery_generation = models.UUIDField(null=True)
+
+    class Meta:
+        db_table = 'account_email_change'
+
+
 class EmailLog(models.Model):
 
     email_log_id = models.UUIDField(primary_key=True, default=uuid.uuid4)

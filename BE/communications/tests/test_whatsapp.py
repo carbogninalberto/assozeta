@@ -205,6 +205,14 @@ class DeliveryTests(TestCase):
         row.refresh_from_db()
         self.assertEqual(row.status, 'failed')
 
+    def test_receipt_must_match_known_provider_id_despite_valid_signature_and_reference(self):
+        row = WhatsAppDelivery.objects.create(event_type='payment', recipient='+393331234567', body='Ricevuta',
+                                              status='sent', provider_message_id='wamid.different')
+        self.post_status(row, 'read')
+        row.refresh_from_db()
+        self.assertEqual(row.status, 'sent')
+        self.assertFalse(WhatsAppReceipt.objects.filter(delivery=row).exists())
+
 
 @unmanaged
 @skipUnlessDBFeature('has_select_for_update_skip_locked')

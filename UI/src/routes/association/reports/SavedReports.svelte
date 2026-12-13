@@ -353,6 +353,16 @@
                 </div>
             </div>
             <div class="card-body p-0">
+                {#if !$aiEnabled}
+                    <div class="alert alert-custom alert-light-warning mx-2 mb-4" role="status" data-testid="saved-reports-ai-missing">
+                        <div class="alert-text">
+                            <strong>Agente AI non configurato.</strong>
+                            I nuovi report si creano e si salvano con l'agente AI, che non è attivo su questa installazione.
+                            Puoi ancora aprire ed eseguire i report già salvati. Per crearne di nuovi chiedi a chi gestisce
+                            l'installazione di configurare l'AI.
+                        </div>
+                    </div>
+                {/if}
                 {#if loading}
                     <div class="d-flex justify-content-center align-items-center py-20">
                         <SpinnerGap size={32} weight="bold" class="sr-spinner text-muted" />

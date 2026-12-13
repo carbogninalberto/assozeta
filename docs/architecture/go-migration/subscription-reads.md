@@ -133,7 +133,11 @@ subscription without associate is a 500), `signature_present` and the model fiel
 
 `is_valid_uuid`; the athlete's own or the association's group-aware subscription (none: `{'events': []}`); the scoped
 registries of the courses of its live course subscriptions; each truthy events list item as
-`{title: "<str(title)> (<course title>)", start, end, allDay}` (a missing key or a non-list value is a 500).
+`{title: "<str(title)> (<course title>)", start, end, allDay, extendedProps}` (a missing key or a non-list value is a
+500). `extendedProps` is what the athlete's lesson dialog shows: `course` (the course title or null), `description`
+(the event's `extendedProps.description` when it is a non-blank string, else null), `instructors` (the stripped,
+non-blank string `label`s of `extendedProps.instructor`, a dict or a list; other items are skipped) and `locations`
+(the course's locations as `{title, address}`, ordered by title then id).
 
 ## Association-scoped athlete sessions
 

@@ -5,6 +5,7 @@
     import {FloppyDisk, Info} from 'phosphor-svelte';
     import {slide} from 'svelte/transition';
     import Select from 'svelte-select';
+    import {selectAria} from 'utils/selectAria.js';
     import {toast} from 'svelte-sonner';
 
     const dispatch = createEventDispatcher();
@@ -32,7 +33,7 @@
     {#if props.label}
         <label class="font-weight-bolder" for={props.id}>{props.label}<b>{props.required ? '*' : ''}</b></label>
     {/if}
-    <Select
+    <Select {...selectAria}
         hideEmptyState={true}
         on:change={e => {
             value = e.detail;
