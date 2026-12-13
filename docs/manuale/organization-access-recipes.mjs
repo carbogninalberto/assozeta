@@ -4,15 +4,15 @@
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
+  "UI/src/components/Sidebar.svelte": "4973b8aa108d6cd3ac921ac23771fafa783f64cbba5a1d3f36948c79b2b1a9fd",
   "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
-  "UI/src/routes/profile/ProfileMenu.svelte": "5bb6b5afa551d786105d4ccea32a42358182e8cff50ddc6662bddb6e79c73e13",
-  "UI/src/routes/profile/sections/Account.svelte": "adf9584dd3a3f2d8f6c81adedf235fac9bea097079303e2bfea4fabe87ff0bde",
-  "BE/application/views/profile_views.py": "adea11d45c4364fe508860db111f574d1e99a752bb5e792309d1a74ae6200c09",
+  "UI/src/routes/profile/ProfileMenu.svelte": "b6094be6c25c3549dad9f5e420851c5315c0b6b5bb6e939a6e8fa946f7891626",
+  "UI/src/routes/profile/sections/Account.svelte": "aef3f6dbf1e5c8d26b98e1caec56a08efdc50ab4aa6de4f646d0b4621f9e5039",
+  "BE/application/views/profile_views.py": "8a630a0887cfca3223a190d12d3d339fe34828118b332b6aa40e65d8693122ef",
   "BE/application/serializers/auth_serializers.py": "06b647dcce4c370545bdb0c61e23a5a48c3c56e2c4878b7197fb8b3d9dd62d1e",
-  "BE/application/models/user_models.py": "4800cd1f7a757e9e7d5203d1ea086d58e92ac4592e43c7fa7758103071336c96",
-  "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
+  "BE/application/models/user_models.py": "b66f01baed352b18dc100d0c9b9a9f0310e2899ca3abfb68a920b3301e13219d",
+  "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
   "UI/src/routes/profile/sections/Settings.svelte": "179d468f2f29f59162d9b722a0e4ee376cad5a633e6d53cbafd55b84594fac7f",
   "BE/application/utils/api_utils.py": "dbbdaa92161a01903c58b40be6135466df85f4780128b23175da236ae69c4c43",
   "BE/application/models/subscriptions_models.py": "64b1bd5c2f57d2b24cf2601bcc96b577ae00172466c0352e6e2ff08a1c5ca6ed",

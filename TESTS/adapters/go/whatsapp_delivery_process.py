@@ -17,7 +17,9 @@ when it is an int (else the HTTP status) and error.message when the key exists
 transient for 429 and 5xx; a 2xx answer must be a JSON object (else
 'invalid_response'/'Invalid WhatsApp API response') whose messages[0].id is
 a non-empty string (else 'Missing WhatsApp message ID'); redirects are not
-followed.
+followed. Explicit composer and administrator sends carry a sender binding.
+Multi-parameter templates decode an ordered text array only when tagged.
+An ambiguous transport outcome on an explicit send waits for a receipt.
 
 Go (BE_GO/cmd/server/main.go outbox goroutine -> internal/whatsapp
 DeliveryQueue.Run): a 10 s ticker running DeliverOne up to 50 times per tick.
@@ -49,7 +51,8 @@ from TESTS.adapters.go.whatsapp_meta_stub import MetaStub, json_reply, raw_reply
 SOURCES = ('TESTS/adapters/go/whatsapp_delivery_process.py', 'TESTS/adapters/go/whatsapp_meta_stub.py',
            'BE/communications/tasks.py', 'BE/communications/whatsapp.py', 'BE/communications/whatsapp_provider.py',
            'BE/communications/models.py', 'BE/core/celery.py', 'BE/instance/integration_configuration.py',
-           'BE_GO/internal/whatsapp/delivery.go', 'BE_GO/internal/whatsapp/provider.go', 'BE_GO/internal/config/whatsapp.go',
+           'BE_GO/internal/whatsapp/delivery.go', 'BE_GO/internal/whatsapp/provider.go', 'BE_GO/internal/whatsapp/templates.go',
+           'BE_GO/internal/config/whatsapp.go',
            'BE_GO/internal/service/instance_admin.go', 'TESTS/adapters/django/family_harness.py')
 FAMILY = 'whatsapp-delivery'
 OUTPUT = ROOT / 'quality-reports/go-migration/whatsapp-delivery-process'
@@ -75,10 +78,10 @@ def meta_error(status, code, message, **extra):
     return json_reply(status, {'error': error})
 
 
-def row(n, to, *, body='Notifica', template=('', ''), status='queued', attempts=0, provider=None, due=True,
+def row(n, to, *, event='subscription.accepted', body='Notifica', template=('', ''), status='queued', attempts=0, provider=None, due=True,
         reply=None, expect=None):
     """One outbox row, the stub reply for its recipient and the authored outcome (None: untouched)."""
-    return {'id': U(n), 'recipient': '+' + to, 'body': body, 'template_name': template[0], 'template_language': template[1],
+    return {'id': U(n), 'event': event, 'recipient': '+' + to, 'body': body, 'template_name': template[0], 'template_language': template[1],
             'status': status, 'attempts': attempts, 'provider_message_id': provider, 'order': n,
             'next_attempt_at': (SEEDED - timedelta(minutes=200 - n)) if due else FUTURE, 'reply': reply, 'expect': expect}
 
@@ -125,6 +128,17 @@ SCENARIOS = [
         row(17, '393330000017', status='failed', reply=ok('wamid.NEVER')),
         row(18, '393330000018', status='sent', provider='wamid.ALREADY', reply=ok('wamid.NEVER2')),
         row(19, '393330000019', due=False, reply=ok('wamid.LATER')),
+        row(20, '393330000020', event=f'composer:{PHONE}:{WABA}:multi', template=('appuntamento', 'it'),
+            body='["Giulia Rossi","12/12","18:30"]', reply=ok('wamid.COMPOSER'), expect=sent('wamid.COMPOSER')),
+        row(21, '393330000021', event=f'test:{PHONE}:{WABA}', template=('avviso', 'it_IT'),
+            body='["questa è una sola variabile"]', reply=ok('wamid.TEST'), expect=sent('wamid.TEST')),
+        row(22, '393330000022', event=f'composer:{PHONE}:0000', template=('avviso', 'it'), reply=ok('wamid.NEVER3'),
+            expect=failed('sender_changed', 'Il mittente è cambiato. Crea una nuova anteprima.')),
+        row(23, '393330000023', event=f'test:{PHONE}:{WABA}', template=('avviso', 'it'), reply='close',
+            expect={**failed('network', 'WhatsApp connection failed'), 'status': 'unknown'}),
+        row(24, '393330000024', event=f'composer:{PHONE}:{WABA}:multi', template=('appuntamento', 'it'),
+            body='[null, "18:30"]', reply=ok('wamid.NEVER4'),
+            expect=failed('invalid_parameters', 'Parametri del modello non validi.')),
     ]},
     {'name': 'provider answers Django reads differently', 'config': ENABLED, 'rows': [
         row(31, '393330000031', reply=raw_reply(200, '{"messages": ['), expect=failed('invalid_response', 'Invalid WhatsApp API response')),
@@ -211,7 +225,7 @@ def seed(scenario):
     from instance.models import InstanceConfiguration
     InstanceConfiguration._base_manager.update(integration_settings=settings_for(scenario['config']))
     WhatsAppDelivery._base_manager.bulk_create([WhatsAppDelivery(
-        id=item['id'], event_type='subscription.accepted', recipient=item['recipient'], body=item['body'],
+        id=item['id'], event_type=item['event'], recipient=item['recipient'], body=item['body'],
         template_name=item['template_name'], template_language=item['template_language'], status=item['status'],
         attempts=item['attempts'], provider_message_id=item['provider_message_id'], created_at=SEEDED, updated_at=SEEDED,
         next_attempt_at=item['next_attempt_at']) for item in scenario['rows']])
@@ -246,7 +260,8 @@ def expected_request(item):
     if item['template_name']:
         content = {'name': item['template_name'], 'language': {'code': item['template_language']}}
         if item['body']:
-            content['components'] = [{'type': 'body', 'parameters': [{'type': 'text', 'text': item['body']}]}]
+            values = json.loads(item['body']) if item['event'].endswith(':multi') else [item['body']]
+            content['components'] = [{'type': 'body', 'parameters': [{'type': 'text', 'text': v} for v in values]}]
         kind = 'template'
     else:
         kind, content = 'text', {'body': item['body']}
@@ -278,7 +293,7 @@ def verify(scenario, rows, requests, started, finished):
         elif round((actual['next_attempt_at'] - actual['updated_at']).total_seconds()) != expect['retry']:
             problems.append(f'row-{item["order"]}.retry')
     wanted = [expected_request(item) for item in scenario['rows'] if item['expect'] is not None
-              and item['expect']['error_code'] != 'configuration']
+              and item['expect']['error_code'] not in ('configuration', 'sender_changed', 'invalid_parameters')]
     actual = []
     for record in requests:
         try:
@@ -316,7 +331,7 @@ def run_go(scenario):
     from django.db import transaction
     stub = STUB['stub']
     work = [item for item in scenario['rows'] if item['expect'] is not None]
-    calls = len([item for item in work if item['expect']['error_code'] != 'configuration'])
+    calls = len([item for item in work if item['expect']['error_code'] not in ('configuration', 'sender_changed', 'invalid_parameters')])
     try:
         with transaction.atomic():
             seed(scenario)

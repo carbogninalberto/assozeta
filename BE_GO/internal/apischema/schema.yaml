@@ -3537,6 +3537,37 @@ paths:
       responses:
         '200':
           description: No response body
+  /instance/admin/whatsapp:
+    get:
+      operationId: instance_admin_whatsapp_retrieve
+      tags:
+      - instance
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: instance_admin_whatsapp_create
+      tags:
+      - instance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /instance/config:
     get:
       operationId: instance_config_retrieve
@@ -5154,6 +5185,37 @@ paths:
       responses:
         '200':
           description: No response body
+  /profile/email:
+    get:
+      operationId: profile_email_retrieve
+      tags:
+      - profile
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: profile_email_create
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /profile/image/{uid}:
     get:
       operationId: profile_image_retrieve

@@ -1993,11 +1993,12 @@ th.datatable-cell, td.datatable-cell, th.datatable-cell-check, .datatable.datata
 		z-index: auto;
 	}
 	#bkn_profile_aside .navi-settings {
+		flex-wrap: wrap;
 		align-items: stretch;
 		gap: .25rem;
 	}
 	#bkn_profile_aside .navi-settings .navi-item {
-		flex: 1 1 0;
+		flex: 1 1 7rem;
 		min-width: 0;
 		margin-bottom: 0 !important;
 	}

@@ -7,34 +7,42 @@
 // Authored MDX is the only prose source. These descriptors seal code review only.
 // No browser report, capture or runtime success is implied by a verified text reference.
 export const communicationAuthReviewedSources = Object.freeze({
+    "UI/src/routes/association/communication/settings/sections/MessageTemplates.svelte": "a10f3ea3a5ba899367850ea4f96587e1179237ebddeab9d11bcd24455bc2fe47",
+    "UI/src/routes/association/communication/messages/modals/OutgoingMessage.svelte": "7f079c91e68fde49d6d7fc67524368b867e13cdeb904e5a28f3626411c6614fd",
+    "BE/communications/message_template_views.py": "884e3484e6b4dc53a8e5d588d1100067c9c98cd3336776c0d819155d6f072de5",
+    "BE/communications/composer_whatsapp.py": "5512a5843c98097eefe296076fb33852b2ae669fba4a5bb73c5cf60b65a26d73",
     "BE/application/audit_context.py": "8609c865f5b2d5c4f818cd6b4fe6620ec9504fae2d5a2368fccb5745cbce25ff",
-    "UI/src/routes/association/communication/messages/Messages.svelte": "3b132ae351a3884755ee3162e690538f2a075a0376d18dba581cbbcdfceefc50",
+    "UI/src/routes/association/communication/messages/Messages.svelte": "aa5a7edaa41b1ee64f48ea34fadbe33f61dd16667f360d7a837c1f0fb7d0aa9a",
     "UI/src/routes/association/communication/messages/modals/Send.svelte": "c4278d2f87ce221328133f2db44ffb4565acbc756e91db8b06eb7a47df2c83ff",
     "UI/src/utils/Functions.js": "50e3f8e013a338c60114d623b66875a204d34bc6e7c685cd886ae83177159dec",
-    "BE/communications/models.py": "ecb120efc01b549a045d9395e84b1a5f641a59a8a28003bc75eb299752407752",
+    "BE/communications/models.py": "317d98e4a66990638f6fc1672911db26777c1db1ca6d0fc17ca1af1e38451a4d",
     "BE/communications/views.py": "df6d71f3d0f20b5f394d1b2039ca9c3f1c087f148b3594c7eeccd49658ffa086",
     "BE/application/views/statistic_views.py": "ef067ca1027ba67f32d04e20df927ae5b3c5bf85a48b2f4fa4dae5f12b40783f",
     "BE/communications/serializers.py": "2f53cb68ea3804b35cffea81315f2c17b5c55c2f4ba8129b42f77ccc62dcf354",
     "UI/src/routes/association/communication/settings/sections/EmailSMTP.svelte": "878c6421a023d8e0135b8c0e871c20cbc7391aee8268478b22327efabd9128bb",
-    "UI/src/routes/association/communication/settings/Menu.svelte": "a9162c8839cc6d73eeaed2d138565fc98eb93d413f603884e7a7154d9a2d19d3",
+    "UI/src/routes/association/communication/settings/Menu.svelte": "5c7cf7425e0652950b1f3b61857991810f14842602c63fcac40ca02a144a8b5b",
     "UI/src/routes/association/communication/settings/sections/Stats.svelte": "f595cb94d796d748b44c26c321702fdd387118b039909ad6c6f89a76949d2a65",
     "BE/application/tasks.py": "bdf4474831c4a4ede3449b73f8172cd270de77b18d1f4371fed8bdd6fd059be1",
     "UI/src/routes/association/communication/automation/Automation.svelte": "fbdf3d1653229b8b67aafeb2715caa30b78618c71832d7b6d2337ac61e87ec09",
     "UI/src/routes/association/communication/automation/editor/AutomationEditor.svelte": "03a5be42ad985df535861ee1c5dc2df4f97876b7ae5a43fdc313456907a15c6a",
     "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
     "UI/src/components/inputs/email-builder/EmailBuilder.svelte": "96085ea1094e0a8ef3c48e38b9ad17b31f9a1d2eb35447a42d10ed5b5de3352d",
-    "UI/src/routes/profile/ProfileMenu.svelte": "5bb6b5afa551d786105d4ccea32a42358182e8cff50ddc6662bddb6e79c73e13",
+    "UI/src/routes/profile/ProfileMenu.svelte": "b6094be6c25c3549dad9f5e420851c5315c0b6b5bb6e939a6e8fa946f7891626",
     "UI/src/routes/profile/sections/TwoFactor.svelte": "45f92360b4bd393d80d06c7f890ca290f172d7166eb8527eb586aa8802cd2a39",
     "BE/application/views/two_fa_views.py": "51b94979b66fae4afc9f65386b0f619258c061fc608b1dd29d3dc59a071cfdf3",
-    "BE/application/views/auth_views.py": "f2c585dd36d636ab89cfcd49fb3af048bf61036e93e9924b5808d87be7bf6eb3",
+    "BE/application/views/auth_views.py": "75223620f4e4dc0369bbd67a49bc17d2c5dd1652658ee421d7bd2508022db23f",
     "UI/src/routes/login/Login.svelte": "8c5e4b3552f09734d9ca60d256ee6e6a6e008e0f6792e519faac770c106889a1",
     "UI/src/routes.js": "65c76943b3751fb41201069b7c74d16ef31ca9fc28c86f45c2081fd3fe8876b4",
-    "UI/src/components/Sidebar.svelte": "261e159d3c922f77a6ab19e5b04cdbdeae4ca09c70f1c0abbf4815b8a51be571",
+    "UI/src/components/Sidebar.svelte": "4973b8aa108d6cd3ac921ac23771fafa783f64cbba5a1d3f36948c79b2b1a9fd",
     "UI/src/components/inputs/email-builder/emailbuilder.js": "1e96505ab77517ff72f491223a91992d80d33ad8b79a42d13868c844ab331f07"
 });
 
-const sourceKeys = Object.freeze(["message_types", "message_form", "message_validation", "message_permissions", "message_save", "post_form", "post_validation", "send_form", "import_emails", "message_model", "post_api", "post_dashboard", "staff_model", "email_api", "email_validation", "email_config", "email_service", "smtp_verify", "smtp_fields", "smtp_controls", "settings_menu", "email_stats", "email_logs", "email_reset", "workflow_list", "workflow_buttons", "workflow_new", "workflow_init", "workflow_add", "workflow_save", "workflow_trigger", "workflow_trigger_close", "workflow_email", "workflow_wait", "workflow_steps", "workflow_disabled", "workflow_footer", "workflow_model", "workflow_validation", "workflow_update", "workflow_signals", "workflow_execution", "email_builder", "profile_menu", "twofa_page", "twofa_update", "twofa_setup", "twofa_fields", "twofa_apps", "twofa_backend", "twofa_secret", "login_otp", "login_dialog", "communication_routes", "communication_settings_route", "communication_navigation", "email_builder_save_button", "messages_write_api", "message_input", "message_read", "atomic_audit_context", "audit_index_write"]);
+const sourceKeys = Object.freeze(["templates_editor", "recipient_preview", "delivery_claim", "whatsapp_translation", "message_types", "message_form", "message_validation", "message_permissions", "message_save", "post_form", "post_validation", "send_form", "import_emails", "message_model", "post_api", "post_dashboard", "staff_model", "email_api", "email_validation", "email_config", "email_service", "smtp_verify", "smtp_fields", "smtp_controls", "settings_menu", "email_stats", "email_logs", "email_reset", "workflow_list", "workflow_buttons", "workflow_new", "workflow_init", "workflow_add", "workflow_save", "workflow_trigger", "workflow_trigger_close", "workflow_email", "workflow_wait", "workflow_steps", "workflow_disabled", "workflow_footer", "workflow_model", "workflow_validation", "workflow_update", "workflow_signals", "workflow_execution", "email_builder", "profile_menu", "twofa_page", "twofa_update", "twofa_setup", "twofa_fields", "twofa_apps", "twofa_backend", "twofa_secret", "login_otp", "login_dialog", "communication_routes", "communication_settings_route", "communication_navigation", "email_builder_save_button", "messages_write_api", "message_input", "message_read", "atomic_audit_context", "audit_index_write"]);
 export const communicationAuthSourceContracts = Object.freeze([
+    ["UI/src/routes/association/communication/settings/sections/MessageTemplates.svelte", "<section class=\"card card-custom gutter-b\"", 162],
+    ["UI/src/routes/association/communication/messages/modals/OutgoingMessage.svelte", "<BasicModal", 182],
+    ["BE/communications/message_template_views.py", "def outgoing_message_action(request, preview_id):", 100],
+    ["BE/communications/composer_whatsapp.py", "def catalog(association):", 68],
     [
         "UI/src/routes/association/communication/messages/Messages.svelte",
         "const typeDictionary = {",
@@ -137,7 +145,7 @@ export const communicationAuthSourceContracts = Object.freeze([
     ],
     [
         "UI/src/routes/association/communication/settings/Menu.svelte",
-        "let pages = ['email', 'stats', 'templates'];",
+        "const pages = ['email', 'stats', 'templates'];",
         91
     ],
     [
@@ -388,7 +396,11 @@ const sections = [
             "email_service",
             "messages_write_api",
             "message_input",
-            "message_read"
+            "message_read",
+            "templates_editor",
+            "recipient_preview",
+            "delivery_claim",
+            "whatsapp_translation"
         ]
     },
     {

@@ -2,11 +2,40 @@
 import hashlib
 import hmac
 import json
+import re
 from datetime import datetime, timezone
 
 import requests
 from django.conf import settings
 from instance.integration_configuration import effective_integration
+
+
+def valid_parameter(value):
+    return (isinstance(value, str) and bool(value.strip()) and len(value) <= 1024
+            and not re.search(r'[\x00-\x1f\ud800-\udfff]| {5}', value))
+
+
+def template_info(raw):
+    """Project only the translation fields the app can display and send."""
+    data = {field: raw[field] if isinstance(raw.get(field), str) else ''
+            for field in ('name', 'language', 'status')}
+    parts = raw.get('components')
+    body = ''
+    if isinstance(parts, list):
+        body = next((p['text'] for p in parts if isinstance(p, dict) and p.get('type') == 'BODY'
+                     and isinstance(p.get('text'), str)), '')
+    markers = re.findall(r'\{\{[0-9]+\}\}', body)
+    reason = ''
+    if data['status'] != 'APPROVED':
+        reason = 'In attesa di approvazione o non disponibile su Meta.'
+    elif not re.fullmatch(r'[a-z0-9_]{1,512}', data['name']) or not re.fullmatch(r'[A-Za-z0-9_]{1,35}', data['language']):
+        reason = 'Nome o lingua del modello non validi.'
+    elif not isinstance(parts, list) or len(parts) != 1 or not body.strip() or len(body) > 1024:
+        reason = 'Usa un modello con il solo corpo testuale (massimo 1024 caratteri).'
+    elif (len(markers) > 10 or markers != ['{{%d}}' % i for i in range(1, len(markers) + 1)]
+          or re.search(r'[{}\x00\ud800-\udfff]', re.sub(r'\{\{[0-9]+\}\}', '', body))):
+        reason = 'Usa al massimo 10 variabili numerate in ordine da {{1}}.'
+    return {**data, 'body': body, 'parameter_count': len(markers), 'supported': not reason, 'reason': reason}
 
 
 class ProviderError(Exception):
@@ -72,20 +101,24 @@ class CloudAPI:
     def send_template(self, recipient, name, language, body_parameter, reference):
         template = {'name': name, 'language': {'code': language}}
         if body_parameter:
-            template['components'] = [{'type': 'body', 'parameters': [{'type': 'text', 'text': body_parameter}]}]
+            values = body_parameter if isinstance(body_parameter, list) else [body_parameter]
+            template['components'] = [{'type': 'body', 'parameters': [{'type': 'text', 'text': v} for v in values]}]
         return self._send(recipient, 'template', template, reference)
 
     def register_template(self, definition):
         return self._request('POST', self.config["business_account_id"], 'message_templates', payload=definition)
 
-    def list_templates(self):
-        params = {'status': '["APPROVED"]', 'fields': 'id,name,language,status,components'}
+    def list_templates(self, *, approved_only=True):
+        params = {'fields': 'id,name,language,status,components'}
+        if approved_only:
+            params['status'] = '["APPROVED"]'
         result, seen = [], set()
         while True:
             data = self._request('GET', self.config["business_account_id"], 'message_templates', params=params)
             if not isinstance(data.get('data'), list):
                 raise ProviderError('invalid_response', 'Missing WhatsApp template list')
-            result.extend(item for item in data['data'] if isinstance(item, dict) and item.get('status') == 'APPROVED')
+            result.extend(item for item in data['data'] if isinstance(item, dict)
+                          and (not approved_only or item.get('status') == 'APPROVED'))
             paging = data.get('paging') or {}
             if not isinstance(paging, dict):
                 raise ProviderError('invalid_response', 'Invalid WhatsApp template page')

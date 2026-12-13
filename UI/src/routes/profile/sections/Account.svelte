@@ -10,6 +10,7 @@
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import {FileArchive, Signature, Warning} from 'phosphor-svelte';
     import SignatureModal from './modals/SignatureModal.svelte';
+    import ProfileEmail from './ProfileEmail.svelte';
     import AthletePersonalData from './AthletePersonalData.svelte';
     import {toast} from 'svelte-sonner';
     import {onMount} from 'svelte';
@@ -29,7 +30,6 @@
         first_name: $userData.first_name,
         last_name: $userData.last_name,
         username: $userData.username,
-        email: $userData.email,
         avatar_image: null,
         sport_association: $userData.sport_association ? JSON.parse(JSON.stringify($userData.sport_association)) : null,
     };
@@ -281,21 +281,9 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label for="bkn_account_email" class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Email</label>
+                        <span class="col-xl-3 col-lg-3 col-form-label text-left font-weight-bold">Email di accesso</span>
                         <div class="col-lg-9 col-xl-5">
-                            <div class="input-group input-group-md rounded-lg input-group-solid">
-                                <input id="bkn_account_email"
-                                    class="form-control rounded-lg form-control-solid opacity-50"
-                                    type="text"
-                                    disabled
-                                    value={profileData.email} />
-                            </div>
-                            <!-- add comment to update -->
-                            <span class="font-size-sm text-dark font-weight-bold"
-                                >Per modificare contatta
-                                <a href="mailto:{__bakney.OEM_CONFIG?.supportEmail}"
-                                    >{__bakney.OEM_CONFIG?.supportEmail}</a>
-                            </span>
+                            <ProfileEmail />
                         </div>
                     </div>
 

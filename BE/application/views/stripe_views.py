@@ -502,7 +502,7 @@ def mark_payment_as_paid(request, payment, response=True):
 
                 notification_description = f"Pagamento di € {str(payment.amount).replace('.', ',')}"
                 if description:
-                    notification_description += f"per {description}"
+                    notification_description += f" per {description}"
                 notification_description += "."
 
                 # check if there is an associate

@@ -11,17 +11,21 @@
 // Public form Anagrafica re-reviewed: mandatory email/phone settings apply unchanged; only
 // tax code validation and the "no Italian tax code" option changed.
 export const settingsAdditionalReviewedSources = Object.freeze({
+  "UI/src/routes/profile/sections/WhatsAppTools.svelte": "454169a4f7220a69dc057d0875a6e839ea8f1a58e7a30beaa475679500a8a9b9",
+  "BE/instance/whatsapp.py": "686ca36ebac8c0dc74286271173c43d123875db0eb8a42c4becdb4d7da1eb323",
+  "UI/src/routes/profile/sections/ProfileEmail.svelte": "0c7281b69a6cbd25fd7c0c01ae6e677f26dff4110821effa3d13d165d34055db",
+  "BE/application/views/profile_email.py": "6cabef13b0af83f0ea6e1d23e3827ebab6242a569d57536596c10f386dd52739",
   "BE/application/audit_context.py": "8609c865f5b2d5c4f818cd6b4fe6620ec9504fae2d5a2368fccb5745cbce25ff",
   "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
-  "UI/src/routes/profile/ProfileMenu.svelte": "5bb6b5afa551d786105d4ccea32a42358182e8cff50ddc6662bddb6e79c73e13",
+  "UI/src/routes/profile/ProfileMenu.svelte": "b6094be6c25c3549dad9f5e420851c5315c0b6b5bb6e939a6e8fa946f7891626",
   "UI/src/routes/profile/sections/Settings.svelte": "179d468f2f29f59162d9b722a0e4ee376cad5a633e6d53cbafd55b84594fac7f",
-  "UI/src/routes/profile/sections/Account.svelte": "adf9584dd3a3f2d8f6c81adedf235fac9bea097079303e2bfea4fabe87ff0bde",
-  "BE/application/views/profile_views.py": "adea11d45c4364fe508860db111f574d1e99a752bb5e792309d1a74ae6200c09",
-  "BE/application/models/user_models.py": "4800cd1f7a757e9e7d5203d1ea086d58e92ac4592e43c7fa7758103071336c96",
-  "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
+  "UI/src/routes/profile/sections/Account.svelte": "aef3f6dbf1e5c8d26b98e1caec56a08efdc50ab4aa6de4f646d0b4621f9e5039",
+  "BE/application/views/profile_views.py": "8a630a0887cfca3223a190d12d3d339fe34828118b332b6aa40e65d8693122ef",
+  "BE/application/models/user_models.py": "b66f01baed352b18dc100d0c9b9a9f0310e2899ca3abfb68a920b3301e13219d",
+  "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
   "BE/application/services/invoice_service.py": "98ba3acf0950b310fb5e47abbd8ba57cc9737b757fa461e5c2989ab18af95519",
   "BE/docmanager/views/printing_views.py": "f26db3133dbb66124bbe9d792cf768bf34bbbf7f63b30efb094cf70c49dedf43",
-  "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
+  "BE/application/views/payment_views.py": "bf8d28bfdd997efd54c7db8f65e6125ce1ff389f3d712c0e509fa659b1cff4fe",
   "UI/src/routes/subscribe/wizard/Step1.svelte": "3b1666dd0e77fa22ca90c468a0fc57f2882f9c4c534ec42bae1149d141dfc8b4",
   "UI/src/routes/subscribe/wizard/Step2.svelte": "871d4ff3b52672efd93b0348c3b587d355aeaa31edd60696d777e1b5db35a128",
   "UI/src/routes/subscribe/wizard/Step0.svelte": "3cb9c45233ac5871888df664ea6e6d3d060929aa76dcdaf225b0fef1c722c627",
@@ -36,7 +40,7 @@ export const settingsAdditionalReviewedSources = Object.freeze({
   "UI/src/routes/profile/sections/SelfInstance.svelte": "ee796c1019e8c4453713640cbfb9f8fd1e514d66d8ceacbbdf4e822840201576",
   "UI/src/routes/profile/sections/InstanceRuntime.svelte": "a9dd0e888538138df3dd06d838086a95b1c922e84c1c74998fc579f573967331",
   "UI/public/maintenance.html": "0e3dfe75f85e652ea693c4c2800fe3ae02e349bd996fd8b050a5802de1bd3dbe",
-  "UI/src/routes/profile/sections/WhatsAppFields.svelte": "ac947ef125de6936935b9107d8ed1ee6bf27d1d061421be1ece86ea0ca7c33b6"
+  "UI/src/routes/profile/sections/WhatsAppFields.svelte": "b0a903f6c2fe524d56ce577d3f218aa63e66f70f78ed2de261f90dda11d52ee5"
 });
 const contracts = {
   "atomic_audit_context": ["BE/application/audit_context.py", "_strict_audit_indexes = ContextVar(", 20],
@@ -241,6 +245,10 @@ const contracts = {
     "const settingsSections = [",
     2
   ],
+  "whatsapp_tools": ["UI/src/routes/profile/sections/WhatsAppTools.svelte", "<section class=\"wa-tools\">", 100],
+  "whatsapp_actions": ["BE/instance/whatsapp.py", "def register(provider, data):", 64],
+  "account_email_form": ["UI/src/routes/profile/sections/ProfileEmail.svelte", "<InstanceDialog title=\"Cambia email\"", 70],
+  "account_email_verification": ["BE/application/views/profile_email.py", "def _issue(user, change, data, now):", 120],
   "whatsapp_settings": [
     "UI/src/routes/profile/sections/WhatsAppFields.svelte",
     "<label>ID numero di telefono",
@@ -286,7 +294,11 @@ const sections = [
             "runtime_confirm",
             "runtime_recovery",
             "runtime_maintenance_page",
-            "whatsapp_settings"
+            "whatsapp_settings",
+            "whatsapp_tools",
+            "whatsapp_actions",
+            "account_email_form",
+            "account_email_verification"
         ]
     },
     {

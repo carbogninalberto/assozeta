@@ -62,6 +62,13 @@ func (h *MessageTemplatesHandler) serve(operation, methods, parameter string) ec
 			}
 		}
 		if r.Method == http.MethodGet {
+			if r.URL.Query().Get("whatsapp") == "1" {
+				catalog, err := h.templates.WhatsAppCatalog(r.Context(), *identity, id, group)
+				if err != nil {
+					return messageTemplateError(c, err)
+				}
+				return c.JSON(200, map[string]any{"whatsapp": catalog})
+			}
 			if operation == "message_template_list" {
 				rows, err := h.templates.List(r.Context(), *identity)
 				if err != nil {
@@ -131,7 +138,8 @@ func messageTemplateError(c echo.Context, err error) error {
 		return c.JSON(400, map[string]string{invalid.Field: invalid.Detail})
 	case errors.Is(err, domain.ErrMessageTemplateNotFound):
 		return restError(c, &restInputError{Status: 404, Detail: restText(c.Request(), "notfound")})
-	case errors.Is(err, service.ErrOutgoingMessageUsed), errors.Is(err, service.ErrOutgoingRecipientChanged):
+	case errors.Is(err, service.ErrOutgoingMessageUsed), errors.Is(err, service.ErrOutgoingRecipientChanged),
+		errors.Is(err, service.ErrStalePreview), errors.Is(err, service.ErrWhatsAppPending):
 		return c.JSON(409, map[string]string{"detail": err.Error()})
 	default:
 		return restError(c, err)

@@ -1,6 +1,6 @@
 import logging
 import re
-from datetime import timedelta
+from datetime import timedelta, timezone as datetime_timezone
 from urllib.parse import quote
 from uuid import UUID
 
@@ -18,15 +18,17 @@ from application.models import Associate, SportAssociation, User
 from application.permissions import IsAssociationUser
 from core.middleware import IsAuthenticated
 
+from . import composer_whatsapp
 from .message_templates import (
-    SAMPLE, VARIABLES, archive_template, association_templates, channel_code, choose_template, international_phone, invalid, locale_code,
-    message_context, message_text, rendered_message, save_template, template_data, validate_template,
+    VARIABLES, archive_template, association_templates, channel_code, choose_template, international_phone, invalid, locale_code,
+    message_context, message_text, rendered_message, sample_template, save_template, template_data, text, validate_template,
 )
-from .models import CommunicationConfiguration, OutgoingMessage
+from .models import CommunicationConfiguration, MessageTemplate, OutgoingMessage, WhatsAppDelivery
 
 logger = logging.getLogger(__name__)
 
 SEND_CONFIRMATION_WINDOW = timedelta(minutes=10)
+STALE_PREVIEW = 'Il modello o il mittente è cambiato. Crea una nuova anteprima.'
 WARNINGS = {
     'discarded': 'Anteprima scartata. L’invio automatico è stato annullato.',
     'manual': 'Invio automatico saltato. Completa l’invio in WhatsApp.',
@@ -83,6 +85,8 @@ def request_data(request):
 def message_template_list(request):
     association = association_for(request)
     if request.method == 'GET':
+        if request.query_params.get('whatsapp') == '1':
+            return Response({'whatsapp': composer_whatsapp.catalog(association)[0]})
         templates = association_templates(association).order_by('channel', 'locale', 'id')
         return Response({'data': [template_data(row) for row in templates], 'variables': VARIABLES})
     template = save_template(association, request.original_user, request_data(request))
@@ -112,9 +116,11 @@ def message_template_detail(request, template_id):
 @permission_classes([IsAuthenticated, IsAssociationUser])
 @parser_classes([JSONParser])
 def message_template_sample(request):
-    association_for(request)
+    association = association_for(request)
     template = validate_template(request_data(request))
-    return Response({'data': rendered_message(template, SAMPLE)})
+    key = template['whatsapp_template']
+    translation = composer_whatsapp.selected(association, key)[0] if key else None
+    return Response({'data': sample_template(template, translation)})
 
 
 def recipient_for(association, associate_id):
@@ -151,7 +157,8 @@ DELIVERY = {'email': deliver_email}
 
 
 def outgoing_data(attempt):
-    direct = attempt.channel in DELIVERY
+    translation = attempt.delivery_snapshot.get('whatsapp')
+    direct = attempt.channel in DELIVERY or bool(translation)
     result = {
         'id': str(attempt.pk), 'channel': attempt.channel, 'locale': attempt.locale,
         'template_id': str(attempt.template_id), 'recipient': attempt.recipient,
@@ -161,7 +168,16 @@ def outgoing_data(attempt):
     }
     if attempt.status == 'manual':
         result['whatsapp_url'] = f'https://wa.me/{attempt.recipient[1:]}?text={quote(attempt.body, safe="")}'
+    if translation:
+        result['whatsapp'] = translation
+        if attempt.status == 'queued':
+            result['status'] = WhatsAppDelivery.objects.filter(pk=attempt.pk).values_list('status', flat=True).first() or 'unknown'
+            result['warning'] = WARNINGS.get(result['status'], '')
     return result
+
+
+def template_version(template):
+    return template.updated_at.astimezone(datetime_timezone.utc).isoformat(timespec='microseconds')
 
 
 @extend_schema(methods=['GET'], responses=OpenApiTypes.OBJECT)
@@ -169,19 +185,25 @@ def outgoing_data(attempt):
 @api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated, IsAssociationUser])
 @parser_classes([JSONParser])
-@transaction.atomic
 def outgoing_message_recipient(request, associate_id):
     association = outgoing_association(request)
     recipient = recipient_for(association, identifier(associate_id))
     if recipient is None:
         raise NotFound()
+    if request.method == 'GET' and request.query_params.get('whatsapp') == '1':
+        return Response({'whatsapp': composer_whatsapp.catalog(association)[0]})
     templates = association_templates(association).filter(enabled=True)
     name = recipient_name(recipient)
     if request.method == 'GET':
-        return Response({'data': {
+        options = {
             'recipient_name': name,
             'templates': [template_data(row) for row in templates.order_by('channel', 'locale', 'id')],
-        }})
+        }
+        latest = composer_whatsapp.latest_delivery(association, request.original_user.pk, recipient.pk,
+                                                   address_for(recipient, 'whatsapp'))
+        if latest:
+            options['latest_whatsapp'] = latest
+        return Response({'data': options})
 
     data = request_data(request)
     channel = channel_code(data)
@@ -196,10 +218,18 @@ def outgoing_message_recipient(request, associate_id):
         invalid('recipient', 'Il destinatario non ha un recapito valido per questo canale.')
     variables = {**message_context(data), 'customer_name': name, 'association_name': association.denomination}
     rendered = rendered_message(template_data(template), variables)
+    snapshot = {'version': template_version(template)}
+    key = text(data, 'whatsapp_template', 600)
+    if key:
+        if channel != 'whatsapp' or template.whatsapp_template != key:
+            composer_whatsapp.invalid(composer_whatsapp.MISSING)
+        translation, snapshot['sender'] = composer_whatsapp.selected(association, key)
+        rendered['body'], snapshot['whatsapp'] = composer_whatsapp.render_translation(
+            translation, template.body, variables, rendered['body'])
     attempt = OutgoingMessage.objects.create(
         sport_association=association, actor_id=request.original_user.pk, recipient_id=recipient.pk,
         template_id=template.pk, channel=channel, locale=template.locale, recipient=address,
-        rendered_subject=rendered['subject'], rendered_body=rendered['body'], **rendered,
+        rendered_subject=rendered['subject'], rendered_body=rendered['body'], delivery_snapshot=snapshot, **rendered,
     )
     return Response({'data': outgoing_data(attempt)}, status=201)
 
@@ -211,13 +241,24 @@ def outgoing_message_recipient(request, associate_id):
 def outgoing_message_action(request, preview_id):
     association = outgoing_association(request)
     attempts = OutgoingMessage.objects.filter(sport_association=association, actor_id=request.original_user.pk)
+    preview_id = identifier(preview_id)
+    data = request_data(request)
+    action = data.get('action')
+    current, sender = None, ''
+    if action == 'send' and 'parameters' in data:
+        snapshot = attempts.filter(pk=preview_id, status='preview').values_list('delivery_snapshot', flat=True).first()
+        if snapshot and (translation := snapshot.get('whatsapp')):
+            try:
+                current, sender = composer_whatsapp.selected(association, f"{translation['name']}/{translation['language']}")
+            except ValidationError:
+                return Response({'detail': STALE_PREVIEW}, status=409)
     with transaction.atomic():
-        attempt = attempts.select_for_update().filter(pk=identifier(preview_id)).first()
+        attempt = attempts.select_for_update().filter(pk=preview_id).first()
         if attempt is None:
             raise NotFound()
 
-        data = request_data(request)
-        action = data.get('action')
+        snapshot = attempt.delivery_snapshot
+        translation = snapshot.get('whatsapp')
         delivery = DELIVERY.get(attempt.channel)
         if action not in ('send', 'discard', 'open_whatsapp'):
             invalid('action', 'Azione non valida.')
@@ -226,8 +267,15 @@ def outgoing_message_action(request, preview_id):
             edited = {field: value for field, value in edited.items() if field in data}
 
         now = timezone.now()
+        if action != 'discard':
+            # Serialize confirmations for the same recipient across distinct previews and runtimes.
+            recipient = Associate.objects.select_for_update().filter(
+                sport_association=association, pk=attempt.recipient_id, deleted=False).first()
+            if recipient is None or address_for(recipient, attempt.channel) != attempt.recipient:
+                return Response({'detail': 'Il recapito è cambiato. Crea una nuova anteprima.'}, status=409)
         if attempt.status != 'preview':
-            if attempt.action != action or any(getattr(attempt, field) != value for field, value in edited.items()):
+            if (attempt.action != action or any(getattr(attempt, field) != value for field, value in edited.items())
+                    or translation and action == 'send' and data.get('parameters') != translation['parameters']):
                 return Response({'detail': 'Questa anteprima è già stata utilizzata.'}, status=409)
             if attempt.status == 'sending' and attempt.updated_at <= now - SEND_CONFIRMATION_WINDOW:
                 # Keep the claim when the provider may already have accepted the message.
@@ -239,26 +287,38 @@ def outgoing_message_action(request, preview_id):
         if action == 'discard':
             attempt.status = 'discarded'
         else:
-            recipient = recipient_for(association, attempt.recipient_id)
-            if recipient is None or address_for(recipient, attempt.channel) != attempt.recipient:
-                return Response({'detail': 'Il recapito è cambiato. Crea una nuova anteprima.'}, status=409)
+            if attempt.channel == 'whatsapp' and composer_whatsapp.latest_delivery(
+                    association, attempt.actor_id, attempt.recipient_id, attempt.recipient, edited['body']):
+                return Response({'detail': composer_whatsapp.PENDING}, status=409)
+            template = MessageTemplate.objects.select_for_update().filter(
+                pk=attempt.template_id, sport_association=association, channel=attempt.channel,
+                enabled=True, archived=False).first()
+            if not template or snapshot.get('version') and template_version(template) != snapshot['version']:
+                return Response({'detail': STALE_PREVIEW}, status=409)
             if action == 'open_whatsapp':
-                if attempt.channel != 'whatsapp' or delivery:
+                if attempt.channel != 'whatsapp' or delivery or translation:
                     invalid('action', 'Apertura manuale di WhatsApp non disponibile.')
                 attempt.status = 'manual'
+            elif translation:
+                if (sender != snapshot['sender'] or current != {k: v for k, v in translation.items() if k != 'parameters'}
+                        or template.whatsapp_template != f"{translation['name']}/{translation['language']}"):
+                    return Response({'detail': STALE_PREVIEW}, status=409)
+                parameters = composer_whatsapp.checked_parameters(data, translation, edited['body'])
+                composer_whatsapp.enqueue(attempt, parameters)
+                attempt.status = 'queued'
             else:
                 attempt.status = 'sending' if delivery else 'skipped'
         for field, value in edited.items():
             setattr(attempt, field, value)
         attempt.action = action
         attempt.updated_at = now
-        attempt.save(update_fields=['action', 'status', 'updated_at', *edited])
+        attempt.save(update_fields=['action', 'status', 'updated_at', 'delivery_snapshot', *edited])
 
     if attempt.status == 'sending':
         try:
             accepted = delivery(attempt, association)
         except Exception:
-            logger.exception('Unable to submit outgoing message %s', attempt.pk)
+            logger.error('Unable to submit outgoing message %s', attempt.pk)
             accepted = False
         attempts.filter(pk=attempt.pk, status__in=('sending', 'unknown')).update(
             status='submitted' if accepted else 'failed', updated_at=timezone.now(),

@@ -470,7 +470,7 @@
                                         {#if canPerformAction('association.communication.settings.read')}
                                             <div
                                                 class="menu-item menu-item-submenu {$subPage == 'email' ||
-                                                $subPage == 'stats'
+                                                    $subPage == 'stats' || $subPage == 'templates'
                                                     ? 'menu-item-active'
                                                     : ''}"
                                                 aria-haspopup="true"
