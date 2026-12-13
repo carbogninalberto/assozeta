@@ -49,7 +49,8 @@ def assert_case(case, base_url, *, token, sessions):
     if case['response'] == '<stable-server-error-page>':
         check(raw == SERVER_ERROR_DOCUMENT, 'response.error-document')
         return status
-    check(set(received.get('Allow', '').replace(' ', '').split(',')) == ALLOWED, 'response.allow')
+    allowed = {'POST', 'OPTIONS'} if case['path'] == '/instance/admin/storage-switches' else ALLOWED
+    check(set(received.get('Allow', '').replace(' ', '').split(',')) == allowed, 'response.allow')
     check(received.get('Content-Language') == language(headers) and received.get('Set-Cookie') is None, 'response.headers')
     check(received.get('WWW-Authenticate') == ('Bearer realm="api"' if status == 401 else None), 'response.authentication')
     check(received.get('Cache-Control') == 'no-store', 'response.cache-control')

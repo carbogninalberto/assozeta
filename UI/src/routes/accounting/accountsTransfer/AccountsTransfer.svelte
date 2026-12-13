@@ -8,6 +8,7 @@
     import {replaceUID} from 'utils/ApiMiddleware.js';
     import {Plus} from 'phosphor-svelte';
     import {getDataFromForm, waitForElementAndExecute} from 'utils/Functions';
+    import {AMOUNT_INPUT_MESSAGE, isPositiveAmountInput, parseAmountInput} from 'utils/amountInput.js';
     import {apiFetch} from 'utils/ApiMiddleware';
     import DeleteButton from 'components/buttons/DeleteButton.svelte';
     import {canPerformAction} from 'utils/Permissions';
@@ -215,7 +216,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
         });
 
         try {
-            data.amount = parseFloat(data.amount.replace(',', '.'));
+            data.amount = parseAmountInput(data.amount);
 
             const url = __bakney.env.API.BALANCE_SHEET_ACCOUNTS_TRANSFER.ADD;
 
@@ -335,10 +336,9 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                         notEmpty: {
                             message: 'Seleziona un importo valido.',
                         },
-                        regexp: {
-                            regexp: '^[0-9]{1,9},[0-9]{2}$',
-                            flags: 'ig',
-                            message: "L'importo deve essere > 0.",
+                        callback: {
+                            message: AMOUNT_INPUT_MESSAGE,
+                            callback: input => input.value === '' || isPositiveAmountInput(input.value),
                         },
                     },
                 },

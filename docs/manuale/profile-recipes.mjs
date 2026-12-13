@@ -1,21 +1,21 @@
 // Implementation contracts only. User-facing prose is maintained in Bakney/manuale MDX.
 import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.mjs';
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "481bcbf57120ee1f7834eda0abd3338f845ce8fc8aba9b50b61b83af6307c7bb",
+  "UI/src/components/Sidebar.svelte": "3c24f0a6205fb5357968596fc99ada3c18063c85b4a0eaec6a470e7c4ebd2049",
   "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
-  "UI/src/routes/association/Members/MembersList.svelte": "2205d4071d49dc3c96bad02299dd157668037807f33811b395f811197841650a",
+  "UI/src/routes/association/Members/MembersList.svelte": "3e2e8fb0c9700f7196ee5a31f679c61165470a658f6ec22a153962597a2bda83",
   "UI/src/routes/association/Members/detail/DetailDrawer.svelte": "27863e56e04a266fa1184d72397972b66de35c1e9d097fc9bab29dfe0b493f18",
   "UI/src/routes/association/Members/detail/Detail.svelte": "f7b31cc364221cb6c1acff533dec9ea286a926bbc0fc6a70075e4b5593874bb6",
   "UI/src/routes/association/Members/detail/sections/Info.svelte": "720d401c86e498d7efdba75321ce399fe2788033cf453690b3c6bf6869d5cff7",
   "BE/application/views/subscriptions_views.py": "882a1bfcb33989a44c0105fc719779c103fa8d8d828c9772362615afff06ce8d",
   "BE/application/services/subscription_service.py": "dabb1369f276602e5f95694843c61c94e63b947133b908d3edcb7d77fec01d82",
-  "BE/application/serializers/subscriptions_serializers.py": "19b0a153b95d3d82599820ce3d41ecc4e9ab73e335a7924c389203b1a3ee4904",
-  "BE/application/models/subscriptions_models.py": "348705bf0908ccd489167eb26c4975dc51ddfd77d82d7699f7cc1dbf69c17c7c",
-  "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
-  "UI/src/routes/association/Members/detail/sections/Medical.svelte": "79d036985cf8fd39eccb9885255b1ccfb9baa4dfa5c657a0bc3d0efcee07e150",
-  "UI/src/routes/association/Members/detail/sections/modals/AddMedicalCertificate.svelte": "5f24574bfba22af294439d2844ff6ada728fbc9ed483dac5f0d22badf54ec7ae",
-  "UI/src/routes/association/Members/detail/sections/modals/medicalCertificateUpload.js": "8b78ae7aaf29c309c5eaf6d8f2ed00078a085beba54ef7316675a585f2a83f21"
+  "BE/application/serializers/subscriptions_serializers.py": "d9c65d2c205e9b39bbc242564c1f7fb090550c3c0da09fb3364e7a983903748f",
+  "BE/application/models/subscriptions_models.py": "64b1bd5c2f57d2b24cf2601bcc96b577ae00172466c0352e6e2ff08a1c5ca6ed",
+  "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
+  "UI/src/routes/association/Members/detail/sections/Medical.svelte": "348b6e02ea17cdf8dfab79f9088dfa2b07ca61993bb737c690cdea421655f4fc",
+  "UI/src/routes/association/Members/detail/sections/modals/AddMedicalCertificate.svelte": "ad2c15c11b74e10f5096658918dfb08cac1de92726dab5bfe353f58fe25bca72",
+  "UI/src/routes/association/Members/detail/sections/modals/medicalCertificateUpload.js": "6921beb40609689445b90f30ae49c4b3c50fbc35176038d180cbba7a05842a5e"
 };
 const contracts = [
   ["UI/src/components/Sidebar.svelte","<span class=\"menu-text\">Organizzazione</span>",50],

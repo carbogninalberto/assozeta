@@ -287,4 +287,4 @@ class AssociateSubscriptionSerializer(ReadOnlyPrimaryKeyMixin, serializers.Model
 
     class Meta:
         model = Subscription
-        exclude = ('signature_storage_key',)
+        exclude = ('signature_storage_key', 'preregistered_at')

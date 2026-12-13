@@ -68,8 +68,9 @@ type PaymentExportStore interface {
 	// Payments are the filtered payments ordered by -payment_date.
 	Payments(ctx context.Context, filter PaymentReadsFilter) ([]PaymentExportRow, error)
 	// Courses resolves each payment's first course subscription (any state),
-	// else first installment (any state, group-aware) course title.
-	Courses(ctx context.Context, ids []string, group, scope *string) (map[string]PaymentExportCourse, error)
+	// else first installment (any state, group-aware) course title, for the
+	// payments Payments(filter) returns.
+	Courses(ctx context.Context, filter PaymentReadsFilter) (map[string]PaymentExportCourse, error)
 	// Transfers are the association's account transfers dated within [from, to].
 	Transfers(ctx context.Context, association string, from, to time.Time) ([]PaymentExportTransfer, error)
 	// Balances is get_current_balance_from(1970-01-01, to) of each account (numeric text).

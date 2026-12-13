@@ -1,5 +1,4 @@
 <script>
-    import {onMount} from 'svelte';
     import {querystring} from 'svelte-spa-router';
     import {refreshToken, sessionToken, expires, role, currentPage, userData, subPage} from 'store/stores.js';
     import {Envelope, Checks, FileText} from 'phosphor-svelte';
@@ -12,24 +11,9 @@
     userData.useLocalStorage();
     subPage.useLocalStorage();
 
-    let pages = ['email', 'stats', 'templates'];
-
-    function checkParams() {
-        let splittedQuery = $querystring.split('&');
-        let queryKey = splittedQuery[0].split('=')[0];
-        let page = splittedQuery[0].split('=')[1];
-
-        if (pages.includes(page) && queryKey == 'page') subPage.set(page);
-        else subPage.set('email');
-    }
-
-    onMount(async () => {
-        checkParams();
-    });
-
-    const changeSubPage = function (page) {
-        subPage.set(page);
-    };
+    const pages = ['email', 'stats', 'templates'];
+    $: page = new URLSearchParams($querystring).get('page');
+    $: subPage.set(pages.includes(page) ? page : 'email');
 </script>
 
 <!--begin::Aside-->
@@ -46,7 +30,6 @@
                 <div class="navi-item mb-2">
                     <a
                         href="/#/communication/configuration?page=templates"
-                        on:click={() => changeSubPage('templates')}
                         class="navi-link py-4 {$subPage == 'templates' ? 'active' : ''}">
                         <span class="menu-icon m-0 mr-md-3">
                             <FileText size="24" weight="duotone" />
@@ -57,7 +40,6 @@
                 <div class="navi-item mb-2">
                     <a
                         href="/#/communication/configuration"
-                        on:click={() => changeSubPage('email')}
                         class="navi-link py-4 {$subPage == 'email' ? 'active' : ''}">
                         <span class="menu-icon m-0 mr-md-3">
                             <Envelope size="24" weight="duotone" />
@@ -67,13 +49,12 @@
                 </div>
                 <div class="navi-item mb-2">
                     <a
-                        href="/#/communication/configuration"
-                        on:click={() => changeSubPage('stats')}
+                        href="/#/communication/configuration?page=stats"
                         class="navi-link py-4 {$subPage == 'stats' ? 'active' : ''}">
                         <span class="menu-icon m-0 mr-md-3">
                             <Checks size="24" weight="duotone" />
                         </span>
-                        <span class="navi-text font-size-lg">Statistiche Email</span>
+                        <span class="navi-text font-size-lg">Statistiche email</span>
                     </a>
                 </div>
             </div>

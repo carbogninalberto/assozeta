@@ -1310,6 +1310,276 @@
     "idempotency_key": "b1000000-0000-4000-8000-000000000001",
     "password": "Fixture-runtime-placeholder-1"
    }
+  },
+  {
+   "name": "instance-runtime-storage-anonymous",
+   "actor": "anonymous",
+   "method": "POST",
+   "path": "/instance/admin/storage-switches",
+   "headers": {},
+   "status": 401,
+   "response": {
+    "detail": "Authentication credentials were not provided."
+   },
+   "runner": {
+    "state": "up",
+    "expect": []
+   },
+   "cache": {},
+   "cache_after": {},
+   "password": null,
+   "rehash": false,
+   "audit": null,
+   "send": null,
+   "no_store": true,
+   "body": {
+    "target": "garage",
+    "password": "Fixture-runtime-placeholder-1",
+    "request_id": "b1000000-0000-4000-8000-000000000001"
+   }
+  },
+  {
+   "name": "instance-runtime-storage-collaborator",
+   "actor": "full_collaborator",
+   "method": "POST",
+   "path": "/instance/admin/storage-switches",
+   "headers": {},
+   "status": 403,
+   "response": {
+    "detail": "Only the instance owner or an administrator can administer this installation."
+   },
+   "runner": {
+    "state": "up",
+    "expect": []
+   },
+   "cache": {},
+   "cache_after": {},
+   "password": null,
+   "rehash": false,
+   "audit": null,
+   "send": null,
+   "no_store": true,
+   "body": {
+    "target": "garage",
+    "password": "Fixture-runtime-placeholder-1",
+    "request_id": "b1000000-0000-4000-8000-000000000001"
+   }
+  },
+  {
+   "name": "instance-runtime-storage-method",
+   "actor": "owner",
+   "method": "GET",
+   "path": "/instance/admin/storage-switches",
+   "headers": {},
+   "status": 405,
+   "response": {
+    "detail": "Method \"GET\" not allowed."
+   },
+   "runner": {
+    "state": "up",
+    "expect": []
+   },
+   "cache": {},
+   "cache_after": {},
+   "password": null,
+   "rehash": false,
+   "audit": null,
+   "send": null,
+   "no_store": true
+  },
+  {
+   "name": "instance-runtime-storage-target",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/instance/admin/storage-switches",
+   "headers": {},
+   "status": 400,
+   "response": {
+    "error": "Richiesta non valida."
+   },
+   "runner": {
+    "state": "up",
+    "expect": []
+   },
+   "cache": {},
+   "cache_after": {},
+   "password": null,
+   "rehash": false,
+   "audit": null,
+   "send": null,
+   "no_store": true,
+   "body": {
+    "target": "external",
+    "password": "Fixture-runtime-placeholder-1",
+    "request_id": "b1000000-0000-4000-8000-000000000001"
+   }
+  },
+  {
+   "name": "instance-runtime-storage-owner-password",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/instance/admin/storage-switches",
+   "headers": {},
+   "status": 400,
+   "response": {
+    "error": "Password non corretta."
+   },
+   "runner": {
+    "state": "up",
+    "expect": []
+   },
+   "cache": {},
+   "cache_after": {
+    "attempts": {
+     "a1000000-0000-4000-8000-000000700001": {
+      "value": 1,
+      "ttl": "fresh"
+     }
+    }
+   },
+   "password": null,
+   "rehash": false,
+   "audit": null,
+   "send": null,
+   "no_store": true,
+   "body": {
+    "target": "garage",
+    "password": "Fixture-runtime-placeholder-1x",
+    "request_id": "b1000000-0000-4000-8000-000000000001"
+   }
+  },
+  {
+   "name": "instance-runtime-storage-accepted",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/instance/admin/storage-switches",
+   "headers": {},
+   "status": 202,
+   "response": {
+    "operation": {
+     "id": "b1000000-0000-4000-8000-0000000000a1",
+     "kind": "storage_switch",
+     "target": "garage",
+     "status": "queued"
+    }
+   },
+   "runner": {
+    "state": "up",
+    "status": 202,
+    "body": "{\"operation\": {\"id\": \"b1000000-0000-4000-8000-0000000000a1\", \"kind\": \"storage_switch\", \"target\": \"garage\", \"status\": \"queued\"}}",
+    "early": false,
+    "expect": [
+     {
+      "method": "POST",
+      "path": "/storage-switches",
+      "headers": {
+       "host": "localhost",
+       "accept-encoding": "identity",
+       "authorization": "Bearer runner-token-placeholder",
+       "content-type": "application/json",
+       "content-length": "$length"
+      },
+      "body": {
+       "json": {
+        "request_id": "b1000000-0000-4000-8000-000000000001",
+        "actor_id": "a1000000-0000-4000-8000-000000700001",
+        "target": "garage"
+       }
+      }
+     }
+    ]
+   },
+   "cache": {},
+   "cache_after": {},
+   "password": null,
+   "rehash": false,
+   "audit": null,
+   "send": null,
+   "no_store": true,
+   "body": {
+    "target": "garage",
+    "password": "Fixture-runtime-placeholder-1",
+    "request_id": "b1000000-0000-4000-8000-000000000001"
+   }
+  },
+  {
+   "name": "instance-runtime-storage-busy",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/instance/admin/storage-switches",
+   "headers": {},
+   "status": 409,
+   "response": {
+    "error": "Operazione in corso."
+   },
+   "runner": {
+    "state": "up",
+    "status": 409,
+    "body": "{\"error\": \"Operazione in corso.\"}",
+    "early": false,
+    "expect": [
+     {
+      "method": "POST",
+      "path": "/storage-switches",
+      "headers": {
+       "host": "localhost",
+       "accept-encoding": "identity",
+       "authorization": "Bearer runner-token-placeholder",
+       "content-type": "application/json",
+       "content-length": "$length"
+      },
+      "body": {
+       "json": {
+        "request_id": "b1000000-0000-4000-8000-000000000001",
+        "actor_id": "a1000000-0000-4000-8000-000000700001",
+        "target": "garage"
+       }
+      }
+     }
+    ]
+   },
+   "cache": {},
+   "cache_after": {},
+   "password": null,
+   "rehash": false,
+   "audit": null,
+   "send": null,
+   "no_store": true,
+   "body": {
+    "target": "garage",
+    "password": "Fixture-runtime-placeholder-1",
+    "request_id": "b1000000-0000-4000-8000-000000000001"
+   }
+  },
+  {
+   "name": "instance-runtime-storage-unreachable",
+   "actor": "owner",
+   "method": "POST",
+   "path": "/instance/admin/storage-switches",
+   "headers": {},
+   "status": 503,
+   "response": {
+    "error": "Il servizio di aggiornamento non è raggiungibile. Verifica l’esito della configurazione automatica."
+   },
+   "runner": {
+    "state": "no-socket",
+    "status": 200,
+    "body": "",
+    "early": false,
+    "expect": []
+   },
+   "cache": {},
+   "cache_after": {},
+   "password": null,
+   "rehash": false,
+   "audit": null,
+   "send": null,
+   "no_store": true,
+   "body": {
+    "target": "garage",
+    "password": "Fixture-runtime-placeholder-1",
+    "request_id": "b1000000-0000-4000-8000-000000000001"
+   }
   }
  ]
 }

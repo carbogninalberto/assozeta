@@ -60,7 +60,9 @@ Authorization header).
 subscription_calendar (GET): is_valid_uuid; the athlete's or the
 association's group-aware subscription (none: no events); the registries of
 its live course subscriptions' courses; each event as ``{title: "<title>
-(<course title>)", start, end, allDay}`` (a missing key is a 500).
+(<course title>)", start, end, allDay, extendedProps}`` (a missing key is a
+500), extendedProps being the course title, the lesson description, the
+instructors' labels and the course locations ({title, address} by title).
 
 Expected bodies come from a model of those semantics over the authored rows.
 Day counts, ages and medical labels are tokens the contract resolves on the
@@ -219,7 +221,7 @@ S = {label: row['id'] for label, row in SUBSCRIPTIONS.items()}
 
 COURSES = {
     'swim': {'id': uid('c0a5ec0a'), 'title': 'Corso nuoto', 'created': '2024-01-10T09:00:00Z', 'multi': False, 'fee': '50.00',
-             'deleted': False, 'events': None},
+             'deleted': False, 'events': None, 'locations': ['pool']},
     'gym': {'id': uid('c0a5ec0a'), 'title': 'Corso palestra', 'created': '2024-02-10T09:00:00.500000Z', 'multi': True, 'fee': '80.00',
             'deleted': True, 'events': [{'title': 'Lunedi'}]},
     'broken': {'id': uid('c0a5ec0a'), 'title': None, 'created': '2024-03-10T09:00:00Z', 'multi': False, 'fee': '10.00', 'deleted': False,
@@ -227,6 +229,9 @@ COURSES = {
     'other': {'id': uid('c0a5ec0a'), 'title': 'Corso altro', 'created': '2024-04-10T09:00:00Z', 'multi': False, 'fee': '10.00',
               'deleted': False, 'events': None},
 }
+# The swim course's venue: the athlete calendar lists it with each lesson.
+LOCATIONS = {'pool': {'id': '10c4710c-ffff-4fff-8fff-ffffffffffbb', 'title': 'Piscina comunale', 'address': 'Via del Porto 3',
+                      'association': OWN}}
 COURSE_SUBS = {
     'swim': {'id': uid('c5c5c5c5'), 'course': 'swim', 'subscription': 'cur_mario', 'paid': True, 'multi': False,
              'created': '2025-09-03T08:00:00Z', 'deleted': False},
@@ -253,7 +258,7 @@ INSTALLMENTS = {
 REGISTRIES = {
     'swim': {'id': uid('7e617e61'), 'course': 'swim', 'events': [
         {'event_id': uid('e0e0e0e0'), 'title': 'Lezione', 'start': '2025-10-01T18:00:00', 'end': '2025-10-01T19:00:00', 'allDay': False,
-         'extendedProps': {'description': 'Vasca grande'}},
+         'extendedProps': {'description': 'Vasca grande', 'instructor': [{'value': 'x', 'label': ' Ida Istruttrice '}, {'label': ' '}, 7]}},
         {'event_id': uid('e0e0e0e0'), 'title': 'Recupero', 'start': '2025-10-08', 'end': None, 'allDay': True}]},
     'gym': {'id': uid('7e617e61'), 'course': 'gym', 'events': None},
     'gym_more': {'id': uid('7e617e61'), 'course': 'gym', 'events': [{'title': 7, 'start': '2025-11-01T10:00:00Z', 'end': 3, 'allDay': 'si'}]},
@@ -756,7 +761,8 @@ def course_detail(label):
             'one_fee': '0.00', 'google_calendar_id': None, 'google_background_color': '#3a87ad', 'multiple_quotes': None,
             'start_date': None, 'end_date': None, 'pinned': False, 'billed_duration_is_sport_season': False, 'billed_frequency': 1,
             'billed_from_subscription_date': False, 'billed_from_day_of_month': 1, 'auto_renewal': False, 'deleted': row['deleted'],
-            'sport_association': row.get('association', OWN), 'group': None, 'tags': [], 'locations': []}
+            'sport_association': row.get('association', OWN), 'group': None, 'tags': [],
+            'locations': [LOCATIONS[location]['id'] for location in row.get('locations', [])]}
 
 
 def simplify_associate(label):
@@ -870,6 +876,19 @@ def info_body(sublabel, group=None, scope=None):
 
 
 # --- subscription_calendar -----------------------------------------------------------------------------------------------
+def lesson_details(event, course_title, locations):
+    extended = event.get('extendedProps')
+    extended = extended if isinstance(extended, dict) else {}
+    description = extended.get('description')
+    instructor = extended.get('instructor')
+    instructor = [instructor] if isinstance(instructor, dict) else instructor
+    labels = [item.get('label') for item in (instructor if isinstance(instructor, list) else []) if isinstance(item, dict)]
+    return {'course': course_title,
+            'description': description if isinstance(description, str) and description.strip() else None,
+            'instructors': [label.strip() for label in labels if isinstance(label, str) and label.strip()],
+            'locations': locations}
+
+
 def calendar(sublabel, scope=None):
     events = []
     if sublabel is not None:
@@ -878,9 +897,12 @@ def calendar(sublabel, scope=None):
         for registry in REGISTRIES.values():
             if registry['course'] in courses and registry['events']:
                 title = COURSES[registry['course']]['title']
+                locations = sorted(({'title': LOCATIONS[location]['title'], 'address': LOCATIONS[location]['address']}
+                                    for location in COURSES[registry['course']].get('locations', [])),
+                                   key=lambda location: (location['title'] is None, location['title'] or ''))
                 for event in registry['events']:
                     events.append({'title': f"{event['title']} ({title})", 'start': event['start'], 'end': event['end'],
-                                   'allDay': event['allDay']})
+                                   'allDay': event['allDay'], 'extendedProps': lesson_details(event, title, locations)})
     return {'data': {'events': events}}
 
 
@@ -1591,7 +1613,7 @@ assert len({c['name'] for c in cases}) == len(cases)
 SOURCE = {'matrix_version': 1, 'scope': 'subscription list, list/all, list/archived, info and calendar reads', 'ids': IDS,
           'extra_users': EXTRA_USERS, 'users': USERS, 'documents': DOCUMENTS, 'medicals': MEDICALS, 'tags': TAGS, 'associates': ASSOCIATES, 'tutors': TUTORS,
           'payments': PAYMENTS, 'subscriptions': SUBSCRIPTIONS, 'courses': COURSES, 'course_subscriptions': COURSE_SUBS,
-          'installments': INSTALLMENTS, 'registries': REGISTRIES, 'files': FILES, 'card': CARD, 'carnets': CARNETS,
+          'installments': INSTALLMENTS, 'registries': REGISTRIES, 'locations': LOCATIONS, 'files': FILES, 'card': CARD, 'carnets': CARNETS,
           'sessions': SESSIONS, 'membership_instructor': MEMBERSHIP_INSTRUCTOR, 'membership_invoice': MEMBERSHIP_INVOICE, 'membership_payments': MEMBERSHIPS,
           'cases': cases}
 OUTPUT.write_text(json.dumps(SOURCE, ensure_ascii=False, indent=1) + '\n')

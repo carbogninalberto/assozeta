@@ -139,6 +139,7 @@
     export let showFooter = true;
     export let showActionButton = true;
     export let actionButton = 'Conferma';
+    export let actionDisabled = false;
     export let scrollable = false;
     export let dataHeight = 'auto';
     export let modalSize = 'lg';
@@ -268,6 +269,7 @@
                             {#if showActionButton}
                                 <button
                                     class="btn btn-primary font-weight-boldest font-weight-boldest"
+                                    disabled={actionDisabled}
                                     on:click={() => {
                                         close('confirm');
                                     }}>

@@ -3,12 +3,12 @@ import {editorialDescriptors, referenceDescriptors} from './evidence-contracts.m
 // Reviewed: request identity resolution is unchanged; the list of accounts an owner
 // can impersonate is limited to the members and subscribers of the own association.
 const reviewed = {
-  "UI/src/components/Sidebar.svelte": "481bcbf57120ee1f7834eda0abd3338f845ce8fc8aba9b50b61b83af6307c7bb",
+  "UI/src/components/Sidebar.svelte": "3c24f0a6205fb5357968596fc99ada3c18063c85b4a0eaec6a470e7c4ebd2049",
   "UI/src/routes.js": "86f19b908aa1cd2081c1e90114146f04537b5275e222c5176a07f14ee2ea6955",
   "UI/src/utils/Permissions.js": "bf5966b4e5f67d53a7e59e84433e144bfeb5cbbea8a1842f13c10376f8405644",
   "UI/src/routes/accounting/accounts/Accounts.svelte": "c8cd2533480465f1abd729ac3b822dfd2d1b967a48140d1081d6bc6664bf3d56",
   "UI/src/routes/accounting/accounts/modals/EditModal.svelte": "a1b92bebde85ff40520c7f563d7cbec3c6786f47426c12f8a77566cd85a9a413",
-  "UI/src/routes/accounting/accountsTransfer/AccountsTransfer.svelte": "c131123c3c83a55409d9cd70acc8519d8a4b66cafaf4d708084372d5ca594e38",
+  "UI/src/routes/accounting/accountsTransfer/AccountsTransfer.svelte": "f8e7663b7caa75fffe24267a169c142620722c174a2da72eae537a9a66cd7fda",
   "UI/src/routes/accounting/balanceSheet/BalanceSheetEditor.svelte": "2af140853dabbcc5b989229cead80dc0e9bb5f16c94a0450ed4bb6dab563740d",
   "UI/src/routes/accounting/balanceSheet/balanceInputs/EditableSection.svelte": "b7d892a8b298248a9f028c3e3c9988a42848bf3b0b5153aa08690111b71eef25",
   "UI/src/routes/accounting/balanceSheet/balanceInputs/NumericInput.svelte": "a50bcd1a4fab2f6da29ca726604bc69228c3b12dcc45cafae45a1d9a4d20ae73",
@@ -18,13 +18,13 @@ const reviewed = {
   "BE/application/models/balance_sheet_models.py": "08aef0835594ebea11087743e7e327289c2682a0944bc492eb9b2739c72b2aca",
   "BE/application/utils/balance_sheet_utils.py": "16edc940ec32f5a0ec086edd1a8b1852af19994a4f8499441297b2b7e79cd317",
   "BE/application/utils/api_utils.py": "dbbdaa92161a01903c58b40be6135466df85f4780128b23175da236ae69c4c43",
-  "BE/application/permissions_registry.py": "d6f30e78c76ea081c5c16331ae0f53b6e9051a04dc8faee2e263c81366e28a9b",
-  "BE/application/impersonation.py": "760fd6e63c6baebee14744cbdfe571ac4aa4e0fb1a5e0ac9b6147dfcf299cced",
+  "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
+  "BE/application/impersonation.py": "bf66248727e541208b34917bf7749a9ca4e5471916ff26cd0164f8ca44beb6eb",
   "BE/application/models/payment_models.py": "30d4c9c5bf5b21d78a0fdda78edb45edc9266e9c0fc42e2ff83a3c9e3fcf0a4b",
   "UI/src/routes/accounting/payment/category/Categories.svelte": "e358b8768d55f757cada0af4dabd2443e2168248057f5442f428a6bed58ad768",
   "UI/src/routes/accounting/payment/category/modals/EditModal.svelte": "270b2663c133c813a352959e9b4177ae4f6361ce879537242a7d9af06bed51a8",
   "UI/src/routes/accounting/payment/modals/partials/meta-payment-categories.svelte": "c9cbf44016e471516692481924ab7e7adf13eb7f9289b67079bc2e395580233d",
-  "BE/application/views/payment_views.py": "7d63fd98c253499dbb7d2be9026f1fd2921f89518e7aa854713e29642d88afae",
+  "BE/application/views/payment_views.py": "bf8d28bfdd997efd54c7db8f65e6125ce1ff389f3d712c0e509fa659b1cff4fe",
   "BE/application/serializers/payment_serializers.py": "7381f90ea6fdec4ac99e8198deb8fe107cd0ad54fbce3625932a13035f2d179b",
   "BE/application/audit_context.py": "8609c865f5b2d5c4f818cd6b4fe6620ec9504fae2d5a2368fccb5745cbce25ff",
   "BE/application/signals.py": "a14dd1d21a83573a8d2da26ca6da76c2c090d6bc419b51d593a7ead1012d2ff1",
@@ -34,9 +34,9 @@ const reviewed = {
   "UI/src/routes/accounting/customersInvoice/CustomersInvoiceList.svelte": "5d9c9df2b2e8c6d57cbfb7736ca4da707b8b0ced3954317e456e2c52ddf5aade",
   "UI/src/routes/accounting/customersInvoice/modals/EditModal.svelte": "5e48ca6c7eb14e3ff12ae54b4f60ac2c2100f44433da4e195e1768419ec03979",
   "UI/src/components/invoice/InvoiceForm.svelte": "2038f91a400229decbec387a661cdc95336afea0c2c2c565253826db67955b30",
-  "UI/src/routes/accounting/suppliersInvoice/SuppliersInvoiceList.svelte": "b85112088f5876bc4521bb6957ff249ff207c0688be84a7d000d9206e76bba08",
+  "UI/src/routes/accounting/suppliersInvoice/SuppliersInvoiceList.svelte": "9cfa30723b578d9a0522e819dac3860f0c36c2d2d5f0dc1b3af782c839f7337a",
   "UI/src/routes/accounting/suppliersInvoice/modals/EditModal.svelte": "64fa21b0f5a66b2fb7ddbf8fdb5487988a41603cddd66e8e4aa98ef5e7dfe4df",
-  "BE/application/views/invoice_views.py": "efaa933dd75f26a644a617ea7a604493936b737cd5ad458bd0239cfb98ce439e",
+  "BE/application/views/invoice_views.py": "fc2bb18595a9bd42f342f012fb3a67a98b3ed14ecd0fdcebd841c3d9f19e0478",
   "BE/application/serializers/invoice_serializers.py": "ad677c34483dfa07b2bbe9b8f17c3283600b0ab58620f0d784dde4051da52aed",
   "BE/application/models/invoices_models.py": "5848c1bcdbafdd6d644f5dd70e82979095d1bdbe85c989075784e54418fc1af6"
 };

@@ -22,10 +22,12 @@
     import {blockPage, unblockPage} from 'store/loadingStore.js';
     import DocumentButton from 'components/buttons/DocumentButton.svelte';
     import CertificateButton from 'components/buttons/CertificateButton.svelte';
+    import {certificateDaysLeft, certificateStatus} from 'utils/medicalCertificateStatus.js';
     import SignatureModal from 'routes/association/Members/modals/SignatureModal.svelte';
     import {toast} from 'svelte-sonner';
     import RenewalModal from 'routes/association/Members/modals/RenewalModal.svelte';
     import {userData} from 'store/stores';
+    import {saveDocument} from 'utils/download.js';
 
     userData.useLocalStorage();
 
@@ -87,23 +89,14 @@
         3: 'light-danger',
     };
 
+    function medicalCertificateKey(row) {
+        if (row.medical == null) return 'not_present';
+        const status = certificateStatus(row.medical_expiration_date);
+        return status === 'missing' ? 'not_present' : status;
+    }
+
     function getExpirationDaysColor(row) {
-        const currentDate = new Date();
-        const expirationDate = new Date(row.medical_expiration_date);
-        let daysLeft = Math.max(Math.floor((expirationDate - currentDate) / (1000 * 60 * 60 * 24)), 0);
-
-        let medicalCertificateKey = 'not_present';
-
-        if (row.medical != null) {
-            if (daysLeft <= 0) {
-                medicalCertificateKey = 'expired';
-            } else if (daysLeft <= 30) {
-                medicalCertificateKey = 'expiring';
-            } else {
-                medicalCertificateKey = 'valid';
-            }
-        }
-        return statusMedicalCertificateColorDictionary[medicalCertificateKey];
+        return statusMedicalCertificateColorDictionary[medicalCertificateKey(row)];
     }
 
     async function payInOneFee(course_course_id, subscription_id, fee) {
@@ -160,23 +153,27 @@
         });
     }
 
-    function getExpirationDays(row) {
-        const currentDate = new Date();
-        const expirationDate = new Date(row.medical_expiration_date);
-        let daysLeft = Math.max(Math.floor((expirationDate - currentDate) / (1000 * 60 * 60 * 24)), 0);
-
-        let medicalCertificateKey = 'not_present';
-
-        if (row.medical != null) {
-            if (daysLeft <= 0) {
-                medicalCertificateKey = 'expired';
-            } else if (daysLeft <= 30) {
-                medicalCertificateKey = 'expiring';
-            } else {
-                medicalCertificateKey = 'valid';
-            }
+    let saving = false;
+    async function saveStoredDocument(documentId, name, label) {
+        if (!documentId || saving) return;
+        saving = true;
+        try {
+            const filename = await saveDocument(`${__bakney.env.API.DOCUMENT.RETRIEVE}/${documentId}`, {name});
+            if (filename) toast.success(`${label} scaricato: ${filename}`);
+        } catch {
+            toast.error(`${label} non disponibile, riprova più tardi.`);
+        } finally {
+            saving = false;
         }
-        return statusMedicalCertificateDictionary[medicalCertificateKey].replace('[DAYS]', daysLeft);
+    }
+
+    function getExpirationDays(row) {
+        const key = medicalCertificateKey(row);
+        const days = certificateDaysLeft(row.medical_expiration_date);
+        const until = row.medical_expiration_date
+            ? ` (scadenza ${String(row.medical_expiration_date).slice(0, 10).split('-').reverse().join('/')})`
+            : '';
+        return statusMedicalCertificateDictionary[key].replace('[DAYS]', days) + (key === 'not_present' ? '' : until);
     }
 </script>
 
@@ -289,13 +286,21 @@
                                         props: {
                                             id: subscription.subscription_id,
                                             show: true,
+                                            documentId: subscription.document_pdf,
+                                            signerName: [subscription.associate?.first_name, subscription.associate?.last_name]
+                                                .filter(Boolean)
+                                                .join(' '),
+                                            associationName: subscription.sport_association?.denomination || '',
                                         },
                                     });
-                                    sign.$on('close', async () => {
-                                        toast.success('Firma aggiunta con successo.');
-                                        setTimeout(async () => {
-                                            await getSubscriptionList();
-                                        }, 500);
+                                    sign.$on('cancel', () => setTimeout(() => sign.$destroy(), 300));
+                                    sign.$on('close', async event => {
+                                        setTimeout(() => sign.$destroy(), 300);
+                                        if (event.detail?.signed) {
+                                            setTimeout(async () => {
+                                                await getSubscriptionList();
+                                            }, 500);
+                                        }
                                     });
                                 }}>
                                 <Signature size="15" weight="duotone" class="mr-1" />
@@ -342,16 +347,14 @@
                             <!-- svelte-ignore missing-declaration -->
                             <DocumentButton
                                 on:open={() =>
-                                    downloadPdf(`${__bakney.env.API.DOCUMENT.RETRIEVE}/${subscription.document_pdf}`)}
+                                    saveStoredDocument(subscription.document_pdf, 'modulo-iscrizione', "Modulo d'iscrizione")}
                                 popover_text="Scarica Modulo d'Iscrizione" />
 
                             {#if subscription.medical}
                                 <!-- svelte-ignore missing-declaration -->
                                 <CertificateButton
                                     on:open={() =>
-                                        downloadPdf(
-                                            `${__bakney.env.API.DOCUMENT.RETRIEVE}/${subscription.medical_document}`
-                                        )}
+                                        saveStoredDocument(subscription.medical_document, 'certificato-medico', 'Certificato medico')}
                                     popover_text="Scarica Certificato Medico" />
                             {/if}
                         </div>

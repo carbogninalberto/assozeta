@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {uploadCertificate, validateCertificateFile, MAX_CERTIFICATE_BYTES, expirationFromResponse} from './medicalCertificateUpload.js';
+import {readFileSync} from 'node:fs';
+import {uploadCertificate, validateCertificateFile, MAX_CERTIFICATE_BYTES, expirationFromResponse, checkExpiration} from './medicalCertificateUpload.js';
 
 const file = () => new File(['%PDF-1.4\nDEMO'], 'documento-demo.pdf', {type: 'application/pdf'});
 test('upload sends the actual selected file as medical_certificate multipart data', async () => {
@@ -73,4 +74,23 @@ test('backend failure text remains visible to the caller', async () => {
     await assert.rejects(uploadCertificate({file: file(), url: '/upload',
         api: async () => ({status: 500, error: true, response: {error: 'Storage unavailable'}})}),
     {message: 'Storage unavailable'});
+});
+
+test('the expiration date is required and a past date is allowed with a warning', () => {
+    const today = new Date(2026, 10, 29, 18, 0);
+    for (const value of ['', null, undefined, '31/02/2027', 'not a date'])
+        assert.equal(checkExpiration(value, today).valid, false);
+    assert.deepEqual(checkExpiration('29/11/2026', today), {valid: true, error: '', warning: ''});
+    assert.deepEqual(checkExpiration('15/09/2027', today), {valid: true, error: '', warning: ''});
+    const past = checkExpiration('28/11/2026', today);
+    assert.equal(past.valid, true);
+    assert.match(past.warning, /scaduto/);
+});
+
+const modal = readFileSync(new URL('./AddMedicalCertificate.svelte', import.meta.url), 'utf8');
+
+test('a new certificate starts without an expiration date and accepts past dates', () => {
+    assert.doesNotMatch(modal, /expirationFromResponse\(data\.medical_expiration_date\) \|\| moment\(\)/);
+    assert.doesNotMatch(modal, /min: moment\(\)/);
+    assert.match(modal, /checkExpiration\(certificate_expiring_date\)/);
 });

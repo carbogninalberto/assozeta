@@ -687,6 +687,27 @@ def subscription_attendance(request, uid):
     return Response({'data': data}, status=status.HTTP_200_OK)
 
 
+def _lesson_details(event, course_title, locations):
+    """What an athlete reads about one lesson: the course, the lesson notes, the instructors' names and the course venues."""
+    extended = event.get('extendedProps')
+    extended = extended if isinstance(extended, dict) else {}
+    description = extended.get('description')
+    instructor = extended.get('instructor')
+    if isinstance(instructor, dict):
+        instructor = [instructor]
+    instructors = []
+    for item in instructor if isinstance(instructor, list) else []:
+        label = item.get('label') if isinstance(item, dict) else None
+        if isinstance(label, str) and label.strip():
+            instructors.append(label.strip())
+    return {
+        'course': course_title,
+        'description': description if isinstance(description, str) and description.strip() else None,
+        'instructors': instructors,
+        'locations': locations,
+    }
+
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated, IsAssociationUser | IsAthleteUser])
 def subscription_calendar(request, uid):
@@ -713,12 +734,18 @@ def subscription_calendar(request, uid):
     events = []
     for registry in registries:
         if registry.events:
+            locations = None
             for event in registry.events:
+                title, start, end, all_day = event['title'], event['start'], event['end'], event['allDay']
+                if locations is None:
+                    locations = [{'title': location.title, 'address': location.address}
+                                 for location in registry.course.locations.order_by('title', 'course_location_id')]
                 events.append({
-                    "title": f"{event['title']} ({registry.course.title})",
-                    "start": event['start'],
-                    "end": event['end'],
-                    "allDay": event['allDay'],
+                    "title": f"{title} ({registry.course.title})",
+                    "start": start,
+                    "end": end,
+                    "allDay": all_day,
+                    "extendedProps": _lesson_details(event, registry.course.title, locations),
                 })
 
     data = {

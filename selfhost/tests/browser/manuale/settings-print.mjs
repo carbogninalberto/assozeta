@@ -356,14 +356,16 @@ await scenario({id, actions: async ({page, api, context, open, actor, input, cap
                 } catch { failures.push(route + ': cleanup unavailable'); }
             };
             await clean('profile/update', {method: 'PATCH', data: originalPayload}, [200]);
-            for (const receiptId of ownedInvoiceIds)
-                await clean(`invoice/${receiptId}/delete`, {method: 'POST', data: {}}, [200, 404]);
-            for (const paymentId of ownedPaymentIds)
-                await clean(`payment/${paymentId}/delete`, {method: 'DELETE'}, [200, 404]);
+            // The invoice establishes which association owns a worker-generated PDF.
+            // Remove the PDF while that link still exists.
             for (const documentId of ownedDocumentIds) {
                 await clean(`document/${documentId}/delete`, {method: 'DELETE'}, [200, 404]);
                 await clean(`document/retrieve/${documentId}?download=true`, {}, [404]);
             }
+            for (const receiptId of ownedInvoiceIds)
+                await clean(`invoice/${receiptId}/delete`, {method: 'POST', data: {}}, [200, 404]);
+            for (const paymentId of ownedPaymentIds)
+                await clean(`payment/${paymentId}/delete`, {method: 'DELETE'}, [200, 404]);
             try { await page.unroute(rendererPattern, authenticateRenderer);
                 await page.unroute(subscriptionRendererPattern, authenticateRenderer); }
             catch { failures.push('renderer route cleanup unavailable'); }

@@ -21,7 +21,7 @@ const core = new Map([
     ['/api/instance/status', ['GET']], ['/api/instance/config', ['GET']],
     ['/api/instance/access', ['GET']], ['/api/oauth2/login', ['POST']],
     ['/api/oauth2/refresh-token', ['POST']], ['/api/oauth2/check/username', ['GET']],
-    ['/api/profile/info', ['GET']], ['/api/profile/update', ['PATCH']],
+    ['/api/profile/info', ['GET']], ['/api/profile/email', ['GET']], ['/api/profile/update', ['PATCH']],
 ]);
 const coexistence = new Map([
     ['/api/instance/manifest.json', 200], ['/api/instance/logo.png', 200],
@@ -188,6 +188,7 @@ try {
     assert.deepEqual(manifest, {path: '/api/instance/manifest.json', status: 200});
     await Promise.all(pending);
     assert.equal(failures.length, 0, 'Unaccounted browser failure');
+    assert(responses.some(r => r.path === '/api/profile/email' && r.status === 200), 'Missing account email status');
     assert.equal(responses.filter(r => r.path === '/api/profile/update').length, 1, 'Duplicate profile mutation');
     success = true;
 } catch (error) {

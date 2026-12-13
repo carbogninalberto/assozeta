@@ -14,6 +14,7 @@
     import {toast} from 'svelte-sonner';
     import SearchProfile from 'routes/search/profile/Profile.svelte';
     import {blockPage, unblockPage} from 'store/loadingStore.js';
+    import MedicalCertificateWarnings from './MedicalCertificateWarnings.svelte';
 
     sessionToken.useLocalStorage();
 
@@ -99,6 +100,7 @@
     <!--begin::Container-->
     <div class="container">
         <!--begin::Dashboard-->
+        <MedicalCertificateWarnings />
         <!--begin::Row-->
         {#if communications?.length > 0 || upcoming_lessons?.length > 0}
             <div class="row d-flex nice-scrollbar border-bottom mb-8" style="max-height: 25rem; overflow-y: auto;">

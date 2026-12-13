@@ -135,7 +135,11 @@ class ReleaseWorkflowTests(unittest.TestCase):
         merge = jobs['appliance-merge']
         # Its `if` reads verify outputs, so verify must be a direct dependency.
         self.assertEqual(sorted(merge['needs']), ['appliance', 'verify'])
-        self.assertIn("needs.verify.outputs.appliance_required == 'true'", merge['if'])
+        for job in (appliance, merge):
+            self.assertIn('!cancelled()', job['if'])
+            self.assertIn("needs.verify.result == 'success'", job['if'])
+            self.assertIn("needs.verify.outputs.appliance_required == 'true'", job['if'])
+        self.assertIn("needs.appliance.result == 'success'", merge['if'])
         self.assertIn("needs.verify.outputs.appliance_scope == 'full'", merge['if'])
         downloads = [step for step in merge['steps']
                      if step.get('uses', '').startswith('actions/download-artifact')]

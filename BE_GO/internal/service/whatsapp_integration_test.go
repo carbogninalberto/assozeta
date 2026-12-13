@@ -124,8 +124,13 @@ func TestWhatsAppNotificationDelivery(t *testing.T) {
 		t.Fatal(err)
 	}
 	webhook := whatsapp.Webhook(db, whatsapp.NewCloudAPI(cfg))
-	for _, event := range []string{"read", "delivered", "read", "sent"} {
-		body := []byte(fmt.Sprintf(`{"object":"whatsapp_business_account","entry":[{"id":"67890","changes":[{"field":"messages","value":{"metadata":{"phone_number_id":"12345"},"statuses":[{"id":"wamid.example","status":"%s","timestamp":"1700000000"}]}}]}]}`, event))
+	for _, event := range []string{"failed", "read", "delivered", "read", "sent"} {
+		messageID, reference := "wamid.example", ""
+		if event == "failed" {
+			// A signed callback for another message must not use this delivery's ID.
+			messageID, reference = "wamid.different", id
+		}
+		body := []byte(fmt.Sprintf(`{"object":"whatsapp_business_account","entry":[{"id":"67890","changes":[{"field":"messages","value":{"metadata":{"phone_number_id":"12345"},"statuses":[{"id":"%s","biz_opaque_callback_data":"%s","status":"%s","timestamp":"1700000000"}]}}]}]}`, messageID, reference, event))
 		mac := hmac.New(sha256.New, []byte(cfg.AppSecret))
 		mac.Write(body)
 		req := httptest.NewRequest("POST", "/communications/whatsapp/webhook", bytes.NewReader(body))

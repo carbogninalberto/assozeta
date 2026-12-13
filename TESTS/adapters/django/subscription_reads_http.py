@@ -121,6 +121,16 @@ def seed_rows(source, created):
                               course_type=1, title=row['title'],
                               creation_date=moment(row['created']), multi_payments=row['multi'], fee=Decimal(row['fee']),
                               deleted=row['deleted'], events=row['events'], google_background_color='#3a87ad'))
+    from application.models.courses_models import CourseLocation
+    for row in source.get('locations', {}).values():
+        insert(CourseLocation, CourseLocation(course_location_id=row['id'], title=row['title'], address=row['address'],
+                                              sport_association_id=row['association']))
+    for row in courses.values():
+        for location in row.get('locations', []):
+            link = Course.locations.through(course_id=row['id'], courselocation_id=source['locations'][location]['id'])
+            Course.locations.through.objects.bulk_create([link])
+            created.append((Course.locations.through, Course.locations.through.objects.get(
+                course_id=row['id'], courselocation_id=source['locations'][location]['id']).pk))
     course_subscriptions = source['course_subscriptions']
     for row in course_subscriptions.values():
         insert(CourseSubscription, CourseSubscription(

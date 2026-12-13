@@ -44,7 +44,7 @@
             `;
 
             userData.sport_association.demand = `
-                CHIEDE di essere ammesso quale socio/a all'<b><i>${userData?.sport_association.denomination}</i></b>
+                CHIEDE di essere ammesso quale socio/a dell'associazione <b><i>${userData?.sport_association.denomination}</i></b>
                 affiliata al CONI, per lo svolgimento e il raggiungimento degli scopi primari della stessa, attenendosi allo statuto
                 sociale ed alle deliberazioni degli organi sociali, nonché a pagare la quota sociale. Dichiara di aver preso nota
                 dello Statuto e del Regolamento e di accettarli integralmente. Ricevuta l'informativa sull'utilizzazione dei miei

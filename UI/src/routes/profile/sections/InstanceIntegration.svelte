@@ -7,7 +7,9 @@
     import DiagnosticResult from './DiagnosticResult.svelte';
     import InstanceMenu from './InstanceMenu.svelte';
     import InstanceDialog from './InstanceDialog.svelte';
-    import WhatsAppFields, {whatsAppDraft, whatsAppPayload} from './WhatsAppFields.svelte';
+    import WhatsAppFields from './WhatsAppFields.svelte';
+    import WhatsAppTools from './WhatsAppTools.svelte';
+    import {templateRoute, whatsAppDraft, whatsAppPayload} from './whatsApp.js';
     export let provider;
     export let title;
     export let check;
@@ -28,16 +30,26 @@
     let error = '';
     let verifying = false;
     let testResult;
+    let catalog = null;
+    let catalogError = '';
+    let loadingCatalog = false;
     const descriptions = {
         ai: 'Assistente che risponde alle domande sui dati dell’associazione.',
         stripe: 'Pagamenti online con carta.',
-        whatsapp: 'Invio automatico delle notifiche di pagamento e abbonamento.',
+        whatsapp: 'Collega un numero, scegli i modelli e controlla le consegne. Il salvataggio e la verifica non inviano messaggi.',
         google: 'Accesso con Google.',
         apple: 'Verifica dei token Apple dalle app compatibili.',
     };
     $: changes = !!baseline && (JSON.stringify(draft) !== baseline || !!secretKey || !!webhookSecret || clearSecret || clearWebhook);
-    $: verifyBlocked = changes ? 'Salva prima le modifiche.' : config && !config.enabled ? 'Attiva e salva per verificare.' : '';
+    $: verifyBlocked = changes ? 'Salva prima le modifiche.'
+        : provider === 'whatsapp' ? (!config?.phone_number_id || !config?.access_token_configured ? 'Salva ID numero e token per verificare il mittente.' : '')
+        : config && !config.enabled ? 'Attiva e salva per verificare.' : '';
     function adopt(value) {
+        if (provider === 'whatsapp' && (config?.business_account_id !== value.business_account_id
+            || config?.phone_number_id !== value.phone_number_id || draft.secrets?.access_token || draft.clear?.access_token)) {
+            catalog = null;
+            catalogError = '';
+        }
         config = value;
         testResult = value.last_test;
         draft = provider === 'whatsapp' ? whatsAppDraft(value) : {enabled: value.enabled, ...(provider === 'ai' ? Object.fromEntries(aiFields.map(({key}) => [key, value[key]])) : provider === 'stripe' ? {public_key: value.public_key} : {client_id: value.client_id})};
@@ -51,10 +63,49 @@
         finally { loading = false; }
     }
     function cancel() { adopt(config); error = ''; }
+    async function readTemplates() {
+        const result = await request('/admin/whatsapp', {method: 'POST', body: JSON.stringify({revision: config.revision, action: 'list'})});
+        return result.templates;
+    }
+    async function loadTemplates() {
+        if (busy || disabled) return;
+        loadingCatalog = busy = true;
+        catalogError = '';
+        try {
+            catalog = await readTemplates();
+        } catch (e) {
+            catalogError = e.message;
+            catalog = null;
+        } finally {
+            loadingCatalog = busy = false;
+        }
+    }
+    async function checkRoutes() {
+        const routes = Object.entries(draft.routes).filter(([, route]) => route && route !== 'text');
+        if (!draft.enabled || !routes.length) return;
+        const saved = whatsAppDraft(config);
+        const activating = !saved.enabled || routes.some(([key, route]) => saved.routes[key] !== route);
+        if (saved.business_account_id !== draft.business_account_id || saved.phone_number_id !== draft.phone_number_id
+            || (activating && (draft.secrets.access_token || draft.clear.access_token))) {
+            throw new Error('Salva prima il nuovo mittente con WhatsApp disattivato. Aggiorna i modelli prima di riattivare gli invii.');
+        }
+        const previous = catalog;
+        if (activating) catalog = await readTemplates();
+        if (!catalog) return;
+        for (const [, route] of routes) {
+            const matches = t => t.supported && t.parameter_count <= 1 && templateRoute(t) === route;
+            const current = catalog.find(matches);
+            if (!current) throw new Error('Un modello selezionato non è più disponibile. Sostituiscilo o scegli Nessun invio.');
+            if (activating && previous && current.body !== previous.find(matches)?.body) {
+                throw new Error('Modelli aggiornati. Controlla il testo degli invii automatici e salva per confermare.');
+            }
+        }
+    }
     async function save() {
         if (busy || disabled || !changes) return;
         busy = true; error = '';
         try {
+            if (provider === 'whatsapp') await checkRoutes();
             const data = {...(provider === 'whatsapp' ? whatsAppPayload(draft) : draft), revision: config.revision};
             if (provider === 'ai') {
                 data.clear_secrets = clearSecret ? ['api_key'] : [];
@@ -76,6 +127,8 @@
         busy = true; error = '';
         try {
             adopt(await request(`/admin/integrations/${provider}`, {method: 'DELETE', body: JSON.stringify({revision: config.revision})}));
+            catalog = null;
+            catalogError = '';
             resetOpen = false;
             toast.success(`${title}: ripristinati i valori del server.`);
             onSaved(config);
@@ -83,7 +136,7 @@
         finally { busy = false; }
     }
     async function verify() {
-        if (busy || disabled || loading || changes || !config?.enabled) return;
+        if (busy || disabled || loading || verifyBlocked) return;
         busy = true; verifying = true; error = ''; testResult = null;
         try {
             testResult = await request(`/admin/integrations/${provider}/test`, {method: 'POST', body: JSON.stringify({revision: config.revision})});
@@ -138,7 +191,7 @@
                         {/each}
                     </div>
                 {:else if provider === 'whatsapp'}
-                    <WhatsAppFields {config} bind:draft />
+                    <WhatsAppFields {config} bind:draft {catalog} {loadTemplates} loading={loadingCatalog} {catalogError} />
                 {:else if provider === 'stripe'}
                     <div class="si-grid-2">
                         <label class="span-2">Chiave pubblica Stripe<input class="form-control" bind:value={draft.public_key} maxlength="300" autocomplete="off" placeholder="pk_live_…" required={draft.enabled} /></label>
@@ -165,7 +218,12 @@
                 </div>
             </fieldset>
         </form>
-        {#if testResult}<div class="mt-4" aria-live="polite"><DiagnosticResult check={{...testResult, label: 'Ultima verifica'}} /></div>{/if}
+        {#if testResult}<div class="mt-4" aria-live="polite"><DiagnosticResult check={{...testResult, label: provider === 'whatsapp' ? 'Verifica del mittente' : 'Ultima verifica'}} /></div>{/if}
+        {#if provider === 'whatsapp'}
+            {#key config.revision}
+                <WhatsAppTools {config} {request} {catalog} {loadTemplates} {catalogError} {changes} {disabled} bind:busy />
+            {/key}
+        {/if}
     {/if}
 </section>
 

@@ -406,6 +406,13 @@ def mark_payment_as_paid(request, payment, response=True):
                     if membership_fee > 0:
                         membership_fee = float(membership_fee) - activity_fee
 
+                # The webhook, the payment page and the paid check mark a cart's
+                # payments in separate transactions: take the numbering lock every
+                # other path takes, so the maximum below sees their committed numbers.
+                # Imported here: application.services imports application.tasks, which imports this module.
+                from application.services.invoice_service import InvoiceService
+                InvoiceService._acquire_invoice_lock(payment.sport_association.sport_association_id)
+
                 date_from, date_to = BalanceSheetData.get_range_from_year_and_starting_date(
                     date=datetime.now(),
                     starting_day=payment.sport_association.user.balance_sheet_start_day,
@@ -477,9 +484,11 @@ def mark_payment_as_paid(request, payment, response=True):
                 # printing_response = requests.get(CURRENT_HOST + "/document/invoice/" + str(invoice.invoice_id),
                 #                                  headers=headers)
                 # Print only after commit so the worker sees the paid payment and its type.
+                # The payer gets the receipt by email: nobody in the association is
+                # there to tick "send receipt" for an online payment.
                 token = request.headers.get('authorization') if request is not None else settings.DOCUMENT_BYPASS_TOKEN
                 invoice_id = str(invoice.invoice_id)
-                transaction.on_commit(lambda: print_document_invoice.delay(invoice_id, token))
+                transaction.on_commit(lambda: print_document_invoice.delay(invoice_id, token, True))
 
                 description = ""
                 if is_carnet:
@@ -500,7 +509,7 @@ def mark_payment_as_paid(request, payment, response=True):
 
                 notification_description = f"Pagamento di € {str(payment.amount).replace('.', ',')}"
                 if description:
-                    notification_description += f"per {description}"
+                    notification_description += f" per {description}"
                 notification_description += "."
 
                 # check if there is an associate
