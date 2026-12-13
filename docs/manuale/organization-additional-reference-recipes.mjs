@@ -6,7 +6,7 @@
 export const organizationAdditionalReviewedSources = Object.freeze({
     "UI/src/routes/profile/sections/Settings.svelte": "179d468f2f29f59162d9b722a0e4ee376cad5a633e6d53cbafd55b84594fac7f",
     "UI/src/routes/association/Members/detail/sections/Info.svelte": "720d401c86e498d7efdba75321ce399fe2788033cf453690b3c6bf6869d5cff7",
-    "UI/src/routes/association/Members/detail/sections/subcomponents/Tessera.svelte": "47539a823dbdc092996cb671eec8044a6168da923a2b2a62550d438673a86fd7",
+    "UI/src/routes/association/Members/detail/sections/subcomponents/Tessera.svelte": "8d2b1b2fa4b5035be7eca16914ae5acd7d3de19b2cc397c93541cce38e389507",
     "BE/application/views/subscriptions_views.py": "882a1bfcb33989a44c0105fc719779c103fa8d8d828c9772362615afff06ce8d",
     "UI/src/routes/association/Members/MembersList.svelte": "3e2e8fb0c9700f7196ee5a31f679c61165470a658f6ec22a153962597a2bda83",
     "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",

@@ -141,6 +141,7 @@
     export let closeOnClickOutside = true;
     export let closeOnEsc = true;
     export let title = '';
+    export let beforeClose = null;
 
     let drawer;
     let backdrop;
@@ -164,6 +165,8 @@
     }
 
     function close() {
+        // A drawer with unsaved work can ask before closing (X, Esc, backdrop).
+        if (beforeClose && beforeClose() === false) return;
         isOpen = false;
         dispatch('close');
     }
