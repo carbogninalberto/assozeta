@@ -39,12 +39,14 @@ lanes. CI only (handoff-contracts.yml 'installed'); never run locally on the sha
 
 Run: python3 -B -m unittest -v TESTS.handoff.test_p7_installed
 """
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import tempfile
 import time
@@ -373,7 +375,8 @@ class ReleaseLanes(r.ContractCase, unittest.TestCase):
             Path(target).mkdir(parents=True, exist_ok=True)
             (Path(target) / 'steady_state.json').write_text(json.dumps(STATE['observations'], indent=1))
 
-    def kill_after_commit(self, target):
+    @contextmanager
+    def interrupted_switch(self, target):
         inst = self.inst
         # A fresh directory per switch: an arrival file left by an earlier switch must not satisfy this wait.
         barriers = inst.root / f'.p7-barriers-{uuid.uuid4().hex[:8]}'
@@ -392,8 +395,16 @@ class ReleaseLanes(r.ContractCase, unittest.TestCase):
             helpers = p5.run(['docker', 'ps', '-q', '--filter',
                               f'label=org.assozeta.lifecycle.installation={inst.root}'], log=inst.log).stdout.split()
             self.assertTrue(helpers, 'no controller container alive at activate:started')
-            p5.run(['docker', 'kill', *helpers], log=inst.log, check=False)
+            # The runner automatically recovers interrupted switches as soon as the
+            # host CLI releases its lifecycle lock. Keep the CLI paused while we kill
+            # the controller and verify the outage, leaving the status socket live.
+            process.send_signal(signal.SIGSTOP)
+            _, status = os.waitpid(process.pid, os.WUNTRACED)
+            self.assertTrue(os.WIFSTOPPED(status), 'the switch CLI exited before the interruption')
+            p5.run(['docker', 'kill', *helpers], log=inst.log)
+            yield
         finally:
+            process.send_signal(signal.SIGCONT)
             (barriers / 'hold.activate:started.all').unlink(missing_ok=True)
             process.wait(600)
 
@@ -402,15 +413,15 @@ class ReleaseLanes(r.ContractCase, unittest.TestCase):
         self.ensure(source)
         generation = inst.authority()[1]
         work = seeded()
-        self.kill_after_commit(target)
-        self.assertEqual(inst.authority()[:2], (target, generation + 1), 'the authority was committed before the kill')
-        p5.run([*self.compose_files(), '--profile', 'django', '--profile', 'go', 'stop', 'api', 'api-go'],
-               log=inst.log, env=self.compose_env())
-        self.assertEqual(inst.running() & {'api', 'api-go'}, set(), 'fixture: both application APIs are stopped')
-        code, status = inst.runtime_status()
-        self.assertEqual(code, 200, 'the runner status socket must answer with neither application API up')
-        self.assertIsNotNone(status, 'the runner status carries the runtime with neither application API up')
-        self.assertNotEqual(inst.http('GET', '/api/readyz')[0], 200, 'fixture: no application API serves')
+        with self.interrupted_switch(target):
+            self.assertEqual(inst.authority()[:2], (target, generation + 1), 'the authority was committed before the kill')
+            p5.run([*self.compose_files(), '--profile', 'django', '--profile', 'go', 'stop', 'api', 'api-go'],
+                   log=inst.log, env=self.compose_env())
+            self.assertEqual(inst.running() & {'api', 'api-go'}, set(), 'fixture: both application APIs are stopped')
+            code, status = inst.runtime_status()
+            self.assertEqual(code, 200, 'the runner status socket must answer with neither application API up')
+            self.assertIsNotNone(status, 'the runner status carries the runtime with neither application API up')
+            self.assertNotEqual(inst.http('GET', '/api/readyz')[0], 200, 'fixture: no application API serves')
         result = inst.cli('runtime-recover', check=False)
         self.assertEqual(result.returncode, 0, f'runtime-recover with neither API up: {result.stdout[-600:]}')
         status = inst.runtime_status()[1] or {}

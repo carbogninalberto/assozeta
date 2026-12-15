@@ -32,6 +32,9 @@ test('generated inventory covers every workflow and retains its canonical captur
         }
         for (const section of spec.sections) {
             assert.ok(recipe.pages.includes(section.path), recipe.id + ': ' + section.path);
+            const key = section.path + '#' + section.id;
+            for (const source of registry.reference_sections[key])
+                assert.ok(recipe.sources.includes(source), recipe.id + ' must capture ' + source + ' for ' + key);
             for (const checkpoint of section.checkpoints)
                 assert.ok(recipe.checkpoints.some(point => point.id === checkpoint), recipe.id + ': ' + checkpoint);
         }
