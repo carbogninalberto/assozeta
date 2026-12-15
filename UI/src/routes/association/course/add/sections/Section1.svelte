@@ -82,7 +82,7 @@
                                 return locs.some(loc => loc.value === s.course_location_id);
                             });
                         } else {
-                            $newCourse.course.locations = $newCourse.locations.filter(s => {
+                            $newCourse.locations = $newCourse.locations.filter(s => {
                                 return locs.value !== s.course_location_id;
                             });
                         }

@@ -127,12 +127,12 @@
     id="subscription-course-{id}"
     tabindex="-1"
     role="dialog"
-    aria-labelledby="subscription-course-title-{id}"
+    aria-labelledby="subscription-course-{id}-title"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-md" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="subscription-course-title-{id}">
+                <h5 class="modal-title" id="subscription-course-{id}-title">
                     Richiesta Iscrizione (<span class="font-weight-boldest">{course}</span>)
                 </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
