@@ -8,12 +8,15 @@ import Portal from 'svelte-portal';
     import Select from 'svelte-select';
     import {Info} from 'phosphor-svelte';
     import {canPerformAction} from 'utils/Permissions';
+    import {INSTRUCTOR_PERMISSION_MESSAGE} from 'utils/courseRosterAccess.js';
     import {showModal, hideModal} from 'shim/modal.js';
 
     const dispatch = createEventDispatcher();
 
     export let instructors = [];
     export let row;
+
+    const canPickInstructors = canPerformAction('association.instructor.read');
 
     let selectedInstructor = null;
     let form;
@@ -177,7 +180,11 @@ import Portal from 'svelte-portal';
                                 bind:items={instructors}
                                 placeholder="Seleziona l'istruttore"
                                 name="instructor"
+                                disabled={!canPickInstructors}
                                 bind:value={selectedInstructor} />
+                            {#if !canPickInstructors}
+                                <span class="form-text text-muted">{INSTRUCTOR_PERMISSION_MESSAGE}</span>
+                            {/if}
                         </div>
                     </div>
                     {#if row.extendedProps?.groupId && canPerformAction('association.courses.update')}

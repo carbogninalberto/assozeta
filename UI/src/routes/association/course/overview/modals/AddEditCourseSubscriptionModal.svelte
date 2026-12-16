@@ -161,7 +161,8 @@
     }
 
     onMount(async () => {
-        await fetchAvailableAssociates();
+        // Editing keeps the enrolled athlete: the members list is only needed to pick one.
+        if (!edit) await fetchAvailableAssociates();
     });
 </script>
 

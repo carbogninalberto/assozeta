@@ -7,7 +7,7 @@ const reviewed = {
   "UI/src/routes/association/course/add/AddCourse.svelte": "c1e10ddcd4c3f258a6e3f4fe387b77a68a85b0ff74191701e169dfad2d38f4a5",
   "UI/src/routes/association/course/add/sections/Section1.svelte": "2a361067b511528047a905b9c1a871cfdfd37500ef52e84c492b8456123d47e0",
   "UI/src/routes/association/course/overview/OverviewCourse.svelte": "e04fef0db03c00a6318b5aa73f2157c5e50c3e9e805d799189fdfbf7cb062f7f",
-  "BE/application/views/course_views.py": "28ce719b7f6897bccde939737866533899649def382f68a47def300a5dbc1c66",
+  "BE/application/views/course_views.py": "edd3ec8f97f5824b40c84e5c089a9b104fc12bf4bf9fd77261c39a2d5eef1154",
   "BE/application/models/courses_models.py": "58b9f15cc8b2a946469685305b924aa5db38043ba6197c894bd25c9006819671",
   "BE/application/permissions_registry.py": "af2fb29bb7825559c5650e3a7107034fd3d7892327bbee179f01dd9eb2b043a9",
   "UI/src/routes/association/Members/shared/NavigationTab.svelte": "b00baefb6bd572542cf2b6d2cd74ba67b6bcd87085b923088156617374b9b432",

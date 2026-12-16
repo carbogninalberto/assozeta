@@ -9,6 +9,7 @@
     import {waitForElementAndExecute} from 'utils/Functions';
     import {apiFetch} from 'utils/ApiMiddleware';
     import {canPerformAction} from 'utils/Permissions';
+    import {courseRosterAccess, MISSING_PERMISSION_MESSAGE} from 'utils/courseRosterAccess.js';
     import DeleteButton from 'components/buttons/DeleteButton.svelte';
     import BKNDatatable from 'components/tables/BKNDatatable.svelte';
     import {toast} from 'svelte-sonner';
@@ -29,6 +30,8 @@
     userData.useLocalStorage();
 
     export let info = {};
+
+    const access = courseRosterAccess(permission => canPerformAction(permission));
 
     let datatable;
     let visibleMultiaction = false;
@@ -236,7 +239,7 @@
             </h3>
         </div>
         <div class="col-4 col-md-2 mt-2 d-flex justify-content-end align-items-center">
-            {#if canPerformAction('association.courses.update')}
+            {#if access.addAthlete}
                 <button aria-label="Aggiungi tesserato" style="min-width: 44px; min-height: 44px;"
                     class="btn btn-sm btn-primary font-weight-bolder d-flex align-items-center"
                     on:click={() => {
@@ -302,7 +305,7 @@
                         );
                     },
                 },
-                {
+                ...(access.payments ? [{
                     field: 'payments_info',
                     title: 'Pagamenti',
                     sortable: false,
@@ -428,7 +431,7 @@
 
                         return rowLabels;
                     },
-                },
+                }] : []),
                 {
                     field: 'creation_date',
                     title: 'Data',
@@ -557,6 +560,10 @@
                 course_id: info.course_id,
             }}
             clicked={(td, obj) => {
+                if (!access.memberDetails) {
+                    toast.info(MISSING_PERMISSION_MESSAGE);
+                    return;
+                }
                 let basicDrawer = new DetailDrawer({
                     target: document.querySelector(`#portal-elements`),
                     intro: true, // This enables the mount animation
@@ -579,6 +586,7 @@
             serverSorting={false}>
             <div slot="search-actions" style="width: -webkit-fill-available;">
                 <div class="d-flex justify-content-end">
+                    {#if access.exportRoster}
                     <button
                         class="btn btn-sm btn-light-primary font-weight-bolder m-0 d-flex align-items-center justify-content-end"
                         data-toggle="tooltip"
@@ -601,6 +609,7 @@
                         <Printer size={14} weight="duotone" class="mr-1" />
                         Vista corrente
                     </button>
+                    {/if}
                 </div>
             </div>
             <div slot="multiactions">

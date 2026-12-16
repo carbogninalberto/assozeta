@@ -476,7 +476,7 @@ func (s *CourseSubscriptions) Update(ctx context.Context, identity domain.Resolv
 		return nil, err
 	}
 	renders[0].QuoteSet, renders[0].Quote = write.QuoteSet, write.Quote
-	items, err := s.items(renders)
+	items, err := s.items(renders, identity)
 	if err != nil {
 		return nil, err
 	}

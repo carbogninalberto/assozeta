@@ -15,6 +15,7 @@ from rest_framework.exceptions import ValidationError, PermissionDenied
 from rest_framework.response import Response
 from rest_framework import status, viewsets
 from rest_framework.decorators import api_view, permission_classes
+from application.impersonation import acting_user
 from application.permissions_registry import check_collaborator_permission
 
 from application.models import AttendanceRegistry
@@ -1104,6 +1105,50 @@ class CourseLocationViewSet(viewsets.ModelViewSet):
         return Response({"data": serializer.data}, status=status.HTTP_200_OK)
 
 
+# The course roster's member and payment fields follow the permissions of the
+# routes that own that data.
+ROSTER_PEOPLE_PERMISSION = 'association.members.read'
+ROSTER_PAYMENTS_PERMISSION = 'bookeeping.payments.read'
+ROSTER_PAYMENT_FIELDS = ('paid', 'multi_payments', 'multiple_quote', 'one_fee_payment', 'installments', 'membership_fee',
+                         'membership_payments')
+
+
+def collaborator_holds(request, permission):
+    """Whether the request may read data that permission guards.
+
+    Owners, administrators and FULL collaborators hold every permission; other
+    collaborators only their stored grants (as the permission registry reads them).
+    """
+    if not getattr(request, 'collaborator', False):
+        return True
+    collaborator = acting_user(request)
+    if collaborator.collaborator_role == User.FULL:
+        return True
+    return permission in set(collaborator.collaborator_permissions or [])
+
+
+def course_roster_scope(request, items):
+    """Limit CourseSubscriptionOverviewSerializer items to what the caller may read.
+
+    Without the members permission the athlete keeps only id and name and the
+    medical label is dropped; without the payments permission the payment
+    fields are dropped.
+    """
+    people = collaborator_holds(request, ROSTER_PEOPLE_PERMISSION)
+    payments = collaborator_holds(request, ROSTER_PAYMENTS_PERMISSION)
+    for item in items:
+        if not people:
+            item.pop('medical_label', None)
+            subscription = item.get('subscription')
+            if isinstance(subscription, dict):
+                associate = subscription.get('associate') or {}
+                subscription['associate'] = {key: associate.get(key) for key in ('associate_id', 'first_name', 'last_name')}
+        if not payments:
+            for name in ROSTER_PAYMENT_FIELDS:
+                item.pop(name, None)
+    return items
+
+
 class CourseSubscriptionViewSet(viewsets.ModelViewSet):
     queryset = CourseSubscription.objects.all()
     serializer_class = CourseSubscriptionOverviewSerializer
@@ -1236,7 +1281,7 @@ class CourseSubscriptionViewSet(viewsets.ModelViewSet):
         serializer.is_valid(raise_exception=True)
         instances = self.perform_create(serializer, is_athlete=request.user.role == User.ATHLETE)
         response_serializer = self.get_serializer(instances, many=True)
-        return Response(response_serializer.data, status=status.HTTP_201_CREATED)
+        return Response(course_roster_scope(request, response_serializer.data), status=status.HTTP_201_CREATED)
 
     def bulk_delete(self, request):
         """
@@ -1344,7 +1389,7 @@ class CourseSubscriptionViewSet(viewsets.ModelViewSet):
             }
             payment.save()
 
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(course_roster_scope(request, [serializer.data])[0], status=status.HTTP_200_OK)
 
     def list(self, request):
         """
@@ -1360,6 +1405,9 @@ class CourseSubscriptionViewSet(viewsets.ModelViewSet):
 
         # check if post
         if request.method == 'POST':
+            # The export file lists the athletes' contact details.
+            if not collaborator_holds(request, ROSTER_PEOPLE_PERMISSION):
+                raise PermissionDenied(f"Missing permission: {ROSTER_PEOPLE_PERMISSION}")
             file, filename = current_view_course_subscription(request.user.sport_association, request.data, queryset, title="Iscrizioni ai corsi")
             return Response({
                 "file": file,
@@ -1367,4 +1415,4 @@ class CourseSubscriptionViewSet(viewsets.ModelViewSet):
             }, status=status.HTTP_200_OK)
 
         serializer = self.get_serializer(queryset, many=True)
-        return Response({"data": serializer.data}, status=status.HTTP_200_OK)
+        return Response({"data": course_roster_scope(request, serializer.data)}, status=status.HTTP_200_OK)

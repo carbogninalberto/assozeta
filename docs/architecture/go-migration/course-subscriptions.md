@@ -24,6 +24,16 @@ implemented in Go (`BE_GO/internal/{domain,dto,repository,handler}/course_subscr
 - `get_object()` uses `django.shortcuts.get_object_or_404`, which does not catch the UUID `ValidationError`: a malformed pk is
   a 500; a missing, foreign or (outside the delete route) deleted row is `404 No CourseSubscription matches the given query.`.
 
+## Collaborator field scope
+
+The list, update and add responses follow the caller's collaborator permissions (owners, administrators and FULL
+collaborators read every field): without `association.members.read` the nested associate keeps only `associate_id`,
+`first_name` and `last_name` and `medical_label` is left out; without `bookeeping.payments.read` `paid`, `multi_payments`,
+`multiple_quote`, `one_fee_payment`, `installments`, `membership_fee` and `membership_payments` are left out. The export
+(POST) needs `association.members.read` (`403 Missing permission: association.members.read`, after the filters parse).
+Django: `course_roster_scope` and `collaborator_holds` in `course_views.py`; Go:
+`service/course_roster_scope.go`.
+
 ## List
 
 `{'data': [...]}`, unordered. Each row is `CourseSubscriptionOverviewSerializer`:
