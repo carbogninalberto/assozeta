@@ -118,12 +118,12 @@
     id="subscription-carnet-{id}"
     tabindex="-1"
     role="dialog"
-    aria-labelledby="exampleModalLabel"
+    aria-labelledby="subscription-carnet-{id}-title"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-md" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">
+                <h5 class="modal-title" id="subscription-carnet-{id}-title">
                     Acquisto carnet (<span class="font-weight-boldest">{carnet}</span>)
                 </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">

@@ -84,7 +84,7 @@ def cleanup_steps(steps):
 
 def snapshot_state(apps):
     state = shared.snapshot_models(apps)
-    contract.require(len(state) == 132, 'state.requires-132-models')
+    contract.require(len(state) == 133, 'state.requires-133-models')
     return state
 
 

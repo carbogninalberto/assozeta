@@ -146,21 +146,24 @@ def run(work, log, tool_env):
             assert AuditLogIndex.objects.filter(log_entry__object_pk=str(atomic.pk)).count()==int(role=='final_user_denied'), 'Django index failure behavior changed'
             reset(atomic_case)
         assert snapshot()==before, 'Django failure rehearsal left undeclared writes'
-        # Characterize the stale full-model save too. A change after response
-        # construction is overwritten by Django; Go deliberately updates only
-        # the two finalization columns and uses current row data for audit.
+        # Login may finish after a concurrent credential or profile change.
+        # Only the two finalization columns belong to the login.
         build_response = auth_views.JWTTokenService.build_login_response
         def build_then_change(user, tokens):
             content = build_response(user, tokens)
-            User.original_objects.filter(pk=user.pk).update(password='!changed-concurrently', first_name='Fresh', is_active=False)
+            User.original_objects.filter(pk=user.pk).update(password='!changed-concurrently', first_name='Fresh',
+                is_active=False, email='fresh-login@example.test')
             return content
         with patch.object(auth_views.JWTTokenService, 'build_login_response', side_effect=build_then_change):
             response = login(atomic_case)
-        assert response.status_code==200, 'Django stale save characterization failed'
+        assert response.status_code==200, 'Django login finalization failed'
         row = User.original_objects.get(pk=atomic.pk)
-        assert row.password==encoded and row.first_name=='First' and row.is_active, 'Django stale overwrite behavior changed'
+        assert row.password=='!changed-concurrently' and row.first_name=='Fresh' and not row.is_active, 'Django overwrote concurrent account edits'
+        assert row.email=='fresh-login@example.test', 'Django restored a superseded email'
         entry = LogEntry.objects.get(content_type=ct, object_pk=str(atomic.pk))
-        assert entry.changes_dict=={'first_name':['Fresh','First'], 'is_active':['False','True'], 'delete_on':['2026-10-21','None']}, 'Django stale save audit changed'
+        assert entry.changes_dict=={'delete_on':['2026-10-21','None']}, 'Login audited unrelated account changes'
+        User.original_objects.filter(pk=atomic.pk).update(password=encoded, first_name=atomic.first_name,
+            is_active=atomic.is_active, email=atomic.email)
         reset(atomic_case)
         assert snapshot()==before, 'Django stale-save rehearsal left undeclared writes'
         print(f'Django: {len(cases)} final login cases and permission/stale-save failure boundaries passed', flush=True)

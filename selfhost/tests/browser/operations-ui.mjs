@@ -150,6 +150,11 @@ try {
                 else {status = 400; value = {error: 'Password non corretta.'};}
             }
             else if (endpoint === '/admin/bakney-pairing' && method === 'GET') value = {state: 'disconnected', pairing_id: null, forwarding_enabled: false};
+            else if (endpoint === '/admin/whatsapp' && method === 'POST') {
+                assert.deepEqual(request.postDataJSON(), {revision: integrationValues.whatsapp.revision, action: 'list'});
+                value = {templates: [{name: 'conferma_pagamento', language: 'it', status: 'APPROVED',
+                    supported: true, parameter_count: 1, body: 'Ricevuta per {{1}}'}]};
+            }
             else if (endpoint.startsWith('/admin/integrations/')) {
                 const provider = endpoint.split('/')[3];
                 if (method === 'PUT') {
@@ -374,17 +379,19 @@ try {
         const enableWhatsApp = wa.getByLabel('Abilita WhatsApp Business', {exact: true});
         const saveWhatsApp = wa.getByRole('button', {name: 'Salva WhatsApp Business'});
         await captureWhatsApp('disabled');
-        await setSwitch(wa, 'integration-whatsapp-enabled', 'Abilita WhatsApp Business', true);
         await wa.getByLabel('ID numero di telefono').fill('100200300');
         await wa.getByLabel('ID account WhatsApp Business').fill('400500600');
         for (const label of ['Token di accesso', 'Segreto app Meta', 'Token di verifica webhook']) {
             await wa.getByLabel(label, {exact: true}).fill('fixture-only');
         }
-        await wa.getByLabel('Pagamenti', {exact: true}).selectOption('template');
-        await wa.getByLabel('Nome modello').fill('conferma_pagamento');
-        await wa.getByLabel('Lingua del modello').fill('it');
-        await setSwitch(wa, 'whatsapp-parameter-payment', 'Usa la notifica come parametro del modello', true);
+        await saveWhatsApp.click();
+        await expect(saveWhatsApp).toBeDisabled();
+        await expect(enableWhatsApp).not.toBeChecked();
+        assert.deepEqual(JSON.parse(integrationValues.whatsapp.notification_routes), {});
+        await wa.getByRole('button', {name: 'Aggiorna modelli Meta'}).click();
+        await wa.getByLabel('Pagamenti', {exact: true}).selectOption('conferma_pagamento/it/message');
         await wa.getByLabel('Abbonamenti', {exact: true}).selectOption('text');
+        await setSwitch(wa, 'integration-whatsapp-enabled', 'Abilita WhatsApp Business', true);
         await captureWhatsApp('edit');
         failIntegrationSave = true;
         await saveWhatsApp.click();

@@ -99,7 +99,7 @@ await scenario({id, actions: async ({page, api, actor, input, capture, report}) 
         const again=attendanceHarness('run-worker',input);expect(again).toEqual(result);
         await page.goto(input.origin+`/#/course/overview/${data.course_id}/attendance`);await page.reload();
         await expect(page.locator('#bkn_content').getByText('Lezione automatica di ginnastica',{exact:true})).toBeVisible();
-        await page.locator(`a[data-target="#attendance-day-${data.day_id}"]`).click();
+        await page.locator(`button[data-target="#attendance-day-${data.day_id}"]`).click();
         const modal=page.locator(`#attendance-day-${data.day_id}`);await expect(modal).toBeVisible();
         await expect(modal.locator('input[type="checkbox"]:checked')).toHaveCount(4);
         await take(page,'automatic-register-four-real-presences',modal.locator('.modal-content'));

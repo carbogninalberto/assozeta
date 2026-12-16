@@ -888,7 +888,7 @@ toast.success('Bozza salvata con successo.');
                                                 bind:this={saveDraftButton}
                                                 on:click={saveDraft}
                                                 type="button"
-                                                id="next-step"
+                                                id="save-draft"
                                                 class="btn btn-light-warning font-weight-bolder px-10 py-3 mr-2"
                                                 >Salva bozza
                                             </button>

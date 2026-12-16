@@ -852,7 +852,7 @@ def paid_flow(label, actor, *, description, notified, token, course=None, instal
         index = [OWN, 'actor.sport_association'] if actor == 'owner' else None
         audit += [{'model': model, 'label': '$' + model, 'action': 0, 'changes': '$created', 'actor': actor, 'index': index}
                   for model in ('notificationsbroadcast', 'usernotificationsbroadcast')]
-    msg = f"Pagamento di € {row['amount'].replace('.', ',')}" + (f"per {notified}" if notified else '') + '.'
+    msg = f"Pagamento di € {row['amount'].replace('.', ',')}" + (f" per {notified}" if notified else '') + '.'
     msg += f" Pagamento dell'associato {ASSOCIATE['first']} {ASSOCIATE['last']}."
     stored = {'sport_association_id': association, 'creation_date': '$now', 'membership_fee': membership, 'activity_fee': activity,
               'meta_payment_categories': meta, 'description': description, 'number': number, 'group_id': IDS[group] if group else None}

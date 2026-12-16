@@ -10,7 +10,9 @@
     import {PlusCircle, Smiley} from 'phosphor-svelte';
     import {onMount} from 'svelte';
     import {getDataFromForm, waitForElementAndExecute} from 'utils/Functions';
+    import {AMOUNT_INPUT_MESSAGE, isPositiveAmountInput, parseAmountInput} from 'utils/amountInput.js';
     import Select from 'svelte-select';
+    import {selectAria} from 'utils/selectAria.js';
     import {writable} from 'svelte/store';
     import {canPerformAction} from 'utils/Permissions.js';
     import {toast} from 'svelte-sonner';
@@ -310,7 +312,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
             }
 
             data.paid = JSON.parse(data.paid).value || false;
-            data.amount = parseFloat(data.amount.replace(',', '.'));
+            data.amount = parseAmountInput(data.amount);
             data.supplier_id = JSON.parse(data.supplier).value;
             delete data.supplier;
 
@@ -378,10 +380,9 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                         notEmpty: {
                             message: 'Seleziona un importo valido.',
                         },
-                        regexp: {
-                            regexp: '^[0-9]{1,9},[0-9]{2}$',
-                            flags: 'ig',
-                            message: "L'importo deve essere > 0.",
+                        callback: {
+                            message: AMOUNT_INPUT_MESSAGE,
+                            callback: input => input.value === '' || isPositiveAmountInput(input.value),
                         },
                     },
                 },
@@ -566,7 +567,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                     <h3 class="card-label font-size-h2">
                         Fatture fornitori
                         <span class="d-block text-muted pt-2 font-size-sm"
-                            >Storico delle fatture verso i fornitori.</span>
+                            >Storico delle fatture ricevute dai fornitori.</span>
                     </h3>
                 </div>
                 <div class="card-toolbar">
@@ -686,7 +687,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                                 <!-- svelte-ignore a11y-label-has-associated-control -->
                                 <label>Fornitore<b>*</b></label>
                                 <!-- class="form-control selectpicker form-control-solid form-control-lg" -->
-                                <Select
+                                <Select {...selectAria}
                                     hideEmptyState={true}
                                     id="supplier"
                                     bind:items={suppliers}
@@ -697,7 +698,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
                             <div class="form-group col-12 col-md-4">
                                 <!-- svelte-ignore a11y-label-has-associated-control -->
                                 <label>Pagata<b>*</b></label>
-                                <Select
+                                <Select {...selectAria}
                                     hideEmptyState={true}
                                     items={[
                                         {value: false, label: 'Non pagata'},

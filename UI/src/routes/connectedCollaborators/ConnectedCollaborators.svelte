@@ -237,9 +237,9 @@ datatable.reload();
                 <div class="card-toolbar">
                     {#if canPerformAction('other.users.collaborators.create')}
                         <!--begin::Button-->
-                        <!-- svelte-ignore a11y-click-events-have-key-events -->
-                        <!-- svelte-ignore a11y-no-static-element-interactions -->
-                        <span
+                        <button
+                            type="button"
+                            aria-label="Aggiungi collaboratore"
                             data-toggle="modal"
                             data-target="#addCollaboratorModal"
                             on:click={() => {
@@ -252,7 +252,7 @@ datatable.reload();
                             <LucidePlus size={18} weight="duotone" />
                             <span class="ml-md-1 ml-0"
                                 ><span class="d-none d-md-inline-block">Collaboratore</span></span>
-                        </span>
+                        </button>
                         <!--end::Button-->
                     {/if}
                 </div>

@@ -24,15 +24,32 @@ Un cambio riuscito mostra **Completato**. Se invece risulta **Non riuscito**, **
 - **Riconcilia**: ci sono attività bloccate. Controlla quelle indicate nella pagina prima di riprovare.
 - **Ripristina**: sul server esegui il comando indicato dalla pagina, di norma `./bin/assozeta runtime-recover`. L’interruttore torna disponibile quando il ripristino è concluso.
 
-**WhatsApp Business per pagamenti e abbonamenti.** Il proprietario dell’istanza trova il modulo in **Profilo → Istanza → Impostazioni → Integrazioni → WhatsApp Business**. Per preparare un mittente di prova, apri l’app nel [pannello Meta](https://developers.facebook.com/apps/) e segui la [guida ufficiale delle API WhatsApp di Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started).
+**WhatsApp Business per pagamenti, abbonamenti e prove**
+ Il proprietario dell’istanza trova il modulo in **Profilo → Istanza → Impostazioni → Integrazioni → WhatsApp Business**. Per preparare un mittente di prova, apri l’app nel [pannello Meta](https://developers.facebook.com/apps/) e segui la [guida ufficiale delle API WhatsApp di Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started).
 
 1. In **WhatsApp → API Setup**, seleziona il mittente e copia **Phone number ID** e **WhatsApp Business Account ID** nei due campi ID. Con il mittente di prova, aggiungi e verifica in Meta il numero WhatsApp che riceverà il messaggio.
 2. Per una prova puoi generare un token temporaneo in **API Setup**. Per gli invii automatici, assegna all’utente di sistema l’app e l’account WhatsApp. Genera un token per l’app con i permessi `whatsapp_business_messaging` e `whatsapp_business_management`, poi inseriscilo in **Token di accesso**. [Impostazioni business di Meta → Utenti di sistema](https://business.facebook.com/latest/settings)
 3. In **Impostazioni app → Di base**, copia **App secret** in **Segreto app Meta**. Per **Token di verifica webhook**, scegli un valore segreto distinto e conservalo per il passaggio successivo.
-4. Attiva WhatsApp Business. In **Pagamenti** o **Abbonamenti**, scegli **Modello approvato**, copia da WhatsApp Manager il nome esatto e il codice lingua e salva. Per un testo libero, il destinatario deve aver scritto al mittente nelle ultime 24 ore. **Verifica WhatsApp Business** controlla le credenziali del mittente.
-5. Nel pannello WhatsApp dell’app Meta, configura il webhook con l’**URL webhook** HTTPS mostrato nel modulo e lo stesso token di verifica. Sottoscrivi il campo `messages` e collega l’app all’account WhatsApp per ricevere le conferme. [Sottoscrizione dell’account WhatsApp](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/subscribed_apps/)
+4. Lascia disattivati gli invii e premi **Salva WhatsApp Business**. I campi segreti salvati rimangono vuoti alla riapertura. Compilali solo per sostituirli. Premi **Verifica WhatsApp Business** per controllare il mittente e **Aggiorna modelli Meta** per leggere le traduzioni. Se la verifica riesce e l’elenco non si carica, controlla l’ID dell’account e i permessi di gestione del token.
+5. Con **Copia URL webhook** copia l’indirizzo HTTPS pubblico. Registralo nell’app Meta con lo stesso token di verifica e sottoscrivi il campo `messages`. [Collega l’app all’account WhatsApp](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/subscribed_apps/).
+6. Se manca un modello, premi **Proponi un modello a Meta**. Inserisci il nome, la lingua, il testo di servizio e gli esempi senza dati personali. Premi **Controlla proposta** e poi **Invia a Meta**. Aggiorna l’elenco per conoscere l’esito. I modelli in revisione non sono ancora utilizzabili.
+7. Attiva il mittente e salva lasciando gli eventi su **Nessun invio**. Carica i modelli, indica un numero di prova con prefisso internazionale, scegli la traduzione e compila i valori richiesti. Controlla **Prepara prova** e conferma con **Invia prova**. Il salvataggio e la verifica del mittente non inviano messaggi.
 
-Per provare l’invio, usa un account di prova con il numero verificato e registra come pagato un pagamento di prova. Apri la conversazione WhatsApp sul telefono del destinatario per controllare il messaggio.
+Con **Aggiorna consegne** controlla se la prova è in coda, accettata da Meta, consegnata o letta. Se è fallita, verifica l’errore indicato. Se l’esito è incerto, controlla prima il telefono di prova e le ricevute per evitare un doppio invio. Se mancano le ricevute, ricontrolla l’URL, la sottoscrizione e il segreto dell’app.
+
+Per gli invii automatici scegli solo eventi autorizzati dal destinatario. In **Pagamenti**, chi registra manualmente un pagamento riceve la notifica sul proprio numero, anche se il testo cita un associato. Per Stripe la riceve l’utente del pagamento. In **Abbonamenti** la riceve l’utente a cui è diretta la notifica. Per un rinnovo rapido è chi lo registra, per un trasferimento è chi riceve l’iscrizione.
+
+Scegli un testo fisso approvato oppure una traduzione con una sola variabile, che riceve il testo della notifica. Usa il testo libero solo entro 24 ore dall’ultimo messaggio del destinatario. Salva e riapri la pagina per verificare le scelte. Disattivare il mittente sospende la coda. **Ripristina valori del server** sostituisce le impostazioni salvate con quelle del server, che potrebbero già prevedere invii automatici.
+
+**Cambiare l’email di accesso**
+
+Apri **Profilo → Informazioni Account** e premi **Cambia email** accanto al tuo indirizzo. Se amministri direttamente l’istanza, trovi il comando nella tua pagina del profilo. Esci da un’eventuale sessione di impersonificazione prima di procedere.
+
+1. Inserisci il nuovo indirizzo, la password attuale e, se richiesta, la seconda verifica. Se accedi con Google o Apple e non hai una password, richiedi prima il link all’indirizzo attuale e imposta una password.
+2. Premi **Invia codice** e controlla la nuova casella, compreso lo spam. L’indirizzo attuale rimane valido fino alla conferma. Puoi riaprire la pagina per proseguire o scegliere **Annulla richiesta**.
+3. Inserisci le otto cifre entro 15 minuti e premi **Conferma email**. Dopo un minuto puoi richiedere un altro codice con **Reinvia codice** e verificare di nuovo la tua identità. Il nuovo codice sostituisce il precedente.
+
+Dopo la conferma usa il nuovo indirizzo per accedere e recuperare la password. Il sistema avvisa la vecchia casella. Il nome utente, i recapiti degli associati e quelli dell’organizzazione restano invariati. Se la posta non parte, l’indirizzo attuale rimane valido. Chiedi all’amministratore di controllare l’invio email dell’istanza.
 
 Le sezioni seguenti distinguono le impostazioni proposte dalla loro applicazione a iscrizioni, pagamenti e documenti. Una scelta nel modulo deve essere salvata prima di essere usata.
 
@@ -154,7 +171,7 @@ Prima della modifica Aurora usa un anno fiscale **Gennaio–Dicembre** e una sta
 <Step title="Scegli l’inizio dell’anno fiscale">
 Nel riquadro **Anno fiscale**, scegli il periodo dal menu.
 Nell'esempio selezioniamo **Altro Periodo (personalizzato)**, poi **Ottobre** e **15**.
-Controlla il riepilogo del periodo prima di salvare: con questo inizio, l'anno termina il **14 Ottobre** dell'anno successivo.
+Controlla il riepilogo del periodo prima di salvare: con questo inizio, l'anno termina il **14 ottobre** dell'anno successivo.
 <Frame>![Periodo fiscale personalizzato con inizio il 15 Ottobre](/images/impostazioni/organizzazione-anno/5.png)</Frame>
 </Step>
 <Step title="Salva la configurazione fiscale">

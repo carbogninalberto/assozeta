@@ -8,6 +8,7 @@ import (
 	"io"
 	"log/slog"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/config"
@@ -119,15 +120,15 @@ func (q *DeliveryQueue) deliverOne(ctx context.Context, consumer string) (bool, 
 		}
 	}
 	provider := NewCloudAPI(cfg)
-	var id, recipient, body, name, language string
+	var id, recipient, body, name, language, event string
 	var attempts int
-	query := `SELECT id,recipient,body,template_name,template_language,attempts
+	query := `SELECT id,recipient,body,template_name,template_language,attempts,event_type
 		FROM communications_whatsappdelivery WHERE status='queued' AND next_attempt_at<=now()`
 	if managed {
 		query += ` AND NOT EXISTS (SELECT FROM public.assozeta_outbox_effects e WHERE e.outbox='whatsapp'
 		AND e.item_id=communications_whatsappdelivery.id::text AND e.state IN ('confirmed','ambiguous','reconciled_sent'))`
 	}
-	err = tx.QueryRowContext(ctx, query+" ORDER BY next_attempt_at,id LIMIT 1 FOR UPDATE SKIP LOCKED").Scan(&id, &recipient, &body, &name, &language, &attempts)
+	err = tx.QueryRowContext(ctx, query+" ORDER BY next_attempt_at,id LIMIT 1 FOR UPDATE SKIP LOCKED").Scan(&id, &recipient, &body, &name, &language, &attempts, &event)
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, nil
 	}
@@ -186,10 +187,16 @@ func (q *DeliveryQueue) deliverOne(ctx context.Context, consumer string) (bool, 
 		}
 	}
 	var providerID string
-	if name == "" {
-		providerID, err = provider.SendText(ctx, recipient, body, id)
-	} else {
-		providerID, err = provider.SendTemplate(ctx, recipient, name, language, body, id)
+	params, err := provider.deliveryParameters(event, body)
+	if err == nil {
+		switch {
+		case name == "":
+			providerID, err = provider.SendText(ctx, recipient, body, id)
+		case len(params) > 0:
+			providerID, err = provider.sendTemplateValues(ctx, recipient, name, language, params, id)
+		default:
+			providerID, err = provider.SendTemplate(ctx, recipient, name, language, body, id)
+		}
 	}
 	state, code, detail := "sent", "", ""
 	delay := 0
@@ -213,7 +220,10 @@ func (q *DeliveryQueue) deliverOne(ctx context.Context, consumer string) (bool, 
 			}
 		}
 		code, detail = failure.Code, failure.Message
-		if failure.Transient && attempts < 3 {
+		if (code == "network" || code == "invalid_response") && (strings.HasPrefix(event, "composer:") || strings.HasPrefix(event, "test:")) {
+			// A signed receipt can still confirm this send. Never blindly replay it.
+			state = "unknown"
+		} else if failure.Transient && attempts < 3 {
 			state = "queued"
 			delay = 30 << (attempts - 1)
 		}
@@ -282,7 +292,7 @@ func recordStatus(ctx context.Context, db *sql.DB, event Status) error {
 	var currentID sql.NullString
 	err = tx.QueryRowContext(ctx, `SELECT id,status,provider_message_id FROM communications_whatsappdelivery
 		WHERE id=$2 OR ($2::uuid IS NULL AND provider_message_id=$1) FOR UPDATE`, event.ID, reference).Scan(&id, &state, &currentID)
-	if errors.Is(err, sql.ErrNoRows) {
+	if errors.Is(err, sql.ErrNoRows) || (err == nil && currentID.Valid && currentID.String != event.ID) {
 		return nil
 	}
 	if err != nil {

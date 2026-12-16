@@ -3,7 +3,8 @@ URL configuration for instance configuration endpoints.
 """
 from django.urls import path
 from .sso.views import PairingAdminView
-from .administration import InstanceAccessView, InstanceAdminView, OwnerLogoView, InstanceReleasesView, InstanceUpdatesView, InstanceRestartsView
+from .administration import (InstanceAccessView, InstanceAdminView, OwnerLogoView, InstanceReleasesView,
+                             InstanceUpdatesView, InstanceRestartsView, InstanceStorageSwitchesView)
 from .runtime import InstanceRuntimeView
 from .backups import (BackupDownloadTokenView, BackupDownloadView, BackupItemView, BackupOverviewView, BackupRestoreView,
                       BackupReclaimSpaceView, BackupScheduleView, BackupUploadView)
@@ -12,6 +13,7 @@ from .remote_backups import (RemoteBackupFetchView, RemoteBackupKeyConfirmView, 
 from .diagnostics import DiagnosticsView
 from .operations import EmailSettingsView, EmailTestView
 from .integrations import IntegrationSettingsView, IntegrationTestView
+from .whatsapp import WhatsAppOperationsView
 
 from .views import (
     InstanceStatusView,
@@ -34,6 +36,7 @@ urlpatterns = [
     path('admin/data-restore/<uuid:operation_id>/<str:action>', DataRestoreActionView.as_view(), name='instance-data-restore-action'),
     path('admin/integrations/<str:provider>/test', IntegrationTestView.as_view(), name='instance-integration-test'),
     path('admin/integrations/<str:provider>', IntegrationSettingsView.as_view(), name='instance-integration-settings'),
+    path('admin/whatsapp', WhatsAppOperationsView.as_view(), name='instance-whatsapp'),
     path('admin/backups', BackupOverviewView.as_view(), name='instance-backups'),
     path('admin/backups/download-token', BackupDownloadTokenView.as_view(), name='instance-backup-download-token'),
     path('admin/backups/<str:name>/download', BackupDownloadView.as_view(), name='instance-backup-download'),
@@ -56,6 +59,7 @@ urlpatterns = [
     path('admin/releases', InstanceReleasesView.as_view(), name='instance-releases'),
     path('admin/updates', InstanceUpdatesView.as_view(), name='instance-updates'),
     path('admin/restarts', InstanceRestartsView.as_view(), name='instance-restarts'),
+    path('admin/storage-switches', InstanceStorageSwitchesView.as_view(), name='instance-storage-switches'),
     path('status', InstanceStatusView.as_view(), name='instance-status'),
     path('setup-token/validate', InstanceSetupTokenValidateView.as_view(), name='instance-setup-token-validate'),
     path('config', InstanceConfigView.as_view(), name='instance-config'),

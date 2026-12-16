@@ -315,8 +315,8 @@
             </div>
         {:else}
             <div class="card card-custom gutter-b">
-                <div class="card-body">
-                    <FacebookLoader width="100%" />
+                <div class="card-body profile-loader">
+                    <FacebookLoader />
                 </div>
             </div>
         {/if}
@@ -348,6 +348,11 @@
 </div> -->
 
 <style>
+    .profile-loader :global(svg) {
+        max-width: 100%;
+        height: auto;
+    }
+
     .association-profile { width: 100%; min-width: 0; max-width: 100%; }
     .association-profile > .container { min-width: 0; max-width: 100%; }
 </style>

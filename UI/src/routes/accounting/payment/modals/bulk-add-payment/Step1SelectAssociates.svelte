@@ -3,6 +3,7 @@
     import {apiFetch} from 'utils/ApiMiddleware.js';
     import {toast} from 'svelte-sonner';
     import Select from 'svelte-select';
+    import {selectAria} from 'utils/selectAria.js';
     import {UserList, Info, Warning, MagnifyingGlass, XCircle, Users, UserCircle, IdentificationBadge, IdentificationCard} from 'phosphor-svelte';
     import {SmartSelect} from 'components/formBuilder/preview-blocks';
     import {debounce} from 'utils/Functions';
@@ -250,7 +251,7 @@
             </div>
             <!-- Multi-select Input -->
             <div class="form-group mb-2 d-flex gap-2">
-                <Select
+                <Select {...selectAria}
                     items={multiselectOptions}
                     value={selectValue}
                     on:change={handleSelect}

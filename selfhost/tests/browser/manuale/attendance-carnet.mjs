@@ -171,7 +171,7 @@ export async function runAttendanceCarnet({page, api, open, actor, input, captur
     await expect(page.locator('#bkn_content').getByText(event.title, {exact: true})).toBeVisible();
     await capture(page, 'published-single-lesson-in-attendance-register');
     const openAttendance = async () => {
-        await page.locator(`a[data-target="#attendance-day-${event.attendance_day_id}"]`).click();
+        await page.locator(`button[data-target="#attendance-day-${event.attendance_day_id}"]`).click();
         const dialog = page.locator(`#attendance-day-${event.attendance_day_id}`);
         await expect(dialog).toBeVisible();
         await expect(dialog.getByText('Bianchi Giulia', {exact: true})).toBeVisible();
@@ -220,7 +220,7 @@ export async function runAttendanceCarnet({page, api, open, actor, input, captur
     await reader.page.getByRole('link', {name: 'Utilizzo', exact: true}).click();
     await expect(reader.page.getByRole('button', {name: 'Assegna carnet', exact: true})).toBeDisabled();
     await reader.page.goto(input.origin + courseUrl + '/attendance');
-    await reader.page.locator(`a[data-target="#attendance-day-${event.attendance_day_id}"]`).click();
+    await reader.page.locator(`button[data-target="#attendance-day-${event.attendance_day_id}"]`).click();
     await expect(reader.page.locator(`#attendance-day-${event.attendance_day_id} input[type="checkbox"]`)).toBeDisabled();
     const denials = [
         ['course-subscriptions/add', 'POST', [{course: input.course_id, subscription_id: input.subscription_ids[1]}]],

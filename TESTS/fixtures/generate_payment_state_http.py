@@ -693,7 +693,7 @@ def paid_flow(name, label, *, description, notified, actor='owner', body=None, r
     if broadcast:
         audit += [{'model': model, 'label': '$' + model, 'action': 0, 'changes': '$created', 'index': ACTOR_INDEX[actor]}
                   for model in ('notificationsbroadcast', 'usernotificationsbroadcast')]
-    msg = f"Pagamento di € {row['amount'].replace('.', ',')}" + (f"per {notified}" if notified else '') + '.'
+    msg = f"Pagamento di € {row['amount'].replace('.', ',')}" + (f" per {notified}" if notified else '') + '.'
     if row['associate']:
         msg += f" Pagamento dell'associato {person_name(row)}."
     elif row['user']:

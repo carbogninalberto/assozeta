@@ -84,10 +84,11 @@ export const test = base.extend({
                     case '/instance/access': return json({is_owner: owner, is_administrator: owner});
                     case '/instance/admin': return allowed ? json({config, mode: 'production',
                         configured_version: 'v1.0.0', running_version: 'v1.0.0', go_tasks_enabled: stale}) : json({}, 403);
+                    case '/instance/admin/email': return json({host: '', port: 465, security: 'ssl', username: '', from_email: '', sender_name: ''});
                     case '/instance/admin/updates': {
                         if (!allowed) return json({}, 403);
                         const {runtime, ...updates} = controller(state.runtime);
-                        return json(updates);
+                        return json({...updates, ...state.storageUpdates});
                     }
                     case '/instance/admin/releases': return json({relation: 'current', history: [], pending: []});
                     case '/instance/admin/diagnostics': return json({overall: 'passed', integrations: [], checks: []});

@@ -320,6 +320,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
             title: 'Pagato',
             checked: true,
             width: 85,
+            wrap: false,
             fireClick: true,
             responsive: {
                 visible: 'lg',
@@ -336,6 +337,7 @@ import {blockPage, unblockPage} from 'store/loadingStore.js';
             checked: true,
             fireClick: true,
             width: 85,
+            wrap: false,
             responsive: {
                 visible: 'xxl',
                 hidden: 'xl',

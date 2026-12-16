@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/carbogninalberto/assozeta/BE_GO/internal/config"
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/domain"
 	"github.com/carbogninalberto/assozeta/BE_GO/internal/dto"
 	"github.com/google/uuid"
@@ -16,9 +17,10 @@ import (
 type MessageDelivery func(ctx context.Context, association string, message domain.OutgoingMessage, audit domain.LoginAuditContext) (bool, error)
 
 type MessageTemplates struct {
-	store    domain.MessageTemplateStore
-	delivery map[string]MessageDelivery
-	now      func() time.Time
+	store            domain.MessageTemplateStore
+	delivery         map[string]MessageDelivery
+	whatsAppSettings func(context.Context) (config.WhatsAppSettings, error)
+	now              func() time.Time
 }
 
 func NewMessageTemplates(store domain.MessageTemplateStore, delivery map[string]MessageDelivery, now func() time.Time) *MessageTemplates {
@@ -26,16 +28,18 @@ func NewMessageTemplates(store domain.MessageTemplateStore, delivery map[string]
 }
 
 type OutgoingMessageOptions struct {
-	RecipientName string                   `json:"recipient_name"`
-	Templates     []domain.MessageTemplate `json:"templates"`
+	RecipientName  string                        `json:"recipient_name"`
+	Templates      []domain.MessageTemplate      `json:"templates"`
+	LatestWhatsApp *domain.MessageDeliveryStatus `json:"latest_whatsapp,omitempty"`
 }
 
 type OutgoingMessageResult struct {
 	domain.OutgoingMessage
-	CanSend         bool   `json:"can_send"`
-	CanOpenWhatsApp bool   `json:"can_open_whatsapp"`
-	Warning         string `json:"warning"`
-	WhatsAppURL     string `json:"whatsapp_url,omitempty"`
+	CanSend         bool                              `json:"can_send"`
+	CanOpenWhatsApp bool                              `json:"can_open_whatsapp"`
+	Warning         string                            `json:"warning"`
+	WhatsAppURL     string                            `json:"whatsapp_url,omitempty"`
+	WhatsApp        *domain.MessageTranslationPreview `json:"whatsapp,omitempty"`
 }
 
 var ErrOutgoingMessageUsed = errors.New("Questa anteprima è già stata utilizzata.")
@@ -52,9 +56,9 @@ var outgoingWarnings = map[string]string{
 }
 
 func (s *MessageTemplates) result(row domain.OutgoingMessage) OutgoingMessageResult {
-	direct := s.delivery[row.Channel] != nil
+	direct := s.delivery[row.Channel] != nil || row.Snapshot.WhatsApp != nil
 	result := OutgoingMessageResult{OutgoingMessage: row, CanSend: direct, CanOpenWhatsApp: row.Channel == "whatsapp" && !direct,
-		Warning: outgoingWarnings[row.Status]}
+		Warning: outgoingWarnings[row.Status], WhatsApp: row.Snapshot.WhatsApp}
 	if row.Status == "manual" {
 		result.WhatsAppURL = dto.WhatsAppMessageURL(row)
 	}
@@ -132,6 +136,14 @@ func (s *MessageTemplates) List(ctx context.Context, identity domain.ResolvedIde
 }
 
 func (s *MessageTemplates) Save(ctx context.Context, identity domain.ResolvedIdentity, id string, data domain.RequestObject, audit domain.LoginAuditContext) (domain.MessageTemplate, error) {
+	key, err := dto.MessageTemplateLink(data)
+	if err != nil {
+		return domain.MessageTemplate{}, err
+	}
+	translation, _, err := s.translation(ctx, identity, key)
+	if err != nil {
+		return domain.MessageTemplate{}, err
+	}
 	tx, association, _, err := s.begin(ctx, identity, true)
 	if err != nil {
 		return domain.MessageTemplate{}, err
@@ -156,7 +168,15 @@ func (s *MessageTemplates) Save(ctx context.Context, identity domain.ResolvedIde
 	if err != nil {
 		return row, err
 	}
-	if _, err = dto.SampleMessageTemplate(row); err != nil {
+	if _, present := data.Lookup("whatsapp_template"); !present && current.WhatsAppTemplate != "" {
+		if row.Body != current.Body && row.WhatsAppTemplate != "" {
+			return row, composerInvalid(composerMissing)
+		}
+		_, err = dto.SampleMessageTemplate(row)
+	} else {
+		_, err = sampleTranslation(row, translation)
+	}
+	if err != nil {
 		return row, err
 	}
 	audit = paymentCategoryAuditContext(identity, audit)
@@ -198,7 +218,14 @@ func (s *MessageTemplates) Sample(ctx context.Context, identity domain.ResolvedI
 	if err != nil {
 		return dto.MessageText{}, err
 	}
-	return dto.SampleMessageTemplate(row)
+	if err = tx.Commit(); err != nil {
+		return dto.MessageText{}, err
+	}
+	translation, _, err := s.translation(ctx, identity, row.WhatsAppTemplate)
+	if err != nil {
+		return dto.MessageText{}, err
+	}
+	return sampleTranslation(row, translation)
 }
 
 func chooseMessageTemplate(rows []domain.MessageTemplate, channel, locale, id string) (domain.MessageTemplate, error) {
@@ -243,10 +270,22 @@ func (s *MessageTemplates) Options(ctx context.Context, identity domain.Resolved
 	if err != nil {
 		return OutgoingMessageOptions{}, err
 	}
-	return OutgoingMessageOptions{RecipientName: dto.MessageRecipientName(recipient), Templates: rows}, tx.Commit()
+	latest, err := tx.LatestWhatsApp(ctx, association, identity.Actor.ID, recipientID, dto.MessageRecipientAddress(recipient, "whatsapp"), "")
+	if err != nil {
+		return OutgoingMessageOptions{}, err
+	}
+	return OutgoingMessageOptions{RecipientName: dto.MessageRecipientName(recipient), Templates: rows, LatestWhatsApp: latest}, tx.Commit()
 }
 
 func (s *MessageTemplates) Preview(ctx context.Context, identity domain.ResolvedIdentity, recipientID, group string, data domain.RequestObject) (OutgoingMessageResult, error) {
+	key, err := dto.MessageTemplateLink(data)
+	if err != nil {
+		return OutgoingMessageResult{}, err
+	}
+	translation, sender, err := s.translation(ctx, identity, key)
+	if err != nil {
+		return OutgoingMessageResult{}, err
+	}
 	tx, association, name, err := s.begin(ctx, identity, true)
 	if err != nil {
 		return OutgoingMessageResult{}, err
@@ -290,6 +329,17 @@ func (s *MessageTemplates) Preview(ctx context.Context, identity domain.Resolved
 	}
 	row := domain.OutgoingMessage{ID: uuid.NewString(), RecipientID: recipientID, TemplateID: template.ID, Channel: channel, Locale: template.Locale,
 		Recipient: address, Subject: message.Subject, Body: message.Body, Status: "preview"}
+	row.Snapshot.Version = composerVersion(template.UpdatedAt)
+	if key != "" {
+		if channel != "whatsapp" || template.WhatsAppTemplate != key {
+			return OutgoingMessageResult{}, composerInvalid(composerMissing)
+		}
+		row.Snapshot.Sender = sender
+		row.Body, row.Snapshot.WhatsApp, err = renderTranslation(translation, template.Body, variables, message.Body)
+		if err != nil {
+			return OutgoingMessageResult{}, err
+		}
+	}
 	if err = tx.InsertOutgoingMessage(ctx, association, identity.Actor.ID, row, s.now()); err != nil {
 		return OutgoingMessageResult{}, err
 	}
@@ -322,6 +372,10 @@ func (s *MessageTemplates) Action(ctx context.Context, identity domain.ResolvedI
 }
 
 func (s *MessageTemplates) claim(ctx context.Context, identity domain.ResolvedIdentity, id, group string, data domain.RequestObject) (row domain.OutgoingMessage, association string, claimed bool, err error) {
+	translation, sender, err := s.currentTranslation(ctx, identity, id, data)
+	if err != nil {
+		return row, association, false, err
+	}
 	tx, association, _, err := s.begin(ctx, identity, false)
 	if err != nil {
 		return row, association, false, err
@@ -349,9 +403,26 @@ func (s *MessageTemplates) claim(ctx context.Context, identity domain.ResolvedId
 		}
 	}
 	now := s.now()
+	approved := row.Snapshot.WhatsApp
+	if action != "discard" {
+		// Serialize confirmations for the same recipient across distinct previews and runtimes.
+		recipient, err := tx.Recipient(ctx, association, row.RecipientID, supplierGroup(group))
+		if err != nil && !errors.Is(err, domain.ErrMessageTemplateNotFound) {
+			return row, association, false, err
+		}
+		if err != nil || dto.MessageRecipientAddress(recipient, row.Channel) != row.Recipient {
+			return row, association, false, ErrOutgoingRecipientChanged
+		}
+	}
 	if row.Status != "preview" {
 		if row.Action != action || row.Subject != edited.Subject || row.Body != edited.Body {
 			return row, association, false, ErrOutgoingMessageUsed
+		}
+		if approved != nil && action == "send" {
+			params, err := composerEdits(data)
+			if err != nil || !slices.Equal(params, approved.Parameters) {
+				return row, association, false, ErrOutgoingMessageUsed
+			}
 		}
 		if row.Status != "sending" || now.Before(row.UpdatedAt.Add(sendConfirmationWindow)) {
 			return row, association, false, nil
@@ -363,34 +434,71 @@ func (s *MessageTemplates) claim(ctx context.Context, identity domain.ResolvedId
 		}
 		return row, association, false, tx.Commit()
 	}
-	status, err := s.actionStatus(ctx, tx, association, group, row, action)
+	if action != "discard" && row.Channel == "whatsapp" {
+		pending, err := tx.LatestWhatsApp(ctx, association, identity.Actor.ID, row.RecipientID, row.Recipient, edited.Body)
+		if err != nil {
+			return row, association, false, err
+		}
+		if pending != nil {
+			return row, association, false, ErrWhatsAppPending
+		}
+	}
+	status, err := s.actionStatus(ctx, tx, association, row, action)
 	if err != nil {
 		return row, association, false, err
 	}
 	row.Action, row.Status, row.Subject, row.Body = action, status, edited.Subject, edited.Body
+	if status == "queued" {
+		if sender != row.Snapshot.Sender || approved.MessageTranslation != translation {
+			return row, association, false, ErrStalePreview
+		}
+		params, err := composerEdits(data)
+		if err != nil {
+			return row, association, false, err
+		}
+		body, err := composeWhatsApp(translation, params)
+		if err != nil {
+			return row, association, false, err
+		}
+		if body != row.Body {
+			return row, association, false, composerInvalid(composerMismatch)
+		}
+		approved.Parameters = params
+		if err = tx.QueueWhatsApp(ctx, row, now); err != nil {
+			return row, association, false, err
+		}
+	}
 	if err := tx.SaveOutgoingMessageAction(ctx, association, row, now); err != nil {
 		return row, association, false, err
 	}
 	return row, association, true, tx.Commit()
 }
 
-func (s *MessageTemplates) actionStatus(ctx context.Context, tx domain.MessageTemplateTransaction, association, group string, row domain.OutgoingMessage, action string) (string, error) {
+func (s *MessageTemplates) actionStatus(ctx context.Context, tx domain.MessageTemplateTransaction, association string, row domain.OutgoingMessage, action string) (string, error) {
 	if action == "discard" {
 		return "discarded", nil
 	}
-	recipient, err := tx.Recipient(ctx, association, row.RecipientID, supplierGroup(group))
-	if err != nil && !errors.Is(err, domain.ErrMessageTemplateNotFound) {
-		return "", err
-	}
-	if err != nil || dto.MessageRecipientAddress(recipient, row.Channel) != row.Recipient {
-		return "", ErrOutgoingRecipientChanged
+	approved := row.Snapshot.WhatsApp
+	if row.TemplateID != "" {
+		template, err := tx.LockMessageTemplate(ctx, association, row.TemplateID)
+		if err != nil && !errors.Is(err, domain.ErrMessageTemplateNotFound) {
+			return "", err
+		}
+		if err != nil || template.Channel != row.Channel ||
+			(row.Snapshot.Version != "" && composerVersion(template.UpdatedAt) != row.Snapshot.Version) ||
+			(approved != nil && template.WhatsAppTemplate != approved.Name+"/"+approved.Language) {
+			return "", ErrStalePreview
+		}
 	}
 	direct := s.delivery[row.Channel] != nil
 	if action == "open_whatsapp" {
-		if row.Channel != "whatsapp" || direct {
+		if row.Channel != "whatsapp" || direct || approved != nil {
 			return "", dto.InvalidMessageTemplate("action", "Apertura manuale di WhatsApp non disponibile.")
 		}
 		return "manual", nil
+	}
+	if approved != nil {
+		return "queued", nil
 	}
 	if direct {
 		return "sending", nil

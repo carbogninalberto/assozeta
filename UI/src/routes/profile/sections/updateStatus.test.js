@@ -34,13 +34,14 @@ test('a go_tasks operation is followed like a restart and reports its outcome', 
 
 test('temporary runner outages retain the operation until authoritative status returns', () => {
     const operation = {id: 'durable-id', stage: 'migrating'};
-    const previous = {available: true, active: operation, history: [operation]};
+    const previous = {available: true, storage: {backend: 'minio', can_switch: true, reason: null}, active: operation, history: [operation]};
     const unavailable = {available: false, active: null, history: [], reason: 'Restarting'};
     const disconnected = mergeRunnerStatus(previous, unavailable);
     assert.equal(disconnected.available, false);
     assert.equal(disconnected.active.id, 'durable-id');
     assert.deepEqual(disconnected.history, previous.history);
     assert.equal(disconnected.reason, 'Restarting');
+    assert.deepEqual(disconnected.storage, previous.storage);
 
     const completed = {available: true, active: null, history: [{...operation, stage: 'completed'}]};
     assert.deepEqual(mergeRunnerStatus(disconnected, completed), completed);

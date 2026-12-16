@@ -15,11 +15,14 @@
     class="header-mobile align-items-center header-mobile-fixed mx-8 rounded-xl shadow-sm"
     style="border: 0px solid var(--border-color);padding-top: env(safe-area-inset-top)">
     <!--begin::Aside Mobile Toggle-->
-    <!-- svelte-ignore a11y-click-events-have-key-events -->
-    <!-- svelte-ignore a11y-no-static-element-interactions -->
-    <span class="menu-icon" on:click={() => $isMobileSidebarOpen = true} style="cursor: pointer;">
-        <List size="24" weight="duotone" />
-    </span>
+    <button
+        type="button"
+        class="menu-icon btn-unstyled"
+        aria-label="Apri menu"
+        aria-expanded={$isMobileSidebarOpen}
+        on:click={() => ($isMobileSidebarOpen = true)}>
+        <List size="24" weight="duotone" aria-hidden="true" />
+    </button>
     <!--end::Aside Mobile Toggle-->
     <!--begin::Logo-->
     <a href="/" class="mobile-brand">
@@ -32,9 +35,13 @@
     <div class="d-flex align-items-center">
         {#if $oemConfig?.displaySettings?.navbar?.showNotifications && canPerformAction('other.notifications.read')}
             <!--begin::Notifications-->
-            <!-- svelte-ignore a11y-click-events-have-key-events -->
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="topbar-item" on:click={() => $isNotificationsPanelOpen = true} style="cursor: pointer;">
+            <button
+                type="button"
+                class="topbar-item btn-unstyled"
+                aria-label={$unreadNotificationsCounter > 0
+                    ? `Notifiche (${$unreadNotificationsCounter} non lette)`
+                    : 'Notifiche'}
+                on:click={() => ($isNotificationsPanelOpen = true)}>
                 <div class="btn btn-icon btn-clean btn-dropdown btn-lg pulse pulse-primary">
                     <span class="svg-icon svg-icon-xl svg-icon-primary">
                         <span class="menu-icon">
@@ -53,14 +60,16 @@
                         <span class="pulse-ring" />
                     {/if}
                 </div>
-            </div>
+            </button>
             <!--end::Notifications-->
         {/if}
 
         <!--begin::User-->
-        <!-- svelte-ignore a11y-click-events-have-key-events -->
-        <!-- svelte-ignore a11y-no-static-element-interactions -->
-        <div class="ml-4" on:click={() => $isUserPanelOpen = true} style="cursor: pointer;">
+        <button
+            type="button"
+            class="ml-4 btn-unstyled"
+            aria-label="Apri profilo"
+            on:click={() => ($isUserPanelOpen = true)}>
             <!--begin::Toggle-->
             <div class="topbar-item">
                 <div class="btn btn-icon btn-light-primary h-40px w-40px p-0 profile-container">
@@ -80,7 +89,7 @@
                 </div>
             </div>
             <!--end::Toggle-->
-        </div>
+        </button>
         <!--end::User-->
     </div>
 

@@ -12,11 +12,12 @@ var ErrOAuthUsernameConflict = errors.New("username unique constraint")
 
 // OAuthResetUser is what the password reset e-mails read from a user.
 type OAuthResetUser struct {
-	ID        string `db:"user_id"`
-	FirstName string `db:"first_name"`
-	LastName  string `db:"last_name"`
-	Username  string `db:"username"`
-	Email     string `db:"email"`
+	ID                 string `db:"user_id"`
+	FirstName          string `db:"first_name"`
+	LastName           string `db:"last_name"`
+	Username           string `db:"username"`
+	Email              string `db:"email"`
+	RecoveryGeneration string `db:"recovery_generation"`
 }
 
 // OAuthInvite is the CollaborationInvites row oauth2_signup consumes.
@@ -57,7 +58,7 @@ type OAuthAccountsStore interface {
 	DeletePartial(ctx context.Context, email string, at time.Time, audit LoginAuditContext) error
 	ResetUsers(ctx context.Context, email string) ([]OAuthResetUser, error)
 	ResetUser(ctx context.Context, id string) (*OAuthResetUser, error)
-	SetPassword(ctx context.Context, id, hash string) error
+	SetPassword(ctx context.Context, id, hash, generation string) error
 	ScheduleDeletion(ctx context.Context, id string, date time.Time, at time.Time, audit LoginAuditContext) (OAuthDeletion, error)
 	UsernameTaken(ctx context.Context, username string) (bool, error)
 	Invite(ctx context.Context, token *string) (*OAuthInvite, error)

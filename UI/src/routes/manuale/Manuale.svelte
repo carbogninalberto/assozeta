@@ -157,7 +157,9 @@
         if (scrollFrame) return;
         scrollFrame = requestAnimationFrame(() => { scrollFrame = null; updateActiveSection(); });
     }
-    onDestroy(() => { navigationGeneration++; cancelAnimationFrame(scrollFrame); });
+    // <svelte:head> sets document.title but never restores it; give the tab back its app title.
+    const previousTitle = document.title;
+    onDestroy(() => { navigationGeneration++; cancelAnimationFrame(scrollFrame); document.title = previousTitle; });
     async function load() {
         loading = true;
         message = '';

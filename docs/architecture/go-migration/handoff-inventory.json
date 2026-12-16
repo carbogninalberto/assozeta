@@ -845,7 +845,7 @@
         "django-default",
         "legacy-mixed"
       ],
-      "effect": "Read and mutate messages, previews and templates, render recipient-specific samples and retain delivery and audit state.",
+      "effect": "Read and mutate messages, previews and templates, render recipient-specific samples and retain delivery and audit state. Confirming a linked translation inserts a WhatsApp delivery in the same transaction. Manual previews do not enqueue messages.",
       "owner": {
         "django": {
           "runtime": "django",
@@ -859,6 +859,8 @@
         }
       },
       "refs": [
+        "BE/communications/composer_whatsapp.py",
+        "BE/communications/message_template_views.py",
         "BE/communications/urls.py",
         "BE_GO/cmd/server/main.go",
         "BE_GO/internal/handler/instance_bootstrap.go",
@@ -870,6 +872,7 @@
         "BE_GO/internal/handler/message_templates.go:32",
         "BE_GO/internal/handler/message_templates.go:33",
         "BE_GO/internal/handler/message_templates.go:34",
+        "BE_GO/internal/service/composer_whatsapp.go",
         "BE_GO/internal/service/message_mutations.go",
         "BE_GO/internal/service/message_reads.go",
         "BE_GO/internal/service/message_templates.go"
@@ -2025,6 +2028,7 @@
         "django:route:BE/instance/urls.py:admin/releases -> InstanceReleasesView.as_view()",
         "django:route:BE/instance/urls.py:admin/restarts -> InstanceRestartsView.as_view()",
         "django:route:BE/instance/urls.py:admin/updates -> InstanceUpdatesView.as_view()",
+        "django:route:BE/instance/urls.py:admin/whatsapp -> WhatsAppOperationsView.as_view()",
         "go:ANY /instance/admin",
         "go:ANY /instance/admin/backups",
         "go:ANY /instance/admin/backups/:name",
@@ -2048,14 +2052,17 @@
         "go:ANY /instance/admin/releases",
         "go:ANY /instance/admin/restarts",
         "go:ANY /instance/admin/updates",
+        "go:ANY /instance/admin/whatsapp",
         "django:route:BE/instance/urls.py:admin/runtime -> InstanceRuntimeView.as_view()",
-        "go:ANY /instance/admin/runtime"
+        "go:ANY /instance/admin/runtime",
+        "django:route:BE/instance/urls.py:admin/storage-switches -> InstanceStorageSwitchesView.as_view()",
+        "go:ANY /instance/admin/storage-switches"
       ],
       "fixture": [
         "django-default",
         "legacy-mixed"
       ],
-      "effect": "Authorize owner requests and relay instance update, backup, restart and runtime-switch operations to the existing updater; the runtime switch reads the durable authority and status, and submits an authenticated, idempotent switch through the updater journal.",
+      "effect": "Authorize owner requests and relay instance update, backup, restart and runtime-switch operations to the existing updater; the runtime switch reads the durable authority and status, and submits an authenticated, idempotent switch through the updater journal. Owner-only WhatsApp operations query and register translations, queue confirmed tests and read redacted delivery status.",
       "owner": {
         "django": {
           "runtime": "django",
@@ -2071,6 +2078,7 @@
       "refs": [
         "BE/instance/runtime.py",
         "BE/instance/urls.py",
+        "BE/instance/whatsapp.py",
         "BE_GO/cmd/server/main.go",
         "BE_GO/internal/handler/bakney_sso.go",
         "BE_GO/internal/handler/instance_admin.go",
@@ -2093,6 +2101,7 @@
         "BE_GO/internal/service/instance_runtime.go",
         "BE_GO/internal/service/instance_setup.go",
         "BE_GO/internal/service/instance_updates.go",
+        "BE_GO/internal/service/instance_whatsapp.go",
         "selfhost/updater/runtime_switch.py"
       ]
     },
@@ -2705,6 +2714,7 @@
         "django:route:BE/application/urls.py:onboarding/update -> onboarding_update",
         "django:route:BE/application/urls.py:profile/associates/course/<str:uid> -> profile_associates_course",
         "django:route:BE/application/urls.py:profile/associates/sport-association/<str:uid> -> profile_associates_sport_association",
+        "django:route:BE/application/urls.py:profile/email -> profile_email",
         "django:route:BE/application/urls.py:profile/image/<str:uid> -> profile_image",
         "django:route:BE/application/urls.py:profile/info -> profile_info",
         "django:route:BE/application/urls.py:profile/integrations -> profile_integrations",
@@ -2720,6 +2730,7 @@
         "go:ANY /onboarding/update",
         "go:ANY /profile/associates/course/:uid",
         "go:ANY /profile/associates/sport-association/:uid",
+        "go:ANY /profile/email",
         "go:ANY /profile/image/:uid",
         "go:ANY /profile/info",
         "go:ANY /profile/integrations",
@@ -2737,7 +2748,7 @@
         "django-default",
         "legacy-mixed"
       ],
-      "effect": "Return and update profile and association settings, user preferences and testimonial state with media and audit effects.",
+      "effect": "Return and update profile and association settings, user preferences and testimonial state with media and audit effects. The authenticated user can request, resend, cancel and confirm an email change. System SMTP delivers verification and notification mail synchronously.",
       "owner": {
         "django": {
           "runtime": "django",
@@ -2752,10 +2763,12 @@
       },
       "refs": [
         "BE/application/urls.py",
+        "BE/application/views/profile_email.py",
         "BE_GO/cmd/server/main.go",
         "BE_GO/internal/handler/association_admin_update.go",
         "BE_GO/internal/handler/association_list.go",
         "BE_GO/internal/handler/message_mutations.go",
+        "BE_GO/internal/handler/profile_email.go",
         "BE_GO/internal/handler/profile_info.go",
         "BE_GO/internal/handler/profile_misc.go",
         "BE_GO/internal/handler/profile_password.go",
@@ -2767,6 +2780,7 @@
         "BE_GO/internal/service/association_admin_update.go",
         "BE_GO/internal/service/association_list.go",
         "BE_GO/internal/service/membership_card_configuration.go",
+        "BE_GO/internal/service/profile_email.go",
         "BE_GO/internal/service/profile_info.go",
         "BE_GO/internal/service/profile_misc.go",
         "BE_GO/internal/service/profile_password.go",
@@ -4778,7 +4792,7 @@
       "fixture": [
         "legacy-mixed"
       ],
-      "effect": "Drain a bounded batch of queued WhatsApp deliveries, persisting attempts, provider identity and retry state.",
+      "effect": "Drain a bounded batch of queued WhatsApp deliveries, persisting attempts, provider identity and retry state. Check bound sender IDs before explicit sends and retain uncertain outcomes for reconciliation.",
       "owner": {
         "django": {
           "runtime": "django",
@@ -4793,7 +4807,9 @@
       },
       "refs": [
         "BE/communications/tasks.py:7",
+        "BE/communications/whatsapp.py",
         "BE_GO/cmd/celery-consumer/consumer_whatsapp.go",
+        "BE_GO/internal/whatsapp/delivery.go",
         "TESTS/handoff/test_p4_outbox_realtime.py"
       ],
       "task": {
@@ -4855,7 +4871,7 @@
           "go:BE_GO/internal/service/consumer_email.go:SendMailAsync.consumerEmailPublish:s.publisher.Publish",
           "go:BE_GO/internal/service/consumer_export_association.go:ConsumerExportAssociation.sendMail:s.producer.Publish",
           "go:BE_GO/internal/service/document_render.go:DocumentRender.invoiceJob:s.publisher.Publish",
-          "go:BE_GO/internal/service/email_render_routes.go:EmailRenderRoutes.sendMail:s.publisher.Publish",
+          "go:BE_GO/internal/service/email_render_routes.go:EmailRenderRoutes.sendMailParts:s.publisher.Publish",
           "go:BE_GO/internal/service/email_tasks.go:EmailTasks.publishMail:s.publisher.Publish",
           "go:BE_GO/internal/service/oauth_accounts.go:OAuthAccounts.publish:s.publisher.Publish",
           "go:BE_GO/internal/service/subscription_create.go:SubscriptionCreates.afterCommit:s.tasks.Publish",
@@ -7637,7 +7653,7 @@
         "go:BE_GO/internal/service/consumer_email.go:SendMailAsync.PlanEmailHTMLInProcess:producer.Publish",
         "go:BE_GO/internal/service/communications_send_email.go:CommunicationSendEmail.sendEmail:s.publisher.Publish",
         "go:BE_GO/internal/service/document_render.go:DocumentRender.invoiceJob:s.publisher.Publish",
-        "go:BE_GO/internal/service/email_render_routes.go:EmailRenderRoutes.sendMail:s.publisher.Publish",
+        "go:BE_GO/internal/service/email_render_routes.go:EmailRenderRoutes.sendMailParts:s.publisher.Publish",
         "go:BE_GO/internal/service/oauth_accounts.go:OAuthAccounts.publish:s.publisher.Publish",
         "go:BE_GO/internal/service/subscription_create.go:SubscriptionCreates.afterCommit:s.tasks.Publish",
         "go:BE_GO/internal/service/subscription_create.go:SubscriptionCreates.afterCommit:s.tasks.Publish#4",
